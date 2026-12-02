@@ -32,7 +32,7 @@ Applicazione web per prenotare e gestire il noleggio di auto, furgoni ed e-bike 
 | Seconda settimana | Definizione del contratto dati con il team DAI (sviluppo con dati mock) |
 | 20 novembre 2026 | SAL 1: analisi, schema dati e contratto API. Schema e contratto vengono congelati |
 | Settimane finali | Integrazione con i dati reali, test e rilascio |
-| 18 dicembre 2026 | Presentazione finale al cliente |
+| 11 gennaio 2027 | Presentazione finale al cliente |
 
 Ogni settimana i team leader inviano al cliente un breve stato scritto.
 

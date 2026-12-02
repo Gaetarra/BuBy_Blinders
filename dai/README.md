@@ -43,7 +43,7 @@ Report dei risultati: ognuno scrive la sezione della propria parte; il referente
 | 30/11–04/12 | Modello di previsione e classificatore definitivi, valutati; export di previsioni e classificazioni nel formato concordato (ultimo incontro in aula il 4/12) |
 | 07–11/12 | Integrazione nell'app con WSA e prova dell'import; bozza del report dei risultati |
 | 14–17/12 | Report finale, slide, prova della demo |
-| **Ven 18/12** | **Presentazione finale** davanti al cliente |
+| **Lun 11/01/2027** | **Presentazione finale** davanti al cliente |
 
 Ogni settimana il referente manda al cliente un breve stato scritto (richiesto dal documento del progetto).
 

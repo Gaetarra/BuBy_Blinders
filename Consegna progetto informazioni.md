@@ -102,7 +102,7 @@ Organizzazione: team misti di 5–6 persone (ad esempio 2–3 studenti Data Anal
 Otto incontri in aula dal 16 ottobre al 4 dicembre 2026, orario 14–18 indicativo. Il cliente è presente quattro volte. Qui le date più importanti:
 - **Lun 26 ott** – kickoff: presentazione dell’azienda, del progetto, intervista raccolta requisiti, formazione dei team (cliente presente);
 - **Ven 20 nov** – <mark>SAL 1: presentazione di analisi, processo, schema dati e contratto API; schema e contratto vengono congelati (cliente presente);</mark>
-- **Ven 18 dic** – presentazione finale dei progetti (cliente presente).
+- **Lun 11 gen 2027** – presentazione finale dei progetti (cliente presente).
 
 I team leader tengono aggiornato il cliente con un breve stato scritto ogni settimana tramite l’indirizzo drive.
 
