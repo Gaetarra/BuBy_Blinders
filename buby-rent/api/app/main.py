@@ -16,6 +16,7 @@ from .config import DEV_BLIND_KEY, DEV_ENCRYPTION_KEY, DEV_SECRET, settings
 from .database import SessionLocal
 from .routers import (
     admin,
+    analytics,
     auth,
     dashboard,
     ispezioni,
@@ -126,6 +127,7 @@ app.include_router(trasferimenti.router)
 app.include_router(trasferimenti_stato.router)
 app.include_router(ispezioni.router)
 app.include_router(admin.router)
+app.include_router(analytics.router)
 
 
 @app.get("/health", tags=["sistema"])
