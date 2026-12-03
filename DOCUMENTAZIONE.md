@@ -512,6 +512,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - **Modulo Analytics**: KPI per sede/periodo, previsioni prezzo ML, classificazioni automatiche segnalazioni
 - Endpoint analytics: 11 route per KPI, previsioni, classificazioni con import DAI (`--analytics`)
 - **Frontend area Clienti**: 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con login/registrazione, ricerca per sede/date/categoria, prezzi da modelli predittivi, wizard segnalazioni con foto
+- **Dashboard operatore/CEO con KPI DAI**: tabelle `kpi_sede_mese` e `previsioni_domanda` (migrazione 0004) popolate dagli export DAI (`--analytics`); grafico domanda prevista con serie per sede e sezione KPI economici (ricavi, utilizzo, giorni fermo, valutazione media)
 
 **Da fare**
 
