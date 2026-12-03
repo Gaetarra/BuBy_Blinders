@@ -13,7 +13,7 @@ Di seguito sono elencate le funzionalità ancora da implementare nel progetto **
 | **4** | **Import di previsioni/KPI del team DAI** (pseudonimizzazione) | ✅ **Completata** – Modulo `analytics/` con tabelle `kpi`, `previsioni_prezzo`, `classificazioni_segnalazione`; service `analytics.py`, router `analytics.py` (11 endpoint); import DAI con `--analytics`. | • UI per visualizzare i KPI per sede nel frontend. |
 | **5** | **Migrazioni Alembic** (sostituire `Base.metadata.create_all()`) | ✅ **Completata** – Baseline `0001` + `0002` (rimuove `identita_supabase`) + `0003` (analytics), applicate all'avvio da `docker compose up`. | |
 | **6** | **Ampliare la copertura test** (unit e integrazione) | ✅ **Base completata** – 22 test API + 4 migrazioni + 5 import DAI = **31 test**. | • Scrivere test per le feature 2‑3 sopra.<br>• Aggiungere test di performance/concorrenza per `SELECT … FOR UPDATE`. |
-| **7** | **Completare area cliente e flussi operatore nel frontend** | UI cliente parziale; mancano pagine di prenotazione, storico e gestione segnalazioni. | • Implementare rotte mancanti (`/clienti/...`).<br>• Collegare le API di prenotazione/segnalazione.<br>• Test end‑to‑end (Vitest + Playwright). |
+| **7** | **Completare area cliente e flussi operatore nel frontend** | ✅ **Area cliente completata** – 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con ricerca per sede/data/categoria, prezzi da ML, wizard segnalazioni. | • Area operatore/dashboard con KPI analytics.<br>• Test end-to-end (Playwright). |
 | **8** | **Retention, audit nominativo degli accessi, verifica email, lettore IMAP/provider** | Mailpit è usato solo per sviluppo; non c'è persistenza né audit. | • Integrare servizio reale per invio/verifica email (es. Mailgun, Gmail).<br>• Implementare audit log degli accessi (`AccessLog`).<br>• Aggiungere job di pulizia/retention dei dati. |
 | **9** | **Rimozione Supabase Auth** | ✅ **Completata** – Rimosso `supabase_auth.py`, `identita_supabase` table, dipendenze da config/deps/auth/schemas. Solo JWT proprietario. | |
 
@@ -36,4 +36,4 @@ Di seguito sono elencate le funzionalità ancora da implementare nel progetto **
 
 ---
 
-*File aggiornato il 2026‑12‑03 – Phase 4 completata (Analytics KPI + Pricing ML + Classificazioni).*
+*File aggiornato il 2026‑12‑03 – Phase 5 completata (Frontend area Clienti).*
