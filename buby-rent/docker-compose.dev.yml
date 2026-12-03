@@ -10,6 +10,8 @@ services:
     command: >
       sh -c "alembic upgrade head &&
       uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "8000:8000"
     environment:
       ENVIRONMENT: development
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
@@ -21,7 +23,7 @@ services:
       - ./api/app:/code/app
       - ./api/alembic:/code/alembic
       - ./data:/data:ro
-      - ../dai/export_app:/dai:ro
+      - ../dai:/dai:ro
       - ./logs:/code/logs
 
   mailpit:

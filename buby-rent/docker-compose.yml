@@ -49,7 +49,7 @@ services:
     volumes:
       - ./api/alembic:/code/alembic:ro
       - ./data:/data:ro
-      - ../dai/export_app:/dai:ro
+      - ../dai:/dai:ro
       - ./logs:/code/logs
     depends_on:
       db:

@@ -145,6 +145,41 @@ export const getPrevisioneMigliorPrezzo = (
   t
 );
 
+// --- Analytics DAI: KPI mensili e previsioni domanda (dashboard CEO/Operatore) ---
+export type KpiSedeMese = {
+  id: number; sede_id: number; sede_codice: string; sede_nome: string; mese: string;
+  n_veicoli: number; noleggi_totali: number; noleggi_effettivi: number;
+  ricavi_eur: number; ricavo_medio_eur: number;
+  giorni_noleggiati: number; giorni_flotta: number; giorni_fermo: number;
+  tasso_utilizzo: number; tasso_utilizzo_netto: number;
+  tasso_annullamento: number; tasso_no_show: number;
+  interventi_manutenzione: number; costo_manutenzione_eur: number;
+  valutazione_media: number; importato_il: string;
+};
+export type PrevisioneDomanda = {
+  id: number; sede_id: number; sede_nome: string; tipo_veicolo: string;
+  settimana_inizio: string; noleggi_previsti: number; modello_versione: string; importato_il: string;
+};
+export type KpiRiepilogoSede = {
+  sede_id: number; sede_nome: string; mese: string | null; n_veicoli: number;
+  noleggi_effettivi: number; ricavi_eur: number; tasso_utilizzo: number;
+  giorni_fermo: number; tasso_annullamento: number; valutazione_media: number;
+};
+
+export const getKpiDaiSede = (t: string, sedeId: number, limit = 24) =>
+  request<KpiSedeMese[]>(`/analytics/kpi-dai/sede/${sedeId}?limit=${limit}`, t);
+
+export const getKpiDaiRiepilogo = (t: string) =>
+  request<KpiRiepilogoSede[]>("/analytics/kpi-dai/riepilogo", t);
+
+export const getPrevisioniDomanda = (t: string, sedeId?: number | null, settimane = 8) =>
+  request<PrevisioneDomanda[]>(
+    sedeId == null
+      ? `/analytics/previsioni-domanda?settimane=${settimane}`
+      : `/analytics/previsioni-domanda?sede_id=${sedeId}&settimane=${settimane}`,
+    t
+  );
+
 /** Decode JWT payload (display only — the server is the authority). */
 export function decodeJwt(token: string): Record<string, unknown> | null {
   try {

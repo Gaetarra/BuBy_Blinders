@@ -331,3 +331,59 @@ def importa_classificazioni(
         return {"importate": importate, "saltate": saltate}
     except Exception as e:
         raise HTTPException(500, f"Errore import classificazioni: {str(e)}")
+
+# ============================================================
+# KPI DAI + PREVISIONI DOMANDA (dashboard CEO/Operatore)
+# ============================================================
+
+@router.get("/kpi-dai/sede/{sede_id}")
+def get_kpi_dai_sede(
+    sede_id: int,
+    limit: int = Query(default=24, le=120),
+    db: Session = Depends(get_db),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+):
+    """KPI mensili del team DAI per una sede (serie storica mese per mese)."""
+    if utente.ruolo == "operatore" and utente.sede_id != sede_id:
+        raise HTTPException(403, "Puoi consultare solo i KPI della tua sede")
+    try:
+        from ..schemas import KpiSedeMeseOut
+        return [KpiSedeMeseOut.model_validate(k) for k in analytics_service.get_kpi_sede_mese(db, sede_id, limit)]
+    except Exception as e:
+        raise HTTPException(500, f"Errore recupero KPI DAI: {str(e)}")
+
+
+@router.get("/kpi-dai/riepilogo")
+def get_kpi_dai_riepilogo(
+    db: Session = Depends(get_db),
+    utente: Utente = Depends(richiedi_ruoli("admin", "ceo")),
+):
+    """Per ogni sede, il KPI del mese più recente importato dal DAI."""
+    try:
+        return analytics_service.get_riepilogo_ultima_mese(db)
+    except Exception as e:
+        raise HTTPException(500, f"Errore recupero riepilogo KPI: {str(e)}")
+
+
+@router.get("/previsioni-domanda")
+def get_previsioni_domanda(
+    sede_id: int | None = None,
+    settimane: int = Query(default=8, le=26),
+    db: Session = Depends(get_db),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+):
+    """Previsioni di domanda (noleggi previsti per settimana) dal modello DAI.
+
+    L'operatore vede solo la propria sede; admin e CEO tutte.
+    """
+    if utente.ruolo == "operatore":
+        if utente.sede_id is None:
+            raise HTTPException(403, "Operatore senza sede assegnata")
+        if sede_id is not None and sede_id != utente.sede_id:
+            raise HTTPException(403, "Puoi consultare solo le previsioni della tua sede")
+        sede_id = utente.sede_id
+    try:
+        from ..schemas import PrevisioneDomandaOut
+        return [PrevisioneDomandaOut.model_validate(p) for p in analytics_service.get_previsioni_domanda(db, sede_id, settimane)]
+    except Exception as e:
+        raise HTTPException(500, f"Errore recupero previsioni domanda: {str(e)}")

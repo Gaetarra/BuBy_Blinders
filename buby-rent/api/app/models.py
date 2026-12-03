@@ -262,3 +262,51 @@ class ClassificazioneSegnalazione(Base):
 
     segnalazione: Mapped[Segnalazione] = relationship()
     validatore: Mapped[Utente | None] = relationship()
+
+
+class KpiSedeMese(Base):
+    """KPI mensili per sede, importati dagli export del team DAI (kpi_sede_mese.csv).
+
+    Le colonne rispecchiano il contratto dati DAI congelato al SAL.
+    """
+
+    __tablename__ = "kpi_sede_mese"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sede_id: Mapped[int] = mapped_column(ForeignKey("sedi.id"), index=True)
+    sede_codice: Mapped[str] = mapped_column(String(10))  # ALB, BAR, CAS, STR, TOR
+    sede_nome: Mapped[str] = mapped_column(String(100))
+    mese: Mapped[str] = mapped_column(String(7), index=True)  # YYYY-MM
+    n_veicoli: Mapped[int] = mapped_column(Integer, default=0)
+    noleggi_totali: Mapped[int] = mapped_column(Integer, default=0)
+    noleggi_effettivi: Mapped[int] = mapped_column(Integer, default=0)
+    ricavi_eur: Mapped[float] = mapped_column(default=0.0)
+    ricavo_medio_eur: Mapped[float] = mapped_column(default=0.0)
+    giorni_noleggiati: Mapped[float] = mapped_column(default=0.0)
+    giorni_flotta: Mapped[float] = mapped_column(default=0.0)
+    giorni_fermo: Mapped[float] = mapped_column(default=0.0)
+    tasso_utilizzo: Mapped[float] = mapped_column(default=0.0)
+    tasso_utilizzo_netto: Mapped[float] = mapped_column(default=0.0)
+    tasso_annullamento: Mapped[float] = mapped_column(default=0.0)
+    tasso_no_show: Mapped[float] = mapped_column(default=0.0)
+    interventi_manutenzione: Mapped[float] = mapped_column(default=0.0)
+    costo_manutenzione_eur: Mapped[float] = mapped_column(default=0.0)
+    valutazione_media: Mapped[float] = mapped_column(default=0.0)
+    importato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+
+    sede: Mapped[Sede] = relationship()
+
+
+class PrevisioneDomanda(Base):
+    """Previsioni di domanda per sede/tipo/settimana dal modello DAI (previsioni.csv)."""
+
+    __tablename__ = "previsioni_domanda"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sede_id: Mapped[int] = mapped_column(ForeignKey("sedi.id"), index=True)
+    sede_nome: Mapped[str] = mapped_column(String(100))
+    tipo_veicolo: Mapped[str] = mapped_column(String(20), index=True)  # auto, furgone, ebike
+    settimana_inizio: Mapped[datetime] = mapped_column(DateTime, index=True)
+    noleggi_previsti: Mapped[float] = mapped_column(default=0.0)
+    modello_versione: Mapped[str] = mapped_column(String(50), default="ridge_v1")
+    importato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+
+    sede: Mapped[Sede] = relationship()
