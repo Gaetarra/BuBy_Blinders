@@ -513,17 +513,20 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - Endpoint analytics: 11 route per KPI, previsioni, classificazioni con import DAI (`--analytics`)
 - **Frontend area Clienti**: 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con login/registrazione, ricerca per sede/date/categoria, prezzi da modelli predittivi, wizard segnalazioni con foto
 - **Dashboard operatore/CEO con KPI DAI**: tabelle `kpi_sede_mese` e `previsioni_domanda` (migrazione 0004) popolate dagli export DAI (`--analytics`); grafico domanda prevista con serie per sede e sezione KPI economici (ricavi, utilizzo, giorni fermo, valutazione media)
+- **Upload foto sicuro** (migrazione 0005): `POST/GET/DELETE /foto` con validazione MIME e 5 MB, nome random su disco, autorizzazione per sede/proprietà, download sempre via API autenticata
+- **Audit accessi ai dati personali** (`AccessLog`): traccia export/rettifica/cancellazione GDPR, lettura clienti, upload/lettura foto; consultabile con `GET /admin/audit`; mai dati personali nei log
+- **Retention GDPR** (limitazione conservazione): job giornaliero nel worker (email inviate 90gg, clienti inattivi 2 anni anonimizzati, foto orfane 3 anni, audit 5 anni); CLI `python -m app.retention`
 
 **Da fare**
 
-- [ ] Conservazione dei dati: periodi di retention e cancellazione automatica
-- [ ] Log degli accessi ai dati personali
+- [x] Conservazione dei dati: periodi di retention e cancellazione automatica (job worker + CLI)
+- [x] Log degli accessi ai dati personali (AccessLog + GET /admin/audit)
 - [ ] Cifratura dei futuri campi personali (telefono, patente, testo delle segnalazioni)
 - [ ] Pseudonimizzazione dei dati consegnati al team DAI
 - [ ] Registro dei trattamenti, informativa e procedura per le violazioni (con il cliente)
 - [ ] Refresh token, blocco dopo tentativi di login falliti
 - [ ] Verifica temporale di manutenzioni e trasferimenti nella disponibilità
-- [ ] Upload e conservazione sicura delle foto delle ispezioni (ora si registra solo un URL)
+- [x] Upload e conservazione sicura delle foto (POST /foto, validazione MIME/5MB, path traversal protetto)
 - [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
 - [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
