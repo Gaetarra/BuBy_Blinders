@@ -24,7 +24,6 @@ from app.main import app
 from app.models import Cliente, Sede, Utente, Veicolo
 from app.security import hash_password
 from app.config import settings
-from app import supabase_auth
 
 
 @pytest.fixture
@@ -112,40 +111,3 @@ def login(client: TestClient, email: str, password: str) -> str:
     )
     assert response.status_code == 200
     return response.json()["access_token"]
-
-
-@pytest.fixture
-def supabase_identity(monkeypatch):
-    project_url = "https://buby-test.supabase.co"
-    publishable_key = "sb_publishable_test_key"
-    monkeypatch.setattr(settings, "supabase_url", project_url)
-    monkeypatch.setattr(settings, "supabase_publishable_key", publishable_key)
-
-    private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-
-    class FakeJwkClient:
-        def get_signing_key_from_jwt(self, _token):
-            return SimpleNamespace(key=private_key.public_key())
-
-    monkeypatch.setattr(supabase_auth, "_jwk_client", lambda _url: FakeJwkClient())
-
-    def create_token(user_id=None, **claims):
-        user_id = user_id or str(uuid4())
-        now = datetime.now(timezone.utc)
-        payload = {
-            "sub": user_id,
-            "aud": "authenticated",
-            "iss": f"{project_url}/auth/v1",
-            "role": "authenticated",
-            "iat": now,
-            "exp": now + timedelta(minutes=10),
-            **claims,
-        }
-        return user_id, jwt.encode(
-            payload,
-            private_key,
-            algorithm="RS256",
-            headers={"kid": "test-key"},
-        )
-
-    return project_url, create_token

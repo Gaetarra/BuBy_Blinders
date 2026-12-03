@@ -1,0 +1,143 @@
+from datetime import datetime, timezone
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from ..models import (
+    Ispezione,
+    Prenotazione,
+    Segnalazione,
+    Utente,
+    Veicolo,
+    STATI_ATTIVI,
+)
+from ..schemas import IspezioneIn
+
+
+def _adesso() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+def lista_ispezioni(db: Session, utente: Utente, prenotazione_id: int) -> list[Ispezione]:
+    prenotazione = db.get(Prenotazione, prenotazione_id)
+    if prenotazione is None:
+        raise ValueError("Prenotazione non trovata")
+    veicolo = db.get(Veicolo, prenotazione.veicolo_id)
+    if veicolo is None:
+        raise ValueError("Veicolo non trovato")
+    if utente.ruolo == "operatore" and utente.sede_id != veicolo.sede_id:
+        raise ValueError("Puoi gestire solo i veicoli della tua sede")
+    return list(
+        db.query(Ispezione)
+        .filter(Ispezione.prenotazione_id == prenotazione_id)
+        .order_by(Ispezione.creato_il.desc())
+    )
+
+
+def checkin_prenotazione(
+    db: Session,
+    utente: Utente,
+    prenotazione_id: int,
+    dati: IspezioneIn,
+) -> Prenotazione:
+    if utente.ruolo not in ("operatore", "admin"):
+        raise ValueError("Permessi insufficienti")
+
+    prenotazione = db.get(Prenotazione, prenotazione_id)
+    if prenotazione is None:
+        raise ValueError("Prenotazione non trovata")
+    veicolo = db.get(Veicolo, prenotazione.veicolo_id)
+    if veicolo is None:
+        raise ValueError("Veicolo non trovato")
+    if utente.ruolo == "operatore" and utente.sede_id != veicolo.sede_id:
+        raise ValueError("Puoi gestire solo i veicoli della tua sede")
+    if prenotazione.stato not in {"richiesta", "confermata"}:
+        raise ValueError("La prenotazione non e in uno stato idoneo al check-in")
+    if veicolo.stato in {"noleggiato", "in_manutenzione", "danneggiato", "in_trasferimento"}:
+        raise ValueError("Il veicolo non e disponibile per il check-in")
+    if any(
+        ispezione.fase == "ritiro"
+        for ispezione in db.scalars(
+            select(Ispezione).where(Ispezione.prenotazione_id == prenotazione.id)
+        )
+    ):
+        raise ValueError("Il check-in e gia stato registrato")
+    if dati.km is not None and dati.km < veicolo.km:
+        raise ValueError("I km del ritiro non possono essere inferiori a quelli registrati")
+
+    prenotazione.stato = "in_corso"
+    veicolo.stato = "noleggiato"
+    if dati.km is not None:
+        veicolo.km = dati.km
+    db.add(
+        Ispezione(
+            prenotazione_id=prenotazione.id,
+            fase="ritiro",
+            km=dati.km,
+            carburante=dati.carburante,
+            batteria=dati.batteria,
+            foto_url=dati.foto_url,
+            note=dati.note,
+        )
+    )
+    db.commit()
+    db.refresh(prenotazione)
+    return prenotazione
+
+
+def checkout_prenotazione(
+    db: Session,
+    utente: Utente,
+    prenotazione_id: int,
+    dati: IspezioneIn,
+) -> Prenotazione:
+    if utente.ruolo not in ("operatore", "admin"):
+        raise ValueError("Permessi insufficienti")
+
+    prenotazione = db.get(Prenotazione, prenotazione_id)
+    if prenotazione is None:
+        raise ValueError("Prenotazione non trovata")
+    veicolo = db.get(Veicolo, prenotazione.veicolo_id)
+    if veicolo is None:
+        raise ValueError("Veicolo non trovato")
+    if utente.ruolo == "operatore" and utente.sede_id != veicolo.sede_id:
+        raise ValueError("Puoi gestire solo i veicoli della tua sede")
+    if prenotazione.stato != "in_corso":
+        raise ValueError("La prenotazione non e in corso")
+    if dati.km is not None and dati.km < veicolo.km:
+        raise ValueError("I km della riconsegna non possono diminuire")
+    if db.scalar(
+        select(Ispezione.id).where(
+            Ispezione.prenotazione_id == prenotazione.id,
+            Ispezione.fase == "riconsegna",
+        )
+    ):
+        raise ValueError("Il check-out e gia stato registrato")
+
+    prenotazione.stato = "conclusa"
+    veicolo.stato = "danneggiato" if dati.danni_rilevati else "disponibile"
+    if dati.km is not None:
+        veicolo.km = dati.km
+    db.add(
+        Ispezione(
+            prenotazione_id=prenotazione.id,
+            fase="riconsegna",
+            km=dati.km,
+            carburante=dati.carburante,
+            batteria=dati.batteria,
+            foto_url=dati.foto_url,
+            note=dati.note,
+        )
+    )
+    if dati.danni_rilevati:
+        db.add(
+            Segnalazione(
+                veicolo_id=veicolo.id,
+                cliente_id=prenotazione.cliente_id,
+                categoria="danno",
+                testo=dati.note or "Danno rilevato al check-out",
+            )
+        )
+    db.commit()
+    db.refresh(prenotazione)
+    return prenotazione

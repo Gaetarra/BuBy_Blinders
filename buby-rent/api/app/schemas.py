@@ -201,12 +201,6 @@ class ClienteRiferimento(BaseModel):
     id: int
 
 
-class CollegamentoSupabaseIn(BaseModel):
-    nome: str | None = Field(default=None, min_length=1, max_length=100)
-    tipo: str = Field(default="privato", pattern="^(privato|azienda)$")
-    accetta_privacy: bool = False
-
-
 class CheckInOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
@@ -265,3 +259,21 @@ class EsportazioneDati(BaseModel):
     privacy_accettata_il: datetime | None
     cliente: ClienteDati | None
     prenotazioni: list[PrenotazioneOut]
+
+
+class UtenteAdminIn(BaseModel):
+    """Input per creazione/modifica utente da parte dell'admin."""
+    email: str = Field(pattern=EMAIL_PATTERN, max_length=150)
+    password: str = Field(min_length=8, max_length=72)
+    ruolo: str = Field(pattern="^(cliente|operatore|ceo|admin)$")
+    sede_id: int | None = None
+    cliente_id: int | None = None
+
+
+class UtenteAdminOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    email: str
+    ruolo: str
+    cliente_id: int | None
+    sede_id: int | None

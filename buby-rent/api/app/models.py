@@ -166,15 +166,6 @@ class Utente(Base):
         return value
 
 
-class IdentitaSupabase(Base):
-    __tablename__ = "identita_supabase"
-    supabase_id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    utente_id: Mapped[int] = mapped_column(
-        ForeignKey("utenti.id"), unique=True, index=True
-    )
-    collegato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
-
-
 class EmailDaInviare(Base):
     """Coda applicativa: il worker invia l'email dopo il commit dell'azione."""
 

@@ -14,8 +14,18 @@ from starlette.responses import Response
 
 from .config import DEV_BLIND_KEY, DEV_ENCRYPTION_KEY, DEV_SECRET, settings
 from .database import SessionLocal
-from .operazioni import router as operazioni_router
-from .routers import auth, prenotazioni, veicoli
+from .routers import (
+    admin,
+    auth,
+    dashboard,
+    ispezioni,
+    manutenzioni,
+    prenotazioni,
+    segnalazioni,
+    trasferimenti,
+    trasferimenti_stato,
+    veicoli,
+)
 from .seed import carica_dati_mock
 
 log = logging.getLogger("uvicorn.error")
@@ -60,7 +70,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Buby Rent API", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="Buby Rent API", version="0.4.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -109,7 +119,13 @@ async def registra_chiamate_api(
 app.include_router(auth.router)
 app.include_router(veicoli.router)
 app.include_router(prenotazioni.router)
-app.include_router(operazioni_router)
+app.include_router(dashboard.router)
+app.include_router(segnalazioni.router)
+app.include_router(manutenzioni.router)
+app.include_router(trasferimenti.router)
+app.include_router(trasferimenti_stato.router)
+app.include_router(ispezioni.router)
+app.include_router(admin.router)
 
 
 @app.get("/health", tags=["sistema"])
