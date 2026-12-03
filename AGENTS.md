@@ -29,7 +29,7 @@ docker compose --env-file ../.env logs -f worker
 - Il ruolo PostgreSQL di sola lettura usato da pgAdmin è creato dallo script `db/init/10-admin-readonly.sh`, montato in `docker-entrypoint-initdb.d`: viene eseguito alla prima inizializzazione del volume `pgdata`. Le sue credenziali sono `PGADMIN_RO_USER`/`PGADMIN_RO_PASSWORD`; l'accesso alla console usa `PGADMIN_DEFAULT_EMAIL`/`PGADMIN_DEFAULT_PASSWORD`. Su un volume già inizializzato il ruolo non viene ricreato: per cambiare la password serve un reset del volume o un `ALTER ROLE` manuale.
 - Senza `--env-file ../.env`, Compose cerca `buby-rent/.env` (inesistente) e le variabili restano vuote.
 - Le immagini si possono ricostruire senza toccare il volume. `down -v` serve solo per cambi di schema/chiavi, reset o modifica dei seed.
-- Lo schema è creato da `Base.metadata.create_all()` all'avvio: **non ci sono migrazioni Alembic**. Dopo una modifica ai modelli ricreare il database.
+- Lo schema è gestito da **Alembic** (`buby-rent/api/alembic/`): `docker compose up` esegue `alembic upgrade head` prima di avviare l'API. Dopo una modifica ai modelli creare la migrazione con `alembic revision --autogenerate -m "descrizione"`; il test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono. `create_all()` resta solo nei test.
 - Il seed non aggiorna righe esistenti: cambiare `ADMIN_PASSWORD`/`OPERATORE_PASSWORD`/`CEO_PASSWORD` in `.env` non cambia le password già create (serve un reset del database).
 
 ## 3. Test e verifiche
@@ -128,7 +128,7 @@ buby-rent/db/        init del ruolo DB di sola lettura e configurazione pgAdmin
 1. Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli).
 2. Includere manutenzioni e trasferimenti pianificati nel calcolo della disponibilità; upload/conservazione sicura delle foto.
 3. Import di previsioni/KPI del team DAI secondo il contratto dati; pseudonimizzazione dei dati consegnati.
-4. Migrazioni Alembic al posto di `create_all`; ampliare la copertura test.
+4. ~~Migrazioni Alembic al posto di `create_all`~~ (fatto); ampliare la copertura test.
 5. Completare l'area cliente e i flussi operatore nel frontend React.
 6. Retention, audit nominativo degli accessi, verifica email, lettore IMAP/provider al posto di Mailpit.
 

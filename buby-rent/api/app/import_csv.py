@@ -10,7 +10,7 @@ from sqlalchemy import select
 
 from .availability import ha_sovrapposizioni
 from .crypto import blind_index
-from .database import Base, SessionLocal, engine
+from .database import SessionLocal
 from .models import (
     STATI_ATTIVI,
     STATI_PRENOTAZIONE,
@@ -212,7 +212,6 @@ def main() -> None:
     parser.add_argument("tipo", choices=IMPORTATORI)
     parser.add_argument("file")
     args = parser.parse_args()
-    Base.metadata.create_all(engine)
     with SessionLocal() as db:
         report = IMPORTATORI[args.tipo](db, leggi_csv(args.file))
     print(f"Importate: {report.importate}  Saltate: {len(report.saltate)}")
