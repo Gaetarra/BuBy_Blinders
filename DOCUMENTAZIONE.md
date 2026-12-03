@@ -505,22 +505,24 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - Diritti GDPR di accesso, portabilità, rettifica e cancellazione, e registrazione dell'accettazione dell'informativa
 - Dati demo e sedi allineate a quelle del team DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato)
 - Import dei CSV del team DAI per veicoli e prenotazioni (`python -m app.import_dai /dai`); le segnalazioni restano escluse finché la classificazione non compila `categoria`
+- Migrazioni database con Alembic (baseline `0001`, `0002` rimuove Supabase, applicate all'avvio da `docker compose up`)
+- Architettura backend modulare: services/ + routers/ per separazione logica/HTTP
+- Endpoint admin per gestione utenti (crea, aggiorna, elimina operatori)
+- Rimozione completa Supabase Auth (solo JWT proprietario)
 
 **Da fare**
 
-- [ ] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [ ] Conservazione dei dati: periodi di retention e cancellazione automatica
 - [ ] Log degli accessi ai dati personali
 - [ ] Cifratura dei futuri campi personali (telefono, patente, testo delle segnalazioni)
 - [ ] Pseudonimizzazione dei dati consegnati al team DAI
 - [ ] Registro dei trattamenti, informativa e procedura per le violazioni (con il cliente)
 - [ ] Refresh token, blocco dopo tentativi di login falliti
-- [x] Verifica backend dei JWT Supabase e collegamento dell'identità all'utente applicativo
-- [x] Login Supabase nel frontend React e collegamento iniziale al backend
 - [ ] Verifica temporale di manutenzioni e trasferimenti nella disponibilità
 - [ ] Upload e conservazione sicura delle foto delle ispezioni (ora si registra solo un URL)
+- [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
-- [x] Migrazioni con Alembic (baseline `0001`, applicate all'avvio da `docker compose up`)
+- [x] Migrazioni con Alembic (baseline `0001`, `0002`, applicate all'avvio da `docker compose up`)
 - [x] Test automatici iniziali: auth, autorizzazioni, prenotazioni/sovrapposizioni, dashboard, check-in/check-out e privacy dei log
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
 - [ ] Completare area cliente e flussi operatore nel frontend React
