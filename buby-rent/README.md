@@ -67,7 +67,7 @@ Le migrazioni Alembic (0001→0005) sono applicate automaticamente all'avvio del
 | `/clienti/prenotazioni` | Prenotazioni attive e storico |
 | `/clienti/segnalazioni` | Wizard segnalazione danno con upload foto (MIME validato, 5 MB) |
 
-Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI economici DAI** (ricavi, utilizzo, valutazione) e grafico **previsioni domanda** per sede.
+Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi) e grafico **previsioni domanda** per sede. La percentuale di utilizzo non viene mostrata.
 
 ## Utenti demo (cambia le password in `.env`)
 

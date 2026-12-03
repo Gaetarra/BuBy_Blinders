@@ -71,7 +71,7 @@ const URGENZE = [
 ];
 
 function SegnalazioniPage() {
-  const navigate = useNavigate();
+  const navigate = useNavigate({ from: "/clienti/segnalazioni" });
   const [session, setSession] = useState<Session | null>(null);
   const [step, setStep] = useState<"veicolo" | "dettagli" | "anteprima">("veicolo");
   const [veicoli, setVeicoli] = useState<{ id: number; targa: string; tipo: string; sede_id: number }[]>([]);
@@ -324,7 +324,7 @@ function SegnalazioniPage() {
 
             <div className="mt-6 text-center">
               <button
-                onClick={() => navigate({ to: "/clienti/veicoli" })}
+                onClick={() => navigate({ to: "/clienti/veicoli", search: { sede_id: undefined, da: undefined, a: undefined, tipo: undefined } })}
                 className="px-4 py-2 rounded-lg border text-sm font-medium hover:bg-accent"
               >
                 Non trovi il veicolo? Cerca tra tutti

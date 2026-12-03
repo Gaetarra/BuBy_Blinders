@@ -19,7 +19,7 @@ export const Route = createFileRoute("/clienti/login")({
 });
 
 function ClientLoginPage() {
-  const navigate = useNavigate();
+  const navigate = useNavigate({ from: "/clienti/login" });
   const [isRegister, setIsRegister] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,7 +30,7 @@ function ClientLoginPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (readSession()) navigate({ to: "/clienti/veicoli" });
+    if (readSession()) navigate({ to: "/clienti/veicoli", search: { sede_id: undefined, da: undefined, a: undefined, tipo: undefined } });
   }, [navigate]);
 
   async function onSubmit(e: FormEvent) {
@@ -50,7 +50,7 @@ function ClientLoginPage() {
         throw new Error("Accesso riservato ai clienti");
       }
       saveSession({ token, user });
-      navigate({ to: "/clienti/veicoli" });
+      navigate({ to: "/clienti/veicoli", search: { sede_id: undefined, da: undefined, a: undefined, tipo: undefined } });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Accesso non riuscito");
     } finally {

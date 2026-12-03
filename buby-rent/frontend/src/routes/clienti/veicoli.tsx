@@ -43,7 +43,7 @@ const TIPO_LABELS: Record<string, string> = {
 };
 
 function VeicoliPage() {
-  const navigate = useNavigate();
+  const navigate = useNavigate({ from: "/clienti/veicoli" });
   const search = useSearch({ from: "/clienti/veicoli" });
   const [session, setSession] = useState<Session | null>(null);
   const [veicoli, setVeicoli] = useState<VeicoloDisponibile[]>([]);
