@@ -1,0 +1,235 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  release:
+    types: [published]
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  lint-and-test:
+    name: Lint & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        working-directory: ./BuBy_Blinders/buby-rent/api
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Run Ruff lint
+        working-directory: ./BuBy_Blinders/buby-rent/api
+        run: |
+          ruff check app tests
+
+      - name: Run Black check
+        working-directory: ./BuBy_Blinders/buby-rent/api
+        run: |
+          black --check app tests
+
+      - name: Run MyPy type check
+        working-directory: ./BuBy_Blinders/buby-rent/api
+        run: |
+          mypy app
+
+      - name: Start PostgreSQL
+        uses: harmon758/postgresql-action@v1
+        with:
+          postgresql version: 16
+          postgresql db: buby_rent
+          postgresql user: buby
+          postgresql password: test_password
+
+      - name: Run tests with SQLite
+        working-directory: ./BuBy_Blinders/buby-rent/api
+        env:
+          DATABASE_URL: sqlite:///:memory:
+          ENVIRONMENT: development
+          SECRET_KEY: test-secret-key-for-testing-only
+          ENCRYPTION_KEYS: SO1CdGbeVL8pnbCKdYvREAq1goTcr2vscDg7I5p47uM=
+          BLIND_INDEX_KEY: 5172239f05e803456f613c899b9338487c16c41c169a417d20ebb4777faa8f09c5c56069722761b6e7323efad96f1f4c
+          SEED_DATI_MOCK: false
+        run: |
+          pytest -v --tb=short
+
+      - name: Run tests with PostgreSQL
+        working-directory: ./BuBy_Blinders/buby-rent/api
+        env:
+          DATABASE_URL: postgresql+psycopg2://buby:test_password@localhost:5432/buby_rent
+          ENVIRONMENT: development
+          SECRET_KEY: test-secret-key-for-testing-only
+          ENCRYPTION_KEYS: SO1CdGbeVL8pnbCKdYvREAq1goTcr2vscDg7I5p47uM=
+          BLIND_INDEX_KEY: 5172239f05e803456f613c899b9338487c16c41c169a417d20ebb4777faa8f09c5c56069722761b6e7323efad96f1f4c
+          SEED_DATI_MOCK: false
+        run: |
+          pytest -v --tb=short
+
+      - name: Run Alembic migration tests
+        working-directory: ./BuBy_Blinders/buby-rent/api
+        env:
+          DATABASE_URL: sqlite:///:memory:
+          ENVIRONMENT: development
+          SECRET_KEY: test-secret-key-for-testing-only
+          ENCRYPTION_KEYS: SO1CdGbeVL8pnbCKdYvREAq1goTcr2vscDg7I5p47uM=
+          BLIND_INDEX_KEY: 5172239f05e803456f613c899b9338487c16c41c169a417d20ebb4777faa8f09c5c56069722761b6e7323efad96f1f4c
+        run: |
+          pytest tests/test_migrazioni.py -v
+
+  frontend-lint:
+    name: Frontend Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: BuBy_Blinders/buby-rent/frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./BuBy_Blinders/buby-rent/frontend
+        run: |
+          npm ci
+
+      - name: Run ESLint
+        working-directory: ./BuBy_Blinders/buby-rent/frontend
+        run: |
+          npm run lint
+
+      - name: Run TypeScript check
+        working-directory: ./BuBy_Blinders/buby-rent/frontend
+        run: |
+          npx tsc --noEmit
+
+  docker-build:
+    name: Build Docker Images
+    needs: [lint-and-test, frontend-lint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: github.event_name == 'push' || github.event_name == 'release'
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata for API
+        id: meta-api
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-api
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push API image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./BuBy_Blinders/buby-rent/api
+          push: true
+          tags: ${{ steps.meta-api.outputs.tags }}
+          labels: ${{ steps.meta-api.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          target: production
+
+      - name: Extract metadata for Worker
+        id: meta-worker
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-worker
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Worker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./BuBy_Blinders/buby-rent/api
+          push: true
+          tags: ${{ steps.meta-worker.outputs.tags }}
+          labels: ${{ steps.meta-worker.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          target: production
+
+      - name: Extract metadata for Frontend
+        id: meta-frontend
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-frontend
+          tags: |
+            type=ref,event=branch
+            type=sha,prefix=
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Frontend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./BuBy_Blinders/buby-rent/frontend
+          push: true
+          tags: ${{ steps.meta-frontend.outputs.tags }}
+          labels: ${{ steps.meta-frontend.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          target: production
+
+  deploy-staging:
+    name: Deploy to Staging
+    needs: docker-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.ref == 'refs/heads/develop'
+    environment: staging
+    steps:
+      - name: Deploy to staging
+        run: |
+          echo "Deploy to staging environment"
+          # Add your staging deployment commands here
+          # Example: docker compose -f docker-compose.yml -f docker-compose.prod.yml pull && docker compose up -d
+
+  deploy-production:
+    name: Deploy to Production
+    needs: docker-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'release'
+    environment: production
+    steps:
+      - name: Deploy to production
+        run: |
+          echo "Deploy to production environment"
+          # Add your production deployment commands here
+          # Example: docker compose -f docker-compose.yml -f docker-compose.prod.yml pull && docker compose up -d

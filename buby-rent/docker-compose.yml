@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
       PGADMIN_RO_USER: ${PGADMIN_RO_USER:-buby_admin_ro}
-      PGADMIN_RO_PASSWORD: ${PGADMIN_RO_PASSWORD:-cambia_questa_password_ro}
+      PGADMIN_RO_PASSWORD: ${PGADMIN_RO_PASSWORD}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./db/init:/docker-entrypoint-initdb.d:ro
@@ -17,114 +17,91 @@ services:
       retries: 10
 
   api:
-    build: ./api
-    command: >-
+    build:
+      context: ./api
+      args:
+        BUILDKIT_INLINE_CACHE: 1
+    command: >
       sh -c "alembic upgrade head &&
-      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+      uvicorn app.main:app --host 0.0.0.0 --port 8000"
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      ENVIRONMENT: ${ENVIRONMENT:-development}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      CORS_ORIGINS: ${CORS_ORIGINS}
       SECRET_KEY: ${SECRET_KEY}
       ENCRYPTION_KEYS: ${ENCRYPTION_KEYS}
       BLIND_INDEX_KEY: ${BLIND_INDEX_KEY}
       ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-60}
       API_LOG_FILE: /code/logs/api.log
-      SEED_DATI_MOCK: ${SEED_DATI_MOCK:-true}
-      SUPABASE_URL: ${SUPABASE_URL:-}
-      SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@buby.it}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin12345}
-      OPERATORE_PASSWORD: ${OPERATORE_PASSWORD:-operatore12345}
-      CEO_EMAIL: ${CEO_EMAIL:-buby@buby.it}
-      CEO_PASSWORD: ${CEO_PASSWORD:-buby12345}
-      SMTP_HOST: ${SMTP_HOST:-mailpit}
-      SMTP_PORT: ${SMTP_PORT:-1025}
-      SMTP_USER: ${SMTP_USER:-}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
-      MAIL_FROM: ${MAIL_FROM:-noreply@buby.it}
+      SEED_DATI_MOCK: ${SEED_DATI_MOCK:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      OPERATORE_PASSWORD: ${OPERATORE_PASSWORD}
+      CEO_EMAIL: ${CEO_EMAIL}
+      CEO_PASSWORD: ${CEO_PASSWORD}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      MAIL_FROM: ${MAIL_FROM}
       POLL_SECONDS: ${POLL_SECONDS:-15}
     volumes:
-      - ./api/app:/code/app
-      - ./api/alembic:/code/alembic
+      - ./api/alembic:/code/alembic:ro
       - ./data:/data:ro
       - ../dai/export_app:/dai:ro
       - ./logs:/code/logs
-    ports:
-      - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
     healthcheck:
       test:
         - CMD-SHELL
-        - >-
-          python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+        - python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
       interval: 10s
       timeout: 3s
       retries: 5
       start_period: 20s
-
-  mailpit:
-    image: docker.io/axllent/mailpit:v1.33.1
-    ports:
-      - "8025:8025"
-      - "1025:1025"
-
-  pgadmin:
-    image: docker.io/dpage/pgadmin4:9.19.0
-    environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@buby.it}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-cambia_questa_password_pgadmin}
-      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
-    volumes:
-      - pgadmin_data:/var/lib/pgadmin
-      - ./db/pgadmin/servers.json:/pgadmin4/servers.json:ro
-    ports:
-      - "8080:80"
-    depends_on:
-      db:
-        condition: service_healthy
+    restart: unless-stopped
 
   worker:
-    build: ./api
+    build:
+      context: ./api
+      args:
+        BUILDKIT_INLINE_CACHE: 1
     command: ["python", "-m", "app.worker"]
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
-      ENVIRONMENT: ${ENVIRONMENT:-development}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
       SECRET_KEY: ${SECRET_KEY}
       ENCRYPTION_KEYS: ${ENCRYPTION_KEYS}
       BLIND_INDEX_KEY: ${BLIND_INDEX_KEY}
-      SMTP_HOST: ${SMTP_HOST:-mailpit}
-      SMTP_PORT: ${SMTP_PORT:-1025}
-      SMTP_USER: ${SMTP_USER:-}
-      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
-      MAIL_FROM: ${MAIL_FROM:-noreply@buby.it}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      MAIL_FROM: ${MAIL_FROM}
       POLL_SECONDS: ${POLL_SECONDS:-15}
-    volumes:
-      - ./api/app:/code/app
     depends_on:
       db:
         condition: service_healthy
       api:
-        condition: service_healthy  # l'api applica le migrazioni Alembic
-      mailpit:
-        condition: service_started
+        condition: service_healthy
+    restart: unless-stopped
 
   frontend:
     build:
       context: ./frontend
       args:
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
-        VITE_SUPABASE_URL: ${SUPABASE_URL:-}
-        VITE_SUPABASE_PUBLISHABLE_KEY: ${SUPABASE_PUBLISHABLE_KEY:-}
+        BUILDKIT_INLINE_CACHE: 1
+        VITE_API_URL: ${VITE_API_URL}
     ports:
       - "3000:3000"
     depends_on:
       api:
         condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:
