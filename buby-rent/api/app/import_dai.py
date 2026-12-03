@@ -15,7 +15,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .database import Base, SessionLocal, engine
+from .database import SessionLocal
 from .import_csv import IMPORTATORI, leggi_csv
 
 CAMPI_CLASSIFICAZIONE = ("categoria", "urgenza", "sintesi", "targa_estratta")
@@ -84,7 +84,6 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    Base.metadata.create_all(engine)
     try:
         with SessionLocal() as db:
             esiti = importa_cartella(db, args.cartella, args.segnalazioni)

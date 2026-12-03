@@ -520,7 +520,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - [ ] Verifica temporale di manutenzioni e trasferimenti nella disponibilità
 - [ ] Upload e conservazione sicura delle foto delle ispezioni (ora si registra solo un URL)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
-- [ ] Migrazioni con Alembic (oggi le tabelle sono create all'avvio)
+- [x] Migrazioni con Alembic (baseline `0001`, applicate all'avvio da `docker compose up`)
 - [x] Test automatici iniziali: auth, autorizzazioni, prenotazioni/sovrapposizioni, dashboard, check-in/check-out e privacy dei log
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
 - [ ] Completare area cliente e flussi operatore nel frontend React

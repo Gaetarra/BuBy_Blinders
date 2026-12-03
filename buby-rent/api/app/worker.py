@@ -12,7 +12,7 @@ import time
 from sqlalchemy import select
 
 from .config import settings
-from .database import Base, SessionLocal, engine
+from .database import SessionLocal
 from .models import EmailDaInviare
 
 log = logging.getLogger("buby.worker")
@@ -60,7 +60,6 @@ def invia_coda() -> None:
 
 
 def main() -> None:
-    Base.metadata.create_all(engine)
     log.info("worker avviato")
     while True:
         invia_coda()

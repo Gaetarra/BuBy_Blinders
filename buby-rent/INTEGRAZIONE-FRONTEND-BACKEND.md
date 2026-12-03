@@ -91,7 +91,6 @@ con Supabase e PostgreSQL:
   devono essere consultate prima di modificare schema, query o configurazione
   Supabase/PostgreSQL.
 
-Queste aggiunte riguardano il processo di sviluppo e non introducono una
-migrazione automatica del database: lo schema applicativo continua a essere
-creato all'avvio da SQLAlchemy tramite `Base.metadata.create_all()`, come
-descritto in [DOCUMENTAZIONE.md](../DOCUMENTAZIONE.md).
+Lo schema del database è versionato con **Alembic** (vedi la sezione
+«Migrazioni database» in [README.md](./README.md)); `create_all()` non è più
+usato all'avvio. Per il resto vale [DOCUMENTAZIONE.md](../DOCUMENTAZIONE.md).

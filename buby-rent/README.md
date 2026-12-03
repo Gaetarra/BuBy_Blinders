@@ -6,6 +6,27 @@ Stack: FastAPI, PostgreSQL, Docker Compose e frontend React/TanStack generato co
 
 Per i dettagli dell'integrazione frontend/API, autenticazione e container, vedi [INTEGRAZIONE-FRONTEND-BACKEND.md](./INTEGRAZIONE-FRONTEND-BACKEND.md).
 
+## Migrazioni database
+
+Lo schema è versionato con [Alembic](https://alembic.sqlalchemy.org/) (`api/alembic/`).
+`docker compose up` applica da solo `alembic upgrade head` prima di avviare l'API;
+il worker parte solo dopo che l'API è sana, cioè a migrazioni concluse.
+
+```bash
+# da buby-rent/, con i container attivi
+docker compose exec api alembic current                                   # revisione applicata
+docker compose exec api alembic revision --autogenerate -m "descrizione"  # nuova migrazione dopo aver modificato i modelli
+docker compose exec api alembic upgrade head                              # applica
+docker compose exec api alembic downgrade -1                              # annulla l'ultima
+```
+
+Regole:
+
+- Dopo ogni modifica a `models.py` creare la migrazione e **rileggerla** prima del commit; il test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono.
+- Non modificare una migrazione già condivisa: crearne una nuova.
+- **Database già esistente** (creato con il vecchio `create_all()`): allinearlo una sola volta con `docker compose exec api alembic stamp 0001`, poi `alembic upgrade head`. In alternativa ricrearlo con `docker compose down -v`.
+- Senza Docker, dalla cartella `api/`: `DATABASE_URL=... alembic upgrade head`.
+
 ## Avvio
 
 ```bash
