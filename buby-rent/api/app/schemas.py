@@ -277,3 +277,113 @@ class UtenteAdminOut(BaseModel):
     ruolo: str
     cliente_id: int | None
     sede_id: int | None
+
+
+# ============================================================
+# ANALYTICS SCHEMAS (KPI, Previsioni, Classificazioni)
+# ============================================================
+
+class KPIBase(BaseModel):
+    sede_id: int
+    periodo_inizio: datetime
+    periodo_fine: datetime
+    veicoli_totali: int = 0
+    veicoli_disponibili: int = 0
+    veicoli_noleggiati: int = 0
+    veicoli_in_manutenzione: int = 0
+    veicoli_danneggiati: int = 0
+    veicoli_in_trasferimento: int = 0
+    prenotazioni_totali: int = 0
+    prenotazioni_concluse: int = 0
+    prenotazioni_annullate: int = 0
+    prenotazioni_in_corso: int = 0
+    giorni_noleggio_totali: int = 0
+    km_percorsi_totali: int = 0
+    tasso_utilizzo: float = 0.0
+    ricavi_stimati: float = 0.0
+    manutenzioni_programmate: int = 0
+    manutenzioni_completate: int = 0
+    giorni_fermo_manutenzione: int = 0
+    segnalazioni_totali: int = 0
+    segnalazioni_danni: int = 0
+    segnalazioni_guasti: int = 0
+    versione_modello: str = "1.0"
+
+
+class KPIOut(KPIBase):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    calcolato_il: datetime
+
+
+class KPIGenerateIn(BaseModel):
+    """Input per generazione KPI per tutte le sedi."""
+    periodo_inizio: datetime
+    periodo_fine: datetime
+    versione_modello: str = "1.0"
+
+
+class PrevisionePrezzoBase(BaseModel):
+    sede_id: int
+    veicolo_tipo: str = Field(pattern="^(auto|furgone|ebike)$")
+    data_inizio: datetime
+    data_fine: datetime
+    prezzo_giornaliero_previsto: float = Field(ge=0)
+    prezzo_settimanale_previsto: float = Field(ge=0)
+    confidence_score: float = Field(ge=0, le=1, default=0.8)
+    modello_utilizzato: str = "dai_v1"
+    features_input: dict | None = None
+
+
+class PrevisionePrezzoIn(PrevisionePrezzoBase):
+    pass
+
+
+class PrevisionePrezzoOut(PrevisionePrezzoBase):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    creato_il: datetime
+    aggiornato_il: datetime
+
+
+class PrevisionePrezzoQuery(BaseModel):
+    sede_id: int | None = None
+    veicolo_tipo: str | None = None
+    data_da: datetime | None = None
+    data_a: datetime | None = None
+    limit: int = Field(default=100, le=500)
+
+
+class ClassificazioneSegnalazioneBase(BaseModel):
+    segnalazione_id: int
+    categoria_prevista: str = Field(min_length=1, max_length=30)
+    urgenza_prevista: str = Field(default="media", pattern="^(bassa|media|alta|critica)$")
+    confidence_score: float = Field(ge=0, le=1, default=0.8)
+    modello_utilizzato: str = "dai_v1"
+    features_estratte: dict | None = None
+
+
+class ClassificazioneSegnalazioneIn(ClassificazioneSegnalazioneBase):
+    pass
+
+
+class ClassificazioneSegnalazioneOut(ClassificazioneSegnalazioneBase):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    creato_il: datetime
+    validato_da: int | None
+    validato_il: datetime | None
+    categoria_reale: str | None
+
+
+class ClassificazioneValidazioneIn(BaseModel):
+    categoria_reale: str = Field(min_length=1, max_length=30)
+    urgenza_reale: str | None = Field(default=None, pattern="^(bassa|media|alta|critica)$")
+
+
+class AnalyticsOverviewOut(BaseModel):
+    """Panoramica analytics per dashboard CEO."""
+    kpi_totali: dict[str, float | int]
+    sedi: list[dict]
+    previsioni_prossimi_giorni: int
+    classificazioni_pending: int
