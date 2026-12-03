@@ -20,7 +20,7 @@ COPY . .
 ARG VITE_API_URL=http://localhost:8000
 ENV VITE_API_URL=${VITE_API_URL}
 EXPOSE 3000
-CMD ["bun", "run", "dev", "--host"]
+CMD ["bun", "run", "dev", "--host", "--port", "3000"]
 
 # Production stage
 FROM node:22-alpine AS production
