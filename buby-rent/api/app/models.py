@@ -310,3 +310,39 @@ class PrevisioneDomanda(Base):
     importato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
 
     sede: Mapped[Sede] = relationship()
+
+
+class Foto(Base):
+    """Metadati delle foto caricate (file su disco, path restituito via /foto/{id})."""
+
+    __tablename__ = "foto"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome_file: Mapped[str] = mapped_column(String(120), unique=True)  # nome random su disco
+    nome_originale: Mapped[str] = mapped_column(String(255))  # solo nome, senza percorso
+    mime_type: Mapped[str] = mapped_column(String(100))
+    dimensione: Mapped[int] = mapped_column(Integer, default=0)  # byte
+    caricata_da_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), index=True)
+    sede_id: Mapped[int | None] = mapped_column(ForeignKey("sedi.id"), nullable=True, index=True)
+    creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+
+    caricata_da: Mapped[Utente] = relationship()
+
+
+class AccessLog(Base):
+    """Audit nominativo degli accessi ai dati personali (art. 32 GDPR: tracciabilità).
+
+    NON scrive i dati personali letti: registra solo chi ha fatto cosa e quando.
+    """
+
+    __tablename__ = "access_log"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    utente_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), index=True)
+    ruolo: Mapped[str] = mapped_column(String(20))
+    azione: Mapped[str] = mapped_column(String(50), index=True)  # lettura_clienti, export_gdpr, cancellazione_gdpr, lettura_dato_cifrato...
+    oggetto: Mapped[str | None] = mapped_column(String(120), nullable=True)  # es. "cliente:12", "prenotazione:34" (solo id, mai dati)
+    dettaglio: Mapped[str | None] = mapped_column(String(255), nullable=True)  # descrizione senza dati personali
+    ip: Mapped[str | None] = mapped_column(String(45), nullable=True)
+    user_agent: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso, index=True)
+
+    utente: Mapped[Utente] = relationship()

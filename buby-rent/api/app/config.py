@@ -50,5 +50,9 @@ class Settings:
     mail_from: str = os.getenv("MAIL_FROM") or "noreply@buby.it"
     poll_seconds: int = int(os.getenv("POLL_SECONDS") or "15")
 
+    # Upload foto (cartella su disco) e ora del job giornaliero di retention
+    upload_dir: str = os.getenv("UPLOAD_DIR") or "uploads"
+    retention_hour: int = int(os.getenv("RETENTION_HOUR") or "3")
+
 
 settings = Settings()

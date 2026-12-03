@@ -25,6 +25,7 @@ services:
       - ./data:/data:ro
       - ../dai:/dai:ro
       - ./logs:/code/logs
+      - ./uploads:/code/uploads
 
   mailpit:
     image: docker.io/axllent/mailpit:v1.33.1
