@@ -465,3 +465,179 @@ def importa_classificazioni_da_csv(
             print(f"Errore import classificazione: {e}, row: {row}")
     db.commit()
     return importate, saltate
+
+# ============================================================
+# IMPORT EXPORT DAI (kpi_sede_mese, previsioni_domanda)
+# ============================================================
+
+def importa_kpi_sede_mese(db: Session, righe: list[dict]) -> tuple[int, int]:
+    """Importa kpi_sede_mese.csv dal team DAI.
+
+    Mappa il nome/codice sede (ALB, BAR, CAS, STR, TOR o nome completo) all'id
+    della tabella `sedi`. Idempotente: una riga (sede, mese) viene aggiornata.
+    """
+    from ..models import KpiSedeMese, Sede
+
+    codici = {"TOR": "Torino Lingotto", "ALB": "Alba", "BAR": "Bardonecchia", "STR": "Stresa", "CAS": "Casale Monferrato"}
+    nomi_sedi = {s.nome: s.id for s in db.scalars(select(Sede)).all()}
+
+    def _sede_id(riga: dict) -> int | None:
+        nome = (riga.get("sede") or "").strip()
+        codice = (riga.get("id_sede") or "").strip().upper()
+        if codice == "TOTALE":
+            return None
+        if nome in nomi_sedi:
+            return nomi_sedi[nome]
+        nome_da_codice = codici.get(codice)
+        if nome_da_codice and nome_da_codice in nomi_sedi:
+            return nomi_sedi[nome_da_codice]
+        return None
+
+    def _f(riga: dict, chiave: str, default: float = 0.0) -> float:
+        valore = (riga.get(chiave) or "").strip().replace(",", ".")
+        try:
+            return float(valore)
+        except ValueError:
+            return default
+
+    importate = saltate = 0
+    for riga in righe:
+        sede_id = _sede_id(riga)
+        mese = (riga.get("mese") or "").strip()
+        if sede_id is None or not mese:
+            saltate += 1
+            continue
+        esistente = db.scalar(
+            select(KpiSedeMese).where(KpiSedeMese.sede_id == sede_id, KpiSedeMese.mese == mese)
+        )
+        dati = dict(
+            sede_id=sede_id,
+            sede_codice=(riga.get("id_sede") or "").strip().upper(),
+            sede_nome=(riga.get("sede") or "").strip(),
+            mese=mese,
+            n_veicoli=int(_f(riga, "n_veicoli")),
+            noleggi_totali=int(_f(riga, "noleggi_totali")),
+            noleggi_effettivi=int(_f(riga, "noleggi_effettivi")),
+            ricavi_eur=_f(riga, "ricavi_eur"),
+            ricavo_medio_eur=_f(riga, "ricavo_medio_eur"),
+            giorni_noleggiati=_f(riga, "giorni_noleggiati"),
+            giorni_flotta=_f(riga, "giorni_flotta"),
+            giorni_fermo=_f(riga, "giorni_fermo"),
+            tasso_utilizzo=_f(riga, "tasso_utilizzo_%"),
+            tasso_utilizzo_netto=_f(riga, "tasso_utilizzo_netto_%"),
+            tasso_annullamento=_f(riga, "tasso_annullamento_%"),
+            tasso_no_show=_f(riga, "tasso_no_show_%"),
+            interventi_manutenzione=_f(riga, "interventi_manut"),
+            costo_manutenzione_eur=_f(riga, "costo_manut_eur"),
+            valutazione_media=_f(riga, "valutazione_media"),
+            importato_il=_adesso(),
+        )
+        if esistente:
+            for campo, valore in dati.items():
+                setattr(esistente, campo, valore)
+        else:
+            db.add(KpiSedeMese(**dati))
+        importate += 1
+    db.commit()
+    return importate, saltate
+
+
+def importa_previsioni_domanda(db: Session, righe: list[dict]) -> tuple[int, int]:
+    """Importa previsioni.csv (domanda per sede/tipo/settimana) dal team DAI."""
+    from ..models import PrevisioneDomanda, Sede
+
+    nomi_sedi = {s.nome.lower(): s.id for s in db.scalars(select(Sede)).all()}
+    importate = saltate = 0
+    for riga in righe:
+        nome = (riga.get("sede") or "").strip()
+        sede_id = nomi_sedi.get(nome.lower())
+        settimana = (riga.get("settimana_inizio") or "").strip()
+        if sede_id is None or not settimana:
+            saltate += 1
+            continue
+        try:
+            settimana_dt = datetime.fromisoformat(settimana)
+        except ValueError:
+            saltate += 1
+            continue
+        esistente = db.scalar(
+            select(PrevisioneDomanda).where(
+                PrevisioneDomanda.sede_id == sede_id,
+                PrevisioneDomanda.tipo_veicolo == (riga.get("tipo_veicolo") or "").strip(),
+                PrevisioneDomanda.settimana_inizio == settimana_dt,
+            )
+        )
+        dati = dict(
+            sede_id=sede_id,
+            sede_nome=nome,
+            tipo_veicolo=(riga.get("tipo_veicolo") or "").strip(),
+            settimana_inizio=settimana_dt,
+            noleggi_previsti=float((riga.get("noleggi_previsti") or "0").replace(",", ".")),
+            modello_versione=(riga.get("modello_versione") or "ridge_v1").strip(),
+            importato_il=_adesso(),
+        )
+        if esistente:
+            for campo, valore in dati.items():
+                setattr(esistente, campo, valore)
+        else:
+            db.add(PrevisioneDomanda(**dati))
+        importate += 1
+    db.commit()
+    return importate, saltate
+
+
+def get_previsioni_domanda(
+    db: Session,
+    sede_id: int | None = None,
+    settimane: int = 8,
+) -> list:
+    """Previsioni di domanda, ordinate per settimana; opzionalmente per una sede."""
+    from ..models import PrevisioneDomanda
+
+    query = select(PrevisioneDomanda).order_by(
+        PrevisioneDomanda.settimana_inizio, PrevisioneDomanda.sede_id, PrevisioneDomanda.tipo_veicolo
+    )
+    if sede_id is not None:
+        query = query.where(PrevisioneDomanda.sede_id == sede_id)
+    return list(db.scalars(query.limit(settimane * 15)))
+
+
+def get_kpi_sede_mese(db: Session, sede_id: int | None = None, limit: int = 200) -> list:
+    """KPI mensili DAI, ordinati dal mese più recente; opzionalmente per una sede."""
+    from ..models import KpiSedeMese
+
+    query = select(KpiSedeMese).order_by(KpiSedeMese.mese.desc(), KpiSedeMese.sede_id)
+    if sede_id is not None:
+        query = query.where(KpiSedeMese.sede_id == sede_id)
+    return list(db.scalars(query.limit(limit)))
+
+
+def get_riepilogo_ultima_mese(db: Session) -> list[dict]:
+    """Per ogni sede, il KPI del mese più recente importato (per le card della dashboard)."""
+    from ..models import KpiSedeMese, Sede
+
+    righe = db.scalars(
+        select(KpiSedeMese).order_by(KpiSedeMese.sede_id, KpiSedeMese.mese.desc())
+    ).all()
+    ultimi: dict[int, KpiSedeMese] = {}
+    for riga in righe:
+        if riga.sede_id not in ultimi:
+            ultimi[riga.sede_id] = riga
+    risultato = []
+    for sede in db.scalars(select(Sede).order_by(Sede.id)).all():
+        kpi = ultimi.get(sede.id)
+        risultato.append(
+            {
+                "sede_id": sede.id,
+                "sede_nome": sede.nome,
+                "mese": kpi.mese if kpi else None,
+                "n_veicoli": kpi.n_veicoli if kpi else 0,
+                "noleggi_effettivi": kpi.noleggi_effettivi if kpi else 0,
+                "ricavi_eur": kpi.ricavi_eur if kpi else 0.0,
+                "tasso_utilizzo": kpi.tasso_utilizzo if kpi else 0.0,
+                "giorni_fermo": kpi.giorni_fermo if kpi else 0.0,
+                "tasso_annullamento": kpi.tasso_annullamento if kpi else 0.0,
+                "valutazione_media": kpi.valutazione_media if kpi else 0.0,
+            }
+        )
+    return risultato

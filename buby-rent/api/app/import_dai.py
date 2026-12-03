@@ -21,9 +21,24 @@ from .import_csv import IMPORTATORI, leggi_csv
 from .services.analytics import (
     importa_previsioni_da_csv,
     importa_classificazioni_da_csv,
+    importa_kpi_sede_mese,
+    importa_previsioni_domanda,
 )
 
 CAMPI_CLASSIFICAZIONE = ("categoria", "urgenza", "sintesi", "targa_estratta")
+
+
+def _trova_file(percorso: Path, sottocartella: str, nome: str) -> Path:
+    """Cerca un file export DAI: nel percorso dato, nel padre (es. /dai/export_app -> /dai/kpi) o direttamente nel percorso."""
+    candidati = [
+        percorso / sottocartella / nome,
+        percorso / nome,
+        percorso.parent / sottocartella / nome,
+    ]
+    for candidato in candidati:
+        if candidato.is_file():
+            return candidato
+    return candidati[0]
 
 
 @dataclass
@@ -95,6 +110,22 @@ def importa_cartella(
         else:
             esiti.append(EsitoFile("classificazioni_segnalazioni", nota="file assente, saltate"))
 
+        # KPI mensili per sede (dai/kpi/kpi_sede_mese.csv)
+        file_kpi = _trova_file(percorso, "kpi", "kpi_sede_mese.csv")
+        if file_kpi.is_file():
+            importate, saltate = importa_kpi_sede_mese(db, leggi_csv(str(file_kpi)))
+            esiti.append(EsitoFile("kpi_sede_mese", importate, saltate))
+        else:
+            esiti.append(EsitoFile("kpi_sede_mese", nota="file assente, saltate"))
+
+        # Previsioni domanda per sede/tipo/settimana (dai/modelli/previsioni.csv)
+        file_prev_domanda = _trova_file(percorso, "modelli", "previsioni.csv")
+        if file_prev_domanda.is_file():
+            importate, saltate = importa_previsioni_domanda(db, leggi_csv(str(file_prev_domanda)))
+            esiti.append(EsitoFile("previsioni_domanda", importate, saltate))
+        else:
+            esiti.append(EsitoFile("previsioni_domanda", nota="file assente, saltate"))
+
     return esiti
 
 
@@ -111,7 +142,7 @@ def main() -> None:
     parser.add_argument(
         "--analytics",
         action="store_true",
-        help="importa anche previsioni_prezzo.csv e classificazioni_segnalazioni.csv",
+        help="importa anche previsioni, classificazioni, KPI mensili e previsioni domanda",
     )
     args = parser.parse_args()
 

@@ -387,3 +387,42 @@ class AnalyticsOverviewOut(BaseModel):
     sedi: list[dict]
     previsioni_prossimi_giorni: int
     classificazioni_pending: int
+
+
+class KpiSedeMeseOut(BaseModel):
+    """KPI mensile per sede (export DAI)."""
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    sede_id: int
+    sede_codice: str
+    sede_nome: str
+    mese: str
+    n_veicoli: int
+    noleggi_totali: int
+    noleggi_effettivi: int
+    ricavi_eur: float
+    ricavo_medio_eur: float
+    giorni_noleggiati: float
+    giorni_flotta: float
+    giorni_fermo: float
+    tasso_utilizzo: float
+    tasso_utilizzo_netto: float
+    tasso_annullamento: float
+    tasso_no_show: float
+    interventi_manutenzione: float
+    costo_manutenzione_eur: float
+    valutazione_media: float
+    importato_il: datetime
+
+
+class PrevisioneDomandaOut(BaseModel):
+    """Previsione domanda settimanale per sede e tipo veicolo (export DAI)."""
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    sede_id: int
+    sede_nome: str
+    tipo_veicolo: str
+    settimana_inizio: datetime
+    noleggi_previsti: float
+    modello_versione: str
+    importato_il: datetime
