@@ -17,8 +17,10 @@ from .database import SessionLocal
 from .routers import (
     admin,
     analytics,
+    audit,
     auth,
     dashboard,
+    foto,
     ispezioni,
     manutenzioni,
     prenotazioni,
@@ -128,6 +130,8 @@ app.include_router(trasferimenti_stato.router)
 app.include_router(ispezioni.router)
 app.include_router(admin.router)
 app.include_router(analytics.router)
+app.include_router(foto.router)
+app.include_router(audit.router)
 
 
 @app.get("/health", tags=["sistema"])

@@ -1,11 +1,13 @@
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..deps import richiedi_ruoli, utente_corrente
 from ..models import Utente
+from ..services import audit
+from ..services.audit import LETTURA_CLIENTI
 from ..schemas import (
     ComunicazioneInternaIn,
     ComunicazioneInternaOut,
@@ -141,11 +143,17 @@ def dashboard_flotta(
 
 @router.get("/clienti", response_model=list[dict])
 def elenco_clienti(
+    request: Request,
     db: Session = Depends(get_db),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     try:
         clienti = dashboard_service.elenco_clienti(db, utente)
+        # Audit: elenco degli id cliente consultato (nessun dato personale nel log)
+        audit.registra_accesso(
+            db, utente, LETTURA_CLIENTI,
+            dettaglio=f"id cliente consultati: {len(clienti)}", request=request,
+        )
         return [{"id": c} for c in clienti]
     except ValueError as e:
         raise HTTPException(403, str(e))

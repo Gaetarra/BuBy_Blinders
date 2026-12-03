@@ -46,11 +46,14 @@ services:
       SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
       MAIL_FROM: ${MAIL_FROM}
       POLL_SECONDS: ${POLL_SECONDS:-15}
+      UPLOAD_DIR: /code/uploads
+      RETENTION_HOUR: ${RETENTION_HOUR:-3}
     volumes:
       - ./api/alembic:/code/alembic:ro
       - ./data:/data:ro
       - ../dai:/dai:ro
       - ./logs:/code/logs
+      - ./uploads:/code/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -83,6 +86,8 @@ services:
       SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
       MAIL_FROM: ${MAIL_FROM}
       POLL_SECONDS: ${POLL_SECONDS:-15}
+      UPLOAD_DIR: /code/uploads
+      RETENTION_HOUR: ${RETENTION_HOUR:-3}
     depends_on:
       db:
         condition: service_healthy

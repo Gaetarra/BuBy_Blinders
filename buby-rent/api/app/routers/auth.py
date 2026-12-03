@@ -6,10 +6,14 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from fastapi import Request
+
 from ..config import settings
 from ..crypto import blind_index
 from ..database import get_db
 from ..deps import utente_corrente
+from ..services import audit
+from ..services.audit import CANCELLAZIONE_GDPR, EXPORT_GDPR, RETTIFICA_GDPR
 from ..models import STATI_ATTIVI, Cliente, Prenotazione, Utente
 from ..schemas import (
     AggiornaProfiloIn,
@@ -74,6 +78,7 @@ def profilo(utente: Utente = Depends(utente_corrente)):
 @router.patch("/me", response_model=ClienteDati)
 def rettifica(
     dati: AggiornaProfiloIn,
+    request: Request,
     db: Session = Depends(get_db),
     utente: Utente = Depends(utente_corrente),
 ):
@@ -84,11 +89,13 @@ def rettifica(
     cliente.nome = dati.nome.strip()
     db.commit()
     db.refresh(cliente)
+    # Audit: rettifica di un dato personale (senza scrivere il valore nel log)
+    audit.registra_accesso(db, utente, RETTIFICA_GDPR, oggetto=f"cliente:{cliente.id}", request=request)
     return cliente
 
 
 @router.get("/me/dati", response_model=EsportazioneDati)
-def esporta_dati(db: Session = Depends(get_db), utente: Utente = Depends(utente_corrente)):
+def esporta_dati(request: Request, db: Session = Depends(get_db), utente: Utente = Depends(utente_corrente)):
     """Diritto di accesso e portabilita (artt. 15 e 20 GDPR): tutti i dati dell'utente in JSON."""
     cliente = db.get(Cliente, utente.cliente_id) if utente.cliente_id else None
     prenotazioni = []
@@ -100,6 +107,13 @@ def esporta_dati(db: Session = Depends(get_db), utente: Utente = Depends(utente_
                 .order_by(Prenotazione.inizio)
             )
         )
+    # Audit: export di tutti i dati personali dell'interessato (artt. 15 e 20)
+    audit.registra_accesso(
+        db, utente, EXPORT_GDPR,
+        oggetto=f"utente:{utente.id}",
+        dettaglio=f"prenotazioni esportate: {len(prenotazioni)}",
+        request=request,
+    )
     return EsportazioneDati(
         utente=UtenteOut.model_validate(utente),
         privacy_versione=utente.privacy_versione,
@@ -110,7 +124,7 @@ def esporta_dati(db: Session = Depends(get_db), utente: Utente = Depends(utente_
 
 
 @router.delete("/me", status_code=204)
-def cancella_account(db: Session = Depends(get_db), utente: Utente = Depends(utente_corrente)):
+def cancella_account(request: Request, db: Session = Depends(get_db), utente: Utente = Depends(utente_corrente)):
     """Diritto alla cancellazione (art. 17 GDPR).
 
     L'account viene eliminato e l'anagrafica anonimizzata. Le prenotazioni restano, senza
@@ -133,6 +147,13 @@ def cancella_account(db: Session = Depends(get_db), utente: Utente = Depends(ute
     cliente.nome = "Utente eliminato"
     cliente.email = f"eliminato-{cliente.id}@anonimo.invalid"
     cliente.anonimizzato_il = _adesso()
+    # Audit: cancellazione account e anonimizzazione (art. 17)
+    audit.registra_accesso(
+        db, utente, CANCELLAZIONE_GDPR,
+        oggetto=f"cliente:{cliente.id}",
+        dettaglio="account eliminato e anagrafica anonimizzata",
+        request=request,
+    )
     db.delete(utente)
     db.commit()
     return Response(status_code=204)

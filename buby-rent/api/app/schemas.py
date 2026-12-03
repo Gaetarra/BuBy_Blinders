@@ -426,3 +426,34 @@ class PrevisioneDomandaOut(BaseModel):
     noleggi_previsti: float
     modello_versione: str
     importato_il: datetime
+
+
+class FotoOut(BaseModel):
+    """Metadati di una foto caricata. L'url serve come valore di foto_url nelle ispezioni."""
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    nome_originale: str
+    mime_type: str
+    dimensione: int
+    sede_id: int | None
+    creato_il: datetime
+    url: str = ""
+
+    @model_validator(mode="after")
+    def costruisci_url(self):
+        if not self.url:
+            self.url = f"/foto/{self.id}"
+        return self
+
+
+class AccessLogOut(BaseModel):
+    """Voce dell'audit log: nessun dato personale, solo chi/cosa/quando."""
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    utente_id: int
+    ruolo: str
+    azione: str
+    oggetto: str | None
+    dettaglio: str | None
+    ip: str | None
+    creato_il: datetime
