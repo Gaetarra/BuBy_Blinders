@@ -511,6 +511,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - Rimozione completa Supabase Auth (solo JWT proprietario)
 - **Modulo Analytics**: KPI per sede/periodo, previsioni prezzo ML, classificazioni automatiche segnalazioni
 - Endpoint analytics: 11 route per KPI, previsioni, classificazioni con import DAI (`--analytics`)
+- **Frontend area Clienti**: 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con login/registrazione, ricerca per sede/date/categoria, prezzi da modelli predittivi, wizard segnalazioni con foto
 
 **Da fare**
 
@@ -527,7 +528,8 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
 - [x] Test automatici iniziali: auth, autorizzazioni, prenotazioni/sovrapposizioni, dashboard, check-in/check-out e privacy dei log
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
-- [ ] Completare area cliente e flussi operatore nel frontend React
+- [x] Area cliente nel frontend React (login, ricerca, prenotazione, storico, segnalazioni)
+- [ ] Completare area operatore con KPI analytics nel frontend React
 
 ## 13. Piano di lavoro
 

@@ -14,6 +14,16 @@ export type DashboardFlotta = {
 export type FermoVeicolo = { veicolo: Veicolo; priorita: number; giorni_fermo: number; motivo: string };
 export type Sede = { id: number; nome: string; citta: string };
 
+// --- Client-facing types ---
+export type VeicoloDisponibile = Veicolo & { prezzo_giornaliero?: number; prezzo_settimanale?: number; sconto?: boolean };
+export type PrenotazioneIn = { veicolo_id: number; inizio: string; fine: string };
+export type PrenotazioneOut = Prenotazione & { veicolo?: Veicolo; prezzo_totale?: number };
+export type SegnalazioneIn = { veicolo_id: number; categoria: string; testo: string };
+export type SegnalazioneOut = { id: number; veicolo_id: number; cliente_id: number | null; categoria: string; testo: string; creato_il: string };
+export type ClienteDati = { id: number; tipo: string; nome: string; email: string };
+export type EsportazioneDati = { utente: Utente; privacy_versione: string | null; privacy_accettata_il: string | null; cliente: ClienteDati | null; prenotazioni: PrenotazioneOut[] };
+export type PrevisionePrezzo = { id: number; sede_id: number; veicolo_tipo: string; data_inizio: string; data_fine: string; prezzo_giornaliero_previsto: number; prezzo_settimanale_previsto: number; confidence_score: number; modello_utilizzato: string; features_input: string | null; creato_il: string; aggiornato_il: string };
+
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
 }
@@ -47,7 +57,25 @@ export async function loginApi(email: string, password: string): Promise<string>
   return data.access_token;
 }
 
+/** Register a new client. */
+export async function registerApi(nome: string, email: string, password: string, tipo: string = "privato"): Promise<Utente> {
+  const data = await request<Utente>("/auth/register", null, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome, email, password, tipo, accetta_privacy: true }),
+  });
+  return data;
+}
+
 export const getMe = (t: string) => request<Utente>("/auth/me", t);
+export const patchMe = (t: string, nome: string) => request<ClienteDati>("/auth/me", t, {
+  method: "PATCH",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ nome }),
+});
+export const getMyData = (t: string) => request<EsportazioneDati>("/auth/me/dati", t);
+export const deleteMe = (t: string) => request<void>("/auth/me", t, { method: "DELETE" });
+
 export const getSedi = (t: string) => request<Sede[]>("/dashboard/sedi", t);
 
 async function sedeDashboard(t: string): Promise<number | undefined> {
@@ -72,12 +100,50 @@ export async function getFermi(t: string, sedeIdParam?: number | null): Promise<
     t,
   );
 }
+
 export const setStatoVeicolo = (t: string, id: number, stato: string) =>
   request<Veicolo>(`/veicoli/${id}/stato`, t, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ stato }),
   });
+
+// --- Client-facing API ---
+export const getVeicoliDisponibili = (
+  t: string,
+  params: { sede_id: number; da: string; a: string; tipo?: string }
+) => request<VeicoloDisponibile[]>(
+  `/veicoli/disponibili?sede_id=${params.sede_id}&da=${encodeURIComponent(params.da)}&a=${encodeURIComponent(params.a)}${params.tipo ? `&tipo=${params.tipo}` : ""}`,
+  t
+);
+
+export const createPrenotazione = (
+  t: string,
+  data: PrenotazioneIn
+) => request<PrenotazioneOut>("/prenotazioni", t, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data),
+});
+
+export const getMyPrenotazioni = (t: string) => request<PrenotazioneOut[]>("/prenotazioni", t);
+
+export const createSegnalazione = (
+  t: string,
+  data: SegnalazioneIn
+) => request<SegnalazioneOut>("/veicoli/segnalazioni", t, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data),
+});
+
+export const getPrevisioneMigliorPrezzo = (
+  t: string,
+  params: { sede_id: number; veicolo_tipo: string; data_inizio: string; data_fine: string }
+) => request<PrevisionePrezzo>(
+  `/analytics/previsioni/miglior-prezzo?sede_id=${params.sede_id}&veicolo_tipo=${params.veicolo_tipo}&data_inizio=${encodeURIComponent(params.data_inizio)}&data_fine=${encodeURIComponent(params.data_fine)}`,
+  t
+);
 
 /** Decode JWT payload (display only — the server is the authority). */
 export function decodeJwt(token: string): Record<string, unknown> | null {
