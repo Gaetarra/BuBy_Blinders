@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AlertTriangle, CalendarClock, Car, Euro, Gauge, LayoutDashboard, LogOut, Search, Star, Truck, Wrench } from "lucide-react";
+import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Search, Star, Truck, Wrench } from "lucide-react";
 import { getDashboardFlotta, getFermi, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type PrevisioneDomanda, type Sede } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
 import { demoDomanda, demoFermi, demoFlotta, SEDI } from "@/lib/demo";
@@ -54,6 +54,7 @@ function Dashboard() {
   }, [session, sedi.data, sedeSelezionata]);
 
   const sedeEffettiva = session?.user.ruolo === "operatore" ? session.user.sede_id : sedeSelezionata;
+  const adminAttendeSede = session?.user.ruolo === "admin" && sedeEffettiva === null;
 
   const nomiSedi = useMemo(() => {
     const mappa = new Map<number, string>();
@@ -65,12 +66,12 @@ function Dashboard() {
 
   const flotta = useQuery<DashboardFlotta>({
     queryKey: ["flotta", session?.token, sedeEffettiva],
-    enabled: !!session,
+    enabled: !!session && !adminAttendeSede,
     queryFn: () => (session!.demo ? Promise.resolve(demoFlotta) : getDashboardFlotta(session!.token, sedeEffettiva)),
   });
   const fermi = useQuery<FermoVeicolo[]>({
     queryKey: ["fermi", session?.token, sedeEffettiva],
-    enabled: !!session,
+    enabled: !!session && !adminAttendeSede,
     queryFn: () => (session!.demo ? Promise.resolve(demoFermi) : getFermi(session!.token, sedeEffettiva)),
   });
 
@@ -83,7 +84,7 @@ function Dashboard() {
   });
   const previsioni = useQuery<PrevisioneDomanda[]>({
     queryKey: ["previsioni-domanda", session?.token, sedeEffettiva],
-    enabled: !!session && !session.demo,
+    enabled: !!session && !session.demo && !adminAttendeSede,
     queryFn: () => getPrevisioniDomanda(session!.token, sedeEffettiva ?? undefined, 8),
   });
   const cambiaStato = useMutation({
@@ -113,7 +114,6 @@ function Dashboard() {
     `${v.targa} ${TIPO[v.tipo] ?? v.tipo} ${sede(v.sede_id)}`.toLowerCase().includes(filtro.toLowerCase()));
   const targa = (id: number) => data?.veicoli.find((v) => v.id === id)?.targa ?? `#${id}`;
 
-  if (!session) return null;
   const tot = data?.veicoli.length ?? 0;
   const fermiCount = (perStato["in_manutenzione"] ?? 0) + (perStato["danneggiato"] ?? 0);
   const pie = Object.entries(perStato).map(([k, v]) => ({ name: STATO_VEICOLO[k]?.label ?? k, value: v }));
@@ -143,12 +143,7 @@ function Dashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previsioni.data, nomiSedi]);
 
-  // Riepilogo KPI DAI per la sede selezionata (admin/ceo) o della sede dell'operatore
-  const kpiSede = useMemo(() => {
-    const lista = kpiRiepilogo.data ?? [];
-    if (sedeEffettiva != null) return lista.find((k) => k.sede_id === sedeEffettiva) ?? null;
-    return lista.length === 1 ? lista[0] ?? null : null;
-  }, [kpiRiepilogo.data, sedeEffettiva]);
+  if (!session) return null;
 
   return (
     <div className="flex min-h-screen">
@@ -204,11 +199,10 @@ function Dashboard() {
           <div className="mt-6 rounded-xl border border-destructive/30 bg-destructive/8 p-4 text-sm text-destructive">{(flotta.error as Error).message}</div>
         )}
 
-        <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <Kpi icon={Car} label="Veicoli in flotta" value={tot} hint={`${sedi.data?.length ?? Object.keys(SEDI).length} sedi`} />
           <Kpi icon={Wrench} label="Veicoli fermi" value={fermiCount} hint="Manutenzione o danno" />
           <Kpi icon={CalendarClock} label="Prenotazioni attive" value={data?.prenotazioni.filter((p) => ["confermata", "in_corso", "richiesta"].includes(p.stato)).length ?? 0} hint="Richieste, confermate, in corso" />
-          <Kpi icon={Gauge} label="Tasso utilizzo DAI" value={kpiSede ? `${kpiSede.tasso_utilizzo.toFixed(1)}%` : "—"} hint={kpiSede?.mese ? `Sede · ${kpiSede.mese}` : "Dati DAI non importati"} />
         </section>
 
         {(kpiRiepilogo.data?.length ?? 0) > 0 && (
@@ -230,10 +224,6 @@ function Dashboard() {
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-muted-foreground"><Euro className="h-3.5 w-3.5" /> Ricavi mese</span>
                       <span className="font-semibold">{k.ricavi_eur.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-1.5 text-muted-foreground"><Gauge className="h-3.5 w-3.5" /> Utilizzo</span>
-                      <span className="font-semibold">{k.tasso_utilizzo.toFixed(1)}%</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-muted-foreground"><Wrench className="h-3.5 w-3.5" /> Giorni fermo</span>

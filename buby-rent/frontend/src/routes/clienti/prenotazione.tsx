@@ -43,7 +43,7 @@ const TIPO_LABELS: Record<string, string> = {
 };
 
 function PrenotazionePage() {
-  const navigate = useNavigate();
+  const navigate = useNavigate({ from: "/clienti/prenotazione" });
   const search = useSearch({ from: "/clienti/prenotazione" });
   const [session, setSession] = useState<Session | null>(null);
   const [veicolo, setVeicolo] = useState<VeicoloDisponibile | null>(null);
@@ -67,7 +67,15 @@ function PrenotazionePage() {
 
   useEffect(() => {
     if (!session || !search.veicolo_id || !search.sede_id || !search.da || !search.a) {
-      navigate({ to: "/clienti/veicoli", search });
+      navigate({
+        to: "/clienti/veicoli",
+        search: {
+          sede_id: search.sede_id,
+          da: search.da,
+          a: search.a,
+          tipo: undefined,
+        },
+      });
       return;
     }
     loadData();
@@ -161,7 +169,7 @@ function PrenotazionePage() {
         inizio: search.da!,
         fine: search.a!,
       });
-      navigate({ to: "/clienti/prenotazioni", search: { success: "true", id: prenotazione.id } });
+      navigate({ to: "/clienti/prenotazioni", search: { success: "true", id: String(prenotazione.id) } });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Errore durante la prenotazione");
     } finally {
@@ -192,7 +200,7 @@ function PrenotazionePage() {
             <AlertCircle className="h-12 w-12 mx-auto text-destructive/50 mb-4" />
             <h2 className="text-xl font-semibold mb-2">Veicolo non trovato</h2>
             <p className="text-muted-foreground mb-6">Il veicolo selezionato non è più disponibile.</p>
-            <button onClick={() => navigate({ to: "/clienti/veicoli", search })} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground">
+            <button onClick={() => navigate({ to: "/clienti/veicoli", search: { sede_id: search.sede_id, da: search.da, a: search.a, tipo: undefined } })} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground">
               Torna alla ricerca
             </button>
           </div>
@@ -232,7 +240,7 @@ function PrenotazionePage() {
       <main className="min-w-0 flex-1 px-6 py-8 lg:px-10">
         <header className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <button onClick={() => navigate({ to: "/clienti/veicoli", search })} className="mb-2 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+            <button onClick={() => navigate({ to: "/clienti/veicoli", search: { sede_id: search.sede_id, da: search.da, a: search.a, tipo: undefined } })} className="mb-2 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
               <ChevronLeft className="h-4 w-4" /> Indietro
             </button>
             <h1 className="text-3xl font-semibold">Conferma prenotazione</h1>
