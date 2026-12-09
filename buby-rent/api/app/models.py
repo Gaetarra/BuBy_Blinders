@@ -166,15 +166,6 @@ class Utente(Base):
         return value
 
 
-class IdentitaSupabase(Base):
-    __tablename__ = "identita_supabase"
-    supabase_id: Mapped[str] = mapped_column(String(36), primary_key=True)
-    utente_id: Mapped[int] = mapped_column(
-        ForeignKey("utenti.id"), unique=True, index=True
-    )
-    collegato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
-
-
 class EmailDaInviare(Base):
     """Coda applicativa: il worker invia l'email dopo il commit dell'azione."""
 
@@ -188,3 +179,170 @@ class EmailDaInviare(Base):
     errore: Mapped[str | None] = mapped_column(String(100), nullable=True)
     creata_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
     inviata_il: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class KPI(Base):
+    """KPI aggregati per sede e periodo."""
+
+    __tablename__ = "kpi"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sede_id: Mapped[int] = mapped_column(ForeignKey("sedi.id"), index=True)
+    periodo_inizio: Mapped[datetime] = mapped_column(DateTime, index=True)
+    periodo_fine: Mapped[datetime] = mapped_column(DateTime, index=True)
+    # Utilizzo flotta
+    veicoli_totali: Mapped[int] = mapped_column(Integer, default=0)
+    veicoli_disponibili: Mapped[int] = mapped_column(Integer, default=0)
+    veicoli_noleggiati: Mapped[int] = mapped_column(Integer, default=0)
+    veicoli_in_manutenzione: Mapped[int] = mapped_column(Integer, default=0)
+    veicoli_danneggiati: Mapped[int] = mapped_column(Integer, default=0)
+    veicoli_in_trasferimento: Mapped[int] = mapped_column(Integer, default=0)
+    # Prenotazioni
+    prenotazioni_totali: Mapped[int] = mapped_column(Integer, default=0)
+    prenotazioni_concluse: Mapped[int] = mapped_column(Integer, default=0)
+    prenotazioni_annullate: Mapped[int] = mapped_column(Integer, default=0)
+    prenotazioni_in_corso: Mapped[int] = mapped_column(Integer, default=0)
+    # Utilizzo
+    giorni_noleggio_totali: Mapped[int] = mapped_column(Integer, default=0)
+    km_percorsi_totali: Mapped[int] = mapped_column(Integer, default=0)
+    tasso_utilizzo: Mapped[float] = mapped_column(default=0.0)  # %
+    # Ricavi (stimati)
+    ricavi_stimati: Mapped[float] = mapped_column(default=0.0)
+    # Manutenzioni
+    manutenzioni_programmate: Mapped[int] = mapped_column(Integer, default=0)
+    manutenzioni_completate: Mapped[int] = mapped_column(Integer, default=0)
+    giorni_fermo_manutenzione: Mapped[int] = mapped_column(Integer, default=0)
+    # Segnalazioni
+    segnalazioni_totali: Mapped[int] = mapped_column(Integer, default=0)
+    segnalazioni_danni: Mapped[int] = mapped_column(Integer, default=0)
+    segnalazioni_guasti: Mapped[int] = mapped_column(Integer, default=0)
+    # Metadati
+    calcolato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+    versione_modello: Mapped[str] = mapped_column(String(50), default="1.0")
+
+    sede: Mapped[Sede] = relationship()
+
+
+class PrevisionePrezzo(Base):
+    """Previsioni di prezzo per veicolo/sede/data da modelli ML del team DAI."""
+
+    __tablename__ = "previsioni_prezzo"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sede_id: Mapped[int] = mapped_column(ForeignKey("sedi.id"), index=True)
+    veicolo_tipo: Mapped[str] = mapped_column(String(20), index=True)  # auto, furgone, ebike
+    data_inizio: Mapped[datetime] = mapped_column(DateTime, index=True)
+    data_fine: Mapped[datetime] = mapped_column(DateTime, index=True)
+    prezzo_giornaliero_previsto: Mapped[float] = mapped_column(default=0.0)
+    prezzo_settimanale_previsto: Mapped[float] = mapped_column(default=0.0)
+    confidence_score: Mapped[float] = mapped_column(default=0.0)  # 0-1
+    modello_utilizzato: Mapped[str] = mapped_column(String(100), default="dai_v1")
+    features_input: Mapped[str | None] = mapped_column(String(2000), nullable=True)  # JSON delle feature
+    # Metadati
+    creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+    aggiornato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso, onupdate=_adesso_utc_senza_fuso)
+
+    sede: Mapped[Sede] = relationship()
+
+
+class ClassificazioneSegnalazione(Base):
+    """Classificazioni automatiche delle segnalazioni dal modello ML DAI."""
+
+    __tablename__ = "classificazioni_segnalazione"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    segnalazione_id: Mapped[int] = mapped_column(ForeignKey("segnalazioni.id"), unique=True, index=True)
+    categoria_prevista: Mapped[str] = mapped_column(String(30), index=True)  # guasto, danno, pulizia, altro
+    urgenza_prevista: Mapped[str] = mapped_column(String(20))  # bassa, media, alta, critica
+    confidence_score: Mapped[float] = mapped_column(default=0.0)
+    modello_utilizzato: Mapped[str] = mapped_column(String(100), default="dai_v1")
+    features_estratte: Mapped[str | None] = mapped_column(String(2000), nullable=True)  # JSON
+    # Metadati
+    creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+    validato_da: Mapped[int | None] = mapped_column(ForeignKey("utenti.id"), nullable=True)
+    validato_il: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    categoria_reale: Mapped[str | None] = mapped_column(String(30), nullable=True)
+
+    segnalazione: Mapped[Segnalazione] = relationship()
+    validatore: Mapped[Utente | None] = relationship()
+
+
+class KpiSedeMese(Base):
+    """KPI mensili per sede, importati dagli export del team DAI (kpi_sede_mese.csv).
+
+    Le colonne rispecchiano il contratto dati DAI congelato al SAL.
+    """
+
+    __tablename__ = "kpi_sede_mese"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sede_id: Mapped[int] = mapped_column(ForeignKey("sedi.id"), index=True)
+    sede_codice: Mapped[str] = mapped_column(String(10))  # ALB, BAR, CAS, STR, TOR
+    sede_nome: Mapped[str] = mapped_column(String(100))
+    mese: Mapped[str] = mapped_column(String(7), index=True)  # YYYY-MM
+    n_veicoli: Mapped[int] = mapped_column(Integer, default=0)
+    noleggi_totali: Mapped[int] = mapped_column(Integer, default=0)
+    noleggi_effettivi: Mapped[int] = mapped_column(Integer, default=0)
+    ricavi_eur: Mapped[float] = mapped_column(default=0.0)
+    ricavo_medio_eur: Mapped[float] = mapped_column(default=0.0)
+    giorni_noleggiati: Mapped[float] = mapped_column(default=0.0)
+    giorni_flotta: Mapped[float] = mapped_column(default=0.0)
+    giorni_fermo: Mapped[float] = mapped_column(default=0.0)
+    tasso_utilizzo: Mapped[float] = mapped_column(default=0.0)
+    tasso_utilizzo_netto: Mapped[float] = mapped_column(default=0.0)
+    tasso_annullamento: Mapped[float] = mapped_column(default=0.0)
+    tasso_no_show: Mapped[float] = mapped_column(default=0.0)
+    interventi_manutenzione: Mapped[float] = mapped_column(default=0.0)
+    costo_manutenzione_eur: Mapped[float] = mapped_column(default=0.0)
+    valutazione_media: Mapped[float] = mapped_column(default=0.0)
+    importato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+
+    sede: Mapped[Sede] = relationship()
+
+
+class PrevisioneDomanda(Base):
+    """Previsioni di domanda per sede/tipo/settimana dal modello DAI (previsioni.csv)."""
+
+    __tablename__ = "previsioni_domanda"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    sede_id: Mapped[int] = mapped_column(ForeignKey("sedi.id"), index=True)
+    sede_nome: Mapped[str] = mapped_column(String(100))
+    tipo_veicolo: Mapped[str] = mapped_column(String(20), index=True)  # auto, furgone, ebike
+    settimana_inizio: Mapped[datetime] = mapped_column(DateTime, index=True)
+    noleggi_previsti: Mapped[float] = mapped_column(default=0.0)
+    modello_versione: Mapped[str] = mapped_column(String(50), default="ridge_v1")
+    importato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+
+    sede: Mapped[Sede] = relationship()
+
+
+class Foto(Base):
+    """Metadati delle foto caricate (file su disco, path restituito via /foto/{id})."""
+
+    __tablename__ = "foto"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nome_file: Mapped[str] = mapped_column(String(120), unique=True)  # nome random su disco
+    nome_originale: Mapped[str] = mapped_column(String(255))  # solo nome, senza percorso
+    mime_type: Mapped[str] = mapped_column(String(100))
+    dimensione: Mapped[int] = mapped_column(Integer, default=0)  # byte
+    caricata_da_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), index=True)
+    sede_id: Mapped[int | None] = mapped_column(ForeignKey("sedi.id"), nullable=True, index=True)
+    creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
+
+    caricata_da: Mapped[Utente] = relationship()
+
+
+class AccessLog(Base):
+    """Audit nominativo degli accessi ai dati personali (art. 32 GDPR: tracciabilità).
+
+    NON scrive i dati personali letti: registra solo chi ha fatto cosa e quando.
+    """
+
+    __tablename__ = "access_log"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    utente_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), index=True)
+    ruolo: Mapped[str] = mapped_column(String(20))
+    azione: Mapped[str] = mapped_column(String(50), index=True)  # lettura_clienti, export_gdpr, cancellazione_gdpr, lettura_dato_cifrato...
+    oggetto: Mapped[str | None] = mapped_column(String(120), nullable=True)  # es. "cliente:12", "prenotazione:34" (solo id, mai dati)
+    dettaglio: Mapped[str | None] = mapped_column(String(255), nullable=True)  # descrizione senza dati personali
+    ip: Mapped[str | None] = mapped_column(String(45), nullable=True)
+    user_agent: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso, index=True)
+
+    utente: Mapped[Utente] = relationship()

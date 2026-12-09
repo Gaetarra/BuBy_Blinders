@@ -32,7 +32,7 @@ Applicazione web per prenotare e gestire il noleggio di auto, furgoni ed e-bike 
 | Seconda settimana | Definizione del contratto dati con il team DAI (sviluppo con dati mock) |
 | 20 novembre 2026 | SAL 1: analisi, schema dati e contratto API. Schema e contratto vengono congelati |
 | Settimane finali | Integrazione con i dati reali, test e rilascio |
-| 18 dicembre 2026 | Presentazione finale al cliente |
+| 11 gennaio 2027 | Presentazione finale al cliente |
 
 Ogni settimana i team leader inviano al cliente un breve stato scritto.
 
@@ -415,46 +415,69 @@ curl -X POST http://localhost:8000/prenotazioni \
 
 Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e admin lo devono indicare.
 
-Con Supabase Auth abilitato, ottenere prima il token da Supabase e inviarlo come `Authorization: Bearer <access_token>` a `POST /auth/supabase/provision`. Admin/operatori devono avere un account Supabase con email verificata uguale a quella del rispettivo utente applicativo; i nuovi clienti inviano `{"nome":"...","tipo":"privato","accetta_privacy":true}`. Il frontend React supporta il login Supabase e il collegamento iniziale degli account esistenti; il flusso di registrazione dei nuovi clienti resta da implementare.
+**Endpoint aggiunti dopo il SAL 1** (contratto dati del 20/11 rispettato, solo esteso in modo retrocompatibile):
+
+| Metodo | Endpoint | Accesso | Descrizione |
+| --- | --- | --- | --- |
+| GET/POST | `/veicoli/{id}/segnalazioni` | staff; creazione anche cliente | Consultazione/inserimento segnalazioni |
+| GET/POST | `/veicoli/{id}/manutenzioni` | operatore, admin | Registrazione manutenzioni |
+| GET/POST | `/veicoli/{id}/trasferimenti` | operatore, admin | Programma trasferimenti tra sedi |
+| PATCH | `/trasferimenti/{id}/stato` | operatore, admin | Completa/annulla trasferimento (sposta il veicolo) |
+| GET/POST | `/prenotazioni/{id}/checkin`, `/checkout`, `/ispezioni` | operatore, admin | Ispezioni di ritiro/riconsegna con foto |
+| GET/POST/PATCH | `/dashboard/comunicazioni` (+ assegnazione) | staff | Comunicazioni interne cifrate per sede |
+| GET | `/dashboard/operatori`, `/dashboard/sedi`, `/dashboard/fermi`, `/dashboard/clienti` | staff | Supporto alla dashboard |
+| POST/PUT/DELETE | `/admin/utenti` | admin | Gestione operatori e utenti |
+| GET | `/admin/audit` | admin | Audit accessi ai dati personali |
+| POST/GET | `/foto` (+ `/{id}`, `DELETE /{id}`) | autenticato | Upload e consultazione foto sicure |
+| POST/GET | `/analytics/kpi/*`, `/analytics/kpi-dai/*` | staff | KPI calcolati e KPI DAI |
+| POST/GET | `/analytics/previsioni*`, `/analytics/previsioni-domanda` | staff | Prezzi ML, import DAI, domanda |
+| POST/GET/PATCH | `/analytics/classificazioni*` | staff | Classificazioni ML segnalazioni |
 
 **Non ancora implementati**
 
 - Cliente: `PATCH /prenotazioni/{id}` (annulla, proroga)
-- Integrazione con il team DAI: `GET /kpi/utilizzo-flotta`, `GET /previsioni/domanda?sede=&da=&a=`, `GET /segnalazioni/{id}/classificazione`, `POST /import/previsioni`, `POST /import/classificazioni`
+- Componenti React di upload foto nel wizard segnalazioni (endpoint backend pronto)
 
-Schema esatto, risposte di esempio e codici di errore vanno nel contratto dati, che si congela il 20 novembre.
+L'elenco completo e sempre aggiornato (43 endpoint) è generato dall'API su `/docs` (OpenAPI 3.1).
 
 ## 10. Struttura del repository
 
 ```
 buby-rent/
-├── docker-compose.yml
-├── .env.example
-├── README.md
+├── docker-compose.yml            base production-ready (nessun default per i segreti)
+├── docker-compose.dev.yml        sviluppo: Mailpit, pgAdmin, hot-reload, porta API
+├── docker-compose.prod.yml       produzione: repliche, limiti risorse, log, rolling update
+├── .env.example                  template senza segreti di default
+├── DEMO.md                       guida alla presentazione finale
+├── carica_dati_dai.sh            import dati + analytics DAI
+├── uploads/                      foto caricate (volume persistente, non versionato)
 ├── api/
-│   ├── Dockerfile
-│   ├── requirements.txt
+│   ├── Dockerfile                multi-stage: builder → development | production (non-root)
+│   ├── Dockerfile.test           immagine test con pytest + Pillow
+│   ├── alembic/                  5 migrazioni: 0001 baseline, 0002 no-Supabase,
+│   │                             0003 analytics, 0004 KPI DAI, 0005 foto+audit
 │   └── app/
-│       ├── main.py            avvio, CORS, router
-│       ├── config.py          configurazione da variabili d'ambiente
-│       ├── database.py        engine e sessioni SQLAlchemy
-│       ├── models.py          tabelle e costanti degli stati
-│       ├── schemas.py         modelli Pydantic di richiesta e risposta
-│       ├── availability.py    logica di disponibilità
-│       ├── security.py        hash password (bcrypt) e token JWT
-│       ├── crypto.py          cifratura Fernet e impronta HMAC
-│       ├── encrypted_types.py colonna SQLAlchemy cifrata
-│       ├── rotate_keys.py     rotazione delle chiavi di cifratura
-│       ├── deps.py            utente corrente e controllo dei ruoli
-│       ├── seed.py
-│       ├── operazioni.py      dashboard flotta, ispezioni, segnalazioni e gestione operativa            dati mock
-│       └── routers/
-│           ├── auth.py
-│           ├── veicoli.py
-│           └── prenotazioni.py
+│       ├── main.py               FastAPI, CORS, log richieste, 13 router (43 endpoint)
+│       ├── config.py             variabili d'ambiente (UPLOAD_DIR, RETENTION_HOUR)
+│       ├── database.py, models.py (14 tabelle), schemas.py
+│       ├── availability.py       sovrapposizioni con SELECT … FOR UPDATE
+│       ├── security.py           bcrypt + JWT; crypto.py, encrypted_types.py, rotate_keys.py
+│       ├── deps.py               utente_corrente e richiedi_ruoli (ruolo dal DB)
+│       ├── retention.py          CLI retention (logica in services/)
+│       ├── import_csv.py, import_dai.py, seed.py
+│       ├── services/             admin, analytics, audit, dashboard, ispezioni,
+│       │                         manutenzioni, segnalazioni, trasferimenti, uploads, retention
+│       ├── routers/              13 moduli: auth, veicoli, prenotazioni, dashboard,
+│       │                         segnalazioni, manutenzioni, trasferimenti (+stato),
+│       │                         ispezioni, admin, analytics, foto, audit
+│       └── tests/                42 test (33 API + 4 migrazioni + 5 import DAI)
 └── frontend/
-    ├── Dockerfile             build frontend React e runtime Node/Nitro
-    └── src/                   frontend React/TanStack
+    ├── Dockerfile                multi-stage: builder → development (bun) | production (node non-root)
+    └── src/
+        ├── routes/               `/` (login staff) · `/dashboard` · `/clienti/*` (5 rotte cliente)
+        ├── lib/api.ts            client API tipizzato
+        ├── lib/labels.ts         sedi DAI, stati, ruoli, icone
+        └── components/ui/        shadcn/ui
 ```
 
 ## 11. Installazione e avvio
@@ -505,25 +528,35 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - Diritti GDPR di accesso, portabilità, rettifica e cancellazione, e registrazione dell'accettazione dell'informativa
 - Dati demo e sedi allineate a quelle del team DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato)
 - Import dei CSV del team DAI per veicoli e prenotazioni (`python -m app.import_dai /dai`); le segnalazioni restano escluse finché la classificazione non compila `categoria`
+- Migrazioni database con Alembic (baseline `0001`, `0002` rimuove Supabase, `0003` analytics, applicate all'avvio da `docker compose up`)
+- Architettura backend modulare: services/ + routers/ per separazione logica/HTTP
+- Endpoint admin per gestione utenti (crea, aggiorna, elimina operatori)
+- Rimozione completa Supabase Auth (solo JWT proprietario)
+- **Modulo Analytics**: KPI per sede/periodo, previsioni prezzo ML, classificazioni automatiche segnalazioni
+- Endpoint analytics: 11 route per KPI, previsioni, classificazioni con import DAI (`--analytics`)
+- **Frontend area Clienti**: 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con login/registrazione, ricerca per sede/date/categoria, prezzi da modelli predittivi, wizard segnalazioni con foto
+- **Dashboard operatore/CEO con KPI DAI**: tabelle `kpi_sede_mese` e `previsioni_domanda` (migrazione 0004) popolate dagli export DAI (`--analytics`); grafico domanda prevista con serie per sede e sezione KPI economici (ricavi, utilizzo, giorni fermo, valutazione media)
+- **Upload foto sicuro** (migrazione 0005): `POST/GET/DELETE /foto` con validazione MIME e 5 MB, nome random su disco, autorizzazione per sede/proprietà, download sempre via API autenticata
+- **Audit accessi ai dati personali** (`AccessLog`): traccia export/rettifica/cancellazione GDPR, lettura clienti, upload/lettura foto; consultabile con `GET /admin/audit`; mai dati personali nei log
+- **Retention GDPR** (limitazione conservazione): job giornaliero nel worker (email inviate 90gg, clienti inattivi 2 anni anonimizzati, foto orfane 3 anni, audit 5 anni); CLI `python -m app.retention`
 
 **Da fare**
 
-- [ ] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
-- [ ] Conservazione dei dati: periodi di retention e cancellazione automatica
-- [ ] Log degli accessi ai dati personali
+- [x] Conservazione dei dati: periodi di retention e cancellazione automatica (job worker + CLI)
+- [x] Log degli accessi ai dati personali (AccessLog + GET /admin/audit)
 - [ ] Cifratura dei futuri campi personali (telefono, patente, testo delle segnalazioni)
 - [ ] Pseudonimizzazione dei dati consegnati al team DAI
 - [ ] Registro dei trattamenti, informativa e procedura per le violazioni (con il cliente)
 - [ ] Refresh token, blocco dopo tentativi di login falliti
-- [x] Verifica backend dei JWT Supabase e collegamento dell'identità all'utente applicativo
-- [x] Login Supabase nel frontend React e collegamento iniziale al backend
 - [ ] Verifica temporale di manutenzioni e trasferimenti nella disponibilità
-- [ ] Upload e conservazione sicura delle foto delle ispezioni (ora si registra solo un URL)
+- [x] Upload e conservazione sicura delle foto (POST /foto, validazione MIME/5MB, path traversal protetto)
+- [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
-- [ ] Migrazioni con Alembic (oggi le tabelle sono create all'avvio)
+- [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
 - [x] Test automatici iniziali: auth, autorizzazioni, prenotazioni/sovrapposizioni, dashboard, check-in/check-out e privacy dei log
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
-- [ ] Completare area cliente e flussi operatore nel frontend React
+- [x] Area cliente nel frontend React (login, ricerca, prenotazione, storico, segnalazioni)
+- [ ] Completare area operatore con KPI analytics nel frontend React
 
 ## 13. Piano di lavoro
 

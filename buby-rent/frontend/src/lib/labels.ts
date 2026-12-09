@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+
 export const STATO_VEICOLO: Record<string, { label: string; tone: string }> = {
   disponibile: { label: "Disponibile", tone: "bg-success/12 text-success" },
   prenotato: { label: "Prenotato", tone: "bg-info/12 text-info" },
@@ -11,3 +13,21 @@ export const STATO_PREN: Record<string, string> = {
 };
 export const TIPO: Record<string, string> = { auto: "Auto", furgone: "Furgone", ebike: "E-bike", moto: "Moto" };
 export const RUOLO: Record<string, string> = { cliente: "Cliente", operatore: "Operatore", ceo: "Direzione", admin: "Amministratore" };
+
+/** Nomi delle 5 sedi allineate ai dati DAI. */
+export const SEDE_LABELS: Record<number, string> = {
+  1: "Torino Lingotto",
+  2: "Alba",
+  3: "Bardonecchia",
+  4: "Stresa",
+  5: "Casale Monferrato",
+};
+
+export const TIPI_VEICOLO = ["auto", "furgone", "ebike"] as const;
+
+export const sedeLabel = (id: number | null | undefined, fallback: Record<number, string> = SEDE_LABELS): string =>
+  id == null ? "Tutte le sedi" : fallback[id] ?? `Sede ${id}`;
+
+export function tipoIconSafe(icons: Record<string, LucideIcon>, tipo: string | undefined, fallback: LucideIcon): LucideIcon {
+  return (tipo && icons[tipo]) || fallback;
+}

@@ -3,8 +3,9 @@
 Uso:
     python -m app.import_dai /dai
     python -m app.import_dai /dai --segnalazioni
+    python -m app.import_dai /dai --analytics
 
-I file vanno importati nell'ordine veicoli -> prenotazioni -> segnalazioni.
+I file vanno importati nell'ordine veicoli -> prenotazioni -> segnalazioni -> analytics.
 Le segnalazioni sono escluse per impostazione predefinita finché la
 classificazione non compila `categoria`: senza categorie l'app assegna a tutte
 il valore predefinito `guasto`.
@@ -15,10 +16,29 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from .database import Base, SessionLocal, engine
+from .database import SessionLocal
 from .import_csv import IMPORTATORI, leggi_csv
+from .services.analytics import (
+    importa_previsioni_da_csv,
+    importa_classificazioni_da_csv,
+    importa_kpi_sede_mese,
+    importa_previsioni_domanda,
+)
 
 CAMPI_CLASSIFICAZIONE = ("categoria", "urgenza", "sintesi", "targa_estratta")
+
+
+def _trova_file(percorso: Path, sottocartella: str, nome: str) -> Path:
+    """Cerca un file export DAI: nel percorso dato, nel padre (es. /dai/export_app -> /dai/kpi) o direttamente nel percorso."""
+    candidati = [
+        percorso / sottocartella / nome,
+        percorso / nome,
+        percorso.parent / sottocartella / nome,
+    ]
+    for candidato in candidati:
+        if candidato.is_file():
+            return candidato
+    return candidati[0]
 
 
 @dataclass
@@ -39,11 +59,12 @@ def classificate(righe: list[dict[str, str]]) -> bool:
 
 
 def importa_cartella(
-    db, cartella: str | Path, includi_segnalazioni: bool = False
+    db, cartella: str | Path, includi_segnalazioni: bool = False, includi_analytics: bool = False
 ) -> list[EsitoFile]:
     percorso = Path(cartella)
     esiti: list[EsitoFile] = []
 
+    # 1. Veicoli e prenotazioni (obbligatori)
     for tipo in ("veicoli", "prenotazioni"):
         file = percorso / f"{tipo}.csv"
         if not file.is_file():
@@ -51,30 +72,66 @@ def importa_cartella(
         report = IMPORTATORI[tipo](db, leggi_csv(str(file)))
         esiti.append(EsitoFile(tipo, report.importate, len(report.saltate)))
 
+    # 2. Segnalazioni (opzionale)
     file_segnalazioni = percorso / "segnalazioni.csv"
     if not file_segnalazioni.is_file():
         esiti.append(EsitoFile("segnalazioni", nota="file assente, saltate"))
-        return esiti
-
-    righe = leggi_csv(str(file_segnalazioni))
-    if not includi_segnalazioni:
-        esiti.append(
-            EsitoFile(
-                "segnalazioni",
-                nota="saltate: categoria vuota o import non richiesto (--segnalazioni)",
+    else:
+        righe = leggi_csv(str(file_segnalazioni))
+        if not includi_segnalazioni:
+            esiti.append(
+                EsitoFile(
+                    "segnalazioni",
+                    nota="saltate: categoria vuota o import non richiesto (--segnalazioni)",
+                )
             )
-        )
-        return esiti
+        else:
+            report = IMPORTATORI["segnalazioni"](db, righe)
+            nota = "" if classificate(righe) else "attenzione: nessuna categoria, importate come guasto"
+            esiti.append(EsitoFile("segnalazioni", report.importate, len(report.saltate), nota))
 
-    report = IMPORTATORI["segnalazioni"](db, righe)
-    nota = "" if classificate(righe) else "attenzione: nessuna categoria, importate come guasto"
-    esiti.append(EsitoFile("segnalazioni", report.importate, len(report.saltate), nota))
+    # 3. Analytics: previsioni e classificazioni (opzionale)
+    if includi_analytics:
+        # Previsioni prezzo
+        file_previsioni = percorso / "previsioni_prezzo.csv"
+        if file_previsioni.is_file():
+            righe_previsioni = leggi_csv(str(file_previsioni))
+            importate, saltate = importa_previsioni_da_csv(db, righe_previsioni)
+            esiti.append(EsitoFile("previsioni_prezzo", importate, saltate))
+        else:
+            esiti.append(EsitoFile("previsioni_prezzo", nota="file assente, saltate"))
+
+        # Classificazioni segnalazioni
+        file_classificazioni = percorso / "classificazioni_segnalazioni.csv"
+        if file_classificazioni.is_file():
+            righe_classificazioni = leggi_csv(str(file_classificazioni))
+            importate, saltate = importa_classificazioni_da_csv(db, righe_classificazioni)
+            esiti.append(EsitoFile("classificazioni_segnalazioni", importate, saltate))
+        else:
+            esiti.append(EsitoFile("classificazioni_segnalazioni", nota="file assente, saltate"))
+
+        # KPI mensili per sede (dai/kpi/kpi_sede_mese.csv)
+        file_kpi = _trova_file(percorso, "kpi", "kpi_sede_mese.csv")
+        if file_kpi.is_file():
+            importate, saltate = importa_kpi_sede_mese(db, leggi_csv(str(file_kpi)))
+            esiti.append(EsitoFile("kpi_sede_mese", importate, saltate))
+        else:
+            esiti.append(EsitoFile("kpi_sede_mese", nota="file assente, saltate"))
+
+        # Previsioni domanda per sede/tipo/settimana (dai/modelli/previsioni.csv)
+        file_prev_domanda = _trova_file(percorso, "modelli", "previsioni.csv")
+        if file_prev_domanda.is_file():
+            importate, saltate = importa_previsioni_domanda(db, leggi_csv(str(file_prev_domanda)))
+            esiti.append(EsitoFile("previsioni_domanda", importate, saltate))
+        else:
+            esiti.append(EsitoFile("previsioni_domanda", nota="file assente, saltate"))
+
     return esiti
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Importa veicoli e prenotazioni (e, su richiesta, segnalazioni) dai CSV DAI."
+        description="Importa veicoli, prenotazioni, segnalazioni e analytics dai CSV DAI."
     )
     parser.add_argument("cartella", nargs="?", default="/dai", help="cartella dei CSV (default: /dai)")
     parser.add_argument(
@@ -82,12 +139,16 @@ def main() -> None:
         action="store_true",
         help="importa anche segnalazioni.csv, anche se la categoria è vuota",
     )
+    parser.add_argument(
+        "--analytics",
+        action="store_true",
+        help="importa anche previsioni, classificazioni, KPI mensili e previsioni domanda",
+    )
     args = parser.parse_args()
 
-    Base.metadata.create_all(engine)
     try:
         with SessionLocal() as db:
-            esiti = importa_cartella(db, args.cartella, args.segnalazioni)
+            esiti = importa_cartella(db, args.cartella, args.segnalazioni, args.analytics)
     except FileNotFoundError as errore:
         print(f"Errore: {errore}", file=sys.stderr)
         raise SystemExit(1) from errore

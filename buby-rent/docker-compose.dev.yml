@@ -1,0 +1,86 @@
+services:
+  db:
+    environment:
+      PGADMIN_RO_PASSWORD: ${PGADMIN_RO_PASSWORD:-dev_ro_password_change_me}
+
+  api:
+    build:
+      context: ./api
+      target: development
+    command: >
+      sh -c "alembic upgrade head &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: development
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      SEED_DATI_MOCK: ${SEED_DATI_MOCK:-true}
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+    volumes:
+      - ./api/app:/code/app
+      - ./api/alembic:/code/alembic
+      - ./data:/data:ro
+      - ../dai:/dai:ro
+      - ./logs:/code/logs
+      - ./uploads:/code/uploads
+
+  mailpit:
+    image: docker.io/axllent/mailpit:v1.33.1
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+  pgadmin:
+    image: docker.io/dpage/pgadmin4:9.19.0
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@buby.it}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-dev_pgadmin_change_me}
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./db/pgadmin/servers.json:/pgadmin4/servers.json:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ./api
+      target: development
+    command: ["python", "-m", "app.worker"]
+    environment:
+      ENVIRONMENT: development
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+    volumes:
+      - ./api/app:/code/app
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ./frontend
+      target: development
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    depends_on:
+      api:
+        condition: service_healthy

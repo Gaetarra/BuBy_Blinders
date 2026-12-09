@@ -1,282 +1,212 @@
 # Buby Rent
 
-Applicazione web per noleggio di auto, furgoni ed e-bike (Laboratorio Integrato ITS, caso 3).
+Applicazione web per noleggio di auto, furgoni ed e-bike su 5 sedi (Laboratorio Integrato ITS · Caso 3 · **presentazione finale 11 gennaio 2027**).
 
-Stack: FastAPI, PostgreSQL, Docker Compose e frontend React/TanStack generato con Lovable, compilato e servito con Nitro su Node.js.
+**Stack:** FastAPI · PostgreSQL 16 · Alembic · React 19 + TanStack · Docker Compose (profili dev/prod) · GitHub Actions CI/CD.
 
-Per i dettagli dell'integrazione frontend/API, autenticazione e container, vedi [INTEGRAZIONE-FRONTEND-BACKEND.md](./INTEGRAZIONE-FRONTEND-BACKEND.md).
+Per i dettagli tecnici completi vedi [DOCUMENTAZIONE.md](../DOCUMENTAZIONE.md); per la guida alla presentazione vedi [DEMO.md](./DEMO.md).
 
-## Avvio
+---
 
-```bash
-cp -n .env.example ../.env
-# Imposta i valori reali richiesti nel file ../.env.
-docker compose --env-file ../.env up --build
-```
+## Avvio rapido
 
-- Frontend React: http://localhost:3000
-- API: http://localhost:8000 (documentazione interattiva su /docs)
-- Health check: http://localhost:8000/health
-- Mailpit: http://localhost:8025
-- pgAdmin (PostgreSQL, sola lettura): http://localhost:8080
-
-Le conferme delle prenotazioni vengono accodate dal backend e spedite dal
-worker tramite Mailpit. Il worker è un servizio separato del compose e non
-blocca le richieste API se il server SMTP non è disponibile.
-
-Le date mostrate al cliente, all'operatore e nelle email usano il formato
-italiano leggibile `GG/MM/AAAA alle HH:MM`; le API continuano a usare ISO 8601.
-
-La dashboard include anche le comunicazioni interne: le note sono cifrate,
-non vengono esposte nell'area cliente e possono essere collegate a un veicolo,
-assegnate a un operatore e smistate per sede. L'operatore vede le note della
-propria sede e quelle ancora non smistate, può crearne e prenderle in carico;
-l'admin crea, assegna e vede tutto; il CEO consulta in sola lettura.
-
-La documentazione separata delle feature è disponibile in
-[`../docs/features/`](../docs/features/README.md). Le idee di chiunque lavori al
-progetto si annotano in [`../IDEE.md`](../IDEE.md).
-
-Per importare i CSV di esempio, eseguire nell'ordine:
+### Sviluppo (hot-reload, Mailpit, pgAdmin)
 
 ```bash
-docker compose exec api python -m app.import_csv veicoli /data/esempio_veicoli.csv
-docker compose exec api python -m app.import_csv prenotazioni /data/esempio_prenotazioni.csv
-docker compose exec api python -m app.import_csv segnalazioni /data/esempio_segnalazioni.csv
+cp -n .env.example ../.env        # poi imposta i valori richiesti in ../.env
+docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file ../.env up --build
 ```
 
-### Dati del team DAI
+- Frontend (area clienti + dashboard): http://localhost:3000
+- API: http://localhost:8000 — OpenAPI interattiva su `/docs`
+- Health: http://localhost:8000/health · Mailpit: http://localhost:8025 · pgAdmin (sola lettura): http://localhost:8080
 
-I dataset puliti del team DAI (`dai/export_app/`) coprono il periodo 01/11/2025 – 10/11/2026 sulle 5 sedi allineate:
-1. **Torino Lingotto** (Torino)
-2. **Alba** (Alba)
-3. **Bardonecchia** (Bardonecchia)
-4. **Stresa** (Stresa)
-5. **Casale Monferrato** (Casale Monferrato)
-
-I file sono montati in sola lettura in `/dai` nel container API.
-
-#### Procedura rapida (script automatico)
-
-È disponibile lo script `carica_dati_dai.sh` (eseguibile sia dalla root che da `buby-rent/`):
+### Produzione
 
 ```bash
-# Esecuzione dalla root del repository:
-./carica_dati_dai.sh
-
-# Oppure da buby-rent/:
-cd buby-rent
-./carica_dati_dai.sh
-
-# Per importare anche le segnalazioni (classificate provvisoriamente come guasto):
-./carica_dati_dai.sh --segnalazioni
+docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file ../.env up -d --build
+# In produzione serve un reverse proxy per HTTPS; le porte API non sono esposte.
 ```
 
-Lo script si occupa di:
-1. Impostare `SEED_DATI_MOCK=false` in `../.env` (creando il file da `.env.example` se assente);
-2. Resettare il volume PostgreSQL con `down -v` (pulizia dati precedenti);
-3. Avviare i container con il seed pulito (le 5 sedi e gli account demo, senza flotta fittizia);
-4. Attendere che l'API sia pronta (`/health`);
-5. Eseguire l'importatore `python -m app.import_dai /dai`;
-6. Verificare e stampare a video i volumi effettivi caricati nel database.
-
-#### Procedura manuale passo-passo
-
-Se preferisci eseguire i comandi manualmente:
+### Dati del team DAI (5 sedi, 64 veicoli, 4.905 prenotazioni, KPI e previsioni)
 
 ```bash
-# 1. Nel file .env (nella root del repository) imposta:
-SEED_DATI_MOCK=false
-
-# 2. Da buby-rent/, ricrea il database cancellando i volumi attuali:
-docker compose --env-file ../.env down -v
-
-# 3. Avvia i servizi:
-docker compose --env-file ../.env up -d --build
-
-# 4. Importa veicoli e prenotazioni reali DAI:
-docker compose --env-file ../.env exec api python -m app.import_dai /dai
+./carica_dati_dai.sh --analytics   # importa anche KPI mensili e previsioni domanda
 ```
 
-#### Risultati attesi e verifica dei volumi
+Le migrazioni Alembic (0001→0005) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
 
-- **5 sedi**: Torino Lingotto (22 veicoli), Alba (11 veicoli), Stresa (11 veicoli), Bardonecchia (10 veicoli), Casale Monferrato (10 veicoli).
-- **64 veicoli** totali (36 auto, 18 e-bike, 10 furgoni).
-- **4.905 prenotazioni**:
-  - **4.460** concluse
-  - **424** annullate
-  - **21** in corso (attive nel periodo corrente di novembre 2026, con veicolo marcato `noleggiato`)
-- **1.442 clienti** unici con anagrafica cifrata (GDPR-compliant).
-- **0 conflitti di sovrapposizione** e 0 errori di data/targa.
+---
 
-L'import è completamente idempotente e rilanciabile: le righe già presenti vengono saltate.
+## Variabili d'ambiente (da `.env.example`)
 
-Le segnalazioni sono escluse per impostazione predefinita finché la componente AI non ne compila la `categoria`; per importarle comunque, aggiungere il flag `--segnalazioni`.
+| Variabile | Obbligatoria | Descrizione |
+|-----------|--------------|-------------|
+| `POSTGRES_USER/PASSWORD/DB` | Sì | Database PostgreSQL |
+| `SECRET_KEY` | Sì | Firma JWT (`python -c "import secrets; print(secrets.token_hex(32))"`) |
+| `ENCRYPTION_KEYS` | Sì | Chiavi Fernet dati personali (prima cifra, tutte decifrano) |
+| `BLIND_INDEX_KEY` | Sì | HMAC per ricerca email senza chiaro |
+| `ADMIN_EMAIL/PASSWORD`, `OPERATORE_PASSWORD`, `CEO_EMAIL/PASSWORD` | Sì | Utenti creati al primo avvio |
+| `ENVIRONMENT` | Sì | `development`/`production` (chiavi dev bloccano l'avvio in prod) |
+| `CORS_ORIGINS`, `VITE_API_URL` | Sì | Origini autorizzate e URL API per il frontend |
+| `SMTP_*`, `MAIL_FROM` | Prod | Email reali (in dev si usa Mailpit) |
+| `RETENTION_HOUR` | No | Ora del job giornaliero di retention (default 3) |
+| `PGADMIN_*` | Solo dev | Console pgAdmin (solo nel profilo dev) |
 
-#### Verifica nella Dashboard (frontend React)
+⚠️ In produzione non usare mai i default: `.env.example` non contiene password precompilate.
 
-Accedi a `http://localhost:3000`:
-- **Vista CEO** (`buby@buby.it` / `buby12345`):
-  - Selettore sede: visualizzazione globale "Tutte le sedi" oppure filtro per singola sede.
-  - KPI flotta: 64 veicoli totali, 21 prenotazioni attive.
-  - Grafico "Domanda prevista per sede" con le 5 sedi DAI.
-  - Tabella prenotazioni attive e tabella flotta con filtro di ricerca per targa, tipo o sede.
-- **Vista Operatore** (es. `operatore.lingotto@buby.it`, `operatore.alba@buby.it`, ecc.):
-  - Dashboard pre-filtrata e confinata esclusivamente alla propria sede (lato server).
-  - Torino Lingotto: 22 veicoli, 6 prenotazioni attive.
-  - Alba: 11 veicoli, 4 prenotazioni attive.
-  - Bardonecchia: 10 veicoli, 4 prenotazioni attive.
-  - Casale Monferrato: 10 veicoli, 4 prenotazioni attive.
-  - Stresa: 11 veicoli, 3 prenotazioni attive.
-- **Vista Admin** (`admin@buby.it` / `admin12345`):
-  - Può selezionare qualsiasi sede dal menu a tendina e gestire la flotta di ciascuna sede.
+---
 
-Se usi Podman, `carica_dati_dai.sh` rileva automaticamente `podman compose` o `podman-compose`.
+## Area clienti (frontend)
 
-- Log API: `buby-rent/logs/api.log` (rotazione automatica a 10 MB, conserva 5 file)
+| Rotta | Funzione |
+|-------|----------|
+| `/clienti/login` | Login e registrazione cliente (consenso privacy) |
+| `/clienti/veicoli` | Ricerca per sede/date/categoria con **prezzi dal modello predittivo DAI** |
+| `/clienti/prenotazione` | Riepilogo e conferma con prezzo, assicurazione extra, cauzione |
+| `/clienti/prenotazioni` | Prenotazioni attive e storico |
+| `/clienti/segnalazioni` | Wizard segnalazione danno con upload foto (MIME validato, 5 MB) |
 
-All'avvio le tabelle vengono create e caricano i dati demo sulle 5 sedi di Torino Lingotto, Alba, Bardonecchia, Stresa e Casale Monferrato (le stesse dei dati DAI). Con `SEED_DATI_MOCK=false` il seed crea solo sedi e utenti e i dati arrivano dall'import (vedi sotto).
+Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi) e grafico **previsioni domanda** per sede. La percentuale di utilizzo non viene mostrata.
 
-Genera una `SECRET_KEY` vera per firmare i token:
-
-```bash
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
-## Autenticazione
-
-Login con `POST /auth/login` (campi `username` = email e `password`), che restituisce un token JWT da inviare nell'header `Authorization: Bearer <token>`. Su `/docs` usa il pulsante Authorize.
-
-Utenti di prova (cambia le password in `.env`):
+## Utenti demo (cambia le password in `.env`)
 
 | Ruolo | Email | Password |
 | --- | --- | --- |
-| admin | admin@buby.it | admin12345 |
-| operatore (sede 1, Torino Lingotto) | operatore@buby.it | operatore12345 |
-| operatore Torino Lingotto | operatore.lingotto@buby.it | operatore12345 |
-| operatore Alba | operatore.alba@buby.it | operatore12345 |
-| operatore Bardonecchia | operatore.bardonecchia@buby.it | operatore12345 |
-| operatore Stresa | operatore.stresa@buby.it | operatore12345 |
-| operatore Casale Monferrato | operatore.casale-monferrato@buby.it | operatore12345 |
-| CEO (tutte le sedi, sola lettura) | buby@buby.it | buby12345 |
+| admin | `admin@buby.it` | `admin12345` |
+| operatore (Torino Lingotto) | `operatore.lingotto@buby.it` | `operatore12345` |
+| CEO (sola lettura) | `buby@buby.it` | `buby12345` |
 
-I clienti si registrano con `POST /auth/register` (serve `accetta_privacy: true`).
+I clienti si registrano con `POST /auth/register` (`accetta_privacy: true`).
 
-## Accesso al database con pgAdmin
+---
 
-L'admin può consultare PostgreSQL dalla console web pgAdmin su
-http://localhost:8080, con le credenziali `PGADMIN_DEFAULT_EMAIL` /
-`PGADMIN_DEFAULT_PASSWORD` del file env. Il server è già configurato
-(`db/pgadmin/servers.json`): al primo collegamento pgAdmin chiede la password
-del ruolo, cioè `PGADMIN_RO_PASSWORD`.
-
-Il ruolo `PGADMIN_RO_USER` (default `buby_admin_ro`) ha solo `SELECT` su schema
-e tabelle, più i privilegi predefiniti per le tabelle future. Non può scrivere:
-le modifiche passano dalle API, che applicano cifratura e controllo ruoli.
-Lo script `db/init/10-admin-readonly.sh` viene eseguito dal container `db` alla
-prima inizializzazione del volume `pgdata`; su un volume già inizializzato il
-ruolo resta quello creato la prima volta, quindi per cambiare
-`PGADMIN_RO_PASSWORD` serve un `ALTER ROLE` manuale o un reset del volume.
-Restano validi i limiti dell'accesso diretto: i campi personali sono cifrati a
-livello applicativo, quindi in pgAdmin si vedono come testo cifrato, e i blind
-index non sono leggibili come email in chiaro.
-
-Se cambi `POSTGRES_DB` o `PGADMIN_RO_USER`, aggiorna anche
-`db/pgadmin/servers.json`. In produzione cambia le password di default e non
-esporre la porta 8080 pubblicamente.
-
-## Collegamento frontend/API e Supabase Auth
-
-Il frontend usa gli endpoint FastAPI per login, profilo, prenotazioni, dashboard e aggiornamento dello stato dei veicoli. In Compose `VITE_API_URL` predefinito è `http://localhost:8000`; l'API consente l'origine frontend locale `http://localhost:3000` tramite CORS.
-
-Per abilitare l'accesso Supabase, imposta `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` nel file env passato a Compose (`../.env` nell'esempio sopra), quindi ricostruisci i servizi:
+## Migrazioni database
 
 ```bash
-docker compose --env-file ../.env up --build -d
+docker compose exec api alembic current                                   # revisione applicata
+docker compose exec api alembic revision --autogenerate -m "descrizione"  # dopo una modifica ai modelli
+docker compose exec api alembic upgrade head                              # applica
+docker compose exec api alembic downgrade -1                              # annulla l'ultima
 ```
 
-La chiave publishable è inserita nel bundle browser ed è pubblica per definizione: non usare mai una secret/service-role key. Con `SUPABASE_URL` configurato, il frontend autentica con Supabase, collega la sessione a `POST /auth/supabase/provision` e invia il JWT Supabase alle rotte API; login e registrazione locali vengono disattivati dal backend. Senza configurazione Supabase, resta disponibile il login locale FastAPI. Il JWT resta in memoria nel browser, non in `localStorage`.
+- Il test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono.
+- DB creato col vecchio `create_all()`: allineare una volta con `alembic stamp 0001`, poi `upgrade head`.
+- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics (kpi, previsioni_prezzo, classificazioni) → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log.
 
-Per collegare un admin/operatore esistente, crea in Supabase un utente con la stessa email verificata dell'account applicativo già provisionato. Un nuovo profilo cliente richiede nome e consenso privacy: il flusso di registrazione frontend non è ancora implementato.
+---
 
-Per usare Lovable al di fuori della rete locale, configura `VITE_API_URL` con l'URL pubblico HTTPS dell'API e aggiungi l'origine esatta del frontend a `CORS_ORIGINS`. Se il frontend è compilato con Supabase, imposta `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` nell'ambiente di build Lovable; non inserire segreti nel bundle.
+## Endpoint API (43)
 
-## Protezione dei dati
+| Area | Endpoint | Accesso |
+|------|----------|---------|
+| **Auth & GDPR** | `POST /auth/register`, `POST /auth/login`, `GET/PATCH/DELETE /auth/me`, `GET /auth/me/dati` | Pubblico / Autenticato |
+| **Veicoli** | `GET /veicoli/disponibili`, `PATCH /{id}/stato`, `POST /{id}/rientro-servizio` | Pubblico / Operatore,Admin |
+| **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
+| **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` | Autenticato (cliente per le proprie) |
+| **Manutenzioni** | `GET/POST /veicoli/{id}/manutenzioni` | Operatore,Admin,CEO (lettura) |
+| **Trasferimenti** | `GET/POST /veicoli/{id}/trasferimenti`, `PATCH /trasferimenti/{id}/stato` | Operatore,Admin |
+| **Dashboard** | `/dashboard/flotta`, `/dashboard/fermi`, `/dashboard/sedi`, `/dashboard/operatori`, `/dashboard/comunicazioni` (+ assegnazione), `/dashboard/clienti` | Operatore (solo sede) / Admin / CEO (lettura) |
+| **Foto** | `POST /foto`, `GET /foto`, `GET /foto/{id}`, `DELETE /foto/{id}` | Autenticato (scope sede/proprietà) |
+| **Admin** | `GET/POST/PUT/DELETE /admin/utenti`, `GET /admin/audit` | Admin |
+| **Analytics (KPI)** | `POST /analytics/kpi/genera`, `GET /analytics/kpi/sede/{id}`, `/kpi/tutte`, `/kpi/overview` | Operatore (sua sede) / Admin, CEO |
+| **Analytics (prezzi ML)** | `POST/GET /analytics/previsioni`, `GET /analytics/previsioni/miglior-prezzo`, `POST /analytics/previsioni/importa` | Operatore / Admin |
+| **Analytics (classificazioni ML)** | `POST/GET /analytics/classificazioni`, `GET .../pending`, `PATCH .../valida`, `POST .../importa` | Operatore / Admin |
+| **Analytics (domanda DAI)** | `GET /analytics/kpi-dai/sede/{id}`, `GET /analytics/kpi-dai/riepilogo`, `GET /analytics/previsioni-domanda` | Operatore (sua sede) / Admin, CEO |
+| **Sistema** | `GET /health` | Pubblico |
 
-Nome ed email dei clienti e l'email di login sono cifrati nel database (Fernet). La ricerca dell'email usa un'impronta HMAC con chiave separata. Le password sono hash bcrypt.
+Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conflitto (es. doppia prenotazione), `422` dati non validi. Dettagli completi su `/docs`.
 
-Imposta in `.env` chiavi vere (comandi in `.env.example`) e fanne un backup separato dal database: senza chiavi i dati non si recuperano. Se aggiorni da una versione precedente: `docker compose down -v`.
+---
 
-Endpoint GDPR: `GET /auth/me/dati` (esporta i propri dati), `PATCH /auth/me` (rettifica), `DELETE /auth/me` (cancella e anonimizza). Dettagli e checklist in `DOCUMENTAZIONE.md`, sezione 8.
+## Privacy by design (GDPR)
 
-## Funzioni operative
+- **Cifratura applicativa** Fernet (AES-128-CBC + HMAC-SHA256) di nome/email clienti e utenti; ricerca via **blind index** HMAC (l'email in chiaro non esiste nel DB).
+- **Minimizzazione**: form raccolgono solo il necessario; campi futuri valutati prima dell'aggiunta.
+- **Audit nominativo** (`AccessLog`): traccia chi accede ai dati personali — export/rettifica/cancellazione GDPR, lettura clienti, foto — **senza mai scrivere i dati nei log**; consultazione admin-only.
+- **Retention automatica** (art. 5): job giornaliero nel worker — email inviate 90gg, clienti inattivi 2 anni anonimizzati, foto orfane 3 anni, audit 5 anni; CLI `python -m app.retention`.
+- **Diritti interessati**: export (artt. 15/20), rettifica (16), cancellazione con anonimizzazione (17) via API; le prenotazioni restano per obbligo contabile (17.3.b).
+- **Foto**: file con nome random su disco, mai serviti come static files, sempre via API autorizzata.
+- In `ENVIRONMENT=production` l'API **non parte** se usa chiavi di sviluppo.
 
-Gli operatori possono usare la dashboard per sede per filtrare la flotta e le prenotazioni attive, registrare check-in/check-out con i dati d'ispezione, e gestire segnalazioni, manutenzioni e trasferimenti. Gli operatori vedono solo la propria sede; gli admin selezionano la sede.
+---
 
-Il campo foto delle ispezioni accetta attualmente un URL. L'upload e la conservazione dei file non sono ancora implementati. API e codici di risposta sono descritti in `../DOCUMENTAZIONE.md`, sezione 9.
-
-## Test API
-
-I test usano un database SQLite temporaneo e dati fittizi, senza toccare il database di sviluppo:
+## Test
 
 ```bash
-cd buby-rent
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests
-```
-
-Per eseguire un singolo test:
-
-```bash
+docker run --rm buby-rent-api-tests                      # 42 test (33 API + 9 migrazioni/import)
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 ```
 
-I test coprono login e autorizzazioni, verifica e provisioning Supabase, collegamento/cancellazione account, privacy dei log, prenotazioni/sovrapposizioni, dashboard per sede e check-in/check-out.
-
-Il frontend ha test Vitest e controllo TypeScript. Per eseguirli senza installare Bun sul computer:
+Frontend (Vitest + TypeScript):
 
 ```bash
-docker run --rm \
-  --volume "$PWD/frontend:/app" \
-  --volume /app/node_modules \
-  --workdir /app \
-  oven/bun:1-alpine \
-  sh -c 'bun install --frozen-lockfile && bun run test && bunx tsc --noEmit'
+docker run --rm --volume "$PWD/frontend:/app" --volume /app/node_modules --workdir /app \
+  oven/bun:1-alpine sh -c 'bun install --frozen-lockfile && bun run test && bunx tsc --noEmit'
 ```
 
-## Log delle richieste API
+Copertura: autenticazione e permessi per ruolo, sovrapposizioni prenotazioni (concorrenza con `SELECT … FOR UPDATE`), check-in/check-out con danni, comunicazioni per sede, privacy dei log, **upload foto** (MIME, dimensione, path traversal, permessi), **audit senza dati personali**, **retention** (email, clienti, foto), **migrazioni allineate ai modelli**, **import DAI idempotente**.
 
-Ogni richiesta API produce una riga in `logs/api.log` con ID richiesta, metodo, percorso (senza query string), status HTTP, durata e tipo di errore non gestito se presente. Le risposte 4xx sono registrate come warning e le 5xx come errori. Il log è persistente sul filesystem del progetto, ruota a 10 MB e mantiene cinque file precedenti.
+---
 
-Per correlare una risposta del browser con il log, usa l'header `X-Request-ID`. Per evitare di esporre dati personali o credenziali, i log non includono body, header di autenticazione, query string o dettagli delle eccezioni.
+## CI/CD
 
-Per seguire il log mentre l'applicazione è in esecuzione:
+Pipeline GitHub Actions (`.github/workflows/ci-cd.yml`):
 
-```bash
-tail -f logs/api.log
+1. **Lint & Test** — Ruff, Black, MyPy, pytest (SQLite + PostgreSQL 16)
+2. **Frontend** — ESLint, TypeScript check
+3. **Build** — immagini multi-stage (`api`, `worker`, `frontend`) su GHCR con cache GHA
+4. **Deploy** — staging automatico su `develop`, produzione su release tag
+
+---
+
+## Struttura del progetto
+
+```
+buby-rent/
+├── docker-compose.yml            base (production-ready)
+├── docker-compose.dev.yml        override sviluppo (Mailpit, pgAdmin, hot-reload, porta API)
+├── docker-compose.prod.yml       override produzione (repliche, risorse, log, rolling update)
+├── .env.example                  template senza segreti di default
+├── DEMO.md                       guida alla presentazione finale
+├── carica_dati_dai.sh            import dati + analytics del team DAI
+├── db/init/10-admin-readonly.sh  ruolo PostgreSQL read-only per pgAdmin
+├── api/
+│   ├── Dockerfile                multi-stage: builder → development | production (non-root)
+│   ├── alembic/                  5 migrazioni versionate
+│   └── app/
+│       ├── main.py               FastAPI, CORS, logging richieste, 13 router
+│       ├── models.py             14 tabelle (cifratura Fernet + blind index)
+│       ├── security.py           bcrypt + JWT HS256 (ruolo sempre riletto dal DB)
+│       ├── crypto.py, encrypted_types.py, rotate_keys.py
+│       ├── availability.py       sovrapposizioni + SELECT FOR UPDATE
+│       ├── retention.py          CLI retention (logica in services/)
+│       ├── services/             logica di business: admin, analytics, audit,
+│       │                         dashboard, ispezioni, manutenzioni, segnalazioni,
+│       │                         trasferimenti, uploads, retention
+│       ├── routers/              13 moduli endpoint (43 rotte)
+│       └── tests/                42 test (33 API + 4 migrazioni + 5 import DAI)
+└── frontend/
+    ├── Dockerfile                multi-stage: builder → development (bun) | production (node, non-root)
+    └── src/
+        ├── routes/               `/` login staff · `/dashboard` · `/clienti/*` (5 rotte)
+        ├── lib/api.ts            client API tipizzato
+        ├── lib/labels.ts         sedi, stati, ruoli, icone
+        └── components/ui/        shadcn/ui
 ```
 
-## Struttura
+---
 
-```
-api/app/main.py            avvio, CORS, router
-api/app/models.py          tabelle e stati
-api/app/availability.py    logica di disponibilita (sovrapposizione periodi)
-api/app/operazioni.py      dashboard flotta, ispezioni e operazioni di sede
-api/app/security.py        hash password (bcrypt) e token JWT
-api/app/deps.py            utente corrente e controllo dei ruoli
-api/app/crypto.py          cifratura Fernet e impronta HMAC
-api/app/encrypted_types.py colonna SQLAlchemy cifrata
-api/app/rotate_keys.py     rotazione delle chiavi
-api/app/routers/           endpoint auth, veicoli e prenotazioni
-api/app/seed.py            dati mock
-frontend/src/               frontend React/TanStack con dashboard, login e client API
-frontend/public/legacy.html interfaccia HTML precedente conservata
-```
+## Da fare (sviluppi futuri)
 
-## Da fare
+- [ ] Componenti React di upload foto nel wizard segnalazioni (backend già pronto)
+- [ ] Notifiche email reali (SMTP provider) e verifica email al registro
+- [ ] MFA per operatori/admin, refresh token, blocco dopo tentativi falliti
+- [ ] Disponibilità temporale con manutenzioni/trasferimenti pianificati
+- [ ] Deploy cloud con reverse proxy HTTPS e monitoraggio (Prometheus/Grafana)
+- [ ] Test end-to-end browser (Playwright)
 
-- Upload sicuro delle foto e verifica temporale di manutenzioni/trasferimenti nella disponibilita
-- Import dei dati del team DAI secondo il contratto dati
-- Migrazioni con Alembic e ampliamento della copertura dei test
-- Frontend React e completamento dell'area cliente
+---
+
+*Progetto Laboratorio Integrato · ITS Academy ICT Piemonte · Team WSA + DAI · Caso 3 Buby Rent*

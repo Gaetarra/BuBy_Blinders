@@ -11,6 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ClientiLoginRouteImport } from './routes/clienti/login'
+import { Route as ClientiPrenotazioneRouteImport } from './routes/clienti/prenotazione'
+import { Route as ClientiPrenotazioniRouteImport } from './routes/clienti/prenotazioni'
+import { Route as ClientiSegnalazioniRouteImport } from './routes/clienti/segnalazioni'
+import { Route as ClientiVeicoliRouteImport } from './routes/clienti/veicoli'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +27,98 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientiLoginRoute = ClientiLoginRouteImport.update({
+  id: '/clienti/login',
+  path: '/clienti/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientiPrenotazioneRoute = ClientiPrenotazioneRouteImport.update({
+  id: '/clienti/prenotazione',
+  path: '/clienti/prenotazione',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientiPrenotazioniRoute = ClientiPrenotazioniRouteImport.update({
+  id: '/clienti/prenotazioni',
+  path: '/clienti/prenotazioni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientiSegnalazioniRoute = ClientiSegnalazioniRouteImport.update({
+  id: '/clienti/segnalazioni',
+  path: '/clienti/segnalazioni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientiVeicoliRoute = ClientiVeicoliRouteImport.update({
+  id: '/clienti/veicoli',
+  path: '/clienti/veicoli',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/clienti/login': typeof ClientiLoginRoute
+  '/clienti/prenotazione': typeof ClientiPrenotazioneRoute
+  '/clienti/prenotazioni': typeof ClientiPrenotazioniRoute
+  '/clienti/segnalazioni': typeof ClientiSegnalazioniRoute
+  '/clienti/veicoli': typeof ClientiVeicoliRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/clienti/login': typeof ClientiLoginRoute
+  '/clienti/prenotazione': typeof ClientiPrenotazioneRoute
+  '/clienti/prenotazioni': typeof ClientiPrenotazioniRoute
+  '/clienti/segnalazioni': typeof ClientiSegnalazioniRoute
+  '/clienti/veicoli': typeof ClientiVeicoliRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
+  '/clienti/login': typeof ClientiLoginRoute
+  '/clienti/prenotazione': typeof ClientiPrenotazioneRoute
+  '/clienti/prenotazioni': typeof ClientiPrenotazioniRoute
+  '/clienti/segnalazioni': typeof ClientiSegnalazioniRoute
+  '/clienti/veicoli': typeof ClientiVeicoliRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/clienti/login'
+    | '/clienti/prenotazione'
+    | '/clienti/prenotazioni'
+    | '/clienti/segnalazioni'
+    | '/clienti/veicoli'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard'
-  id: '__root__' | '/' | '/dashboard'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/clienti/login'
+    | '/clienti/prenotazione'
+    | '/clienti/prenotazioni'
+    | '/clienti/segnalazioni'
+    | '/clienti/veicoli'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/clienti/login'
+    | '/clienti/prenotazione'
+    | '/clienti/prenotazioni'
+    | '/clienti/segnalazioni'
+    | '/clienti/veicoli'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
+  ClientiLoginRoute: typeof ClientiLoginRoute
+  ClientiPrenotazioneRoute: typeof ClientiPrenotazioneRoute
+  ClientiPrenotazioniRoute: typeof ClientiPrenotazioniRoute
+  ClientiSegnalazioniRoute: typeof ClientiSegnalazioniRoute
+  ClientiVeicoliRoute: typeof ClientiVeicoliRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +137,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clienti/login': {
+      id: '/clienti/login'
+      path: '/clienti/login'
+      fullPath: '/clienti/login'
+      preLoaderRoute: typeof ClientiLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clienti/prenotazione': {
+      id: '/clienti/prenotazione'
+      path: '/clienti/prenotazione'
+      fullPath: '/clienti/prenotazione'
+      preLoaderRoute: typeof ClientiPrenotazioneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clienti/prenotazioni': {
+      id: '/clienti/prenotazioni'
+      path: '/clienti/prenotazioni'
+      fullPath: '/clienti/prenotazioni'
+      preLoaderRoute: typeof ClientiPrenotazioniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clienti/segnalazioni': {
+      id: '/clienti/segnalazioni'
+      path: '/clienti/segnalazioni'
+      fullPath: '/clienti/segnalazioni'
+      preLoaderRoute: typeof ClientiSegnalazioniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clienti/veicoli': {
+      id: '/clienti/veicoli'
+      path: '/clienti/veicoli'
+      fullPath: '/clienti/veicoli'
+      preLoaderRoute: typeof ClientiVeicoliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
+  ClientiLoginRoute: ClientiLoginRoute,
+  ClientiPrenotazioneRoute: ClientiPrenotazioneRoute,
+  ClientiPrenotazioniRoute: ClientiPrenotazioniRoute,
+  ClientiSegnalazioniRoute: ClientiSegnalazioniRoute,
+  ClientiVeicoliRoute: ClientiVeicoliRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,21 +1,28 @@
-"""Worker per la coda email.
+"""Worker per la coda email e il job di retention GDPR.
 
 Avvio: ``python -m app.worker``.
+
+La retention (limitazione della conservazione, GDPR art. 5) viene eseguita una
+volta al giorno; la finestra oraria è configurabile con RETENTION_HOUR (default 3).
 """
 
 from datetime import datetime, timezone
 from email.message import EmailMessage
 import logging
+import os
 import smtplib
 import time
 
 from sqlalchemy import select
 
 from .config import settings
-from .database import Base, SessionLocal, engine
+from .database import SessionLocal
 from .models import EmailDaInviare
+from .services.retention import esegui_retention
 
 log = logging.getLogger("buby.worker")
+
+RETENTION_HOUR = int(os.getenv("RETENTION_HOUR") or "3")
 
 
 def _adesso():
@@ -59,11 +66,34 @@ def invia_coda() -> None:
             db.commit()
 
 
+def esegui_retention_se_scaduta() -> None:
+    """Esegue la retention una volta al giorno, nell'ora configurata."""
+    with SessionLocal() as db:
+        from .models import AccessLog
+
+        ultima = db.scalar(select(AccessLog.azione).where(AccessLog.azione == "job_retention").order_by(AccessLog.creato_il.desc()).limit(1))
+        adesso = _adesso()
+        eseguita_oggi = ultima is not None and adesso.strftime("%Y-%m-%d") in str(ultima)
+        if eseguita_oggi or adesso.hour != RETENTION_HOUR:
+            return
+        try:
+            report = esegui_retention(db)
+            log.info("retention completata: %s", report)
+            db.add(AccessLog(ruolo="sistema", azione="job_retention", dettaglio=str(report)))
+            db.commit()
+        except Exception as errore:  # noqa: BLE001
+            db.rollback()
+            log.warning("retention fallita: %s", type(errore).__name__)
+
+
 def main() -> None:
-    Base.metadata.create_all(engine)
     log.info("worker avviato")
     while True:
         invia_coda()
+        try:
+            esegui_retention_se_scaduta()
+        except Exception as errore:  # noqa: BLE001
+            log.warning("errore ciclo retention: %s", type(errore).__name__)
         time.sleep(settings.poll_seconds)
 
 

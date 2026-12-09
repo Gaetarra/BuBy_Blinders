@@ -17,8 +17,6 @@ class Settings:
     database_url: str = os.getenv("DATABASE_URL") or "sqlite:///./dev.db"
     cors_origins: list[str] = parse_cors_origins(os.getenv("CORS_ORIGINS"))
     api_log_file: str = os.getenv("API_LOG_FILE") or "logs/api.log"
-    supabase_url: str | None = os.getenv("SUPABASE_URL") or None
-    supabase_publishable_key: str | None = os.getenv("SUPABASE_PUBLISHABLE_KEY") or None
 
     secret_key: str = os.getenv("SECRET_KEY") or DEV_SECRET
     jwt_algorithm: str = "HS256"
@@ -51,6 +49,10 @@ class Settings:
     smtp_starttls: bool = (os.getenv("SMTP_STARTTLS") or "false").lower() == "true"
     mail_from: str = os.getenv("MAIL_FROM") or "noreply@buby.it"
     poll_seconds: int = int(os.getenv("POLL_SECONDS") or "15")
+
+    # Upload foto (cartella su disco) e ora del job giornaliero di retention
+    upload_dir: str = os.getenv("UPLOAD_DIR") or "uploads"
+    retention_hour: int = int(os.getenv("RETENTION_HOUR") or "3")
 
 
 settings = Settings()
