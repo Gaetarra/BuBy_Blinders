@@ -22,6 +22,7 @@ STATI_VEICOLO = (
     "in_trasferimento",
 )
 STATI_PRENOTAZIONE = ("richiesta", "confermata", "in_corso", "conclusa", "annullata")
+STATI_PRENOTAZIONE_ANNULLABILI = ("richiesta", "confermata")
 STATI_ATTIVI = ("richiesta", "confermata", "in_corso")
 STATI_NON_NOLEGGIABILI = ("in_manutenzione", "danneggiato", "in_trasferimento")
 STATI_MANUTENZIONE = ("programmata", "in_corso", "completata", "annullata")
@@ -80,6 +81,7 @@ class Prenotazione(Base):
     inizio: Mapped[datetime] = mapped_column(DateTime)
     fine: Mapped[datetime] = mapped_column(DateTime)
     stato: Mapped[str] = mapped_column(String(20), default="confermata")
+    veicolo: Mapped["Veicolo"] = relationship()
     ispezioni: Mapped[list["Ispezione"]] = relationship(back_populates="prenotazione")
 
 

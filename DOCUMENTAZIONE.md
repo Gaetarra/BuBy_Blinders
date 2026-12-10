@@ -378,8 +378,9 @@ Regole:
 | GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo. `da` e `a` in formato ISO 8601 |
 | PATCH | `/veicoli/{id}/stato` | operatore, admin | Cambia lo stato. L'operatore solo nella propria sede. `403`, `404`, `422` |
 | POST | `/veicoli/{id}/rientro-servizio` | operatore, admin | Riporta il veicolo a `disponibile` e chiude le manutenzioni aperte; l'operatore solo nella propria sede |
-| POST | `/prenotazioni` | autenticato | Crea una prenotazione. Errori: `404` veicolo o cliente, `409` non noleggiabile o già prenotato, `422` date non valide |
-| GET | `/prenotazioni?cliente_id=` | autenticato | Il cliente vede le proprie, operatore e admin tutte. Dalla più recente |
+| POST | `/prenotazioni` | autenticato | Crea una prenotazione e restituisce anche i dati del veicolo. Errori: `404` veicolo o cliente, `409` non noleggiabile o già prenotato, `422` date non valide |
+| GET | `/prenotazioni?cliente_id=` | autenticato | Il cliente vede le proprie, operatore e admin tutte, con i dati del veicolo. Dalla più recente |
+| POST | `/prenotazioni/{id}/annulla` | cliente | Annulla una propria prenotazione `richiesta` o `confermata`. `404` se non propria/non trovata, `409` se lo stato non è annullabile |
 | GET | `/dashboard/flotta?sede_id=&stato_veicolo=&stato_prenotazione=` | operatore, admin, ceo | Riepilogo e lista flotta con filtri; l'operatore è limitato alla propria sede, l'admin deve indicare la sede, il CEO vede tutto |
 | GET | `/dashboard/comunicazioni` | operatore, admin, ceo | Coda delle comunicazioni interne; l'operatore vede la propria sede e le note non smistate |
 | POST | `/dashboard/comunicazioni` | operatore, admin | Crea una nota interna, collegabile a veicolo/sede e assegnabile a un operatore |
@@ -431,11 +432,12 @@ Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e a
 | POST/GET | `/foto` (+ `/{id}`, `DELETE /{id}`) | autenticato | Upload e consultazione foto sicure |
 | POST/GET | `/analytics/kpi/*`, `/analytics/kpi-dai/*` | staff | KPI calcolati e KPI DAI |
 | POST/GET | `/analytics/previsioni*`, `/analytics/previsioni-domanda` | staff | Prezzi ML, import DAI, domanda |
+| GET | `/analytics/previsioni/miglior-prezzo` | cliente, operatore, admin, CEO | Prezzo previsto per sede, categoria e periodo; `null` se non è disponibile una previsione |
 | POST/GET/PATCH | `/analytics/classificazioni*` | staff | Classificazioni ML segnalazioni |
 
 **Non ancora implementati**
 
-- Cliente: `PATCH /prenotazioni/{id}` (annulla, proroga)
+- Cliente: proroga prenotazioni (l'annullamento è disponibile con `POST /prenotazioni/{id}/annulla`)
 - Componenti React di upload foto nel wizard segnalazioni (endpoint backend pronto)
 
 L'elenco completo e sempre aggiornato (43 endpoint) è generato dall'API su `/docs` (OpenAPI 3.1).

@@ -16,6 +16,18 @@ services:
       timeout: 3s
       retries: 10
 
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 128mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
   api:
     build:
       context: ./api
@@ -48,6 +60,7 @@ services:
       POLL_SECONDS: ${POLL_SECONDS:-15}
       UPLOAD_DIR: /code/uploads
       RETENTION_HOUR: ${RETENTION_HOUR:-3}
+      REDIS_URL: redis://redis:6379
     volumes:
       - ./api/alembic:/code/alembic:ro
       - ./data:/data:ro
@@ -88,6 +101,7 @@ services:
       POLL_SECONDS: ${POLL_SECONDS:-15}
       UPLOAD_DIR: /code/uploads
       RETENTION_HOUR: ${RETENTION_HOUR:-3}
+      REDIS_URL: redis://redis:6379
     depends_on:
       db:
         condition: service_healthy
@@ -111,3 +125,4 @@ services:
 volumes:
   pgdata:
   pgadmin_data:
+  redisdata:

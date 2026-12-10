@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Calendar, CalendarClock, Car, ChevronLeft, Loader2, Truck, Bike, XCircle, CheckCircle, AlertCircle, Clock, MapPin, ArrowLeft, History, Plus, Search, type LucideIcon } from "lucide-react";
-import { getMyPrenotazioni, type PrenotazioneOut } from "@/lib/api";
+import { annullaPrenotazione, getMyPrenotazioni, type PrenotazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
 import { TIPO, STATO_PREN, SEDE_LABELS } from "@/lib/labels";
 import { Logo } from "../index";
@@ -51,6 +51,8 @@ function PrenotazioniPage() {
   const [prenotazioni, setPrenotazioni] = useState<PrenotazioneOut[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [dettaglioApertoId, setDettaglioApertoId] = useState<number | null>(null);
+  const [annullamentoInCorsoId, setAnnullamentoInCorsoId] = useState<number | null>(null);
 
   useEffect(() => {
     const s = readSession();
@@ -79,6 +81,25 @@ function PrenotazioniPage() {
       setError(err instanceof Error ? err.message : "Errore caricamento prenotazioni");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleAnnulla(prenotazioneId: number) {
+    if (!session || !window.confirm("Vuoi annullare questa prenotazione?")) return;
+
+    setAnnullamentoInCorsoId(prenotazioneId);
+    setError(null);
+    try {
+      const aggiornata = await annullaPrenotazione(session.token, prenotazioneId);
+      setPrenotazioni((correnti) =>
+        correnti.map((prenotazione) =>
+          prenotazione.id === prenotazioneId ? aggiornata : prenotazione,
+        ),
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Errore durante l'annullamento");
+    } finally {
+      setAnnullamentoInCorsoId(null);
     }
   }
 
@@ -186,15 +207,43 @@ function PrenotazioniPage() {
                     </div>
 
                     <div className="mt-4 pt-3 border-t flex gap-2">
-                      <button className="flex-1 h-10 rounded-lg border font-semibold text-sm transition hover:bg-accent">
-                        Dettagli
+                      <button
+                        type="button"
+                        aria-expanded={dettaglioApertoId === p.id}
+                        onClick={() => setDettaglioApertoId(dettaglioApertoId === p.id ? null : p.id)}
+                        className="flex-1 h-10 rounded-lg border font-semibold text-sm transition hover:bg-accent"
+                      >
+                        {dettaglioApertoId === p.id ? "Chiudi dettagli" : "Dettagli"}
                       </button>
                       {p.stato === "confermata" || p.stato === "richiesta" ? (
-                        <button className="flex-1 h-10 rounded-lg border border-destructive/30 text-destructive font-semibold text-sm transition hover:bg-destructive/10">
-                          Annulla
+                        <button
+                          type="button"
+                          disabled={annullamentoInCorsoId === p.id}
+                          onClick={() => { void handleAnnulla(p.id); }}
+                          className="flex-1 h-10 rounded-lg border border-destructive/30 text-destructive font-semibold text-sm transition hover:bg-destructive/10 disabled:opacity-60"
+                        >
+                          {annullamentoInCorsoId === p.id ? "Annullamento..." : "Annulla"}
                         </button>
                       ) : null}
                     </div>
+                    {dettaglioApertoId === p.id && (
+                      <dl className="mt-4 space-y-2 border-t pt-3 text-sm">
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-muted-foreground">Codice prenotazione</dt>
+                          <dd className="font-medium">BR-{String(p.id).padStart(6, "0")}</dd>
+                        </div>
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-muted-foreground">Veicolo</dt>
+                          <dd className="font-medium">{p.veicolo?.targa ?? `Veicolo #${p.veicolo_id}`}</dd>
+                        </div>
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-muted-foreground">Sede</dt>
+                          <dd className="font-medium">
+                            {(p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`}
+                          </dd>
+                        </div>
+                      </dl>
+                    )}
                   </article>
                 )}
               )}

@@ -128,6 +128,9 @@ export const createPrenotazione = (
 
 export const getMyPrenotazioni = (t: string) => request<PrenotazioneOut[]>("/prenotazioni", t);
 
+export const annullaPrenotazione = (t: string, id: number) =>
+  request<PrenotazioneOut>(`/prenotazioni/${id}/annulla`, t, { method: "POST" });
+
 export const createSegnalazione = (
   t: string,
   data: SegnalazioneIn
@@ -140,7 +143,7 @@ export const createSegnalazione = (
 export const getPrevisioneMigliorPrezzo = (
   t: string,
   params: { sede_id: number; veicolo_tipo: string; data_inizio: string; data_fine: string }
-) => request<PrevisionePrezzo>(
+) => request<PrevisionePrezzo | null>(
   `/analytics/previsioni/miglior-prezzo?sede_id=${params.sede_id}&veicolo_tipo=${params.veicolo_tipo}&data_inizio=${encodeURIComponent(params.data_inizio)}&data_fine=${encodeURIComponent(params.data_fine)}`,
   t
 );

@@ -3,6 +3,18 @@ services:
     environment:
       PGADMIN_RO_PASSWORD: ${PGADMIN_RO_PASSWORD:-dev_ro_password_change_me}
 
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 128mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
   api:
     build:
       context: ./api
@@ -19,6 +31,7 @@ services:
       SMTP_HOST: ${SMTP_HOST:-mailpit}
       SMTP_PORT: ${SMTP_PORT:-1025}
       SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+      REDIS_URL: redis://redis:6379
     volumes:
       - ./api/app:/code/app
       - ./api/alembic:/code/alembic
@@ -58,6 +71,7 @@ services:
       SMTP_HOST: ${SMTP_HOST:-mailpit}
       SMTP_PORT: ${SMTP_PORT:-1025}
       SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+      REDIS_URL: redis://redis:6379
     volumes:
       - ./api/app:/code/app
     depends_on:

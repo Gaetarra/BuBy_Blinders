@@ -1,12 +1,19 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from ..availability import ha_sovrapposizioni
 from ..database import get_db
 from ..deps import utente_corrente
 from ..email_uscita import accoda_email
-from ..models import STATI_NON_NOLEGGIABILI, Cliente, Prenotazione, Utente, Veicolo
+from ..models import (
+    STATI_NON_NOLEGGIABILI,
+    STATI_PRENOTAZIONE_ANNULLABILI,
+    Cliente,
+    Prenotazione,
+    Utente,
+    Veicolo,
+)
 from ..schemas import PrenotazioneIn, PrenotazioneOut
 
 router = APIRouter(prefix="/prenotazioni", tags=["prenotazioni"])
@@ -46,6 +53,7 @@ def crea(
 
     prenotazione = Prenotazione(
         veicolo_id=veicolo.id,
+        veicolo=veicolo,
         cliente_id=cliente_id,
         inizio=dati.inizio,
         fine=dati.fine,
@@ -65,8 +73,11 @@ def crea(
             ),
         )
     db.commit()
-    db.refresh(prenotazione)
-    return prenotazione
+    return db.scalar(
+        select(Prenotazione)
+        .where(Prenotazione.id == prenotazione.id)
+        .options(selectinload(Prenotazione.veicolo))
+    )
 
 
 @router.get("", response_model=list[PrenotazioneOut])
@@ -75,9 +86,44 @@ def elenco(
     db: Session = Depends(get_db),
     utente: Utente = Depends(utente_corrente),
 ):
-    query = select(Prenotazione).order_by(Prenotazione.inizio.desc())
+    query = (
+        select(Prenotazione)
+        .options(selectinload(Prenotazione.veicolo))
+        .order_by(Prenotazione.inizio.desc())
+    )
     if utente.ruolo == "cliente":
         query = query.where(Prenotazione.cliente_id == utente.cliente_id)  # solo le proprie
     elif cliente_id is not None:
         query = query.where(Prenotazione.cliente_id == cliente_id)
     return list(db.scalars(query))
+
+
+@router.post("/{prenotazione_id}/annulla", response_model=PrenotazioneOut)
+def annulla(
+    prenotazione_id: int,
+    db: Session = Depends(get_db),
+    utente: Utente = Depends(utente_corrente),
+):
+    if utente.ruolo != "cliente":
+        raise HTTPException(403, "Solo i clienti possono annullare le proprie prenotazioni")
+
+    prenotazione = db.scalar(
+        select(Prenotazione)
+        .where(
+            Prenotazione.id == prenotazione_id,
+            Prenotazione.cliente_id == utente.cliente_id,
+        )
+        .options(selectinload(Prenotazione.veicolo))
+    )
+    if prenotazione is None:
+        raise HTTPException(404, "Prenotazione non trovata")
+    if prenotazione.stato not in STATI_PRENOTAZIONE_ANNULLABILI:
+        raise HTTPException(409, "La prenotazione non è annullabile nello stato attuale")
+
+    prenotazione.stato = "annullata"
+    db.commit()
+    return db.scalar(
+        select(Prenotazione)
+        .where(Prenotazione.id == prenotazione_id)
+        .options(selectinload(Prenotazione.veicolo))
+    )
