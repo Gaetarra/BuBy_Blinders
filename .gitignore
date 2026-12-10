@@ -32,5 +32,10 @@ docker-compose.override.yml
 # OS
 .DS_Store
 Thumbs.db
+
+# Agent instructions (locale, non versionare)
+AGENTS.md
+CLAUDE.md
+
 # Cache dev frontend (TanStack/Vite)
 buby-rent/frontend/.tanstack/
