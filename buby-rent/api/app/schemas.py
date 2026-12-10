@@ -54,6 +54,7 @@ class PrenotazioneOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     veicolo_id: int
+    veicolo: VeicoloOut | None = None
     cliente_id: int
     inizio: datetime
     fine: datetime
@@ -237,6 +238,14 @@ class UtenteOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class RefreshTokenIn(BaseModel):
+    refresh_token: str = Field(min_length=1)
+
+
+class LogoutOut(BaseModel):
+    detail: str = "Logout effettuato"
 
 
 class AggiornaProfiloIn(BaseModel):

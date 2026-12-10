@@ -54,5 +54,8 @@ class Settings:
     upload_dir: str = os.getenv("UPLOAD_DIR") or "uploads"
     retention_hour: int = int(os.getenv("RETENTION_HOUR") or "3")
 
+    # Redis per refresh token e blacklist JWT
+    redis_url: str = os.getenv("REDIS_URL") or "redis://redis:6379"
+
 
 settings = Settings()

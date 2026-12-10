@@ -125,6 +125,113 @@ def test_booking_overlap_returns_conflict(client: TestClient):
     assert conflict.json()["detail"] == "Veicolo gia prenotato nel periodo richiesto"
 
 
+def test_customer_can_cancel_own_booking_and_responses_include_vehicle(client: TestClient):
+    token = login(client, "cliente@example.test", "customer-test-password")
+    headers = {"Authorization": f"Bearer {token}"}
+    inizio, fine = _periodo()
+    created = client.post(
+        "/prenotazioni",
+        headers=headers,
+        json={"veicolo_id": 1, "inizio": inizio, "fine": fine},
+    )
+
+    assert created.status_code == 201
+    assert created.json()["veicolo"]["targa"] == "TEST001"
+    prenotazione_id = created.json()["id"]
+
+    cancelled = client.post(
+        f"/prenotazioni/{prenotazione_id}/annulla",
+        headers=headers,
+    )
+    assert cancelled.status_code == 200
+    assert cancelled.json()["stato"] == "annullata"
+    assert cancelled.json()["veicolo"]["tipo"] == "auto"
+
+    elenco = client.get("/prenotazioni", headers=headers)
+    assert elenco.status_code == 200
+    assert elenco.json()[0]["veicolo"]["sede_id"] == 1
+    assert elenco.json()[0]["stato"] == "annullata"
+
+    duplicate = client.post(
+        f"/prenotazioni/{prenotazione_id}/annulla",
+        headers=headers,
+    )
+    assert duplicate.status_code == 409
+
+
+def test_customer_cannot_cancel_another_customers_booking(client: TestClient):
+    admin_token = login(client, "admin@example.test", "admin-test-password")
+    inizio, fine = _periodo()
+    created = client.post(
+        "/prenotazioni",
+        headers={"Authorization": f"Bearer {admin_token}"},
+        json={
+            "veicolo_id": 2,
+            "cliente_id": 2,
+            "inizio": inizio,
+            "fine": fine,
+        },
+    )
+    assert created.status_code == 201
+
+    customer_token = login(
+        client, "cliente@example.test", "customer-test-password"
+    )
+    not_owned = client.post(
+        f"/prenotazioni/{created.json()['id']}/annulla",
+        headers={"Authorization": f"Bearer {customer_token}"},
+    )
+    assert not_owned.status_code == 404
+
+    staff_attempt = client.post(
+        f"/prenotazioni/{created.json()['id']}/annulla",
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+    assert staff_attempt.status_code == 403
+
+
+def test_customer_can_read_price_forecasts_without_forecast_data(client: TestClient):
+    customer_token = login(
+        client, "cliente@example.test", "customer-test-password"
+    )
+    headers = {"Authorization": f"Bearer {customer_token}"}
+    params = {
+        "sede_id": 1,
+        "veicolo_tipo": "ebike",
+        "data_inizio": "2026-12-11T00:00:00",
+        "data_fine": "2026-12-13T23:59:00",
+    }
+
+    missing = client.get(
+        "/analytics/previsioni/miglior-prezzo",
+        params=params,
+        headers=headers,
+    )
+    assert missing.status_code == 200
+    assert missing.json() is None
+
+    admin_token = login(client, "admin@example.test", "admin-test-password")
+    created = client.post(
+        "/analytics/previsioni",
+        headers={"Authorization": f"Bearer {admin_token}"},
+        json={
+            **params,
+            "prezzo_giornaliero_previsto": 35,
+            "prezzo_settimanale_previsto": 210,
+            "confidence_score": 0.95,
+        },
+    )
+    assert created.status_code == 201
+
+    forecast = client.get(
+        "/analytics/previsioni/miglior-prezzo",
+        params=params,
+        headers=headers,
+    )
+    assert forecast.status_code == 200
+    assert forecast.json()["prezzo_giornaliero_previsto"] == 35
+
+
 def test_customer_cannot_access_dashboard_and_operator_is_sede_scoped(
     client: TestClient,
 ):

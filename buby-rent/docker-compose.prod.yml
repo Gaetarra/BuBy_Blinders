@@ -12,6 +12,27 @@ services:
         max-size: "10m"
         max-file: "5"
 
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redisdata:/data
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
   api:
     deploy:
       resources:
@@ -77,3 +98,6 @@ services:
         max-file: "5"
     # In production, use a reverse proxy (nginx/traefik) for HTTPS termination
     # ports removed - accessed via reverse proxy
+
+volumes:
+  redisdata:

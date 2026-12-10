@@ -30,6 +30,7 @@ from .routers import (
     veicoli,
 )
 from .seed import carica_dati_mock
+from .security import close_redis
 
 log = logging.getLogger("uvicorn.error")
 api_log = logging.getLogger("buby.api")
@@ -71,6 +72,7 @@ async def lifespan(app: FastAPI):
     with SessionLocal() as db:
         carica_dati_mock(db)
     yield
+    await close_redis()
 
 
 app = FastAPI(title="Buby Rent API", version="0.4.0", lifespan=lifespan)

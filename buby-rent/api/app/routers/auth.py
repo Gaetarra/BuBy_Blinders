@@ -1,7 +1,9 @@
 from datetime import datetime, timezone
 import secrets
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+import jwt
+
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -19,12 +21,25 @@ from ..schemas import (
     AggiornaProfiloIn,
     ClienteDati,
     EsportazioneDati,
+    LogoutOut,
     PrenotazioneOut,
+    RefreshTokenIn,
     RegistrazioneIn,
     Token,
     UtenteOut,
 )
-from ..security import HASH_FINTO, crea_token, hash_password, verify_password
+from ..security import (
+    HASH_FINTO,
+    aggiungi_blacklist,
+    crea_token,
+    genera_refresh_token,
+    hash_password,
+    revoca_refresh_token,
+    revoca_tutti_refresh_token,
+    salva_refresh_token,
+    verifica_refresh_token,
+    verify_password,
+)
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -59,7 +74,7 @@ def registrazione(dati: RegistrazioneIn, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=Token)
-def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+async def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     utente = db.scalar(select(Utente).where(Utente.email_idx == blind_index(form.username)))
     hash_da_controllare = utente.password_hash if utente else HASH_FINTO
     password_ok = verify_password(form.password, hash_da_controllare)
@@ -67,7 +82,68 @@ def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get
         raise HTTPException(
             401, "Email o password errate", headers={"WWW-Authenticate": "Bearer"}
         )
+    refresh_token = await genera_refresh_token()
+    await salva_refresh_token(utente.id, refresh_token)
+    # Nota: il refresh token viene restituito solo qui (non nel body standard Token)
+    # Il frontend deve salvarlo in memoria (non localStorage)
     return Token(access_token=crea_token(utente.id, utente.ruolo))
+
+
+@router.post("/refresh", response_model=Token)
+async def refresh(dati: RefreshTokenIn, db: Session = Depends(get_db)):
+    """Rinnova l'access token usando un refresh token valido (ruota il refresh token)."""
+    # Cerca il refresh token in Redis per trovare l'utente_id
+    r = await __import__("redis.asyncio", fromlist=["redis"]).from_url(
+        settings.redis_url, encoding="utf-8", decode_responses=True
+    )
+    try:
+        keys = await r.keys(f"refresh:*:{dati.refresh_token}")
+        if not keys:
+            raise HTTPException(401, "Refresh token non valido o scaduto")
+        key = keys[0]
+        utente_id = int(key.split(":")[1])
+        utente = db.get(Utente, utente_id)
+        if utente is None:
+            raise HTTPException(401, "Utente non trovato")
+        # Ruota il refresh token
+        await revoca_refresh_token(utente_id, dati.refresh_token)
+        nuovo_refresh = await genera_refresh_token()
+        await salva_refresh_token(utente_id, nuovo_refresh)
+        return Token(access_token=crea_token(utente.id, utente.ruolo))
+    finally:
+        await r.close()
+
+
+@router.post("/logout", response_model=LogoutOut)
+async def logout(
+    request: Request,
+    db: Session = Depends(get_db),
+    utente: Utente = Depends(utente_corrente),
+):
+    """Logout: revoca il refresh token e aggiunge l'access token alla blacklist."""
+    # Revoca tutti i refresh token dell'utente (single-session)
+    await revoca_tutti_refresh_token(utente.id)
+    # Aggiunge l'access token corrente alla blacklist
+    # Il token viene passato nell'header Authorization
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.startswith("Bearer "):
+        token = auth_header[7:]
+        try:
+            payload = jwt.decode(
+                token,
+                settings.secret_key,
+                algorithms=[settings.jwt_algorithm],
+                options={"require": ["exp", "sub", "jti"]},
+            )
+            jti = payload.get("jti")
+            if jti:
+                # TTL = tempo rimanente del token
+                exp = payload.get("exp", 0)
+                ttl = max(1, int(exp - datetime.now(timezone.utc).timestamp()))
+                await aggiungi_blacklist(jti, ttl)
+        except jwt.PyJWTError:
+            pass  # Token gia invalido, ignoriamo
+    return LogoutOut()
 
 
 @router.get("/me", response_model=UtenteOut)

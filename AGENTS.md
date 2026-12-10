@@ -103,10 +103,11 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 8. **Non introdurre altra infrastruttura** (k3s, microservizi, altri linguaggi/dipendenze) senza ragione concreta. Stack: FastAPI + PostgreSQL + Compose + React/TanStack.
 9. **Attenzione ai testi liberi non ancora cifrati:** `Segnalazione.testo`, `Ispezione.note`, `Manutenzione.descrizione`, `Trasferimento.note` sono `String`, non `StringaCifrata`. Non assumere protetti; se aggiungi dati personali, cifrali e gestisci export/cancellazione.
 10. **Ruotare chiavi:** `rotate_keys.CAMPI_CIFRATI` copre `Cliente` (nome, email) e `Utente` (email). `ComunicazioneInterna.testo` e `EmailDaInviare` (destinatario, oggetto, corpo) sono cifrati ma **non** in `CAMPI_CIFRATI`. Aggiungi ogni nuovo campo cifrato a `CAMPI_CIFRATI`.
+11. **JWT con Redis:** Access token (HS256, 15-30 min) con claim `jti`; Refresh token (opaco, 30 giorni) salvato in Redis `refresh:{utente_id}:{token}` con TTL; Blacklist access token in Redis `blacklist:{jti}` con TTL = tempo residuo. Login salva refresh token, `/refresh` lo ruota, `/logout` revoca tutti i refresh token dell'utente e mette l'access token in blacklist. Verifica blacklist in `deps.py` ad ogni richiesta. Chiave Redis in `REDIS_URL`.
 
 ## 6. Autenticazione e ruoli
 
-- **Niente Supabase.** L'autenticazione Supabase è stata rimossa (migrazione `0002_rimuovi_tabella_identita_supabase`). L'API usa JWT locale HS256 (`security.py`) con ruolo **sempre riletto dal database**.
+- **Niente Supabase.** L'autenticazione Supabase è stata rimossa (migrazione `0002_rimuovi_tabella_identita_supabase`). L'API usa JWT locale HS256 (`security.py`) con ruolo **sempre riletto dal database**. Access token breve (15-30 min), refresh token in Redis (30 gg), blacklist per revoca immediata.
 - `ceo` sola lettura; `admin` deve indicare `sede_id` nelle viste globali; `operatore` sempre limitato alla propria sede lato server (filtro frontend non è sicurezza).
 - **Admin accede al DB solo in sola lettura** via pgAdmin e ruolo `PGADMIN_RO_USER` (solo `SELECT`). Nessuna credenziale superuser, niente scritture SQL; modifiche dati passano da API che applicano cifratura e permessi. Non allargare permessi senza richiesta esplicita.
 - **Comunicazioni interne:** operatori, admin, CEO vedono scheda. Operatore: propria sede + note non smistate, crea note per propria sede, prende in carico. Admin: crea e assegna a qualsiasi operatore. CEO: sola lettura. Filtro per sede mantenuto lato API.

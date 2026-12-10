@@ -66,7 +66,8 @@ function PrenotazionePage() {
   }, [navigate]);
 
   useEffect(() => {
-    if (!session || !search.veicolo_id || !search.sede_id || !search.da || !search.a) {
+    if (!session) return;
+    if (!search.veicolo_id || !search.sede_id || !search.da || !search.a) {
       navigate({
         to: "/clienti/veicoli",
         search: {
@@ -303,7 +304,7 @@ function PrenotazionePage() {
             {/* Driver Info Form */}
             <div className="rounded-2xl border bg-card p-5 shadow-card">
               <h3 className="text-lg font-semibold mb-4 flex items-center gap-2"><User className="h-5 w-5 text-primary" /> Dati guidatore</h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form id="prenotazione-form" onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid gap-4 md:grid-cols-2">
                   <div>
                     <label className="block text-sm font-medium mb-1.5">Nome guidatore <span className="text-destructive">*</span></label>
@@ -370,7 +371,8 @@ function PrenotazionePage() {
               </div>
 
               <button
-                onSubmit={handleSubmit}
+                type="submit"
+                form="prenotazione-form"
                 disabled={submitting || !formData.nome_guidatore.trim() || !formData.email_guidatore.trim()}
                 className="w-full h-12 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60 flex items-center justify-center gap-2"
               >

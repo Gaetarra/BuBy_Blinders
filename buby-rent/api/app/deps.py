@@ -8,18 +8,22 @@ from sqlalchemy.orm import Session
 from .config import settings
 from .database import get_db
 from .models import Utente
-from .security import leggi_token
+from .security import leggi_token, in_blacklist
 
 oauth2 = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 
-def utente_corrente(token: str = Depends(oauth2), db: Session = Depends(get_db)) -> Utente:
+async def utente_corrente(token: str = Depends(oauth2), db: Session = Depends(get_db)) -> Utente:
     non_autenticato = HTTPException(
         401, "Credenziali non valide", headers={"WWW-Authenticate": "Bearer"}
     )
     try:
         payload = leggi_token(token)
         utente_id = int(payload["sub"])
+        # Verifica blacklist (logout, revoca)
+        jti = payload.get("jti")
+        if jti and await in_blacklist(jti):
+            raise non_autenticato
     except (jwt.PyJWTError, ValueError):
         raise non_autenticato
     utente = db.get(Utente, utente_id)

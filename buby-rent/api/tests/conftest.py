@@ -11,6 +11,7 @@ os.environ.setdefault(
     "API_LOG_FILE", str(Path(tempfile.gettempdir()) / "buby-rent-test-api.log")
 )
 
+import fakeredis.aioredis
 import jwt
 import pytest
 from fastapi.testclient import TestClient
@@ -22,7 +23,7 @@ from sqlalchemy.pool import StaticPool
 from app.database import Base, get_db
 from app.main import app
 from app.models import Cliente, Sede, Utente, Veicolo
-from app.security import hash_password
+from app.security import hash_password, _redis, close_redis
 from app.config import settings
 
 
@@ -40,9 +41,17 @@ def client() -> Iterator[TestClient]:
         with test_sessions() as db:
             yield db
 
+    # Setup fakeredis per test
+    fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
+
     @asynccontextmanager
     async def no_app_lifespan(_app):
         yield
+
+    # Override Redis connection in security module
+    import app.security as security_module
+    original_redis = security_module._redis
+    security_module._redis = fake_redis
 
     original_lifespan = app.router.lifespan_context
     app.router.lifespan_context = no_app_lifespan
@@ -100,6 +109,7 @@ def client() -> Iterator[TestClient]:
     finally:
         app.dependency_overrides.clear()
         app.router.lifespan_context = original_lifespan
+        security_module._redis = original_redis
         Base.metadata.drop_all(engine)
         engine.dispose()
 

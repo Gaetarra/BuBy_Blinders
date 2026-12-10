@@ -102,7 +102,7 @@ docker compose exec api alembic downgrade -1                              # annu
 |------|----------|---------|
 | **Auth & GDPR** | `POST /auth/register`, `POST /auth/login`, `GET/PATCH/DELETE /auth/me`, `GET /auth/me/dati` | Pubblico / Autenticato |
 | **Veicoli** | `GET /veicoli/disponibili`, `PATCH /{id}/stato`, `POST /{id}/rientro-servizio` | Pubblico / Operatore,Admin |
-| **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
+| **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/annulla` (solo prenotazione propria cliente), `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
 | **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` | Autenticato (cliente per le proprie) |
 | **Manutenzioni** | `GET/POST /veicoli/{id}/manutenzioni` | Operatore,Admin,CEO (lettura) |
 | **Trasferimenti** | `GET/POST /veicoli/{id}/trasferimenti`, `PATCH /trasferimenti/{id}/stato` | Operatore,Admin |
@@ -110,7 +110,7 @@ docker compose exec api alembic downgrade -1                              # annu
 | **Foto** | `POST /foto`, `GET /foto`, `GET /foto/{id}`, `DELETE /foto/{id}` | Autenticato (scope sede/proprietà) |
 | **Admin** | `GET/POST/PUT/DELETE /admin/utenti`, `GET /admin/audit` | Admin |
 | **Analytics (KPI)** | `POST /analytics/kpi/genera`, `GET /analytics/kpi/sede/{id}`, `/kpi/tutte`, `/kpi/overview` | Operatore (sua sede) / Admin, CEO |
-| **Analytics (prezzi ML)** | `POST/GET /analytics/previsioni`, `GET /analytics/previsioni/miglior-prezzo`, `POST /analytics/previsioni/importa` | Operatore / Admin |
+| **Analytics (prezzi ML)** | `POST/GET /analytics/previsioni`, `GET /analytics/previsioni/miglior-prezzo` (anche cliente), `POST /analytics/previsioni/importa` | Operatore / Admin |
 | **Analytics (classificazioni ML)** | `POST/GET /analytics/classificazioni`, `GET .../pending`, `PATCH .../valida`, `POST .../importa` | Operatore / Admin |
 | **Analytics (domanda DAI)** | `GET /analytics/kpi-dai/sede/{id}`, `GET /analytics/kpi-dai/riepilogo`, `GET /analytics/previsioni-domanda` | Operatore (sua sede) / Admin, CEO |
 | **Sistema** | `GET /health` | Pubblico |
