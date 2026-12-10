@@ -17,6 +17,13 @@ class VeicoloOut(BaseModel):
     km: int
 
 
+class VeicoloDisponibileOut(VeicoloOut):
+    supplemento_km_illimitati_giorno_eur: float | None = None
+    prezzo_giornaliero: float | None = None
+    prezzo_settimanale: float | None = None
+    sconto: bool = False
+
+
 class SedeOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
@@ -42,6 +49,8 @@ class PrenotazioneIn(BaseModel):
     )
     inizio: datetime
     fine: datetime
+    assistenza_stradale: bool = False
+    km_illimitati: bool = False
 
     @model_validator(mode="after")
     def controlla_date(self):
@@ -59,6 +68,8 @@ class PrenotazioneOut(BaseModel):
     inizio: datetime
     fine: datetime
     stato: str
+    assistenza_stradale: bool
+    km_illimitati: bool
 
 
 class IspezioneIn(BaseModel):
@@ -238,6 +249,7 @@ class UtenteOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    refresh_token: str | None = None
 
 
 class RefreshTokenIn(BaseModel):

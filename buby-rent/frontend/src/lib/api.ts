@@ -2,7 +2,16 @@
 export const API_URL = (import.meta.env["VITE_API_URL"] as string | undefined)?.trim() || "http://localhost:8000";
 
 export type Veicolo = { id: number; sede_id: number; tipo: string; targa: string; stato: string; km: number };
-export type Prenotazione = { id: number; veicolo_id: number; cliente_id: number; inizio: string; fine: string; stato: string };
+export type Prenotazione = {
+  id: number;
+  veicolo_id: number;
+  cliente_id: number;
+  inizio: string;
+  fine: string;
+  stato: string;
+  assistenza_stradale?: boolean;
+  km_illimitati?: boolean;
+};
 export type Utente = { id: number; email: string; ruolo: string; cliente_id: number | null; sede_id: number | null };
 export type DashboardFlotta = {
   sede_id: number | null;
@@ -15,8 +24,19 @@ export type FermoVeicolo = { veicolo: Veicolo; priorita: number; giorni_fermo: n
 export type Sede = { id: number; nome: string; citta: string };
 
 // --- Client-facing types ---
-export type VeicoloDisponibile = Veicolo & { prezzo_giornaliero?: number; prezzo_settimanale?: number; sconto?: boolean };
-export type PrenotazioneIn = { veicolo_id: number; inizio: string; fine: string };
+export type VeicoloDisponibile = Veicolo & {
+  prezzo_giornaliero?: number;
+  prezzo_settimanale?: number;
+  sconto?: boolean;
+  supplemento_km_illimitati_giorno_eur?: number | null;
+};
+export type PrenotazioneIn = {
+  veicolo_id: number;
+  inizio: string;
+  fine: string;
+  assistenza_stradale: boolean;
+  km_illimitati: boolean;
+};
 export type PrenotazioneOut = Prenotazione & { veicolo?: Veicolo; prezzo_totale?: number };
 export type SegnalazioneIn = { veicolo_id: number; categoria: string; testo: string };
 export type SegnalazioneOut = { id: number; veicolo_id: number; cliente_id: number | null; categoria: string; testo: string; creato_il: string };

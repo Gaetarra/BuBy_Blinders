@@ -7,7 +7,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base
 from app.import_dai import importa_cartella
-from app.models import Prenotazione, Segnalazione, Veicolo
+from app.models import Prenotazione, Segnalazione, Tariffa, Veicolo
 
 
 VEICOLI = """sede,citta,tipo,targa,stato,km
@@ -88,6 +88,43 @@ def test_file_mancante_negli_obbligatori_solleva_errore(db, tmp_path):
 
     with pytest.raises(FileNotFoundError, match="prenotazioni.csv"):
         importa_cartella(db, tmp_path)
+
+
+def test_importa_tariffe_e_associa_il_codice_al_veicolo(db, tmp_path):
+    export_app = tmp_path / "export_app"
+    export_app.mkdir()
+    _scrivi_cartella(export_app)
+    (export_app / "tariffe.csv").write_text(
+        "codice_tariffa,tipo_veicolo,categoria_tariffaria,sede,"
+        "supplemento_km_illimitati_giorno_eur,valido_dal,valido_al,attiva\n"
+        "UTI,auto,Utilitaria,,10.00,2026-01-01,2027-12-31,true\n"
+        "BTR,ebike,E-bike city/trekking,,,2026-01-01,2027-12-31,true\n",
+        encoding="utf-8",
+    )
+    cartella_flotte = tmp_path / "files"
+    cartella_flotte.mkdir()
+    (cartella_flotte / "flotta_con_tariffe.csv").write_text(
+        "targa,codice_asset,codice_tariffa\nTEST001,,UTI\n,EB001,BTR\n",
+        encoding="utf-8",
+    )
+
+    esiti = importa_cartella(db, tmp_path)
+    veicolo = db.scalar(select(Veicolo).where(Veicolo.targa == "TEST001"))
+    ebike = db.scalar(select(Veicolo).where(Veicolo.targa == "EB001"))
+    tariffe = db.scalars(select(Tariffa).order_by(Tariffa.codice_tariffa)).all()
+
+    assert [esito.tipo for esito in esiti] == [
+        "veicoli",
+        "tariffe",
+        "prenotazioni",
+        "segnalazioni",
+    ]
+    assert veicolo.codice_tariffa == "UTI"
+    assert ebike.codice_tariffa == "BTR"
+    assert tariffe[0].supplemento_km_illimitati_giorno_eur is None
+    assert tariffe[1].supplemento_km_illimitati_giorno_eur == 10.0
+    importa_cartella(db, tmp_path)
+    assert len(db.scalars(select(Tariffa)).all()) == 2
 
 
 def test_prenotazione_in_corso_imposta_veicolo_noleggiato(db, tmp_path):

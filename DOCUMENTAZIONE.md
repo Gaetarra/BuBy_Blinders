@@ -152,6 +152,8 @@ erDiagram
         datetime inizio
         datetime fine
         string stato
+        bool assistenza_stradale
+        bool km_illimitati
     }
     ISPEZIONE {
         int id PK
@@ -173,7 +175,7 @@ erDiagram
     }
 ```
 
-Implementate nel codice: `Sede`, `Veicolo`, `Cliente` (nome ed email cifrati, `email_idx`, `anonimizzato_il`), `Prenotazione`, `Utente` (email cifrata, `email_idx`, password_hash, ruolo, collegamento opzionale a `Cliente` e a `Sede`, `privacy_versione`, `privacy_accettata_il`), `Ispezione`, `Segnalazione`, `Manutenzione` e `Trasferimento`. Utente e i campi di protezione dati non sono nel diagramma per semplicità; la cifratura è descritta nella sezione 8. `Tariffa`, `Contratto` e le tabelle DAI non sono ancora implementate; i relativi campi si decidono nel contratto dati.
+Implementate nel codice: `Sede`, `Veicolo` (con `codice_tariffa` opzionale), `Tariffa` (tariffa DAI, sede, categoria, periodo di validità e supplemento per km illimitati), `Cliente` (nome ed email cifrati, `email_idx`, `anonimizzato_il`), `Prenotazione` (opzioni assistenza stradale e km illimitati), `Utente` (email cifrata, `email_idx`, password_hash, ruolo, collegamento opzionale a `Cliente` e a `Sede`, `privacy_versione`, `privacy_accettata_il`), `Ispezione`, `Segnalazione`, `Manutenzione` e `Trasferimento`. Utente e i campi di protezione dati non sono nel diagramma per semplicità; la cifratura è descritta nella sezione 8. Le tariffe vengono caricate da `dai/export_app/tariffe.csv` e associate ai veicoli tramite `dai/files/flotta_con_tariffe.csv`; le tariffe specifiche per sede prevalgono su quelle generiche.
 
 ## 6. Logica di disponibilità
 
@@ -185,6 +187,8 @@ Un veicolo è prenotabile in un periodo solo se:
 Due periodi A e B si sovrappongono quando `inizio_A < fine_B` e `fine_A > inizio_B`.
 
 Per evitare doppie prenotazioni simultanee, `POST /prenotazioni` blocca la riga del veicolo (`SELECT ... FOR UPDATE`) all'interno della transazione: due richieste sullo stesso mezzo si accodano e la seconda trova la sovrapposizione e riceve `409`.
+
+Nel form cliente l'RC Auto è obbligatoria e inclusa nel prezzo base. Assistenza stradale e km illimitati sono selezionabili singolarmente; il supplemento km giornaliero viene letto dalla tariffa DAI valida per veicolo, sede e intero periodo. Se un extra è selezionato ma la relativa tariffa non è disponibile, la conferma è bloccata anche lato API. Il CSV attuale non definisce una tariffa per l'assistenza stradale; per le e-bike il supplemento km illimitati è vuoto.
 
 La creazione di una manutenzione attiva o di un trasferimento imposta lo stato bloccante del veicolo. La disponibilità temporale basata su intervalli di manutenzione e trasferimento resta da integrare nel controllo condiviso.
 
@@ -375,10 +379,10 @@ Regole:
 | PATCH | `/auth/me` | cliente | Rettifica il proprio nome (art. 16 GDPR) |
 | GET | `/auth/me/dati` | autenticato | Esporta tutti i propri dati personali in JSON (artt. 15 e 20 GDPR) |
 | DELETE | `/auth/me` | cliente | Cancella l'account e anonimizza l'anagrafica (art. 17 GDPR). `409` con prenotazioni attive |
-| GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo. `da` e `a` in formato ISO 8601 |
+| GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo e supplemento giornaliero per km illimitati se la tariffa DAI è disponibile. `da` e `a` in formato ISO 8601 |
 | PATCH | `/veicoli/{id}/stato` | operatore, admin | Cambia lo stato. L'operatore solo nella propria sede. `403`, `404`, `422` |
 | POST | `/veicoli/{id}/rientro-servizio` | operatore, admin | Riporta il veicolo a `disponibile` e chiude le manutenzioni aperte; l'operatore solo nella propria sede |
-| POST | `/prenotazioni` | autenticato | Crea una prenotazione e restituisce anche i dati del veicolo. Errori: `404` veicolo o cliente, `409` non noleggiabile o già prenotato, `422` date non valide |
+| POST | `/prenotazioni` | autenticato | Crea una prenotazione e restituisce i dati veicolo e le opzioni `assistenza_stradale` e `km_illimitati`. `422` se l'extra selezionato non ha una tariffa configurata |
 | GET | `/prenotazioni?cliente_id=` | autenticato | Il cliente vede le proprie, operatore e admin tutte, con i dati del veicolo. Dalla più recente |
 | POST | `/prenotazioni/{id}/annulla` | cliente | Annulla una propria prenotazione `richiesta` o `confermata`. `404` se non propria/non trovata, `409` se lo stato non è annullabile |
 | GET | `/dashboard/flotta?sede_id=&stato_veicolo=&stato_prenotazione=` | operatore, admin, ceo | Riepilogo e lista flotta con filtri; l'operatore è limitato alla propria sede, l'admin deve indicare la sede, il CEO vede tutto |
@@ -414,7 +418,7 @@ curl -X POST http://localhost:8000/prenotazioni \
   -d '{"veicolo_id": 1, "inizio": "2026-11-10T09:00:00", "fine": "2026-11-12T09:00:00"}'
 ```
 
-Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e admin lo devono indicare.
+Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e admin lo devono indicare. Le opzioni si inviano come booleani (`assistenza_stradale`, `km_illimitati`); le scelte vengono salvate nella prenotazione. Il km illimitato è confermabile solo quando il CSV contiene un supplemento valido per il veicolo e per tutto il periodo.
 
 **Endpoint aggiunti dopo il SAL 1** (contratto dati del 20/11 rispettato, solo esteso in modo retrocompatibile):
 
@@ -530,7 +534,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - Diritti GDPR di accesso, portabilità, rettifica e cancellazione, e registrazione dell'accettazione dell'informativa
 - Dati demo e sedi allineate a quelle del team DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato)
 - Import dei CSV del team DAI per veicoli e prenotazioni (`python -m app.import_dai /dai`); le segnalazioni restano escluse finché la classificazione non compila `categoria`
-- Migrazioni database con Alembic (baseline `0001`, `0002` rimuove Supabase, `0003` analytics, applicate all'avvio da `docker compose up`)
+- Migrazioni database con Alembic (baseline `0001`, `0002` rimuove Supabase, `0003` analytics, `0006` tariffe e opzioni prenotazione, applicate all'avvio da `docker compose up`)
 - Architettura backend modulare: services/ + routers/ per separazione logica/HTTP
 - Endpoint admin per gestione utenti (crea, aggiorna, elimina operatori)
 - Rimozione completa Supabase Auth (solo JWT proprietario)

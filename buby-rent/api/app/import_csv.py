@@ -4,7 +4,8 @@ import argparse
 import csv
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from decimal import Decimal
 
 from sqlalchemy import select
 
@@ -20,6 +21,7 @@ from .models import (
     Prenotazione,
     Sede,
     Segnalazione,
+    Tariffa,
     Veicolo,
 )
 
@@ -92,7 +94,8 @@ def importa_veicoli(db, righe) -> Report:
         stato = (riga.get("stato") or "disponibile").lower()
         if tipo not in TIPI_VEICOLO or stato not in STATI_VEICOLO:
             raise ValueError("tipo o stato non valido")
-        if db.scalar(select(Veicolo.id).where(Veicolo.targa == targa)):
+        veicolo_esistente = db.scalar(select(Veicolo).where(Veicolo.targa == targa))
+        if veicolo_esistente:
             return False
         sede_nome = _obbligatorio(riga, "sede")
         sede = db.scalar(select(Sede).where(Sede.nome == sede_nome))
@@ -100,19 +103,155 @@ def importa_veicoli(db, righe) -> Report:
             sede = Sede(nome=sede_nome, citta=riga.get("citta") or sede_nome)
             db.add(sede)
             db.flush()
+
+        # Risolve tariffa_id da codice_tariffa
+        codice_tariffa = (riga.get("codice_tariffa") or "").upper() or None
+        tariffa_id = None
+        if codice_tariffa:
+            tariffa = db.scalar(select(Tariffa).where(Tariffa.codice_tariffa == codice_tariffa))
+            if tariffa:
+                tariffa_id = tariffa.id
+
+        # Campi opzionali da flotta_con_tariffe.csv
+        codice_veicolo = riga.get("codice_veicolo") or None  # id_veicolo DAI (es. TOR-01)
+        codice_asset = riga.get("codice_asset") or None
+        marca = riga.get("marca") or None
+        modello = riga.get("modello") or None
+        tipologia = riga.get("tipologia") or None
+        alimentazione = riga.get("alimentazione") or None
+        posti = int(riga.get("posti")) if riga.get("posti") else None
+        anno_immatricolazione = int(riga.get("anno_immatricolazione")) if riga.get("anno_immatricolazione") else None
+        km_iniziali = int(riga.get("km_iniziali")) if riga.get("km_iniziali") else 0
+
         db.add(
             Veicolo(
                 sede_id=sede.id,
+                tariffa_id=tariffa_id,
                 tipo=tipo,
                 targa=targa,
-                stato=stato,
+                codice_veicolo=codice_veicolo,
+                codice_asset=codice_asset,
+                marca=marca,
+                modello=modello,
+                tipologia=tipologia,
+                alimentazione=alimentazione,
+                posti=posti,
+                anno_immatricolazione=anno_immatricolazione,
+                km_iniziali=km_iniziali,
                 km=int(riga.get("km") or 0),
+                stato=stato,
             )
         )
         db.flush()
         return True
 
     return _per_riga(db, righe, importa)
+
+
+def importa_tariffe(db, righe) -> Report:
+    report = Report()
+    for numero, riga in enumerate(righe, start=2):
+        try:
+            codice = _obbligatorio(riga, "codice_tariffa").upper()
+            tipo = _obbligatorio(riga, "tipo_veicolo").lower()
+            categoria = _obbligatorio(riga, "categoria_tariffaria")
+            valido_dal = date.fromisoformat(_obbligatorio(riga, "valido_dal"))
+            valido_al = date.fromisoformat(_obbligatorio(riga, "valido_al"))
+            if tipo not in TIPI_VEICOLO or valido_al < valido_dal:
+                raise ValueError("tipo veicolo o periodo tariffario non valido")
+
+            attiva_raw = _obbligatorio(riga, "attiva").lower()
+            if attiva_raw not in {"true", "false", "1", "0", "si", "no"}:
+                raise ValueError("valore attiva non valido")
+            attiva = attiva_raw in {"true", "1", "si"}
+
+            def _dec(key):
+                v = riga.get(key) or ""
+                return Decimal(v) if v else None
+
+            def _int(key):
+                v = riga.get(key) or ""
+                return int(v) if v else None
+
+            tariffa_giorno_eur = _dec("tariffa_giorno_eur")
+            tariffa_weekend_2gg_eur = _dec("tariffa_weekend_2gg_eur")
+            tariffa_settimana_eur = _dec("tariffa_settimana_eur")
+            tariffa_mezza_giornata_eur = _dec("tariffa_mezza_giornata_eur")
+            km_inclusi_giorno = _int("km_inclusi_giorno")
+            costo_extra_km_eur = _dec("costo_extra_km_eur")
+            supplemento_km_illimitati_giorno_eur = _dec("supplemento_km_illimitati_giorno_eur")
+            cauzione_eur = _dec("cauzione_eur")
+            franchigia_danni_eur = _dec("franchigia_danni_eur")
+            franchigia_furto_eur = _dec("franchigia_furto_eur")
+            coeff_bassa_stagione = _dec("coeff_bassa_stagione")
+            coeff_alta_stagione = _dec("coeff_alta_stagione")
+            mesi_alta_stagione = riga.get("mesi_alta_stagione") or None
+            mesi_bassa_stagione = riga.get("mesi_bassa_stagione") or None
+            sconto_durata_3gg_pct = _int("sconto_durata_3gg_pct")
+            sconto_azienda_pct = _int("sconto_azienda_pct")
+            sconto_max_promo_pct = _int("sconto_max_promo_pct")
+            sconto_cumulabile_raw = (riga.get("sconto_cumulabile") or "").lower()
+            sconto_cumulabile = sconto_cumulabile_raw in {"true", "1", "si", "yes"}
+            supplemento_one_way_eur = _dec("supplemento_one_way_eur")
+            tolleranza_ritardo_min = _int("tolleranza_ritardo_min")
+            penale_ritardo_ora_eur = _dec("penale_ritardo_ora_eur")
+            aliquota_iva_pct = _dec("aliquota_iva_pct")
+            iva_inclusa_raw = (riga.get("iva_inclusa") or "").lower()
+            iva_inclusa = iva_inclusa_raw in {"true", "1", "si", "yes"}
+
+            sede = riga.get("sede") or ""
+            tariffa = db.scalar(
+                select(Tariffa).where(
+                    Tariffa.codice_tariffa == codice,
+                    Tariffa.tipo_veicolo == tipo,
+                    Tariffa.categoria_tariffaria == categoria,
+                    Tariffa.sede == sede,
+                    Tariffa.valido_dal == valido_dal,
+                    Tariffa.valido_al == valido_al,
+                )
+            )
+            if tariffa is None:
+                tariffa = Tariffa(
+                    codice_tariffa=codice,
+                    tipo_veicolo=tipo,
+                    categoria_tariffaria=categoria,
+                    sede=sede,
+                    valido_dal=valido_dal,
+                    valido_al=valido_al,
+                )
+                db.add(tariffa)
+
+            # Aggiorna tutti i campi
+            tariffa.tariffa_giorno_eur = tariffa_giorno_eur
+            tariffa.tariffa_weekend_2gg_eur = tariffa_weekend_2gg_eur
+            tariffa.tariffa_settimana_eur = tariffa_settimana_eur
+            tariffa.tariffa_mezza_giornata_eur = tariffa_mezza_giornata_eur
+            tariffa.km_inclusi_giorno = km_inclusi_giorno
+            tariffa.costo_extra_km_eur = costo_extra_km_eur
+            tariffa.supplemento_km_illimitati_giorno_eur = supplemento_km_illimitati_giorno_eur
+            tariffa.cauzione_eur = cauzione_eur
+            tariffa.franchigia_danni_eur = franchigia_danni_eur
+            tariffa.franchigia_furto_eur = franchigia_furto_eur
+            tariffa.coeff_bassa_stagione = coeff_bassa_stagione
+            tariffa.coeff_alta_stagione = coeff_alta_stagione
+            tariffa.mesi_alta_stagione = mesi_alta_stagione
+            tariffa.mesi_bassa_stagione = mesi_bassa_stagione
+            tariffa.sconto_durata_3gg_pct = sconto_durata_3gg_pct
+            tariffa.sconto_azienda_pct = sconto_azienda_pct
+            tariffa.sconto_max_promo_pct = sconto_max_promo_pct
+            tariffa.sconto_cumulabile = sconto_cumulabile
+            tariffa.supplemento_one_way_eur = supplemento_one_way_eur
+            tariffa.tolleranza_ritardo_min = tolleranza_ritardo_min
+            tariffa.penale_ritardo_ora_eur = penale_ritardo_ora_eur
+            tariffa.aliquota_iva_pct = aliquota_iva_pct
+            tariffa.iva_inclusa = iva_inclusa
+            tariffa.attiva = attiva
+
+            report.importate += 1
+        except (ValueError, TypeError) as errore:
+            report.saltate.append((numero, str(errore)))
+    db.commit()
+    return report
 
 
 def importa_prenotazioni(db, righe) -> Report:
@@ -153,13 +292,76 @@ def importa_prenotazioni(db, righe) -> Report:
             return False
         if stato == "in_corso" and veicolo.stato == "disponibile":
             veicolo.stato = "noleggiato"
+
+        # Campi opzionali da DAI CSV
+        codice_esterno = riga.get("codice_esterno") or None
+        sede_ritiro_nome = riga.get("sede_ritiro") or veicolo.sede.nome
+        sede_riconsegna_nome = riga.get("sede_riconsegna") or veicolo.sede.nome
+        sede_ritiro = db.scalar(select(Sede).where(Sede.nome == sede_ritiro_nome))
+        sede_riconsegna = db.scalar(select(Sede).where(Sede.nome == sede_riconsegna_nome))
+        if sede_ritiro is None:
+            sede_ritiro = Sede(nome=sede_ritiro_nome, citta=sede_ritiro_nome)
+            db.add(sede_ritiro)
+            db.flush()
+        if sede_riconsegna is None:
+            sede_riconsegna = Sede(nome=sede_riconsegna_nome, citta=sede_riconsegna_nome)
+            db.add(sede_riconsegna)
+            db.flush()
+
+        canale = (riga.get("canale") or "web").lower()
+        formula_tariffa = riga.get("formula_tariffa") or None
+        creata_il = _data(riga.get("creata_il")) if riga.get("creata_il") else None
+        riconsegna_effettiva_il = _data(riga.get("riconsegna_effettiva_il")) if riga.get("riconsegna_effettiva_il") else None
+        no_show_raw = (riga.get("no_show") or "").lower()
+        no_show = no_show_raw in {"true", "1", "si", "yes"}
+
+        def _dec(key):
+            v = riga.get(key) or ""
+            return Decimal(v) if v else Decimal("0")
+
+        tariffa_base_eur = _dec("tariffa_base_eur")
+        extra_km_eur = _dec("extra_km_eur")
+        extra_servizi_eur = _dec("extra_servizi_eur")
+        penale_ritardo_eur = _dec("penale_ritardo_eur")
+        sconto_eur = _dec("sconto_eur")
+        importo_totale_eur = _dec("importo_totale_eur")
+        cauzione_eur = _dec("cauzione_eur")
+
+        metodo_pagamento = riga.get("metodo_pagamento") or None
+        valutazione_cliente = int(riga.get("valutazione_cliente")) if riga.get("valutazione_cliente") else None
+        danni_segnalati_raw = (riga.get("danni_segnalati") or "").lower()
+        danni_segnalati = danni_segnalati_raw in {"true", "1", "si", "yes"}
+        note_operatore = riga.get("note_operatore") or None
+
+        if stato == "in_corso" and veicolo.stato == "disponibile":
+            veicolo.stato = "noleggiato"
+
         db.add(
             Prenotazione(
+                codice_esterno=codice_esterno,
                 veicolo_id=veicolo.id,
                 cliente_id=cliente.id,
+                sede_ritiro_id=sede_ritiro.id,
+                sede_riconsegna_id=sede_riconsegna.id,
+                canale=canale,
+                formula_tariffa=formula_tariffa,
+                creata_il=creata_il,
                 inizio=inizio,
                 fine=fine,
+                riconsegna_effettiva_il=riconsegna_effettiva_il,
                 stato=stato,
+                no_show=no_show,
+                tariffa_base_eur=tariffa_base_eur,
+                extra_km_eur=extra_km_eur,
+                extra_servizi_eur=extra_servizi_eur,
+                penale_ritardo_eur=penale_ritardo_eur,
+                sconto_eur=sconto_eur,
+                importo_totale_eur=importo_totale_eur,
+                cauzione_eur=cauzione_eur,
+                metodo_pagamento=metodo_pagamento,
+                valutazione_cliente=valutazione_cliente,
+                danni_segnalati=danni_segnalati,
+                note_operatore=note_operatore,
             )
         )
         return True

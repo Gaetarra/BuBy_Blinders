@@ -242,6 +242,22 @@ function PrenotazioniPage() {
                             {(p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`}
                           </dd>
                         </div>
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-muted-foreground">RC Auto</dt>
+                          <dd className="font-medium">Inclusa</dd>
+                        </div>
+                        {p.assistenza_stradale && (
+                          <div className="flex justify-between gap-4">
+                            <dt className="text-muted-foreground">Assistenza stradale 24/7</dt>
+                            <dd className="font-medium">Selezionata</dd>
+                          </div>
+                        )}
+                        {p.km_illimitati && (
+                          <div className="flex justify-between gap-4">
+                            <dt className="text-muted-foreground">Km illimitati</dt>
+                            <dd className="font-medium">Selezionati</dd>
+                          </div>
+                        )}
                       </dl>
                     )}
                   </article>

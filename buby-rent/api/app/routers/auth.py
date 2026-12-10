@@ -84,15 +84,14 @@ async def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depen
         )
     refresh_token = await genera_refresh_token()
     await salva_refresh_token(utente.id, refresh_token)
-    # Nota: il refresh token viene restituito solo qui (non nel body standard Token)
-    # Il frontend deve salvarlo in memoria (non localStorage)
-    return Token(access_token=crea_token(utente.id, utente.ruolo))
+    # Restituisce sia access token che refresh token
+    # Il frontend deve salvare il refresh_token in memoria (non localStorage)
+    return Token(access_token=crea_token(utente.id, utente.ruolo), refresh_token=refresh_token)
 
 
 @router.post("/refresh", response_model=Token)
 async def refresh(dati: RefreshTokenIn, db: Session = Depends(get_db)):
     """Rinnova l'access token usando un refresh token valido (ruota il refresh token)."""
-    # Cerca il refresh token in Redis per trovare l'utente_id
     r = await __import__("redis.asyncio", fromlist=["redis"]).from_url(
         settings.redis_url, encoding="utf-8", decode_responses=True
     )
@@ -109,7 +108,7 @@ async def refresh(dati: RefreshTokenIn, db: Session = Depends(get_db)):
         await revoca_refresh_token(utente_id, dati.refresh_token)
         nuovo_refresh = await genera_refresh_token()
         await salva_refresh_token(utente_id, nuovo_refresh)
-        return Token(access_token=crea_token(utente.id, utente.ruolo))
+        return Token(access_token=crea_token(utente.id, utente.ruolo), refresh_token=nuovo_refresh)
     finally:
         await r.close()
 

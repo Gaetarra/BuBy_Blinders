@@ -18,12 +18,13 @@ from .security import hash_password
 
 # Le sedi coincidono con quelle dei dati del team DAI (`dai/export_app`), così
 # l'import dei CSV non crea sedi doppie.
+# (nome, citta, codice)
 SEDI_DEMO = [
-    ("Torino Lingotto", "Torino"),
-    ("Alba", "Alba"),
-    ("Bardonecchia", "Bardonecchia"),
-    ("Stresa", "Stresa"),
-    ("Casale Monferrato", "Casale Monferrato"),
+    ("Torino Lingotto", "Torino", "TOR"),
+    ("Alba", "Alba", "ALB"),
+    ("Bardonecchia", "Bardonecchia", "BAR"),
+    ("Stresa", "Stresa", "STR"),
+    ("Casale Monferrato", "Casale Monferrato", "CAS"),
 ]
 
 OPERATORI_DEMO = {
@@ -101,9 +102,14 @@ def _carica_flotta_demo(db: Session, sedi: list[Sede]) -> None:
         Prenotazione(
             veicolo_id=veicolo.id,
             cliente_id=clienti[indice % len(clienti)].id,
+            sede_ritiro_id=veicolo.sede_id,
+            sede_riconsegna_id=veicolo.sede_id,
+            canale="web",
             inizio=adesso + timedelta(days=indice - 4),
             fine=adesso + timedelta(days=indice - 2),
             stato=("in_corso" if indice % 5 == 0 else "confermata"),
+            tariffa_base_eur=50.0,
+            importo_totale_eur=50.0,
         )
         for indice, veicolo in enumerate(veicoli)
         if veicolo.stato in {"prenotato", "noleggiato"}
@@ -139,7 +145,7 @@ def _carica_flotta_demo(db: Session, sedi: list[Sede]) -> None:
 def carica_dati_mock(db: Session) -> None:
     """Sedi e utenti demo; i dati mock si disattivano con SEED_DATI_MOCK=false."""
     if db.scalar(select(Sede.id).limit(1)) is None:
-        sedi = [Sede(nome=nome, citta=citta) for nome, citta in SEDI_DEMO]
+        sedi = [Sede(nome=nome, citta=citta, codice=codice) for nome, citta, codice in SEDI_DEMO]
         db.add_all(sedi)
         db.flush()
         if settings.seed_dati_mock:

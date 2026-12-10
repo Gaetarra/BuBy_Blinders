@@ -125,6 +125,71 @@ def test_booking_overlap_returns_conflict(client: TestClient):
     assert conflict.json()["detail"] == "Veicolo gia prenotato nel periodo richiesto"
 
 
+def test_available_vehicles_include_km_unlimited_supplement(client: TestClient):
+    inizio, fine = _periodo()
+    response = client.get(
+        "/veicoli/disponibili",
+        params={"sede_id": 1, "da": inizio, "a": fine},
+    )
+
+    assert response.status_code == 200
+    veicolo = next(item for item in response.json() if item["id"] == 1)
+    assert veicolo["supplemento_km_illimitati_giorno_eur"] == 10.0
+
+
+def test_customer_booking_persists_tariffed_km_option(client: TestClient):
+    token = login(client, "cliente@example.test", "customer-test-password")
+    inizio, fine = _periodo()
+    response = client.post(
+        "/prenotazioni",
+        headers={"Authorization": f"Bearer {token}"},
+        json={
+            "veicolo_id": 1,
+            "inizio": inizio,
+            "fine": fine,
+            "km_illimitati": True,
+        },
+    )
+
+    assert response.status_code == 201
+    assert response.json()["km_illimitati"] is True
+    assert response.json()["assistenza_stradale"] is False
+
+
+def test_booking_rejects_options_without_configured_tariff(client: TestClient):
+    token = login(client, "cliente@example.test", "customer-test-password")
+    inizio, fine = _periodo()
+    headers = {"Authorization": f"Bearer {token}"}
+
+    assistenza = client.post(
+        "/prenotazioni",
+        headers=headers,
+        json={
+            "veicolo_id": 1,
+            "inizio": inizio,
+            "fine": fine,
+            "assistenza_stradale": True,
+        },
+    )
+    km_senza_tariffa = client.post(
+        "/prenotazioni",
+        headers=headers,
+        json={
+            "veicolo_id": 2,
+            "inizio": inizio,
+            "fine": fine,
+            "km_illimitati": True,
+        },
+    )
+
+    assert assistenza.status_code == 422
+    assert assistenza.json()["detail"] == "Tariffa assistenza stradale non configurata"
+    assert km_senza_tariffa.status_code == 422
+    assert km_senza_tariffa.json()["detail"] == (
+        "Supplemento km illimitati non disponibile per il periodo"
+    )
+
+
 def test_customer_can_cancel_own_booking_and_responses_include_vehicle(client: TestClient):
     token = login(client, "cliente@example.test", "customer-test-password")
     headers = {"Authorization": f"Bearer {token}"}

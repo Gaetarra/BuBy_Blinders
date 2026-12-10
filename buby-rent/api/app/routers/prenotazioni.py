@@ -15,6 +15,7 @@ from ..models import (
     Veicolo,
 )
 from ..schemas import PrenotazioneIn, PrenotazioneOut
+from ..services.tariffe import tariffa_veicolo_per_periodo
 
 router = APIRouter(prefix="/prenotazioni", tags=["prenotazioni"])
 
@@ -51,6 +52,14 @@ def crea(
     if db.scalar(select(ha_sovrapposizioni(veicolo.id, dati.inizio, dati.fine))):
         raise HTTPException(409, "Veicolo gia prenotato nel periodo richiesto")
 
+    if dati.assistenza_stradale:
+        raise HTTPException(422, "Tariffa assistenza stradale non configurata")
+    tariffa = tariffa_veicolo_per_periodo(db, veicolo, dati.inizio, dati.fine)
+    if dati.km_illimitati and (
+        tariffa is None or tariffa.supplemento_km_illimitati_giorno_eur is None
+    ):
+        raise HTTPException(422, "Supplemento km illimitati non disponibile per il periodo")
+
     prenotazione = Prenotazione(
         veicolo_id=veicolo.id,
         veicolo=veicolo,
@@ -58,6 +67,8 @@ def crea(
         inizio=dati.inizio,
         fine=dati.fine,
         stato="confermata",
+        assistenza_stradale=dati.assistenza_stradale,
+        km_illimitati=dati.km_illimitati,
     )
     db.add(prenotazione)
     db.flush()

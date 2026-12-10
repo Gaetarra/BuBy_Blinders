@@ -7,12 +7,13 @@ from ..availability import veicoli_disponibili
 from ..database import get_db
 from ..deps import richiedi_ruoli
 from ..models import Manutenzione, Utente, Veicolo
-from ..schemas import StatoIn, VeicoloOut
+from ..schemas import StatoIn, VeicoloDisponibileOut, VeicoloOut
+from ..services.tariffe import tariffe_veicoli_per_periodo
 
 router = APIRouter(prefix="/veicoli", tags=["veicoli"])
 
 
-@router.get("/disponibili", response_model=list[VeicoloOut])
+@router.get("/disponibili", response_model=list[VeicoloDisponibileOut])
 def disponibili(
     sede_id: int,
     da: datetime,
@@ -21,7 +22,29 @@ def disponibili(
     db: Session = Depends(get_db),
 ):
     """Ricerca pubblica: non richiede login."""
-    return veicoli_disponibili(db, sede_id, da, a, tipo)
+    veicoli = veicoli_disponibili(db, sede_id, da, a, tipo)
+    tariffe = tariffe_veicoli_per_periodo(db, veicoli, da, a)
+    risultati = []
+    for veicolo in veicoli:
+        tariffa = tariffe.get(veicolo.id)
+        prezzo_giornaliero = float(tariffa.tariffa_giorno_eur) if tariffa and tariffa.tariffa_giorno_eur is not None else None
+        prezzo_settimanale = float(tariffa.tariffa_settimana_eur) if tariffa and tariffa.tariffa_settimana_eur is not None else None
+        sconto = tariffa.sconto_durata_3gg_pct > 0 if tariffa else False
+        risultato = VeicoloDisponibileOut.model_validate(veicolo).model_copy(
+            update={
+                "supplemento_km_illimitati_giorno_eur": (
+                    float(tariffa.supplemento_km_illimitati_giorno_eur)
+                    if tariffa
+                    and tariffa.supplemento_km_illimitati_giorno_eur is not None
+                    else None
+                ),
+                "prezzo_giornaliero": prezzo_giornaliero,
+                "prezzo_settimanale": prezzo_settimanale,
+                "sconto": sconto,
+            }
+        )
+        risultati.append(risultato)
+    return risultati
 
 
 @router.patch("/{veicolo_id}/stato", response_model=VeicoloOut)

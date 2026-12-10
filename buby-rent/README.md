@@ -34,7 +34,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file ../.e
 ./carica_dati_dai.sh --analytics   # importa anche KPI mensili e previsioni domanda
 ```
 
-Le migrazioni Alembic (0001→0005) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
+Le migrazioni Alembic (0001→0006) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
 
 ---
 
@@ -63,11 +63,13 @@ Le migrazioni Alembic (0001→0005) sono applicate automaticamente all'avvio del
 |-------|----------|
 | `/clienti/login` | Login e registrazione cliente (consenso privacy) |
 | `/clienti/veicoli` | Ricerca per sede/date/categoria con **prezzi dal modello predittivo DAI** |
-| `/clienti/prenotazione` | Riepilogo e conferma con prezzo, assicurazione extra, cauzione |
+| `/clienti/prenotazione` | Riepilogo e conferma con prezzo, assicurazione extra, cauzione, assistenza stradale e km illimitati selezionabili |
 | `/clienti/prenotazioni` | Prenotazioni attive e storico |
 | `/clienti/segnalazioni` | Wizard segnalazione danno con upload foto (MIME validato, 5 MB) |
 
 Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi) e grafico **previsioni domanda** per sede. La percentuale di utilizzo non viene mostrata.
+
+L'import DAI (`python -m app.import_dai /dai`) carica le tariffe da `dai/export_app/tariffe.csv` e le associa ai veicoli tramite `dai/files/flotta_con_tariffe.csv` (anche per le e-bike identificate da `codice_asset`). Il supplemento per km illimitati è mostrato quando la tariffa valida lo definisce; l'assistenza stradale resta non confermabile finché il CSV non ne definisce il prezzo.
 
 ## Utenti demo (cambia le password in `.env`)
 

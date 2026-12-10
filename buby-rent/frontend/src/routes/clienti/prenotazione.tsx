@@ -57,6 +57,8 @@ function PrenotazionePage() {
     telefono: "",
     note: "",
     assicurazione_extra: false,
+    assistenza_stradale: false,
+    km_illimitati: false,
   });
 
   useEffect(() => {
@@ -122,7 +124,7 @@ function PrenotazionePage() {
   }
 
   function formatPrice(price?: number) {
-    if (!price) return "Da definire";
+    if (price == null) return "Da definire";
     return new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(price);
   }
 
@@ -161,6 +163,19 @@ function PrenotazionePage() {
       setError("Nome ed email del guidatore sono obbligatori");
       return;
     }
+    if (formData.assistenza_stradale) {
+      setError("La tariffa per l'assistenza stradale non è ancora configurata");
+      return;
+    }
+    if (
+      formData.km_illimitati &&
+      veicolo.supplemento_km_illimitati_giorno_eur == null
+    ) {
+      setError(
+        "Il supplemento per i km illimitati non è disponibile per questo veicolo o periodo",
+      );
+      return;
+    }
 
     setSubmitting(true);
     setError(null);
@@ -169,6 +184,8 @@ function PrenotazionePage() {
         veicolo_id: veicolo.id,
         inizio: search.da!,
         fine: search.a!,
+        assistenza_stradale: formData.assistenza_stradale,
+        km_illimitati: formData.km_illimitati,
       });
       navigate({ to: "/clienti/prenotazioni", search: { success: "true", id: String(prenotazione.id) } });
     } catch (err) {
@@ -214,6 +231,18 @@ function PrenotazionePage() {
   const days = calculateDays();
   const total = calculateTotal();
   const dailyPrice = getDailyPrice();
+  const supplementoKm = veicolo.supplemento_km_illimitati_giorno_eur;
+  const extraNonDisponibile =
+    formData.assistenza_stradale ||
+    (formData.km_illimitati && supplementoKm == null);
+  const totaleStimato =
+    total == null || extraNonDisponibile
+      ? undefined
+      : total +
+        (formData.assicurazione_extra ? 15 * days : 0) +
+        (formData.km_illimitati && supplementoKm != null
+          ? supplementoKm * days
+          : 0);
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -327,6 +356,37 @@ function PrenotazionePage() {
                   <input type="checkbox" checked={formData.assicurazione_extra} onChange={(e) => setFormData({ ...formData, assicurazione_extra: e.target.checked })} className="mt-1 h-4 w-4 rounded border-input bg-background text-primary focus:ring-primary" />
                   <span className="text-sm">Assicurazione extra (riduzione franchigia) - <strong>+15€/giorno</strong></span>
                 </label>
+                <div className="border-t pt-4 space-y-3">
+                  <p className="text-sm font-semibold">Opzioni aggiuntive</p>
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={formData.assistenza_stradale}
+                      onChange={(e) => setFormData({ ...formData, assistenza_stradale: e.target.checked })}
+                      className="mt-1 h-4 w-4 rounded border-input bg-background text-primary focus:ring-primary"
+                    />
+                    <span className="text-sm">
+                      Assistenza stradale 24/7
+                      <span className="block text-xs text-muted-foreground">Tariffa non ancora definita</span>
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={formData.km_illimitati}
+                      onChange={(e) => setFormData({ ...formData, km_illimitati: e.target.checked })}
+                      className="mt-1 h-4 w-4 rounded border-input bg-background text-primary focus:ring-primary"
+                    />
+                    <span className="text-sm">
+                      Km illimitati
+                      <span className="block text-xs text-muted-foreground">
+                        {supplementoKm == null
+                          ? "Tariffa non disponibile per questo veicolo o periodo"
+                          : `${formatPrice(supplementoKm)} al giorno`}
+                      </span>
+                    </span>
+                  </label>
+                </div>
               </form>
             </div>
           </section>
@@ -349,7 +409,7 @@ function PrenotazionePage() {
 
                 <div className="flex justify-between text-sm border-t pt-3">
                   <span className="text-muted-foreground">{days} {days === 1 ? "giorno" : "giorni"} × {formatPrice(dailyPrice)}</span>
-                  <span className="font-semibold">{formatPrice(getDailyPrice())}</span>
+                  <span className="font-semibold">{formatPrice(total)}</span>
                 </div>
 
                 {formData.assicurazione_extra && (
@@ -358,22 +418,43 @@ function PrenotazionePage() {
                     <span className="font-semibold">{formatPrice(15 * days)}</span>
                   </div>
                 )}
+                {formData.assistenza_stradale && (
+                  <div className="flex justify-between text-sm text-orange-600">
+                    <span>Assistenza stradale 24/7</span>
+                    <span className="font-semibold">Da definire</span>
+                  </div>
+                )}
+                {formData.km_illimitati && (
+                  <div className="flex justify-between text-sm text-orange-600">
+                    <span>Km illimitati ({days} giorni)</span>
+                    <span className="font-semibold">
+                      {supplementoKm == null
+                        ? "Da definire"
+                        : formatPrice(supplementoKm * days)}
+                    </span>
+                  </div>
+                )}
 
                 <div className="flex justify-between text-lg font-semibold border-t pt-3">
                   <span>Totale stimato</span>
-                  <span>{formatPrice(total ? total + (formData.assicurazione_extra ? 15 * days : 0) : undefined)}</span>
+                  <span>{formatPrice(totaleStimato)}</span>
                 </div>
               </div>
 
               <div className="mt-4 p-3 rounded-lg bg-muted/50 text-xs text-muted-foreground">
-                <p className="mb-1"><strong>Incluso:</strong> RC Auto, assistenza stradale 24/7, km illimitati.</p>
+                <p className="mb-1"><strong>RC Auto:</strong> obbligatoria e inclusa nel prezzo base.</p>
                 <p><strong>Cauzione:</strong> 500€ (blocco su carta, rilascio a riconsegna).</p>
               </div>
+              {extraNonDisponibile && (
+                <p role="alert" className="mt-3 text-sm text-destructive">
+                  Non puoi confermare finché il prezzo dell'opzione selezionata non è disponibile. Deselezionala per proseguire.
+                </p>
+              )}
 
               <button
                 type="submit"
                 form="prenotazione-form"
-                disabled={submitting || !formData.nome_guidatore.trim() || !formData.email_guidatore.trim()}
+                disabled={submitting || !formData.nome_guidatore.trim() || !formData.email_guidatore.trim() || extraNonDisponibile}
                 className="w-full h-12 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <> <Sparkles className="h-5 w-5" /> Conferma e paga </>}
