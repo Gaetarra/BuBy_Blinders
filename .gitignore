@@ -36,6 +36,7 @@ Thumbs.db
 # Agent instructions (locale, non versionare)
 AGENTS.md
 CLAUDE.md
+TEST_REPORT.md
 
 # Cache dev frontend (TanStack/Vite)
 buby-rent/frontend/.tanstack/

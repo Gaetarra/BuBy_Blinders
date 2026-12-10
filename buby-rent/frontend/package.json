@@ -8,10 +8,11 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "lint": "bunx eslint .",
+    "format": "bunx prettier --write .",
+    "test": "bunx vitest run",
+    "test:watch": "bunx vitest",
+    "typecheck": "bunx tsc --noEmit"
   },
   "overrides": {
     "rolldown": "1.2.1"
