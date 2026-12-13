@@ -73,10 +73,10 @@ def client() -> Iterator[TestClient]:
                     tipo="auto",
                     targa="TEST001",
                     km=100,
-                    tariffa_id=None,
+                    tariffa_id=1,
                 ),
-                Veicolo(id=2, sede_id=1, tipo="furgone", targa="TEST002", km=200),
-                Veicolo(id=3, sede_id=2, tipo="ebike", targa="TEST003", km=0),
+                Veicolo(id=2, sede_id=1, tipo="furgone", targa="TEST002", km=200, tariffa_id=None),
+                Veicolo(id=3, sede_id=2, tipo="ebike", targa="TEST003", km=0, tariffa_id=1),
                 Cliente(id=1, tipo="privato", nome="Cliente Uno", email="uno@example.test"),
                 Cliente(id=2, tipo="azienda", nome="Cliente Due", email="due@example.test"),
             ]

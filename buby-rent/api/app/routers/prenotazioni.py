@@ -80,6 +80,8 @@ def crea(
         veicolo_id=veicolo.id,
         veicolo=veicolo,
         cliente_id=cliente_id,
+        sede_ritiro_id=veicolo.sede_id,
+        sede_riconsegna_id=veicolo.sede_id,
         inizio=dati.inizio,
         fine=dati.fine,
         stato="confermata",

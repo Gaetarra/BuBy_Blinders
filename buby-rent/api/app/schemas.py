@@ -98,7 +98,7 @@ class IspezioneOut(BaseModel):
     km: int | None
     carburante: int | None
     batteria: int | None
-    foto_url: str | None
+    foto_id: int | None
     note: str | None
     creato_il: datetime
 
@@ -111,11 +111,11 @@ class SegnalazioneIn(BaseModel):
 class SegnalazioneOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
-    veicolo_id: int
+    veicolo_id: int | None
     cliente_id: int | None
     categoria: str
     testo: str
-    creato_il: datetime
+    creato_il: datetime | None
 
 
 class ComunicazioneInternaIn(BaseModel):
@@ -134,7 +134,7 @@ class ComunicazioneInternaOut(BaseModel):
     stato: str
     creato_da_id: int
     assegnato_a_id: int | None
-    creato_il: datetime
+    creato_il: datetime | None
 
 
 class OperatoreOut(BaseModel):

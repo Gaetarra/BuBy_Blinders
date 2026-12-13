@@ -68,7 +68,16 @@ def importa_cartella(
         percorso = percorso / "export_app"
     esiti: list[EsitoFile] = []
 
-    # 1. Veicoli e prenotazioni (obbligatori)
+    # 1. Tariffe PRIMA dei veicoli: serve per risolvere tariffa_id dai codici
+    file_tariffe = percorso / "tariffe.csv"
+    esito_tariffe: EsitoFile | None = None
+    if file_tariffe.is_file():
+        report_tariffe = importa_tariffe(db, leggi_csv(str(file_tariffe)))
+        esito_tariffe = EsitoFile(
+            "tariffe", report_tariffe.importate, len(report_tariffe.saltate)
+        )
+
+    # 2. Veicoli e prenotazioni (obbligatori)
     for tipo in ("veicoli", "prenotazioni"):
         file = percorso / f"{tipo}.csv"
         if not file.is_file():
@@ -90,15 +99,9 @@ def importa_cartella(
                         )
         report = IMPORTATORI[tipo](db, righe)
         esiti.append(EsitoFile(tipo, report.importate, len(report.saltate)))
-        if tipo == "veicoli":
-            file_tariffe = percorso / "tariffe.csv"
-            if file_tariffe.is_file():
-                report_tariffe = importa_tariffe(db, leggi_csv(str(file_tariffe)))
-                esiti.append(
-                    EsitoFile(
-                        "tariffe", report_tariffe.importate, len(report_tariffe.saltate)
-                    )
-                )
+        if tipo == "veicoli" and esito_tariffe is not None:
+            # L'esito tariffe viene riportato subito dopo i veicoli
+            esiti.append(esito_tariffe)
 
     # 2. Segnalazioni (opzionale)
     file_segnalazioni = percorso / "segnalazioni.csv"

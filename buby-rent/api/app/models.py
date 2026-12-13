@@ -199,6 +199,7 @@ class Veicolo(Base):
     segnalazioni: Mapped[list["Segnalazione"]] = relationship(back_populates="veicolo")
     manutenzioni: Mapped[list["Manutenzione"]] = relationship(back_populates="veicolo")
     trasferimenti: Mapped[list["Trasferimento"]] = relationship(back_populates="veicolo")
+    prenotazioni: Mapped[list["Prenotazione"]] = relationship(back_populates="veicolo")
 
 
 class Cliente(Base):
@@ -259,6 +260,10 @@ class Prenotazione(Base):
 
     no_show: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
 
+    # Opzioni extra
+    assistenza_stradale: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+    km_illimitati: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"), nullable=False)
+
     # Prezzi
     tariffa_base_eur: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=0, nullable=False)
     extra_km_eur: Mapped[Decimal] = mapped_column(Numeric(10, 2), default=0, nullable=False)
@@ -279,7 +284,7 @@ class Prenotazione(Base):
         back_populates="prenotazione", cascade="all, delete-orphan"
     )
 
-    veicolo: Mapped["Veicolo"] = relationship()
+    veicolo: Mapped["Veicolo"] = relationship(back_populates="prenotazioni", foreign_keys="Prenotazione.veicolo_id")
     cliente: Mapped["Cliente"] = relationship(back_populates="prenotazioni")
     sede_ritiro: Mapped["Sede"] = relationship(foreign_keys=[sede_ritiro_id])
     sede_riconsegna: Mapped["Sede"] = relationship(foreign_keys=[sede_riconsegna_id])

@@ -233,12 +233,12 @@ def test_retention_anonimizza_clienti_inattivi(client: TestClient, cartella_test
         db.add_all([inattivo, archiviabile])
         db.flush()
         db.add(Prenotazione(
-            veicolo_id=1, cliente_id=inattivo.id,
+            veicolo_id=1, cliente_id=inattivo.id, sede_ritiro_id=1, sede_riconsegna_id=1,
             inizio=datetime(2022, 1, 1), fine=datetime(2022, 1, 5), stato="conclusa",
         ))
         # Cliente con prenotazione attiva: NON va anonimizzato
         db.add(Prenotazione(
-            veicolo_id=1, cliente_id=archiviabile.id,
+            veicolo_id=1, cliente_id=archiviabile.id, sede_ritiro_id=1, sede_riconsegna_id=1,
             inizio=datetime.now() + timedelta(days=5), fine=datetime.now() + timedelta(days=8),
             stato="confermata",
         ))

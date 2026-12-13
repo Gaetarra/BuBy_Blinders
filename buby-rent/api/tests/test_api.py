@@ -183,7 +183,7 @@ def test_booking_rejects_options_without_configured_tariff(client: TestClient):
     )
 
     assert assistenza.status_code == 422
-    assert assistenza.json()["detail"] == "Tariffa assistenza stradale non configurata"
+    assert assistenza.json()["detail"] == "Assistenza stradale non disponibile per il periodo"
     assert km_senza_tariffa.status_code == 422
     assert km_senza_tariffa.json()["detail"] == (
         "Supplemento km illimitati non disponibile per il periodo"

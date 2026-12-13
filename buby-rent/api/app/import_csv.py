@@ -28,6 +28,19 @@ from .models import (
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 FORMATO_DATE = ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%d/%m/%Y %H:%M")
 
+# Codici delle 5 sedi DAI; per sedi nuove si deriva dal nome (prime 3 lettere).
+CODICI_SEDI = {
+    "Torino Lingotto": "TOR",
+    "Alba": "ALB",
+    "Bardonecchia": "BAR",
+    "Stresa": "STR",
+    "Casale Monferrato": "CAS",
+}
+
+
+def _codice_sede(nome: str) -> str:
+    return CODICI_SEDI.get(nome, nome[:3].upper())
+
 
 @dataclass
 class Report:
@@ -100,7 +113,7 @@ def importa_veicoli(db, righe) -> Report:
         sede_nome = _obbligatorio(riga, "sede")
         sede = db.scalar(select(Sede).where(Sede.nome == sede_nome))
         if sede is None:
-            sede = Sede(nome=sede_nome, citta=riga.get("citta") or sede_nome)
+            sede = Sede(codice=_codice_sede(sede_nome), nome=sede_nome, citta=riga.get("citta") or sede_nome)
             db.add(sede)
             db.flush()
 
@@ -173,30 +186,30 @@ def importa_tariffe(db, righe) -> Report:
                 v = riga.get(key) or ""
                 return int(v) if v else None
 
-            tariffa_giorno_eur = _dec("tariffa_giorno_eur")
+            tariffa_giorno_eur = _dec("tariffa_giorno_eur") or Decimal("0")
             tariffa_weekend_2gg_eur = _dec("tariffa_weekend_2gg_eur")
             tariffa_settimana_eur = _dec("tariffa_settimana_eur")
             tariffa_mezza_giornata_eur = _dec("tariffa_mezza_giornata_eur")
             km_inclusi_giorno = _int("km_inclusi_giorno")
-            costo_extra_km_eur = _dec("costo_extra_km_eur")
+            costo_extra_km_eur = _dec("costo_extra_km_eur") or Decimal("0")
             supplemento_km_illimitati_giorno_eur = _dec("supplemento_km_illimitati_giorno_eur")
             assistenza_stradale_giorno_eur = _dec("assistenza_stradale_giorno_eur")
-            cauzione_eur = _dec("cauzione_eur")
+            cauzione_eur = _dec("cauzione_eur") or Decimal("0")
             franchigia_danni_eur = _dec("franchigia_danni_eur")
             franchigia_furto_eur = _dec("franchigia_furto_eur")
-            coeff_bassa_stagione = _dec("coeff_bassa_stagione")
-            coeff_alta_stagione = _dec("coeff_alta_stagione")
+            coeff_bassa_stagione = _dec("coeff_bassa_stagione") or Decimal("1.00")
+            coeff_alta_stagione = _dec("coeff_alta_stagione") or Decimal("1.00")
             mesi_alta_stagione = riga.get("mesi_alta_stagione") or None
             mesi_bassa_stagione = riga.get("mesi_bassa_stagione") or None
-            sconto_durata_3gg_pct = _int("sconto_durata_3gg_pct")
-            sconto_azienda_pct = _int("sconto_azienda_pct")
-            sconto_max_promo_pct = _int("sconto_max_promo_pct")
+            sconto_durata_3gg_pct = _int("sconto_durata_3gg_pct") or 0
+            sconto_azienda_pct = _int("sconto_azienda_pct") or 0
+            sconto_max_promo_pct = _int("sconto_max_promo_pct") or 0
             sconto_cumulabile_raw = (riga.get("sconto_cumulabile") or "").lower()
             sconto_cumulabile = sconto_cumulabile_raw in {"true", "1", "si", "yes"}
             supplemento_one_way_eur = _dec("supplemento_one_way_eur")
             tolleranza_ritardo_min = _int("tolleranza_ritardo_min")
             penale_ritardo_ora_eur = _dec("penale_ritardo_ora_eur")
-            aliquota_iva_pct = _dec("aliquota_iva_pct")
+            aliquota_iva_pct = _dec("aliquota_iva_pct") or Decimal("22")
             iva_inclusa_raw = (riga.get("iva_inclusa") or "").lower()
             iva_inclusa = iva_inclusa_raw in {"true", "1", "si", "yes"}
 
@@ -302,11 +315,11 @@ def importa_prenotazioni(db, righe) -> Report:
         sede_ritiro = db.scalar(select(Sede).where(Sede.nome == sede_ritiro_nome))
         sede_riconsegna = db.scalar(select(Sede).where(Sede.nome == sede_riconsegna_nome))
         if sede_ritiro is None:
-            sede_ritiro = Sede(nome=sede_ritiro_nome, citta=sede_ritiro_nome)
+            sede_ritiro = Sede(codice=_codice_sede(sede_ritiro_nome), nome=sede_ritiro_nome, citta=sede_ritiro_nome)
             db.add(sede_ritiro)
             db.flush()
         if sede_riconsegna is None:
-            sede_riconsegna = Sede(nome=sede_riconsegna_nome, citta=sede_riconsegna_nome)
+            sede_riconsegna = Sede(codice=_codice_sede(sede_riconsegna_nome), nome=sede_riconsegna_nome, citta=sede_riconsegna_nome)
             db.add(sede_riconsegna)
             db.flush()
 

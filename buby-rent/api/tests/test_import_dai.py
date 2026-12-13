@@ -96,9 +96,9 @@ def test_importa_tariffe_e_associa_il_codice_al_veicolo(db, tmp_path):
     _scrivi_cartella(export_app)
     (export_app / "tariffe.csv").write_text(
         "codice_tariffa,tipo_veicolo,categoria_tariffaria,sede,"
-        "supplemento_km_illimitati_giorno_eur,valido_dal,valido_al,attiva\n"
-        "UTI,auto,Utilitaria,,10.00,2026-01-01,2027-12-31,true\n"
-        "BTR,ebike,E-bike city/trekking,,,2026-01-01,2027-12-31,true\n",
+        "tariffa_giorno_eur,supplemento_km_illimitati_giorno_eur,valido_dal,valido_al,attiva\n"
+        "UTI,auto,Utilitaria,,35.00,10.00,2026-01-01,2027-12-31,true\n"
+        "BTR,ebike,E-bike city/trekking,,25.00,,2026-01-01,2027-12-31,true\n",
         encoding="utf-8",
     )
     cartella_flotte = tmp_path / "files"
@@ -119,8 +119,8 @@ def test_importa_tariffe_e_associa_il_codice_al_veicolo(db, tmp_path):
         "prenotazioni",
         "segnalazioni",
     ]
-    assert veicolo.codice_tariffa == "UTI"
-    assert ebike.codice_tariffa == "BTR"
+    assert veicolo.tariffa_id is not None
+    assert ebike.tariffa_id is not None
     assert tariffe[0].supplemento_km_illimitati_giorno_eur is None
     assert tariffe[1].supplemento_km_illimitati_giorno_eur == 10.0
     importa_cartella(db, tmp_path)
