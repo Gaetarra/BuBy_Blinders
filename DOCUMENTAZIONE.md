@@ -380,12 +380,11 @@ Regole:
 | POST | `/auth/login` | pubblico | Form con `username` (email) e `password`. Restituisce `access_token` e `refresh_token`. `401` se errati |
 | POST | `/auth/refresh` | autenticato | Rinnova access token usando refresh token (ruota il refresh token). Restituisce nuovi `access_token` e `refresh_token`. `401` se refresh token non valido/scaduto |
 | POST | `/auth/logout` | autenticato | Revoca tutti i refresh token dell'utente e mette l'access token corrente in blacklist. `204` |
-| POST | `/auth/supabase/provision` | JWT Supabase | Collega un'identità con email verificata all'utente locale; un nuovo cliente deve accettare l'informativa |
 | GET | `/auth/me` | autenticato | Profilo dell'utente corrente |
 | PATCH | `/auth/me` | cliente | Rettifica il proprio nome (art. 16 GDPR) |
 | GET | `/auth/me/dati` | autenticato | Esporta tutti i propri dati personali in JSON (artt. 15 e 20 GDPR) |
 | DELETE | `/auth/me` | cliente | Cancella l'account e anonimizza l'anagrafica (art. 17 GDPR). `409` con prenotazioni attive |
-| GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo e supplemento giornaliero per km illimitati se la tariffa DAI è disponibile. `da` e `a` in formato ISO 8601 |
+| GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo con prezzi dalla tariffa DAI (`prezzo_giornaliero`, `prezzo_settimanale`, `sconto`) e supplementi (`km_illimitati`, `assistenza_stradale`) se la tariffa valida li definisce. `da` e `a` in formato ISO 8601 |
 | PATCH | `/veicoli/{id}/stato` | operatore, admin | Cambia lo stato. L'operatore solo nella propria sede. `403`, `404`, `422` |
 | POST | `/veicoli/{id}/rientro-servizio` | operatore, admin | Riporta il veicolo a `disponibile` e chiude le manutenzioni aperte; l'operatore solo nella propria sede |
 | POST | `/prenotazioni` | autenticato | Crea una prenotazione e restituisce i dati veicolo e le opzioni `assistenza_stradale` e `km_illimitati`. `422` se l'extra selezionato non ha una tariffa configurata |
@@ -461,14 +460,14 @@ Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e a
 - Refresh token: blocco dopo tentativi di login falliti, MFA
 - Componenti React di upload foto nel wizard segnalazioni (endpoint backend pronto)
 
-L'elenco completo e sempre aggiornato (43 endpoint) è generato dall'API su `/docs` (OpenAPI 3.1).
+L'elenco completo e sempre aggiornato (46 endpoint) è generato dall'API su `/docs` (OpenAPI 3.1).
 
 ## 10. Struttura del repository
 
 ```
 buby-rent/
 ├── docker-compose.yml            base production-ready (nessun default per i segreti)
-├── docker-compose.dev.yml        sviluppo: Mailpit, pgAdmin, hot-reload, porta API
+├── docker-compose.dev.yml        sviluppo: Mailpit, pgAdmin, Redis, hot-reload, porta API
 ├── docker-compose.prod.yml       produzione: repliche, limiti risorse, log, rolling update
 ├── .env.example                  template senza segreti di default
 ├── DEMO.md                       guida alla presentazione finale
@@ -477,14 +476,18 @@ buby-rent/
 ├── api/
 │   ├── Dockerfile                multi-stage: builder → development | production (non-root)
 │   ├── Dockerfile.test           immagine test con pytest + Pillow
-│   ├── alembic/                  8 migrazioni: 0001 baseline, 0002 rimuove Supabase,
-│   │                             0003 analytics, 0004 KPI DAI, 0005 foto+audit
+│   ├── alembic/                  10 migrazioni: 0001 baseline, 0002 rimuove Supabase,
+│   │                             0003 analytics, 0004 KPI DAI, 0005 foto+audit,
+│   │                             0006 tariffe/opzioni, ecfd7 schema DAI,
+│   │                             e76d7 assistenza, 5b8f0 opzioni extra,
+│   │                             b7e09 relazione veicolo-prenotazioni
 │   └── app/
-│       ├── main.py               FastAPI, CORS, log richieste, 13 router (43 endpoint)
+│       ├── main.py               FastAPI, CORS, log richieste, 13 router (46 endpoint)
 │       ├── config.py             variabili d'ambiente (UPLOAD_DIR, RETENTION_HOUR)
-│       ├── database.py, models.py (14 tabelle), schemas.py
+│       ├── database.py, models.py (21 tabelle), schemas.py
 │       ├── availability.py       sovrapposizioni con SELECT … FOR UPDATE
-│       ├── security.py           bcrypt + JWT; crypto.py, encrypted_types.py, rotate_keys.py
+│       ├── security.py           bcrypt + JWT + refresh token Redis;
+    │                         crypto.py, encrypted_types.py, rotate_keys.py
 │       ├── deps.py               utente_corrente e richiedi_ruoli (ruolo dal DB)
 │       ├── retention.py          CLI retention (logica in services/)
 │       ├── import_csv.py, import_dai.py, seed.py
@@ -493,7 +496,7 @@ buby-rent/
 │       ├── routers/              13 moduli: auth, veicoli, prenotazioni, dashboard,
 │       │                         segnalazioni, manutenzioni, trasferimenti (+stato),
 │       │                         ispezioni, admin, analytics, foto, audit
-│       └── tests/                42 test (33 API + 4 migrazioni + 5 import DAI)
+│       └── tests/                40 test (19 API + 4 migrazioni + 6 import DAI + 11 upload/audit/retention)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node non-root)
     └── src/
@@ -540,18 +543,18 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 **Fatto**
 
 - Scheletro del repository con Docker Compose, FastAPI e PostgreSQL
-- Modelli `Sede`, `Veicolo`, `Cliente`, `Prenotazione`
+- Modelli `Sede`, `Veicolo`, `Cliente`, `Prenotazione`, `Tariffa` con schema completo allineato al contratto DAI (21 tabelle)
 - Ricerca dei veicoli disponibili e creazione di prenotazioni con controllo delle sovrapposizioni
 - Ispezioni di ritiro/riconsegna, check-in/check-out, segnalazioni, manutenzioni e trasferimenti
 - Dashboard operativa React con conteggi, flotta e filtri per sede
 - Comunicazioni interne cifrate, con coda per sede e vista globale per admin e CEO
-- Autenticazione JWT: registrazione, login, profilo, ruoli cliente, operatore e admin, permessi per endpoint
+- Autenticazione JWT con refresh token Redis: registrazione, login, refresh con rotazione, logout con blacklist, ruoli cliente, operatore e admin, permessi per endpoint
 - Cambio di stato dei veicoli riservato a operatori e admin
 - Cifratura di nome ed email, con impronta HMAC per login e duplicati, e rotazione delle chiavi
 - Diritti GDPR di accesso, portabilità, rettifica e cancellazione, e registrazione dell'accettazione dell'informativa
 - Dati demo e sedi allineate a quelle del team DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato)
-- Import dei CSV del team DAI per veicoli e prenotazioni (`python -m app.import_dai /dai`); le segnalazioni restano escluse finché la classificazione non compila `categoria`
-- Migrazioni database con Alembic (baseline `0001`, `0002` rimuove Supabase, `0003` analytics, `0006` tariffe e opzioni prenotazione, applicate all'avvio da `docker compose up`)
+- Import dei CSV del team DAI (64 veicoli, 38 tariffe, 4.905 prenotazioni: `python -m app.import_dai /dai`); le tariffe si associano ai veicoli via `tariffa_id` e le sedi ricevono il codice DAI; le segnalazioni restano escluse finché la classificazione non compila `categoria`
+- Migrazioni database con Alembic (10 revisioni: baseline `0001`, `0002` rimuove Supabase, `0003` analytics, `0004` KPI DAI, `0005` foto+audit, `0006` tariffe/opzioni, schema DAI completo `ecfd7`/`e76d7`/`5b8f0`/`b7e09`, applicate all'avvio da `docker compose up`)
 - Architettura backend modulare: services/ + routers/ per separazione logica/HTTP
 - Endpoint admin per gestione utenti (crea, aggiorna, elimina operatori)
 - Rimozione completa Supabase Auth (solo JWT proprietario)
@@ -570,13 +573,14 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - [ ] Cifratura dei futuri campi personali (telefono, patente, testo delle segnalazioni)
 - [ ] Pseudonimizzazione dei dati consegnati al team DAI
 - [ ] Registro dei trattamenti, informativa e procedura per le violazioni (con il cliente)
-- [ ] Refresh token, blocco dopo tentativi di login falliti
+- [x] Refresh token con rotazione e logout lato server (Redis)
+- [ ] Blocco dopo tentativi di login falliti, MFA
 - [ ] Verifica temporale di manutenzioni e trasferimenti nella disponibilità
 - [x] Upload e conservazione sicura delle foto (POST /foto, validazione MIME/5MB, path traversal protetto)
 - [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
 - [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
-- [x] Test automatici iniziali: auth, autorizzazioni, prenotazioni/sovrapposizioni, dashboard, check-in/check-out e privacy dei log
+- [x] Test automatici: 40 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente)
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
 - [x] Area cliente nel frontend React (login, ricerca, prenotazione, storico, segnalazioni)
 - [ ] Completare area operatore con KPI analytics nel frontend React

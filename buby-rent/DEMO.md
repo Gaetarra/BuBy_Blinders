@@ -36,7 +36,7 @@ docker compose exec api python -m pytest -q               # 33 test API
 
 1. **Il problema**: flotta dispersa su 5 sedi, prenotazioni su carta/CSV, segnalazioni libere in email e WhatsApp, prezzi statici.
 2. **La soluzione**: un'unica piattaforma — cliente prenota con **prezzi calcolati dai modelli predittivi DAI**, operatore gestisce flotta/manutenzioni/trasferimenti, CEO monitora i **KPI economici**.
-3. **L'architettura**: FastAPI + PostgreSQL (schema versionato con Alembic, 14 tabelle), React/TanStack, Docker Compose con profili dev/prod, pipeline CI/CD su GitHub Actions. **Privacy by design**: cifratura applicativa Fernet + blind index, minimizzazione, audit, retention.
+3. **L'architettura**: FastAPI + PostgreSQL (schema versionato con Alembic, 21 tabelle), React/TanStack, Docker Compose con profili dev/prod, pipeline CI/CD su GitHub Actions. **Privacy by design**: cifratura applicativa Fernet + blind index, minimizzazione, audit, retention.
 
 ---
 
@@ -91,7 +91,7 @@ Su http://localhost:8000/docs (Authorize con il token CEO/admin):
 
 ## 4. Chiusura (slide 4) · ~2 min
 
-- **Numeri**: 43 endpoint, 14 tabelle, 5 migrazioni Alembic, 42 test automatici, 10 servizi Compose, CI/CD completa.
+- **Numeri**: 46 endpoint, 21 tabelle, 10 migrazioni Alembic, 40 test automatici, 11 servizi Compose (con Redis), CI/CD completa.
 - **Metodo**: branch per fase (0→7), tag `pre-rewrite` come rete di sicurezza, sempre un ramo funzionante, contratto dati congelato al SAL rispettato.
 - **Sviluppi futuri**: notifiche email reali (provider SMTP), verifica email al registro, MFA per gli operatori, deploy su cloud con reverse proxy HTTPS, integrazione diretta modello DAI in-process.
 

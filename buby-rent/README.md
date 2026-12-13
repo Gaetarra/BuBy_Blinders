@@ -2,7 +2,7 @@
 
 Applicazione web per noleggio di auto, furgoni ed e-bike su 5 sedi (Laboratorio Integrato ITS · Caso 3 · **presentazione finale 11 gennaio 2027**).
 
-**Stack:** FastAPI · PostgreSQL 16 · Alembic · React 19 + TanStack · Docker Compose (profili dev/prod) · GitHub Actions CI/CD.
+**Stack:** FastAPI · PostgreSQL 16 · Redis (refresh token JWT) · Alembic · React 19 + TanStack · Docker Compose (profili dev/prod) · GitHub Actions CI/CD.
 
 Per i dettagli tecnici completi vedi [DOCUMENTAZIONE.md](../DOCUMENTAZIONE.md); per la guida alla presentazione vedi [DEMO.md](./DEMO.md).
 
@@ -34,7 +34,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file ../.e
 ./carica_dati_dai.sh --analytics   # importa anche KPI mensili e previsioni domanda
 ```
 
-Le migrazioni Alembic (0001→0006) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
+Le migrazioni Alembic (10 revisioni, 0001→b7e09) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
 
 ---
 
@@ -95,7 +95,7 @@ docker compose exec api alembic downgrade -1                              # annu
 
 - Il test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono.
 - DB creato col vecchio `create_all()`: allineare una volta con `alembic stamp 0001`, poi `upgrade head`.
-- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics (kpi, previsioni_prezzo, classificazioni) → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log → `0006` tariffe e opzioni prenotazione → `e76d7...` assistenza stradale prezzo.
+- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log → `0006` tariffe e opzioni prenotazione → `ecfd7` schema completo DAI → `e76d7` assistenza stradale → `5b8f0` opzioni extra → `b7e09` relazione veicolo-prenotazioni.
 
 ---
 
@@ -138,7 +138,7 @@ Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conf
 
 ```bash
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                      # 42 test (33 API + 9 migrazioni/import)
+docker run --rm buby-rent-api-tests                      # 40 test (19 API + 4 migrazioni + 6 import + 11 upload/audit/retention)
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 ```
 
@@ -177,19 +177,19 @@ buby-rent/
 ├── db/init/10-admin-readonly.sh  ruolo PostgreSQL read-only per pgAdmin
 ├── api/
 │   ├── Dockerfile                multi-stage: builder → development | production (non-root)
-│   ├── alembic/                  5 migrazioni versionate
+│   ├── alembic/                  10 migrazioni versionate
 │   └── app/
 │       ├── main.py               FastAPI, CORS, logging richieste, 13 router
-│       ├── models.py             14 tabelle (cifratura Fernet + blind index)
-│       ├── security.py           bcrypt + JWT HS256 (ruolo sempre riletto dal DB)
+│       ├── models.py             21 tabelle (cifratura Fernet + blind index, schema DAI)
+│       ├── security.py           bcrypt + JWT HS256 + refresh token Redis (ruolo sempre riletto dal DB)
 │       ├── crypto.py, encrypted_types.py, rotate_keys.py
 │       ├── availability.py       sovrapposizioni + SELECT FOR UPDATE
 │       ├── retention.py          CLI retention (logica in services/)
 │       ├── services/             logica di business: admin, analytics, audit,
 │       │                         dashboard, ispezioni, manutenzioni, segnalazioni,
-│       │                         trasferimenti, uploads, retention
-│       ├── routers/              13 moduli endpoint (43 rotte)
-│       └── tests/                42 test (33 API + 4 migrazioni + 5 import DAI)
+│       │                         tariffe, trasferimenti, uploads, retention
+│       ├── routers/              13 moduli endpoint (46 rotte)
+│       └── tests/                40 test (19 API + 4 migrazioni + 6 import DAI + 11 upload/audit/retention)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node, non-root)
     └── src/
