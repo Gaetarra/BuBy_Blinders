@@ -56,15 +56,21 @@ PostgreSQL copre nativamente i pattern per cui di solito si introduce NoSQL:
 
 ---
 
-## 4. File storage: migrare le foto su S3-compatible
+## 4. File storage: decisione presa — MinIO per la demo
 
-| Problema attuale | Soluzione |
-|-----------------|-----------|
-| Foto su disco locale: non scalabile, backup manuale, niente CDN | **MinIO self-hosted** (S3-compatible) o **Cloudflare R2** / AWS S3 |
-| Download lenti senza CDN | R2 + Workers oppure CloudFront |
-| Backup dei file gestito a mano | Lifecycle policy + versioning S3 |
+> **Decisione (2026-12-13)**: **MinIO self-hosted per la demo**, **Cloudflare R2 proposto al cliente** per la produzione.
 
-Nota pratica: cambia solo il campo `Foto.url` (puntatore a `s3://bucket/chiave` + signed URL); l'endpoint `/foto/{id}` resta e aggiunge il redirect.
+| Ambiente | Soluzione | Motivazione |
+|----------|-----------|-------------|
+| **Demo (11 gennaio 2027)** | **MinIO self-hosted** nel docker-compose | Nessuna dipendenza esterna, S3-compatible, costi zero, controllo totale, demo riproducibile offline |
+| **Produzione (proposta cliente)** | **Cloudflare R2** | Gratis fino a 10 GB/mese, **zero egress fees**, CDN globale integrato, versioning e lifecycle policy incluse |
+
+### Cambi tecnici richiesti (identici per entrambi)
+
+- Campo `Foto.url` → puntatore a `s3://bucket/chiave` + signed URL; l'endpoint `/foto/{id}` resta e aggiunge il redirect
+- Configurazione via variabili: `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` (MinIO) / `R2_ACCOUNT_ID`, `R2_ACCESS_KEY`, `R2_SECRET_KEY` (R2)
+- Il client S3 (boto3/minio-py) è lo stesso: cambia solo l'endpoint → portabilità demo → produzione senza refactoring
+- Migrazione file esistenti: script one-off che carica `uploads/` nel bucket e aggiorna `Foto.url`
 
 ---
 
@@ -74,7 +80,7 @@ Nota pratica: cambia solo il campo `Foto.url` (puntatore a `s3://bucket/chiave` 
 |--------|-------|-------------|
 | 1 | PgBouncer + read replica | Zero connection exhaustion; analytics scaricate dal master |
 | 2 | Partitioning `prenotazioni`/`access_log` + materialized view KPI | Dashboard < 50 ms; storico < 1 s |
-| 3 | MinIO/R2 per foto + signed URL | Foto scalabili, CDN, backup automatico |
+| 3 | **MinIO in docker-compose** per foto + signed URL | Foto scalabili in demo; R2 proposto al cliente per produzione (zero egress fees, CDN) |
 | 4 | Full-text search PostgreSQL (segnalazioni, note) | Ricerca istantanea senza Elasticsearch |
 | 5 | TimescaleDB | Solo se arrivano GPS/telemetria; altrimenti rinvia |
 
@@ -87,7 +93,7 @@ Nota pratica: cambia solo il campo `Foto.url` (puntatore a `s3://bucket/chiave` 
 | Connessioni PG attive | > 80% di `max_connections` | PgBouncer |
 | Query dashboard > 500 ms | Ripetuto in produzione | Materialized view + read replica |
 | `access_log` > 10M righe o > 5 GB | Misurato | Partitioning + archiving |
-| Foto totali > 10 GB o > 50k file | Misurato | Migrazione MinIO/R2 |
+| Foto totali > 10 GB o > 50k file | Misurato | Già previsto: MinIO in demo, R2 in produzione (proposta cliente) |
 | Telemetria/GPS in roadmap prodotto | Decisione cliente | TimescaleDB |
 | Ricerca testi con `ILIKE '%…%'` > 1 s | Misurato | Indice GIN + pg_trgm, poi valutare Meilisearch |
 
