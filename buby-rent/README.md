@@ -51,6 +51,7 @@ Le migrazioni Alembic (0001→0006) sono applicate automaticamente all'avvio del
 | `CORS_ORIGINS`, `VITE_API_URL` | Sì | Origini autorizzate e URL API per il frontend |
 | `SMTP_*`, `MAIL_FROM` | Prod | Email reali (in dev si usa Mailpit) |
 | `RETENTION_HOUR` | No | Ora del job giornaliero di retention (default 3) |
+| `REDIS_URL` | Sì | URL Redis per refresh token e blacklist JWT (es. `redis://redis:6379`) |
 | `PGADMIN_*` | Solo dev | Console pgAdmin (solo nel profilo dev) |
 
 ⚠️ In produzione non usare mai i default: `.env.example` non contiene password precompilate.
@@ -69,7 +70,7 @@ Le migrazioni Alembic (0001→0006) sono applicate automaticamente all'avvio del
 
 Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi) e grafico **previsioni domanda** per sede. La percentuale di utilizzo non viene mostrata.
 
-L'import DAI (`python -m app.import_dai /dai`) carica le tariffe da `dai/export_app/tariffe.csv` e le associa ai veicoli tramite `dai/files/flotta_con_tariffe.csv` (anche per le e-bike identificate da `codice_asset`). Il supplemento per km illimitati è mostrato quando la tariffa valida lo definisce; l'assistenza stradale resta non confermabile finché il CSV non ne definisce il prezzo.
+L'import DAI (`python -m app.import_dai /dai`) carica le tariffe da `dai/export_app/tariffe.csv` e le associa ai veicoli tramite `dai/files/flotta_con_tariffe.csv` (anche per le e-bike identificate da `codice_asset`). Il supplemento per km illimitati e l'assistenza stradale sono mostrati e confermabili quando la tariffa valida ne definisce il prezzo (campi `supplemento_km_illimitati_giorno_eur` e `assistenza_stradale_giorno_eur`).
 
 ## Utenti demo (cambia le password in `.env`)
 
@@ -94,7 +95,7 @@ docker compose exec api alembic downgrade -1                              # annu
 
 - Il test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono.
 - DB creato col vecchio `create_all()`: allineare una volta con `alembic stamp 0001`, poi `upgrade head`.
-- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics (kpi, previsioni_prezzo, classificazioni) → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log.
+- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics (kpi, previsioni_prezzo, classificazioni) → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log → `0006` tariffe e opzioni prenotazione → `e76d7...` assistenza stradale prezzo.
 
 ---
 

@@ -242,30 +242,34 @@ def cambia_stato(..., utente: Utente = Depends(richiedi_ruoli("operatore", "admi
     ...
 ```
 
-Se `SUPABASE_URL` è configurato, l'API accetta access token Supabase firmati ES256/RS256 e ne verifica la firma con il JWKS del progetto, oltre a issuer, audience e ruolo `authenticated`. Il claim `sub` viene collegato tramite la tabella `identita_supabase` a `Utente`; i ruoli e la sede restano sempre quelli del database. Il collegamento iniziale (`POST /auth/supabase/provision`) verifica l'identità e l'email confermata presso Supabase Auth. Per i nuovi clienti richiede nome e accettazione privacy. In questa modalità `/auth/login` e `/auth/register` locali sono disattivati. Le variabili necessarie sono `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`; la chiave publishable non è una service-role key.
+L'autenticazione usa solo JWT proprietario HS256 con refresh token Redis. Supabase è stato rimosso.
 
 **Configurazione** (file `.env`):
 
 | Variabile | Uso |
 | --- | --- |
-| `SECRET_KEY` | Chiave di firma dei token. Genera: `python -c "import secrets; print(secrets.token_hex(32))"` |
-| `ACCESS_TOKEN_MINUTES` | Durata del token (default 60) |
+| `SECRET_KEY` | Chiave di firma dei token JWT. Genera: `python -c "import secrets; print(secrets.token_hex(32))"` |
+| `ACCESS_TOKEN_MINUTES` | Durata access token (default 60) |
 | `ENVIRONMENT` | `development` o `production`. In `production` le chiavi di sviluppo bloccano l'avvio |
 | `CORS_ORIGINS` | Origini browser autorizzate, separate da virgola; inserire l'URL esatto del preview Lovable, senza wildcard |
 | `VITE_API_URL` | URL API inserito nel bundle frontend; Compose usa `http://localhost:8000` |
-| `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` | Configurazione browser Supabase, pubblica; Compose la deriva dalle variabili Supabase backend |
 | `ENCRYPTION_KEYS` | Chiavi di cifratura dei dati personali (vedi sezione 8) |
 | `BLIND_INDEX_KEY` | Chiave dell'impronta per cercare l'email (vedi sezione 8) |
-| `SUPABASE_URL` | URL del progetto; se valorizzato abilita i JWT Supabase e disattiva login/registrazione locali |
-| `SUPABASE_PUBLISHABLE_KEY` | Chiave publishable, usata dall'API durante il collegamento iniziale account |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Admin di prova creato al primo avvio |
-| `OPERATORE_PASSWORD` | Password dell'operatore di prova (`operatore@buby.it`, sede 1) |
+| `OPERATORE_PASSWORD` | Password dell'operatore di prova (`operatore.lingotto@buby.it`, sede 1) |
 | `CEO_EMAIL`, `CEO_PASSWORD` | Account CEO di prova globale in sola lettura |
 | `SMTP_HOST`, `SMTP_PORT` | Server SMTP usato dal worker email |
 | `MAIL_FROM` | Mittente delle email applicative |
 | `POLL_SECONDS` | Intervallo di polling del worker |
+| `REDIS_URL` | URL Redis per refresh token e blacklist (es. `redis://redis:6379`) |
 
-**Limiti attuali**: l'autenticazione locale non ha refresh token (alla scadenza l'utente rifà il login), logout lato server o blocco dopo tentativi falliti. Con Supabase il client browser rinnova la sessione in memoria; il JWT non viene salvato in `localStorage`.
+**Refresh token (Redis)**: l'autenticazione locale ora usa refresh token opachi (32 byte, URL-safe) salvati in Redis con TTL 30 giorni. Login restituisce `access_token` (JWT HS256, 60 min, claim `jti`) e `refresh_token`. Endpoint:
+- `POST /auth/refresh` con `{refresh_token}` → ruota il refresh token, restituisce nuovi access + refresh token
+- `POST /auth/logout` → revoca tutti i refresh token dell'utente e mette l'access token corrente in blacklist Redis (`blacklist:{jti}` TTL = tempo residuo)
+
+Il middleware `utente_corrente` verifica la blacklist ad ogni richiesta (se `jti` in blacklist → `401`). Logout lato server è ora supportato.
+
+Supabase è stato rimosso: l'autenticazione usa solo JWT proprietario HS256 con refresh token Redis.
 
 ## 8. Protezione dei dati e GDPR
 
@@ -373,7 +377,9 @@ Regole:
 | --- | --- | --- | --- |
 | GET | `/health` | pubblico | Stato del servizio |
 | POST | `/auth/register` | pubblico | Registra un cliente. Richiede `accetta_privacy: true`. `409` se l'email esiste, `422` se i dati non sono validi |
-| POST | `/auth/login` | pubblico | Form con `username` (email) e `password`. Restituisce `access_token`. `401` se errati |
+| POST | `/auth/login` | pubblico | Form con `username` (email) e `password`. Restituisce `access_token` e `refresh_token`. `401` se errati |
+| POST | `/auth/refresh` | autenticato | Rinnova access token usando refresh token (ruota il refresh token). Restituisce nuovi `access_token` e `refresh_token`. `401` se refresh token non valido/scaduto |
+| POST | `/auth/logout` | autenticato | Revoca tutti i refresh token dell'utente e mette l'access token corrente in blacklist. `204` |
 | POST | `/auth/supabase/provision` | JWT Supabase | Collega un'identità con email verificata all'utente locale; un nuovo cliente deve accettare l'informativa |
 | GET | `/auth/me` | autenticato | Profilo dell'utente corrente |
 | PATCH | `/auth/me` | cliente | Rettifica il proprio nome (art. 16 GDPR) |
@@ -410,12 +416,22 @@ Esempio di login e prenotazione:
 ```bash
 curl -X POST http://localhost:8000/auth/login \
   -d "username=anna@example.com&password=password123"
-# {"access_token": "eyJ...", "token_type": "bearer"}
+# {"access_token": "eyJ...", "token_type": "bearer", "refresh_token": "abc..."}
+
+curl -X POST http://localhost:8000/auth/refresh \
+  -H "Content-Type: application/json" \
+  -d '{"refresh_token": "abc..."}'
+# {"access_token": "eyJ...", "token_type": "bearer", "refresh_token": "xyz..."}
+
+curl -X POST http://localhost:8000/auth/logout \
+  -H "Authorization: Bearer eyJ..." \
+  -H "Content-Type: application/json"
+# {"detail": "Logout effettuato"}
 
 curl -X POST http://localhost:8000/prenotazioni \
   -H "Authorization: Bearer eyJ..." \
   -H "Content-Type: application/json" \
-  -d '{"veicolo_id": 1, "inizio": "2026-11-10T09:00:00", "fine": "2026-11-12T09:00:00"}'
+  -d '{"veicolo_id": 1, "inizio": "2026-11-10T09:00:00", "fine": "2026-11-12T09:00:00", "assistenza_stradale": true, "km_illimitati": false}'
 ```
 
 Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e admin lo devono indicare. Le opzioni si inviano come booleani (`assistenza_stradale`, `km_illimitati`); le scelte vengono salvate nella prenotazione. Il km illimitato è confermabile solo quando il CSV contiene un supplemento valido per il veicolo e per tutto il periodo.
@@ -442,6 +458,7 @@ Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e a
 **Non ancora implementati**
 
 - Cliente: proroga prenotazioni (l'annullamento è disponibile con `POST /prenotazioni/{id}/annulla`)
+- Refresh token: blocco dopo tentativi di login falliti, MFA
 - Componenti React di upload foto nel wizard segnalazioni (endpoint backend pronto)
 
 L'elenco completo e sempre aggiornato (43 endpoint) è generato dall'API su `/docs` (OpenAPI 3.1).
@@ -460,7 +477,7 @@ buby-rent/
 ├── api/
 │   ├── Dockerfile                multi-stage: builder → development | production (non-root)
 │   ├── Dockerfile.test           immagine test con pytest + Pillow
-│   ├── alembic/                  5 migrazioni: 0001 baseline, 0002 no-Supabase,
+│   ├── alembic/                  8 migrazioni: 0001 baseline, 0002 rimuove Supabase,
 │   │                             0003 analytics, 0004 KPI DAI, 0005 foto+audit
 │   └── app/
 │       ├── main.py               FastAPI, CORS, log richieste, 13 router (43 endpoint)
