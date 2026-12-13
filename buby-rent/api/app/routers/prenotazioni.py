@@ -52,13 +52,29 @@ def crea(
     if db.scalar(select(ha_sovrapposizioni(veicolo.id, dati.inizio, dati.fine))):
         raise HTTPException(409, "Veicolo gia prenotato nel periodo richiesto")
 
-    if dati.assistenza_stradale:
-        raise HTTPException(422, "Tariffa assistenza stradale non configurata")
     tariffa = tariffa_veicolo_per_periodo(db, veicolo, dati.inizio, dati.fine)
     if dati.km_illimitati and (
         tariffa is None or tariffa.supplemento_km_illimitati_giorno_eur is None
     ):
         raise HTTPException(422, "Supplemento km illimitati non disponibile per il periodo")
+    if dati.assistenza_stradale and (
+        tariffa is None or tariffa.assistenza_stradale_giorno_eur is None
+    ):
+        raise HTTPException(422, "Assistenza stradale non disponibile per il periodo")
+
+    # Calcola il numero di giorni
+    giorni = (dati.fine - dati.inizio).days
+    if giorni < 1:
+        giorni = 1
+
+    # Calcola supplementi
+    supplemento_km = 0
+    if dati.km_illimitati and tariffa and tariffa.supplemento_km_illimitati_giorno_eur:
+        supplemento_km = float(tariffa.supplemento_km_illimitati_giorno_eur) * giorni
+
+    supplemento_assistenza = 0
+    if dati.assistenza_stradale and tariffa and tariffa.assistenza_stradale_giorno_eur:
+        supplemento_assistenza = float(tariffa.assistenza_stradale_giorno_eur) * giorni
 
     prenotazione = Prenotazione(
         veicolo_id=veicolo.id,
@@ -69,6 +85,7 @@ def crea(
         stato="confermata",
         assistenza_stradale=dati.assistenza_stradale,
         km_illimitati=dati.km_illimitati,
+        extra_servizi_eur=supplemento_km + supplemento_assistenza,
     )
     db.add(prenotazione)
     db.flush()

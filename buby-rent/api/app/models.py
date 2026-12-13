@@ -121,6 +121,7 @@ class Tariffa(Base):
     km_inclusi_giorno: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)  # NULL per e-bike
     costo_extra_km_eur: Mapped[Decimal] = mapped_column(Numeric(5, 2), default=0, nullable=False)
     supplemento_km_illimitati_giorno_eur: Mapped[Optional[Decimal]] = mapped_column(Numeric(8, 2), nullable=True)
+    assistenza_stradale_giorno_eur: Mapped[Optional[Decimal]] = mapped_column(Numeric(8, 2), nullable=True)
 
     # Cauzioni e franchigie
     cauzione_eur: Mapped[Decimal] = mapped_column(Numeric(8, 2), default=0, nullable=False)

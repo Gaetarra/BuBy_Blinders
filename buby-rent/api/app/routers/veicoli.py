@@ -38,6 +38,12 @@ def disponibili(
                     and tariffa.supplemento_km_illimitati_giorno_eur is not None
                     else None
                 ),
+                "assistenza_stradale_giorno_eur": (
+                    float(tariffa.assistenza_stradale_giorno_eur)
+                    if tariffa
+                    and tariffa.assistenza_stradale_giorno_eur is not None
+                    else None
+                ),
                 "prezzo_giornaliero": prezzo_giornaliero,
                 "prezzo_settimanale": prezzo_settimanale,
                 "sconto": sconto,

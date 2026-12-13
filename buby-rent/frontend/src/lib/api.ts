@@ -29,6 +29,7 @@ export type VeicoloDisponibile = Veicolo & {
   prezzo_settimanale?: number;
   sconto?: boolean;
   supplemento_km_illimitati_giorno_eur?: number | null;
+  assistenza_stradale_giorno_eur?: number | null;
 };
 export type PrenotazioneIn = {
   veicolo_id: number;

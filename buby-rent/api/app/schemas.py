@@ -19,6 +19,7 @@ class VeicoloOut(BaseModel):
 
 class VeicoloDisponibileOut(VeicoloOut):
     supplemento_km_illimitati_giorno_eur: float | None = None
+    assistenza_stradale_giorno_eur: float | None = None
     prezzo_giornaliero: float | None = None
     prezzo_settimanale: float | None = None
     sconto: bool = False

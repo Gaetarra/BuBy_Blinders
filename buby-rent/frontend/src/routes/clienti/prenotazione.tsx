@@ -163,16 +163,21 @@ function PrenotazionePage() {
       setError("Nome ed email del guidatore sono obbligatori");
       return;
     }
-    if (formData.assistenza_stradale) {
-      setError("La tariffa per l'assistenza stradale non è ancora configurata");
-      return;
-    }
     if (
       formData.km_illimitati &&
       veicolo.supplemento_km_illimitati_giorno_eur == null
     ) {
       setError(
         "Il supplemento per i km illimitati non è disponibile per questo veicolo o periodo",
+      );
+      return;
+    }
+    if (
+      formData.assistenza_stradale &&
+      veicolo.assistenza_stradale_giorno_eur == null
+    ) {
+      setError(
+        "L'assistenza stradale non è disponibile per questo veicolo o periodo",
       );
       return;
     }
@@ -232,8 +237,11 @@ function PrenotazionePage() {
   const total = calculateTotal();
   const dailyPrice = getDailyPrice();
   const supplementoKm = veicolo.supplemento_km_illimitati_giorno_eur;
+  const supplementoAssistenza = veicolo.assistenza_stradale_giorno_eur != null
+    ? veicolo.assistenza_stradale_giorno_eur * days
+    : null;
   const extraNonDisponibile =
-    formData.assistenza_stradale ||
+    (formData.assistenza_stradale && supplementoAssistenza == null) ||
     (formData.km_illimitati && supplementoKm == null);
   const totaleStimato =
     total == null || extraNonDisponibile
@@ -242,6 +250,9 @@ function PrenotazionePage() {
         (formData.assicurazione_extra ? 15 * days : 0) +
         (formData.km_illimitati && supplementoKm != null
           ? supplementoKm * days
+          : 0) +
+        (formData.assistenza_stradale && supplementoAssistenza != null
+          ? supplementoAssistenza
           : 0);
 
   return (
@@ -420,8 +431,12 @@ function PrenotazionePage() {
                 )}
                 {formData.assistenza_stradale && (
                   <div className="flex justify-between text-sm text-orange-600">
-                    <span>Assistenza stradale 24/7</span>
-                    <span className="font-semibold">Da definire</span>
+                    <span>Assistenza stradale 24/7 ({days} {days === 1 ? "giorno" : "giorni"})</span>
+                    <span className="font-semibold">
+                      {veicolo.assistenza_stradale_giorno_eur == null
+                        ? "Da definire"
+                        : formatPrice(veicolo.assistenza_stradale_giorno_eur * days)}
+                    </span>
                   </div>
                 )}
                 {formData.km_illimitati && (
