@@ -16,11 +16,11 @@ export const RUOLO: Record<string, string> = { cliente: "Cliente", operatore: "O
 
 /** Nomi delle 5 sedi allineate ai dati DAI. */
 export const SEDE_LABELS: Record<number, string> = {
-  1: "Torino Lingotto",
-  2: "Alba",
-  3: "Bardonecchia",
-  4: "Stresa",
-  5: "Casale Monferrato",
+  8: "Torino Lingotto",
+  9: "Alba",
+  10: "Bardonecchia",
+  11: "Stresa",
+  12: "Casale Monferrato",
 };
 
 export const TIPI_VEICOLO = ["auto", "furgone", "ebike"] as const;
