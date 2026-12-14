@@ -44,6 +44,7 @@ export type VeicoloDisponibile = Veicolo & {
   sconto?: boolean;
   supplemento_km_illimitati_giorno_eur?: number | null;
   assistenza_stradale_giorno_eur?: number | null;
+  foto_tipologia_url?: string | null;
 };
 export type PrenotazioneIn = {
   veicolo_id: number;

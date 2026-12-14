@@ -279,6 +279,7 @@ def importa_tariffe(db, righe) -> Report:
             tariffa.costo_extra_km_eur = costo_extra_km_eur
             tariffa.supplemento_km_illimitati_giorno_eur = supplemento_km_illimitati_giorno_eur
             tariffa.assistenza_stradale_giorno_eur = assistenza_stradale_giorno_eur
+            tariffa.foto_tipologia_url = riga.get("foto_tipologia_url") or None
             tariffa.cauzione_eur = cauzione_eur
             tariffa.franchigia_danni_eur = franchigia_danni_eur
             tariffa.franchigia_furto_eur = franchigia_furto_eur

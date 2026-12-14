@@ -51,6 +51,9 @@ def disponibili(
                 "prezzo_giornaliero": prezzo_giornaliero,
                 "prezzo_settimanale": prezzo_settimanale,
                 "sconto": sconto,
+                "foto_tipologia_url": (
+                    tariffa.foto_tipologia_url if tariffa else None
+                ),
             }
         )
         risultati.append(risultato)

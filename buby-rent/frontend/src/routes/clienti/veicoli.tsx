@@ -44,6 +44,25 @@ function getTipoIcon(tipo: string): LucideIcon {
   return TIPO_ICONS[tipo] || Car;
 }
 
+const PLACEHOLDER_FOTO = "/foto-tipologie/placeholder.svg";
+
+/** Foto della tipologia con fallback al placeholder Buby Rent su errore/assenza. */
+function FotoVeicolo({ url, alt }: { url?: string | null; alt: string }) {
+  const [failed, setFailed] = useState(false);
+  const src = !url || failed ? PLACEHOLDER_FOTO : url;
+  return (
+    <div className="relative mb-3 h-32 w-full overflow-hidden rounded-xl bg-muted">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover transition duration-300 hover:scale-105"
+      />
+    </div>
+  );
+}
+
 const TIPO_LABELS: Record<string, string> = {
   auto: "Auto",
   furgone: "Furgone",
@@ -414,6 +433,7 @@ function VeicoliPage() {
 
                 return (
                   <article key={v.id} className="relative rounded-2xl border bg-card p-4 shadow-card hover:shadow-lg transition flex flex-col">
+                    <FotoVeicolo url={v.foto_tipologia_url} alt={nome || v.targa} />
                     <div className="flex items-start justify-between gap-2 mb-2">
                       <div className="flex items-start gap-2 min-w-0">
                         <Icon className="h-5 w-5 text-primary shrink-0 mt-0.5" />

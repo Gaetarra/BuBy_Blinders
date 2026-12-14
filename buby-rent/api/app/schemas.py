@@ -30,6 +30,7 @@ class VeicoloDisponibileOut(VeicoloOut):
     prezzo_giornaliero: float | None = None
     prezzo_settimanale: float | None = None
     sconto: bool = False
+    foto_tipologia_url: str | None = None
 
 
 class SedeOut(BaseModel):
