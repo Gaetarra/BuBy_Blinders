@@ -17,6 +17,14 @@ class VeicoloOut(BaseModel):
     km: int
 
 
+class VeicoloDisponibileOut(VeicoloOut):
+    supplemento_km_illimitati_giorno_eur: float | None = None
+    assistenza_stradale_giorno_eur: float | None = None
+    prezzo_giornaliero: float | None = None
+    prezzo_settimanale: float | None = None
+    sconto: bool = False
+
+
 class SedeOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
@@ -42,6 +50,8 @@ class PrenotazioneIn(BaseModel):
     )
     inizio: datetime
     fine: datetime
+    assistenza_stradale: bool = False
+    km_illimitati: bool = False
 
     @model_validator(mode="after")
     def controlla_date(self):
@@ -54,10 +64,13 @@ class PrenotazioneOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     veicolo_id: int
+    veicolo: VeicoloOut | None = None
     cliente_id: int
     inizio: datetime
     fine: datetime
     stato: str
+    assistenza_stradale: bool
+    km_illimitati: bool
 
 
 class IspezioneIn(BaseModel):
@@ -85,7 +98,7 @@ class IspezioneOut(BaseModel):
     km: int | None
     carburante: int | None
     batteria: int | None
-    foto_url: str | None
+    foto_id: int | None
     note: str | None
     creato_il: datetime
 
@@ -98,11 +111,11 @@ class SegnalazioneIn(BaseModel):
 class SegnalazioneOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
-    veicolo_id: int
+    veicolo_id: int | None
     cliente_id: int | None
     categoria: str
     testo: str
-    creato_il: datetime
+    creato_il: datetime | None
 
 
 class ComunicazioneInternaIn(BaseModel):
@@ -121,7 +134,7 @@ class ComunicazioneInternaOut(BaseModel):
     stato: str
     creato_da_id: int
     assegnato_a_id: int | None
-    creato_il: datetime
+    creato_il: datetime | None
 
 
 class OperatoreOut(BaseModel):
@@ -237,6 +250,15 @@ class UtenteOut(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    refresh_token: str | None = None
+
+
+class RefreshTokenIn(BaseModel):
+    refresh_token: str = Field(min_length=1)
+
+
+class LogoutOut(BaseModel):
+    detail: str = "Logout effettuato"
 
 
 class AggiornaProfiloIn(BaseModel):

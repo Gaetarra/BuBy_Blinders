@@ -2,7 +2,7 @@
 
 Applicazione web per noleggio di auto, furgoni ed e-bike su 5 sedi (Laboratorio Integrato ITS · Caso 3 · **presentazione finale 11 gennaio 2027**).
 
-**Stack:** FastAPI · PostgreSQL 16 · Alembic · React 19 + TanStack · Docker Compose (profili dev/prod) · GitHub Actions CI/CD.
+**Stack:** FastAPI · PostgreSQL 16 · Redis (refresh token JWT) · Alembic · React 19 + TanStack · Docker Compose (profili dev/prod) · GitHub Actions CI/CD.
 
 Per i dettagli tecnici completi vedi [DOCUMENTAZIONE.md](../DOCUMENTAZIONE.md); per la guida alla presentazione vedi [DEMO.md](./DEMO.md).
 
@@ -34,7 +34,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file ../.e
 ./carica_dati_dai.sh --analytics   # importa anche KPI mensili e previsioni domanda
 ```
 
-Le migrazioni Alembic (0001→0005) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
+Le migrazioni Alembic (10 revisioni, 0001→b7e09) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
 
 ---
 
@@ -51,6 +51,7 @@ Le migrazioni Alembic (0001→0005) sono applicate automaticamente all'avvio del
 | `CORS_ORIGINS`, `VITE_API_URL` | Sì | Origini autorizzate e URL API per il frontend |
 | `SMTP_*`, `MAIL_FROM` | Prod | Email reali (in dev si usa Mailpit) |
 | `RETENTION_HOUR` | No | Ora del job giornaliero di retention (default 3) |
+| `REDIS_URL` | Sì | URL Redis per refresh token e blacklist JWT (es. `redis://redis:6379`) |
 | `PGADMIN_*` | Solo dev | Console pgAdmin (solo nel profilo dev) |
 
 ⚠️ In produzione non usare mai i default: `.env.example` non contiene password precompilate.
@@ -63,11 +64,13 @@ Le migrazioni Alembic (0001→0005) sono applicate automaticamente all'avvio del
 |-------|----------|
 | `/clienti/login` | Login e registrazione cliente (consenso privacy) |
 | `/clienti/veicoli` | Ricerca per sede/date/categoria con **prezzi dal modello predittivo DAI** |
-| `/clienti/prenotazione` | Riepilogo e conferma con prezzo, assicurazione extra, cauzione |
+| `/clienti/prenotazione` | Riepilogo e conferma con prezzo, assicurazione extra, cauzione, assistenza stradale e km illimitati selezionabili |
 | `/clienti/prenotazioni` | Prenotazioni attive e storico |
 | `/clienti/segnalazioni` | Wizard segnalazione danno con upload foto (MIME validato, 5 MB) |
 
 Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi) e grafico **previsioni domanda** per sede. La percentuale di utilizzo non viene mostrata.
+
+L'import DAI (`python -m app.import_dai /dai`) carica le tariffe da `dai/export_app/tariffe.csv` e le associa ai veicoli tramite `dai/files/flotta_con_tariffe.csv` (anche per le e-bike identificate da `codice_asset`). Il supplemento per km illimitati e l'assistenza stradale sono mostrati e confermabili quando la tariffa valida ne definisce il prezzo (campi `supplemento_km_illimitati_giorno_eur` e `assistenza_stradale_giorno_eur`).
 
 ## Utenti demo (cambia le password in `.env`)
 
@@ -92,7 +95,7 @@ docker compose exec api alembic downgrade -1                              # annu
 
 - Il test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono.
 - DB creato col vecchio `create_all()`: allineare una volta con `alembic stamp 0001`, poi `upgrade head`.
-- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics (kpi, previsioni_prezzo, classificazioni) → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log.
+- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log → `0006` tariffe e opzioni prenotazione → `ecfd7` schema completo DAI → `e76d7` assistenza stradale → `5b8f0` opzioni extra → `b7e09` relazione veicolo-prenotazioni.
 
 ---
 
@@ -102,7 +105,7 @@ docker compose exec api alembic downgrade -1                              # annu
 |------|----------|---------|
 | **Auth & GDPR** | `POST /auth/register`, `POST /auth/login`, `GET/PATCH/DELETE /auth/me`, `GET /auth/me/dati` | Pubblico / Autenticato |
 | **Veicoli** | `GET /veicoli/disponibili`, `PATCH /{id}/stato`, `POST /{id}/rientro-servizio` | Pubblico / Operatore,Admin |
-| **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
+| **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/annulla` (solo prenotazione propria cliente), `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
 | **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` | Autenticato (cliente per le proprie) |
 | **Manutenzioni** | `GET/POST /veicoli/{id}/manutenzioni` | Operatore,Admin,CEO (lettura) |
 | **Trasferimenti** | `GET/POST /veicoli/{id}/trasferimenti`, `PATCH /trasferimenti/{id}/stato` | Operatore,Admin |
@@ -110,7 +113,7 @@ docker compose exec api alembic downgrade -1                              # annu
 | **Foto** | `POST /foto`, `GET /foto`, `GET /foto/{id}`, `DELETE /foto/{id}` | Autenticato (scope sede/proprietà) |
 | **Admin** | `GET/POST/PUT/DELETE /admin/utenti`, `GET /admin/audit` | Admin |
 | **Analytics (KPI)** | `POST /analytics/kpi/genera`, `GET /analytics/kpi/sede/{id}`, `/kpi/tutte`, `/kpi/overview` | Operatore (sua sede) / Admin, CEO |
-| **Analytics (prezzi ML)** | `POST/GET /analytics/previsioni`, `GET /analytics/previsioni/miglior-prezzo`, `POST /analytics/previsioni/importa` | Operatore / Admin |
+| **Analytics (prezzi ML)** | `POST/GET /analytics/previsioni`, `GET /analytics/previsioni/miglior-prezzo` (anche cliente), `POST /analytics/previsioni/importa` | Operatore / Admin |
 | **Analytics (classificazioni ML)** | `POST/GET /analytics/classificazioni`, `GET .../pending`, `PATCH .../valida`, `POST .../importa` | Operatore / Admin |
 | **Analytics (domanda DAI)** | `GET /analytics/kpi-dai/sede/{id}`, `GET /analytics/kpi-dai/riepilogo`, `GET /analytics/previsioni-domanda` | Operatore (sua sede) / Admin, CEO |
 | **Sistema** | `GET /health` | Pubblico |
@@ -135,7 +138,7 @@ Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conf
 
 ```bash
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                      # 42 test (33 API + 9 migrazioni/import)
+docker run --rm buby-rent-api-tests                      # 40 test (19 API + 4 migrazioni + 6 import + 11 upload/audit/retention)
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 ```
 
@@ -174,19 +177,19 @@ buby-rent/
 ├── db/init/10-admin-readonly.sh  ruolo PostgreSQL read-only per pgAdmin
 ├── api/
 │   ├── Dockerfile                multi-stage: builder → development | production (non-root)
-│   ├── alembic/                  5 migrazioni versionate
+│   ├── alembic/                  10 migrazioni versionate
 │   └── app/
 │       ├── main.py               FastAPI, CORS, logging richieste, 13 router
-│       ├── models.py             14 tabelle (cifratura Fernet + blind index)
-│       ├── security.py           bcrypt + JWT HS256 (ruolo sempre riletto dal DB)
+│       ├── models.py             21 tabelle (cifratura Fernet + blind index, schema DAI)
+│       ├── security.py           bcrypt + JWT HS256 + refresh token Redis (ruolo sempre riletto dal DB)
 │       ├── crypto.py, encrypted_types.py, rotate_keys.py
 │       ├── availability.py       sovrapposizioni + SELECT FOR UPDATE
 │       ├── retention.py          CLI retention (logica in services/)
 │       ├── services/             logica di business: admin, analytics, audit,
 │       │                         dashboard, ispezioni, manutenzioni, segnalazioni,
-│       │                         trasferimenti, uploads, retention
-│       ├── routers/              13 moduli endpoint (43 rotte)
-│       └── tests/                42 test (33 API + 4 migrazioni + 5 import DAI)
+│       │                         tariffe, trasferimenti, uploads, retention
+│       ├── routers/              13 moduli endpoint (46 rotte)
+│       └── tests/                40 test (19 API + 4 migrazioni + 6 import DAI + 11 upload/audit/retention)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node, non-root)
     └── src/

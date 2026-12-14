@@ -72,7 +72,7 @@ function VeicoliPage() {
           data_inizio: params.da!,
           data_fine: params.a!,
         });
-        setPrevisioni((p) => ({ ...p, [v.id]: prev }));
+        if (prev) setPrevisioni((p) => ({ ...p, [v.id]: prev }));
       } catch {
         // Silently fail for individual predictions
       }

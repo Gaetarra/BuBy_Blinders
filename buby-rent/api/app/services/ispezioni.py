@@ -76,12 +76,13 @@ def checkin_prenotazione(
             km=dati.km,
             carburante=dati.carburante,
             batteria=dati.batteria,
-            foto_url=dati.foto_url,
             note=dati.note,
         )
     )
     db.commit()
     db.refresh(prenotazione)
+    # Carica esplicitamente la relazione veicolo per la risposta PrenotazioneOut
+    prenotazione.veicolo = db.get(Veicolo, prenotazione.veicolo_id)
     return prenotazione
 
 
@@ -125,7 +126,6 @@ def checkout_prenotazione(
             km=dati.km,
             carburante=dati.carburante,
             batteria=dati.batteria,
-            foto_url=dati.foto_url,
             note=dati.note,
         )
     )
@@ -140,4 +140,5 @@ def checkout_prenotazione(
         )
     db.commit()
     db.refresh(prenotazione)
+    prenotazione.veicolo = db.get(Veicolo, prenotazione.veicolo_id)
     return prenotazione

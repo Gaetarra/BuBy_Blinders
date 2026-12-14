@@ -2,3 +2,4 @@
 httpx>=0.27
 pytest>=8.0
 pillow>=10  # genera immagini reali nei test upload
+fakeredis>=2.20  # Redis in-memory per test

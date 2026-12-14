@@ -7,3 +7,4 @@ bcrypt>=4.1
 python-multipart>=0.0.9
 cryptography>=42
 alembic>=1.13
+redis>=5.0

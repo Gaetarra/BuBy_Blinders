@@ -204,7 +204,7 @@ def get_miglior_prezzo(
     data_inizio: datetime,
     data_fine: datetime,
     db: Session = Depends(get_db),
-    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo", "cliente")),
 ):
     """Ottiene la previsione con confidence più alta per un periodo/sede/tipo.
     Usato dal frontend per mostrare il prezzo consigliato al cliente.
@@ -216,8 +216,6 @@ def get_miglior_prezzo(
         previsione = analytics_service.get_miglior_prezzo_per_periodo(
             db, sede_id, veicolo_tipo, data_inizio, data_fine
         )
-        if not previsione:
-            raise HTTPException(404, "Nessuna previsione disponibile per i parametri richiesti")
         return previsione
     except HTTPException:
         raise

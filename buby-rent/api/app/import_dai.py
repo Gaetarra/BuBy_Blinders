@@ -5,7 +5,7 @@ Uso:
     python -m app.import_dai /dai --segnalazioni
     python -m app.import_dai /dai --analytics
 
-I file vanno importati nell'ordine veicoli -> prenotazioni -> segnalazioni -> analytics.
+I file vanno importati nell'ordine veicoli -> tariffe -> prenotazioni -> segnalazioni -> analytics.
 Le segnalazioni sono escluse per impostazione predefinita finché la
 classificazione non compila `categoria`: senza categorie l'app assegna a tutte
 il valore predefinito `guasto`.
@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .database import SessionLocal
-from .import_csv import IMPORTATORI, leggi_csv
+from .import_csv import IMPORTATORI, importa_tariffe, leggi_csv
 from .services.analytics import (
     importa_previsioni_da_csv,
     importa_classificazioni_da_csv,
@@ -62,15 +62,46 @@ def importa_cartella(
     db, cartella: str | Path, includi_segnalazioni: bool = False, includi_analytics: bool = False
 ) -> list[EsitoFile]:
     percorso = Path(cartella)
+    if not (percorso / "veicoli.csv").is_file() and (
+        percorso / "export_app" / "veicoli.csv"
+    ).is_file():
+        percorso = percorso / "export_app"
     esiti: list[EsitoFile] = []
 
-    # 1. Veicoli e prenotazioni (obbligatori)
+    # 1. Tariffe PRIMA dei veicoli: serve per risolvere tariffa_id dai codici
+    file_tariffe = percorso / "tariffe.csv"
+    esito_tariffe: EsitoFile | None = None
+    if file_tariffe.is_file():
+        report_tariffe = importa_tariffe(db, leggi_csv(str(file_tariffe)))
+        esito_tariffe = EsitoFile(
+            "tariffe", report_tariffe.importate, len(report_tariffe.saltate)
+        )
+
+    # 2. Veicoli e prenotazioni (obbligatori)
     for tipo in ("veicoli", "prenotazioni"):
         file = percorso / f"{tipo}.csv"
         if not file.is_file():
             raise FileNotFoundError(f"file mancante: {file}")
-        report = IMPORTATORI[tipo](db, leggi_csv(str(file)))
+        righe = leggi_csv(str(file))
+        if tipo == "veicoli":
+            file_flotta = _trova_file(percorso, "files", "flotta_con_tariffe.csv")
+            if file_flotta.is_file():
+                codici_tariffa = {
+                    (riga.get("targa") or riga.get("codice_asset") or "").upper(): (
+                        riga.get("codice_tariffa") or ""
+                    )
+                    for riga in leggi_csv(str(file_flotta))
+                }
+                for riga in righe:
+                    if not riga.get("codice_tariffa"):
+                        riga["codice_tariffa"] = codici_tariffa.get(
+                            (riga.get("targa") or "").upper(), ""
+                        )
+        report = IMPORTATORI[tipo](db, righe)
         esiti.append(EsitoFile(tipo, report.importate, len(report.saltate)))
+        if tipo == "veicoli" and esito_tariffe is not None:
+            # L'esito tariffe viene riportato subito dopo i veicoli
+            esiti.append(esito_tariffe)
 
     # 2. Segnalazioni (opzionale)
     file_segnalazioni = percorso / "segnalazioni.csv"
