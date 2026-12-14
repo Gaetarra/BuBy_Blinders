@@ -21,6 +21,20 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file ../.en
 - API: http://localhost:8000 — OpenAPI interattiva su `/docs`
 - Health: http://localhost:8000/health · Mailpit: http://localhost:8025 · pgAdmin (sola lettura): http://localhost:8080
 
+Con i dati mock abilitati, il seed importa le tariffe da `/dai/export_app/tariffe.csv`
+e associa i soli veicoli demo alle tariffe base attive: UTI per auto, FPC per
+furgoni e BTR per e-bike. Le associazioni già presenti e i veicoli importati non
+vengono modificati. I prezzi sono disponibili per le date coperte dalla tariffa;
+senza il CSV montato o fuori validità restano non disponibili.
+Le pagine cliente caricano nomi e ID delle sedi da `GET /veicoli/sedi`, senza
+dipendere dagli ID di uno specifico database.
+Il seed completa anche marca e modello dei soli mock leggendo
+`/dai/files/flotta_con_tariffe.csv`: abbina tipo e codice tariffario, preferisce
+la stessa sede e conserva i nomi già compilati. È un abbinamento dimostrativo,
+senza copiare targhe o identità dei mezzi DAI. Le card di ricerca cliente,
+il riepilogo e lo storico mostrano marca e modello al posto della targa;
+se mancano entrambi mostrano il tipo di mezzo.
+
 ### Produzione
 
 ```bash
@@ -105,6 +119,7 @@ docker compose exec api alembic downgrade -1                              # annu
 |------|----------|---------|
 | **Auth & GDPR** | `POST /auth/register`, `POST /auth/login`, `GET/PATCH/DELETE /auth/me`, `GET /auth/me/dati` | Pubblico / Autenticato |
 | **Veicoli** | `GET /veicoli/disponibili`, `PATCH /{id}/stato`, `POST /{id}/rientro-servizio` | Pubblico / Operatore,Admin |
+| **Sedi di noleggio** | `GET /veicoli/sedi` | Autenticati; operatore limitato alla propria sede |
 | **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/annulla` (solo prenotazione propria cliente), `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
 | **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` | Autenticato (cliente per le proprie) |
 | **Manutenzioni** | `GET/POST /veicoli/{id}/manutenzioni` | Operatore,Admin,CEO (lettura) |

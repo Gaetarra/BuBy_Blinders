@@ -1,7 +1,7 @@
 // Client for the Buby Rent FastAPI backend (JWT bearer auth).
 export const API_URL = (import.meta.env["VITE_API_URL"] as string | undefined)?.trim() || "http://localhost:8000";
 
-export type Veicolo = { id: number; sede_id: number; tipo: string; targa: string; stato: string; km: number };
+export type Veicolo = { id: number; sede_id: number; tipo: string; targa: string; stato: string; km: number; marca?: string | null; modello?: string | null };
 export type Prenotazione = {
   id: number;
   veicolo_id: number;
@@ -98,6 +98,7 @@ export const getMyData = (t: string) => request<EsportazioneDati>("/auth/me/dati
 export const deleteMe = (t: string) => request<void>("/auth/me", t, { method: "DELETE" });
 
 export const getSedi = (t: string) => request<Sede[]>("/dashboard/sedi", t);
+export const getSediNoleggio = (t: string) => request<Sede[]>("/veicoli/sedi", t);
 
 async function sedeDashboard(t: string): Promise<number | undefined> {
   const utente = await getMe(t);

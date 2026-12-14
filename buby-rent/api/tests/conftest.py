@@ -72,6 +72,8 @@ def client() -> Iterator[TestClient]:
                     sede_id=1,
                     tipo="auto",
                     targa="TEST001",
+                    marca="Marca Test",
+                    modello="Modello Test",
                     km=100,
                     tariffa_id=1,
                 ),

@@ -385,6 +385,7 @@ Regole:
 | GET | `/auth/me/dati` | autenticato | Esporta tutti i propri dati personali in JSON (artt. 15 e 20 GDPR) |
 | DELETE | `/auth/me` | cliente | Cancella l'account e anonimizza l'anagrafica (art. 17 GDPR). `409` con prenotazioni attive |
 | GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo con prezzi dalla tariffa DAI (`prezzo_giornaliero`, `prezzo_settimanale`, `sconto`) e supplementi (`km_illimitati`, `assistenza_stradale`) se la tariffa valida li definisce. `da` e `a` in formato ISO 8601 |
+| GET | `/veicoli/sedi` | cliente, operatore, admin, ceo | ID, nome e città delle sedi per il catalogo; l'operatore vede solo la propria sede. I filtri e i nomi delle sedi nelle pagine cliente usano questo elenco invece di ID fissi |
 | PATCH | `/veicoli/{id}/stato` | operatore, admin | Cambia lo stato. L'operatore solo nella propria sede. `403`, `404`, `422` |
 | POST | `/veicoli/{id}/rientro-servizio` | operatore, admin | Riporta il veicolo a `disponibile` e chiude le manutenzioni aperte; l'operatore solo nella propria sede |
 | POST | `/prenotazioni` | autenticato | Crea una prenotazione e restituisce i dati veicolo e le opzioni `assistenza_stradale` e `km_illimitati`. `422` se l'extra selezionato non ha una tariffa configurata |
@@ -522,6 +523,23 @@ docker compose --env-file ../.env up --build
 - pgAdmin (sola lettura, per l'admin): http://localhost:8080
 
 All'avvio le tabelle vengono create e vengono caricate le 5 sedi (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato) con un operatore per sede, oltre agli account admin e CEO. Con `SEED_DATI_MOCK=false` non viene creata la flotta demo: i dati si importano dai CSV del team DAI con lo script `./carica_dati_dai.sh` oppure manualmente con `python -m app.import_dai /dai` (procedura in `buby-rent/README.md`).
+
+Con `SEED_DATI_MOCK=true`, se il CSV `/dai/export_app/tariffe.csv` è disponibile,
+il seed carica le tariffe versionate e associa i mezzi mock senza tariffa alle
+tariffe base attive UTI (auto), FPC (furgoni), BTR (e-bike). L'associazione è
+dimostrativa per tipo di mezzo; i veicoli importati conservano la propria
+categoria tariffaria. Il prezzo viene restituito solo quando la tariffa è
+attiva e copre tutto il periodo richiesto. Lo schema dati non cambia.
+
+Il seed mock completa marca e modello dal catalogo
+`/dai/files/flotta_con_tariffe.csv`, selezionando lo stesso tipo e codice
+tariffario e preferendo la sede corrispondente; dove non ci sono candidati locali
+usa il catalogo della stessa categoria. Non sovrascrive i nomi già compilati e
+non cambia i veicoli importati. `VeicoloOut` espone i campi opzionali `marca` e
+`modello` anche nella ricerca e nelle prenotazioni. Le card di ricerca, il
+riepilogo e lo storico cliente mostrano questi nomi, con il tipo di mezzo come
+alternativa quando il nome manca. La targa resta nel contratto API e nelle
+viste staff per compatibilità; non viene usata come titolo in queste pagine cliente.
 
 | Ruolo | Email | Password |
 | --- | --- | --- |

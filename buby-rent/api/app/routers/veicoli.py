@@ -1,16 +1,30 @@
 from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..availability import veicoli_disponibili
 from ..database import get_db
 from ..deps import richiedi_ruoli
-from ..models import Manutenzione, Utente, Veicolo
-from ..schemas import StatoIn, VeicoloDisponibileOut, VeicoloOut
+from ..models import Manutenzione, Sede, Utente, Veicolo
+from ..schemas import SedeOut, StatoIn, VeicoloDisponibileOut, VeicoloOut
 from ..services.tariffe import tariffe_veicoli_per_periodo
 
 router = APIRouter(prefix="/veicoli", tags=["veicoli"])
+
+
+@router.get("/sedi", response_model=list[SedeOut])
+def sedi_noleggio(
+    db: Session = Depends(get_db),
+    utente: Utente = Depends(richiedi_ruoli("cliente", "operatore", "admin", "ceo")),
+):
+    query = select(Sede).order_by(Sede.nome)
+    if utente.ruolo == "operatore":
+        if utente.sede_id is None:
+            raise HTTPException(403, "Operatore senza sede assegnata")
+        query = query.where(Sede.id == utente.sede_id)
+    return list(db.scalars(query))
 
 
 @router.get("/disponibili", response_model=list[VeicoloDisponibileOut])

@@ -1,4 +1,5 @@
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,6 +12,7 @@ from .models import (
     Prenotazione,
     Segnalazione,
     Sede,
+    Tariffa,
     Utente,
     Veicolo,
 )
@@ -71,6 +73,96 @@ NOMI_CLIENTI = [
     "Sara Villa",
     "Logistica Po",
 ]
+
+
+def carica_tariffe_demo(
+    db: Session, percorso: Path = Path("/dai/export_app/tariffe.csv")
+) -> None:
+    """Associa i soli mezzi mock alle tariffe base DAI attive per tipo.
+
+    I veicoli importati mantengono le proprie categorie e associazioni tariffarie.
+    """
+    if not percorso.is_file():
+        return
+    from .import_csv import importa_tariffe, leggi_csv
+
+    importa_tariffe(db, leggi_csv(str(percorso)))
+    codici = {"auto": "UTI", "furgone": "FPC", "ebike": "BTR"}
+    oggi = date.today()
+    tariffe = {
+        tariffa.codice_tariffa: tariffa
+        for tariffa in db.scalars(
+            select(Tariffa).where(
+                Tariffa.attiva.is_(True),
+                Tariffa.sede == "",
+                Tariffa.valido_dal <= oggi,
+                Tariffa.valido_al >= oggi,
+            ).order_by(Tariffa.valido_dal, Tariffa.id)
+        )
+    }
+    for sede in db.scalars(select(Sede)):
+        for indice, (tipo, prefisso) in enumerate(CONFIGURAZIONE_FLOTTA, start=1):
+            veicolo = db.scalar(select(Veicolo).where(
+                Veicolo.sede_id == sede.id,
+                Veicolo.targa == f"{prefisso}-{sede.id}{indice:02d}",
+                Veicolo.tipo == tipo,
+                Veicolo.tariffa_id.is_(None),
+            ))
+            tariffa = tariffe.get(codici[tipo])
+            if veicolo is not None and tariffa is not None:
+                veicolo.tariffa_id = tariffa.id
+    db.commit()
+
+
+def carica_modelli_demo(
+    db: Session, percorso: Path = Path("/dai/files/flotta_con_tariffe.csv")
+) -> None:
+    """Completa i nomi dei soli mock con modelli DAI della stessa categoria.
+
+    Preferisce modelli della stessa sede, poi usa il catalogo della medesima
+    tariffa. Non associa il mock all'identità del veicolo originale del CSV.
+    """
+    if not percorso.is_file():
+        return
+    from .import_csv import leggi_csv
+
+    catalogo = {}
+    for riga in leggi_csv(str(percorso)):
+        tipo = {"e-bike": "ebike"}.get(riga.get("tipo_mezzo"), riga.get("tipo_mezzo"))
+        marca = (riga.get("marca") or "").strip()
+        modello = (riga.get("modello") or "").strip()
+        codice = (riga.get("codice_tariffa") or "").strip()
+        if not marca or not modello or not codice:
+            continue
+        for sede_codice in (riga.get("id_sede"), None):
+            modelli = catalogo.setdefault((tipo, codice, sede_codice), [])
+            if (marca, modello) not in modelli:
+                modelli.append((marca, modello))
+
+    tariffe = {tariffa.id: tariffa.codice_tariffa for tariffa in db.scalars(select(Tariffa))}
+    for sede in db.scalars(select(Sede)):
+        contatori = {}
+        for indice, (tipo, prefisso) in enumerate(CONFIGURAZIONE_FLOTTA, start=1):
+            veicolo = db.scalar(select(Veicolo).where(
+                Veicolo.sede_id == sede.id,
+                Veicolo.targa == f"{prefisso}-{sede.id}{indice:02d}",
+                Veicolo.tipo == tipo,
+            ))
+            if veicolo is None or (veicolo.marca and veicolo.modello):
+                continue
+            codice = tariffe.get(veicolo.tariffa_id)
+            modelli = catalogo.get((tipo, codice, sede.codice)) or catalogo.get((tipo, codice, None), [])
+            modelli = [
+                (marca, modello) for marca, modello in modelli
+                if (not veicolo.marca or veicolo.marca == marca)
+                and (not veicolo.modello or veicolo.modello == modello)
+            ]
+            if not modelli:
+                continue
+            posizione = contatori.get(tipo, 0)
+            veicolo.marca, veicolo.modello = modelli[posizione % len(modelli)]
+            contatori[tipo] = posizione + 1
+    db.commit()
 
 
 def _carica_flotta_demo(db: Session, sedi: list[Sede]) -> None:
@@ -169,6 +261,10 @@ def carica_dati_mock(db: Session) -> None:
             ]
         )
         db.commit()
+
+    if settings.seed_dati_mock:
+        carica_tariffe_demo(db)
+        carica_modelli_demo(db)
 
     nuovi_operatori = []
     for sede_nome, email in OPERATORI_DEMO.items():

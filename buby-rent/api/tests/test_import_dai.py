@@ -7,7 +7,8 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base
 from app.import_dai import importa_cartella
-from app.models import Prenotazione, Segnalazione, Tariffa, Veicolo
+from app.models import Prenotazione, Segnalazione, Sede, Tariffa, Veicolo
+from app.seed import carica_modelli_demo, carica_tariffe_demo
 
 
 VEICOLI = """sede,citta,tipo,targa,stato,km
@@ -44,6 +45,71 @@ def _scrivi_cartella(cartella: Path) -> Path:
     (cartella / "prenotazioni.csv").write_text(PRENOTAZIONI, encoding="utf-8")
     (cartella / "segnalazioni.csv").write_text(SEGNALAZIONI, encoding="utf-8")
     return cartella
+
+
+def test_tariffe_demo_solo_sui_mock_e_versione_attiva(db, tmp_path):
+    from datetime import date, timedelta
+
+    oggi = date.today()
+    file = tmp_path / "tariffe.csv"
+    file.write_text(
+        "codice_tariffa,tipo_veicolo,categoria_tariffaria,valido_dal,valido_al,attiva,tariffa_giorno_eur\n"
+        f"UTI,auto,Utilitaria,{oggi-timedelta(days=365)},{oggi-timedelta(days=1)},false,30\n"
+        f"UTI,auto,Utilitaria,{oggi},{oggi+timedelta(days=365)},true,35\n"
+    )
+    db.add(Sede(id=37, codice="TOR", nome="Torino Lingotto", citta="Torino"))
+    db.flush()
+    mock = Veicolo(sede_id=37, tipo="auto", targa="TO-3701", km=0)
+    importato = Veicolo(sede_id=37, tipo="auto", targa="TESTDAI", km=0)
+    db.add_all([mock, importato])
+    db.commit()
+    carica_tariffe_demo(db, file)
+    tariffa_id = mock.tariffa_id
+    tariffa = db.get(Tariffa, tariffa_id)
+    assert tariffa.attiva
+    assert tariffa.tariffa_giorno_eur == 35
+    assert importato.tariffa_id is None
+    carica_tariffe_demo(db, file)
+    assert mock.tariffa_id == tariffa_id
+    assert len(db.scalars(select(Tariffa)).all()) == 2
+
+
+def test_modelli_demo_rispettano_sede_tariffa_e_dati_esistenti(db, tmp_path):
+    from datetime import date
+
+    file = tmp_path / "flotta.csv"
+    file.write_text(
+        "tipo_mezzo,id_sede,codice_tariffa,marca,modello\n"
+        "auto,ALB,UTI,Marca Altra,Utilitaria Altra\n"
+        "auto,TOR,UTI,Marca Torino,Utilitaria Torino\n"
+        "auto,TOR,SUV,Marca SUV,Modello SUV\n"
+    )
+    db.add(Sede(id=37, codice="TOR", nome="Torino Lingotto", citta="Torino"))
+    tariffa = Tariffa(codice_tariffa="UTI", tipo_veicolo="auto",
+                     categoria_tariffaria="Utilitaria", sede="",
+                     tariffa_giorno_eur=35,
+                     valido_dal=date(2026, 1, 1), valido_al=date(2027, 12, 31))
+    db.add(tariffa)
+    db.flush()
+    mock = Veicolo(sede_id=37, tipo="auto", targa="TO-3701", km=0, tariffa_id=tariffa.id)
+    compilato = Veicolo(sede_id=37, tipo="auto", targa="TO-3702", km=0,
+                        tariffa_id=tariffa.id, marca="Marca Esistente", modello="Modello Esistente")
+    importato = Veicolo(sede_id=37, tipo="auto", targa="TESTDAI", km=0, tariffa_id=tariffa.id)
+    db.add_all([mock, compilato, importato])
+    db.commit()
+    carica_modelli_demo(db, file)
+    assert (mock.marca, mock.modello) == ("Marca Torino", "Utilitaria Torino")
+    assert (compilato.marca, compilato.modello) == ("Marca Esistente", "Modello Esistente")
+    assert importato.modello is None
+    carica_modelli_demo(db, file)
+    assert mock.modello == "Utilitaria Torino"
+    # Una sede senza modelli locali usa lo stesso tipo e tariffa del catalogo.
+    sede = db.get(Sede, 37)
+    sede.codice = "BAR"
+    mock.marca = mock.modello = None
+    db.commit()
+    carica_modelli_demo(db, file)
+    assert mock.modello == "Utilitaria Altra"
 
 
 def test_importa_veicoli_e_prenotazioni_e_salta_segnalazioni_senza_classificazione(

@@ -15,6 +15,8 @@ class VeicoloOut(BaseModel):
     targa: str
     stato: str
     km: int
+    marca: str | None = None
+    modello: str | None = None
 
 
 class VeicoloDisponibileOut(VeicoloOut):

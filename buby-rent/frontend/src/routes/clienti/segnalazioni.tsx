@@ -3,7 +3,8 @@ import { Fragment, useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, ChevronLeft, Loader2, Mail, MapPin, MessageSquare, Send, ShieldCheck, Truck, Bike, Car, Camera, Image, X, Settings, Sparkles, FileText, Wrench, Car as CarIcon, Calendar, Check, ArrowLeft, Search, History, type LucideIcon } from "lucide-react";
 import { createSegnalazione, getMyPrenotazioni, getVeicoliDisponibili, type VeicoloDisponibile, type SegnalazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
-import { TIPO, SEDE_LABELS } from "@/lib/labels";
+import { TIPO } from "@/lib/labels";
+import { useSedi } from "@/hooks/use-sedi";
 import { Logo } from "../index";
 
 export const Route = createFileRoute("/clienti/segnalazioni")({
@@ -73,6 +74,7 @@ const URGENZE = [
 function SegnalazioniPage() {
   const navigate = useNavigate({ from: "/clienti/segnalazioni" });
   const [session, setSession] = useState<Session | null>(null);
+  const { nomeSede } = useSedi(session?.token);
   const [step, setStep] = useState<"veicolo" | "dettagli" | "anteprima">("veicolo");
   const [veicoli, setVeicoli] = useState<{ id: number; targa: string; tipo: string; sede_id: number }[]>([]);
   const [veicoloSelezionato, setVeicoloSelezionato] = useState<number | null>(null);
@@ -312,7 +314,7 @@ function SegnalazioniPage() {
                     </div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <MapPin className="h-4 w-4" />
-                      <span>{SEDE_LABELS[v.sede_id] ?? `Sede ${v.sede_id}`}</span>
+                      <span>{nomeSede(v.sede_id)}</span>
                     </div>
                     <div className="mt-4 w-full rounded-lg border bg-muted/50 px-3 py-2 text-center text-sm font-medium transition hover:bg-primary/10 border-primary/20">
                       Seleziona
@@ -349,7 +351,7 @@ function SegnalazioniPage() {
                     <TipoIcon tipo={veicoli.find((v) => v.id === veicoloSelezionato)?.tipo} className="h-8 w-8 text-primary" />
                     <div>
                       <p className="font-semibold">{veicoli.find((v) => v.id === veicoloSelezionato)?.targa}</p>
-                      <p className="text-sm text-muted-foreground">{(() => { const s = veicoli.find((v) => v.id === veicoloSelezionato)?.sede_id; return (s != null && SEDE_LABELS[s]) || (s != null ? `Sede ${s}` : "-"); })()}</p>
+                      <p className="text-sm text-muted-foreground">{(() => { const s = veicoli.find((v) => v.id === veicoloSelezionato)?.sede_id; return nomeSede(s); })()}</p>
                     </div>
                   </div>
                 </div>
@@ -467,7 +469,7 @@ function SegnalazioniPage() {
             <div className="rounded-2xl border bg-card p-5 shadow-card space-y-4">
               <div>
                 <p className="text-xs text-muted-foreground mb-1">Veicolo</p>
-                <p className="font-semibold">{(() => { const s = veicoli.find((v) => v.id === veicoloSelezionato); return `${s?.targa ?? "-"} · ${(s?.sede_id != null && SEDE_LABELS[s.sede_id]) || (s?.sede_id != null ? `Sede ${s.sede_id}` : "-")}`; })()}</p>
+                <p className="font-semibold">{(() => { const s = veicoli.find((v) => v.id === veicoloSelezionato); return `${s?.targa ?? "-"} · ${nomeSede(s?.sede_id)}`; })()}</p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground mb-1">Categoria</p>

@@ -38,6 +38,24 @@ def _periodo():
     return inizio.isoformat(), (inizio + timedelta(days=1)).isoformat()
 
 
+def test_sedi_noleggio_richiedono_login_e_rispettano_il_ruolo(client: TestClient):
+    assert client.get("/veicoli/sedi").status_code == 401
+    for email, password, ids in [
+        ("cliente@example.test", "customer-test-password", {1, 2}),
+        ("admin@example.test", "admin-test-password", {1, 2}),
+        ("ceo@example.test", "ceo-test-password", {1, 2}),
+        ("operatore@example.test", "operator-test-password", {1}),
+    ]:
+        token = login(client, email, password)
+        response = client.get("/veicoli/sedi", headers={"Authorization": f"Bearer {token}"})
+        assert response.status_code == 200
+        assert {sede["id"] for sede in response.json()} == ids
+        assert all(set(sede) == {"id", "nome", "citta"} for sede in response.json())
+    token = login(client, "cliente@example.test", "customer-test-password")
+    # L'accesso al catalogo non allarga i permessi sulla dashboard dello staff.
+    assert client.get("/dashboard/sedi", headers={"Authorization": f"Bearer {token}"}).status_code == 403
+
+
 def test_health_and_request_logging(client: TestClient, caplog):
     response = client.get("/health?private_query=do-not-log")
 
@@ -135,6 +153,11 @@ def test_available_vehicles_include_km_unlimited_supplement(client: TestClient):
     assert response.status_code == 200
     veicolo = next(item for item in response.json() if item["id"] == 1)
     assert veicolo["supplemento_km_illimitati_giorno_eur"] == 10.0
+    assert veicolo["marca"] == "Marca Test"
+    assert veicolo["modello"] == "Modello Test"
+    senza_modello = next(item for item in response.json() if item["id"] == 2)
+    assert senza_modello["marca"] is None
+    assert senza_modello["modello"] is None
 
 
 def test_customer_booking_persists_tariffed_km_option(client: TestClient):
@@ -154,6 +177,7 @@ def test_customer_booking_persists_tariffed_km_option(client: TestClient):
     assert response.status_code == 201
     assert response.json()["km_illimitati"] is True
     assert response.json()["assistenza_stradale"] is False
+    assert response.json()["veicolo"]["modello"] == "Modello Test"
 
 
 def test_booking_rejects_options_without_configured_tariff(client: TestClient):

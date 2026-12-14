@@ -3,7 +3,9 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, Calendar, CalendarClock, Car, ChevronLeft, Loader2, ShieldCheck, Sparkles, Truck, Bike, AlertCircle, CheckCircle, CreditCard, User, type LucideIcon } from "lucide-react";
 import { createPrenotazione, getPrevisioneMigliorPrezzo, getVeicoliDisponibili, type VeicoloDisponibile, type PrevisionePrezzo, type PrenotazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
-import { TIPO, SEDE_LABELS } from "@/lib/labels";
+import { TIPO } from "@/lib/labels";
+import { useSedi } from "@/hooks/use-sedi";
+import { nomeVeicolo } from "@/lib/veicoli";
 import { Logo } from "../index";
 
 export const Route = createFileRoute("/clienti/prenotazione")({
@@ -46,6 +48,7 @@ function PrenotazionePage() {
   const navigate = useNavigate({ from: "/clienti/prenotazione" });
   const search = useSearch({ from: "/clienti/prenotazione" });
   const [session, setSession] = useState<Session | null>(null);
+  const { nomeSede } = useSedi(session?.token);
   const [veicolo, setVeicolo] = useState<VeicoloDisponibile | null>(null);
   const [previsione, setPrevisione] = useState<PrevisionePrezzo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -311,14 +314,14 @@ function PrenotazionePage() {
                   <div className="flex items-center gap-3">
                     <div className="flex items-center gap-1.5">
                       <Icon className="h-5 w-5 text-primary" />
-                      <span className="font-display font-semibold text-xl">{veicolo.targa}</span>
+                      <span className="font-display font-semibold text-xl">{nomeVeicolo(veicolo)}</span>
                     </div>
                     <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold text-secondary">
                       {TIPO_LABELS[veicolo.tipo] ?? veicolo.tipo}
                     </span>
                   </div>
                   <div className="mt-1 flex items-center gap-4 text-sm text-muted-foreground">
-                    <span className="flex items-center gap-1"><User className="h-3 w-3" /> {SEDE_LABELS[veicolo.sede_id] ?? `Sede ${veicolo.sede_id}`}</span>
+                    <span className="flex items-center gap-1"><User className="h-3 w-3" /> {nomeSede(veicolo.sede_id)}</span>
                     <span className="flex items-center gap-1"><Car className="h-3 w-3" /> {veicolo.km.toLocaleString("it-IT")} km</span>
                     <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {days} {days === 1 ? "giorno" : "giorni"}</span>
                   </div>

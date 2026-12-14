@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import { Calendar, CalendarClock, Car, ChevronLeft, Loader2, Truck, Bike, XCircle, CheckCircle, AlertCircle, Clock, MapPin, ArrowLeft, History, Plus, Search, type LucideIcon } from "lucide-react";
 import { annullaPrenotazione, getMyPrenotazioni, type PrenotazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
-import { TIPO, STATO_PREN, SEDE_LABELS } from "@/lib/labels";
+import { TIPO, STATO_PREN } from "@/lib/labels";
+import { useSedi } from "@/hooks/use-sedi";
+import { nomeVeicolo } from "@/lib/veicoli";
 import { Logo } from "../index";
 
 export const Route = createFileRoute("/clienti/prenotazioni")({
@@ -48,6 +50,7 @@ function PrenotazioniPage() {
   const navigate = useNavigate();
   const search = useSearch({ from: "/clienti/prenotazioni" });
   const [session, setSession] = useState<Session | null>(null);
+  const { nomeSede } = useSedi(session?.token);
   const [prenotazioni, setPrenotazioni] = useState<PrenotazioneOut[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -180,8 +183,8 @@ function PrenotazioniPage() {
                       <div className="flex items-center gap-2">
                         <TipoIcon className="h-6 w-6 text-primary" />
                         <div>
-                          <p className="font-display font-semibold">{p.veicolo?.targa ?? `Veicolo #${p.veicolo_id}`}</p>
-                          <p className="text-sm text-muted-foreground">{TIPO_LABELS[p.veicolo?.tipo ?? "auto"]} · {(p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`}</p>
+                          <p className="font-display font-semibold">{nomeVeicolo(p.veicolo)}</p>
+                          <p className="text-sm text-muted-foreground">{TIPO_LABELS[p.veicolo?.tipo ?? "auto"]} · {nomeSede(p.veicolo?.sede_id)}</p>
                         </div>
                       </div>
                       <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statoConfig.tone}`}>
@@ -201,7 +204,7 @@ function PrenotazioniPage() {
                       {p.veicolo && (
                         <div className="flex items-center gap-2 text-muted-foreground">
                           <MapPin className="h-4 w-4" />
-                          <span>{SEDE_LABELS[p.veicolo.sede_id] ?? `Sede ${p.veicolo.sede_id}`} · {p.veicolo.km.toLocaleString("it-IT")} km</span>
+                          <span>{nomeSede(p.veicolo.sede_id)} · {p.veicolo.km.toLocaleString("it-IT")} km</span>
                         </div>
                       )}
                     </div>
@@ -234,12 +237,12 @@ function PrenotazioniPage() {
                         </div>
                         <div className="flex justify-between gap-4">
                           <dt className="text-muted-foreground">Veicolo</dt>
-                          <dd className="font-medium">{p.veicolo?.targa ?? `Veicolo #${p.veicolo_id}`}</dd>
+                          <dd className="font-medium">{nomeVeicolo(p.veicolo)}</dd>
                         </div>
                         <div className="flex justify-between gap-4">
                           <dt className="text-muted-foreground">Sede</dt>
                           <dd className="font-medium">
-                            {(p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`}
+                            {nomeSede(p.veicolo?.sede_id)}
                           </dd>
                         </div>
                         <div className="flex justify-between gap-4">
@@ -307,10 +310,10 @@ function PrenotazioniPage() {
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-2">
                               <TipoIcon className="h-4 w-4 text-primary" />
-                              <span className="font-semibold">{p.veicolo?.targa ?? `#${p.veicolo_id}`}</span>
+                              <span className="font-semibold">{nomeVeicolo(p.veicolo)}</span>
                             </div>
                           </td>
-                          <td className="py-3 px-4 text-muted-foreground">{(p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`}</td>
+                          <td className="py-3 px-4 text-muted-foreground">{nomeSede(p.veicolo?.sede_id)}</td>
                           <td className="py-3 px-4">{formatDateShort(p.inizio)}</td>
                           <td className="py-3 px-4">{formatDateShort(p.fine)}</td>
                           <td className="py-3 px-4">
