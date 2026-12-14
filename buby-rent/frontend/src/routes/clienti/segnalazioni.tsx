@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, ChevronLeft, Loader2, Mail, MapPin, MessageSquare, Send, ShieldCheck, Truck, Bike, Car, Camera, Image, X, Settings, Sparkles, FileText, Wrench, Car as CarIcon, Calendar, Check, ArrowLeft, Search, History, type LucideIcon } from "lucide-react";
-import { createSegnalazione, getMyPrenotazioni, getVeicoliDisponibili, type VeicoloDisponibile, type SegnalazioneOut } from "@/lib/api";
+import { createSegnalazione, getMyPrenotazioni, type SegnalazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
 import { TIPO } from "@/lib/labels";
 import { useSedi } from "@/hooks/use-sedi";
@@ -104,28 +104,22 @@ function SegnalazioniPage() {
 
   async function loadVeicoli() {
     try {
-      // Get vehicles from recent rentals to associate with damage report
+      // Estrae i veicoli direttamente dalle prenotazioni (p.veicolo è già incluso da GET /prenotazioni)
       const prenotazioni = await getMyPrenotazioni(session!.token);
-      const veicoliIds = [...new Set(prenotazioni.map((p) => p.veicolo_id).filter(Boolean))];
-      const apiUrl = import.meta.env["VITE_API_URL"] || "http://localhost:8000";
-      const veicoliData = await Promise.all(
-        veicoliIds.map((id) => fetch(`${apiUrl}/veicoli/${id}`, {
-          headers: { Authorization: `Bearer ${session!.token}` },
-        }).then((r) => r.ok ? r.json() : null))
-      );
-      setVeicoli(veicoliData.filter((v): v is { id: number; targa: string; tipo: string; sede_id: number } => v !== null));
-    } catch {
-      // Fallback: load all available vehicles
-      try {
-        const data = await getVeicoliDisponibili(session!.token, {
-          sede_id: 1,
-          da: new Date().toISOString().split("T")[0] ?? "",
-          a: new Date(Date.now() + 86400000).toISOString().split("T")[0] ?? "",
-        });
-        setVeicoli(data.map((v) => ({ id: v.id, targa: v.targa, tipo: v.tipo, sede_id: v.sede_id })));
-      } catch {
-        // Ignore
+      const mappa = new Map<number, { id: number; targa: string; tipo: string; sede_id: number }>();
+      for (const p of prenotazioni) {
+        if (p.stato !== "annullata" && p.veicolo && !mappa.has(p.veicolo.id)) {
+          mappa.set(p.veicolo.id, {
+            id: p.veicolo.id,
+            targa: p.veicolo.targa,
+            tipo: p.veicolo.tipo,
+            sede_id: p.veicolo.sede_id,
+          });
+        }
       }
+      setVeicoli([...mappa.values()]);
+    } catch {
+      setVeicoli([]);
     }
   }
 

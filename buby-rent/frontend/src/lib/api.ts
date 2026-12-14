@@ -156,10 +156,10 @@ export const annullaPrenotazione = (t: string, id: number) =>
 export const createSegnalazione = (
   t: string,
   data: SegnalazioneIn
-) => request<SegnalazioneOut>("/veicoli/segnalazioni", t, {
+) => request<SegnalazioneOut>(`/veicoli/${data.veicolo_id}/segnalazioni`, t, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(data),
+  body: JSON.stringify({ categoria: data.categoria, testo: data.testo }),
 });
 
 export const getPrevisioneMigliorPrezzo = (

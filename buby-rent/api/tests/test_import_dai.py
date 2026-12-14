@@ -203,3 +203,37 @@ def test_prenotazione_in_corso_imposta_veicolo_noleggiato(db, tmp_path):
     importa_cartella(db, tmp_path)
     veicolo = db.scalar(select(Veicolo).where(Veicolo.targa == "TEST001"))
     assert veicolo.stato == "noleggiato"
+
+
+def test_importa_veicoli_preferisce_tariffa_attiva_e_specifica_per_sede(db, tmp_path):
+    export_app = tmp_path / "export_app"
+    export_app.mkdir()
+    _scrivi_cartella(export_app)
+    (export_app / "tariffe.csv").write_text(
+        "codice_tariffa,tipo_veicolo,categoria_tariffaria,sede,"
+        "tariffa_giorno_eur,valido_dal,valido_al,attiva\n"
+        "UTI,auto,Utilitaria,,30.00,2025-11-01,2026-11-30,false\n"
+        "UTI,auto,Utilitaria,,35.00,2026-12-01,2027-12-31,true\n"
+        "BTR,ebike,E-bike,,25.00,2025-11-01,2026-11-30,false\n"
+        "BTR,ebike,E-bike,,40.00,2026-12-01,2027-12-31,true\n"
+        "BTR,ebike,E-bike,Alba,45.00,2026-12-01,2027-12-31,true\n",
+        encoding="utf-8",
+    )
+    cartella_flotte = tmp_path / "files"
+    cartella_flotte.mkdir()
+    (cartella_flotte / "flotta_con_tariffe.csv").write_text(
+        "targa,codice_asset,codice_tariffa\nTEST001,,UTI\n,EB001,BTR\n",
+        encoding="utf-8",
+    )
+
+    importa_cartella(db, tmp_path)
+    auto = db.scalar(select(Veicolo).where(Veicolo.targa == "TEST001"))
+    ebike = db.scalar(select(Veicolo).where(Veicolo.targa == "EB001"))
+    tariffa_auto = db.get(Tariffa, auto.tariffa_id)
+    tariffa_ebike = db.get(Tariffa, ebike.tariffa_id)
+
+    assert tariffa_auto.attiva is True
+    assert float(tariffa_auto.tariffa_giorno_eur) == 35.0
+    assert tariffa_ebike.attiva is True
+    assert tariffa_ebike.sede == "Alba"
+    assert float(tariffa_ebike.tariffa_giorno_eur) == 45.0
