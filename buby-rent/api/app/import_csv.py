@@ -206,7 +206,7 @@ def importa_tariffe(db, righe) -> Report:
             km_inclusi_giorno = _int("km_inclusi_giorno")
             costo_extra_km_eur = _dec("costo_extra_km_eur") or Decimal("0")
             supplemento_km_illimitati_giorno_eur = _dec("supplemento_km_illimitati_giorno_eur")
-            assistenza_stradale_giorno_eur = _dec("assistenza_stradale_giorno_eur")
+            assistenza_stradale_giorno_eur = _dec("assistenza_stradale_giorno_eur") or Decimal("15.00")
             cauzione_eur = _dec("cauzione_eur") or Decimal("0")
             franchigia_danni_eur = _dec("franchigia_danni_eur")
             franchigia_furto_eur = _dec("franchigia_furto_eur")
