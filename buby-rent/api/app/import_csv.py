@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from decimal import Decimal
 
-from sqlalchemy import select
+from sqlalchemy import case, select
 
 from .availability import ha_sovrapposizioni
 from .crypto import blind_index
@@ -117,11 +117,24 @@ def importa_veicoli(db, righe) -> Report:
             db.add(sede)
             db.flush()
 
-        # Risolve tariffa_id da codice_tariffa
+        # Risolve tariffa_id da codice_tariffa (priorità: attiva, specifica della sede, più recente)
         codice_tariffa = (riga.get("codice_tariffa") or "").upper() or None
         tariffa_id = None
         if codice_tariffa:
-            tariffa = db.scalar(select(Tariffa).where(Tariffa.codice_tariffa == codice_tariffa))
+            priorita_sede = case((Tariffa.sede == sede_nome, 0), else_=1)
+            tariffa = db.scalar(
+                select(Tariffa)
+                .where(
+                    Tariffa.codice_tariffa == codice_tariffa,
+                    Tariffa.sede.in_((sede_nome, "")),
+                )
+                .order_by(
+                    Tariffa.attiva.desc(),
+                    priorita_sede,
+                    Tariffa.valido_dal.desc(),
+                )
+                .limit(1)
+            )
             if tariffa:
                 tariffa_id = tariffa.id
 
