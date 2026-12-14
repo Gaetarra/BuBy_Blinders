@@ -108,14 +108,7 @@ def importa_veicoli(db, righe) -> Report:
         if tipo not in TIPI_VEICOLO or stato not in STATI_VEICOLO:
             raise ValueError("tipo o stato non valido")
         veicolo_esistente = db.scalar(select(Veicolo).where(Veicolo.targa == targa))
-        if veicolo_esistente:
-            return False
         sede_nome = _obbligatorio(riga, "sede")
-        sede = db.scalar(select(Sede).where(Sede.nome == sede_nome))
-        if sede is None:
-            sede = Sede(codice=_codice_sede(sede_nome), nome=sede_nome, citta=riga.get("citta") or sede_nome)
-            db.add(sede)
-            db.flush()
 
         # Risolve tariffa_id da codice_tariffa (priorità: attiva, specifica della sede, più recente)
         codice_tariffa = (riga.get("codice_tariffa") or "").upper() or None
@@ -139,7 +132,7 @@ def importa_veicoli(db, righe) -> Report:
                 tariffa_id = tariffa.id
 
         # Campi opzionali da flotta_con_tariffe.csv
-        codice_veicolo = riga.get("codice_veicolo") or None  # id_veicolo DAI (es. TOR-01)
+        codice_veicolo = riga.get("codice_veicolo") or riga.get("id_veicolo") or None  # id_veicolo DAI (es. TOR-01)
         codice_asset = riga.get("codice_asset") or None
         marca = riga.get("marca") or None
         modello = riga.get("modello") or None
@@ -148,6 +141,35 @@ def importa_veicoli(db, righe) -> Report:
         posti = int(riga.get("posti")) if riga.get("posti") else None
         anno_immatricolazione = int(riga.get("anno_immatricolazione")) if riga.get("anno_immatricolazione") else None
         km_iniziali = int(riga.get("km_iniziali")) if riga.get("km_iniziali") else 0
+        km_val = int(riga.get("km") or 0)
+
+        if veicolo_esistente:
+            # Completa eventuali metadati mancanti senza ricreare il record
+            for campo, valore in (
+                ("tariffa_id", tariffa_id),
+                ("codice_veicolo", codice_veicolo),
+                ("codice_asset", codice_asset),
+                ("marca", marca),
+                ("modello", modello),
+                ("tipologia", tipologia),
+                ("alimentazione", alimentazione),
+                ("posti", posti),
+                ("anno_immatricolazione", anno_immatricolazione),
+            ):
+                if getattr(veicolo_esistente, campo) is None and valore is not None:
+                    setattr(veicolo_esistente, campo, valore)
+            if veicolo_esistente.km_iniziali == 0 and km_iniziali > 0:
+                veicolo_esistente.km_iniziali = km_iniziali
+            if km_val > veicolo_esistente.km:
+                veicolo_esistente.km = km_val
+            db.flush()
+            return False
+
+        sede = db.scalar(select(Sede).where(Sede.nome == sede_nome))
+        if sede is None:
+            sede = Sede(codice=_codice_sede(sede_nome), nome=sede_nome, citta=riga.get("citta") or sede_nome)
+            db.add(sede)
+            db.flush()
 
         db.add(
             Veicolo(
@@ -164,7 +186,7 @@ def importa_veicoli(db, righe) -> Report:
                 posti=posti,
                 anno_immatricolazione=anno_immatricolazione,
                 km_iniziali=km_iniziali,
-                km=int(riga.get("km") or 0),
+                km=km_val,
                 stato=stato,
             )
         )

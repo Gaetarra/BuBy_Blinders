@@ -1,7 +1,21 @@
 // Client for the Buby Rent FastAPI backend (JWT bearer auth).
 export const API_URL = (import.meta.env["VITE_API_URL"] as string | undefined)?.trim() || "http://localhost:8000";
 
-export type Veicolo = { id: number; sede_id: number; tipo: string; targa: string; stato: string; km: number };
+export type Veicolo = {
+  id: number;
+  sede_id: number;
+  tipo: string;
+  targa: string;
+  stato: string;
+  km: number;
+  codice_veicolo?: string | null;
+  marca?: string | null;
+  modello?: string | null;
+  tipologia?: string | null;
+  alimentazione?: string | null;
+  posti?: number | null;
+  anno_immatricolazione?: number | null;
+};
 export type Prenotazione = {
   id: number;
   veicolo_id: number;
@@ -55,7 +69,8 @@ async function request<T>(path: string, token: string | null, init: RequestInit 
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, { ...init, headers });
-  } catch {
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") throw err;
     throw new ApiError(0, `Server non raggiungibile (${API_URL})`);
   }
   if (!res.ok) {
@@ -132,10 +147,12 @@ export const setStatoVeicolo = (t: string, id: number, stato: string) =>
 // --- Client-facing API ---
 export const getVeicoliDisponibili = (
   t: string,
-  params: { sede_id: number; da: string; a: string; tipo?: string }
+  params: { sede_id: number; da: string; a: string; tipo?: string },
+  signal?: AbortSignal,
 ) => request<VeicoloDisponibile[]>(
   `/veicoli/disponibili?sede_id=${params.sede_id}&da=${encodeURIComponent(params.da)}&a=${encodeURIComponent(params.a)}${params.tipo ? `&tipo=${params.tipo}` : ""}`,
-  t
+  t,
+  signal ? { signal } : {},
 );
 
 export const createPrenotazione = (
@@ -163,10 +180,12 @@ export const createSegnalazione = (
 
 export const getPrevisioneMigliorPrezzo = (
   t: string,
-  params: { sede_id: number; veicolo_tipo: string; data_inizio: string; data_fine: string }
+  params: { sede_id: number; veicolo_tipo: string; data_inizio: string; data_fine: string },
+  signal?: AbortSignal,
 ) => request<PrevisionePrezzo | null>(
   `/analytics/previsioni/miglior-prezzo?sede_id=${params.sede_id}&veicolo_tipo=${params.veicolo_tipo}&data_inizio=${encodeURIComponent(params.data_inizio)}&data_fine=${encodeURIComponent(params.data_fine)}`,
-  t
+  t,
+  signal ? { signal } : {},
 );
 
 // --- Analytics DAI: KPI mensili e previsioni domanda (dashboard CEO/Operatore) ---

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Script per caricare i dati reali del team DAI (64 veicoli, 4.905 prenotazioni, 1.442 clienti)
+# Script per caricare i dati reali del team DAI (150 veicoli, 11.306 prenotazioni, 3.329 clienti)
 # nell'applicazione Buby Rent, allineando le 5 sedi (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato).
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -103,9 +103,9 @@ with SessionLocal() as db:
     segnalazioni = db.scalar(select(func.count(Segnalazione.id)))
     
     print(f"  • Sedi:         {sedi} (attese: 5)")
-    print(f"  • Veicoli:      {veicoli} (attesi: 64)")
-    print(f"  • Prenotazioni: {prenotazioni} (attese: 4905)")
-    print(f"  • Clienti:      {clienti} (attesi: 1442)")
+    print(f"  • Veicoli:      {veicoli} (attesi: 150)")
+    print(f"  • Prenotazioni: {prenotazioni} (attese: 11306)")
+    print(f"  • Clienti:      {clienti} (attesi: 3329)")
     print(f"  • Segnalazioni: {segnalazioni}")
 '
 

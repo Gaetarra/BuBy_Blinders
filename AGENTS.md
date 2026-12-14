@@ -35,7 +35,7 @@ docker compose --env-file ../.env logs -f worker
 - Le immagini si ricompilano senza toccare il volume. `down -v` serve solo per cambi schema/chiavi, reset o modifica seed.
 - Schema gestito da **Alembic** (`buby-rent/api/alembic/`): `docker compose up` esegue `alembic upgrade head` prima dell'API. Dopo modifica modelli: `alembic revision --autogenerate -m "descrizione"`; test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono. `create_all()` solo nei test.
 - Seed non aggiorna righe esistenti: cambiare `ADMIN_PASSWORD`/`OPERATORE_PASSWORD`/`CEO_PASSWORD` in `.env` non cambia password già create (serve reset database).
-- `SEED_DATI_MOCK=true` (default dev): crea 40 veicoli mock + clienti/prenotazioni demo. `SEED_DATI_MOCK=false`: solo sedi e utenti; dati reali da `./carica_dati_dai.sh` (64 veicoli, 4.905 prenotazioni, KPI, previsioni).
+- `SEED_DATI_MOCK=true` (default dev): crea 40 veicoli mock + clienti/prenotazioni demo. `SEED_DATI_MOCK=false`: solo sedi e utenti; dati reali da `./carica_dati_dai.sh` (150 veicoli, 11.306 prenotazioni, KPI, previsioni).
 
 ## 3. Test e verifiche
 
@@ -125,7 +125,7 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 ## 8. Trappole verificate
 
 - `rotate_keys.CAMPI_CIFRATI` copre solo `Cliente` e `Utente`; `ComunicazioneInterna.testo` e campi `EmailDaInviare` cifrati ma non ricifrati dalla rotazione. Aggiungi ogni nuovo campo cifrato a `CAMPI_CIFRATI`.
-- `seed.py` crea 5 sedi DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato), utenti demo e, se `SEED_DATI_MOCK` non `false`, 40 veicoli mock + clienti/prenotazioni. Con `SEED_DATI_MOCK=false` dati da `python -m app.import_dai /dai` (64 veicoli, 4.905 prenotazioni, KPI, previsioni).
+- `seed.py` crea 5 sedi DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato), utenti demo e, se `SEED_DATI_MOCK` non `false`, 40 veicoli mock + clienti/prenotazioni. Con `SEED_DATI_MOCK=false` dati da `python -m app.import_dai /dai` (150 veicoli, 11.306 prenotazioni, KPI, previsioni).
 - Import CSV ordine: `veicoli` → `prenotazioni` → `segnalazioni` (righe successive cercano targhe/email già presenti). Analytics opzionale con `--analytics`.
 - `logs/api.log` è gitignorato e montato in Compose; non committarlo e non usarlo per dati personali.
 - Worker non crea dati demo: seed avviene all'avvio API.

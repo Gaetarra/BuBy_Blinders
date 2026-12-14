@@ -1,9 +1,16 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, Calendar, CalendarClock, Car, ChevronLeft, Loader2, ShieldCheck, Sparkles, Truck, Bike, AlertCircle, CheckCircle, CreditCard, User, type LucideIcon } from "lucide-react";
-import { createPrenotazione, getPrevisioneMigliorPrezzo, getVeicoliDisponibili, type VeicoloDisponibile, type PrevisionePrezzo, type PrenotazioneOut } from "@/lib/api";
+import { Calendar, CalendarClock, Car, ChevronLeft, Loader2, ShieldCheck, Sparkles, Truck, Bike, AlertCircle, CheckCircle, CreditCard, User, type LucideIcon } from "lucide-react";
+import { createPrenotazione, getPrevisioneMigliorPrezzo, getVeicoliDisponibili, type VeicoloDisponibile, type PrevisionePrezzo } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
-import { TIPO, SEDE_LABELS } from "@/lib/labels";
+import { nomeVeicolo, specificheVeicolo, TIPO, SEDE_LABELS } from "@/lib/labels";
+import {
+  ORA_RICONSEGNA_DEFAULT,
+  ORA_RITIRO_DEFAULT,
+  calcolaGiorniNoleggio,
+  formattaDataOra,
+  normalizzaIsoPeriodo,
+} from "@/lib/utils";
 import { Logo } from "../index";
 
 export const Route = createFileRoute("/clienti/prenotazione")({
@@ -61,6 +68,9 @@ function PrenotazionePage() {
     km_illimitati: false,
   });
 
+  const daIso = normalizzaIsoPeriodo(search.da, ORA_RITIRO_DEFAULT);
+  const aIso = normalizzaIsoPeriodo(search.a, ORA_RICONSEGNA_DEFAULT);
+
   useEffect(() => {
     const s = readSession();
     if (!s) navigate({ to: "/clienti/login" });
@@ -69,59 +79,64 @@ function PrenotazionePage() {
 
   useEffect(() => {
     if (!session) return;
-    if (!search.veicolo_id || !search.sede_id || !search.da || !search.a) {
+    if (!search.veicolo_id || !search.sede_id || !daIso || !aIso) {
       navigate({
         to: "/clienti/veicoli",
         search: {
           sede_id: search.sede_id,
-          da: search.da,
-          a: search.a,
+          da: daIso,
+          a: aIso,
           tipo: undefined,
         },
       });
       return;
     }
-    loadData();
-  }, [session, search, navigate]);
 
-  async function loadData() {
+    const controller = new AbortController();
     setLoading(true);
-    try {
-      // Get vehicle details
-      const veicoli = await getVeicoliDisponibili(session!.token, {
-        sede_id: search.sede_id!,
-        da: search.da!,
-        a: search.a!,
-      });
-      const v = veicoli.find((v) => v.id === search.veicolo_id);
-      if (v) setVeicolo(v);
+    setVeicolo(null);
+    setPrevisione(null);
+    setError(null);
 
-      // Get price prediction
+    (async () => {
       try {
-        const prev = await getPrevisioneMigliorPrezzo(session!.token, {
-          sede_id: search.sede_id!,
-          veicolo_tipo: v?.tipo || "",
-          data_inizio: search.da!,
-          data_fine: search.a!,
-        });
-        setPrevisione(prev);
-      } catch {
-        // Ignore prediction errors
+        const veicoli = await getVeicoliDisponibili(
+          session.token,
+          { sede_id: search.sede_id!, da: daIso, a: aIso },
+          controller.signal,
+        );
+        if (controller.signal.aborted) return;
+        const v = veicoli.find((item) => item.id === search.veicolo_id) ?? null;
+        setVeicolo(v);
+
+        if (v) {
+          try {
+            const prev = await getPrevisioneMigliorPrezzo(
+              session.token,
+              {
+                sede_id: search.sede_id!,
+                veicolo_tipo: v.tipo,
+                data_inizio: daIso,
+                data_fine: aIso,
+              },
+              controller.signal,
+            );
+            if (!controller.signal.aborted) setPrevisione(prev);
+          } catch {
+            // Ignora errori sulle previsioni prezzo
+          }
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError(err instanceof Error ? err.message : "Errore caricamento veicolo");
+        }
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Errore caricamento veicolo");
-    } finally {
-      setLoading(false);
-    }
-  }
+    })();
 
-  function formatDate(d: string) {
-    return new Date(d).toLocaleDateString("it-IT", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
-  }
-
-  function formatDateShort(d: string) {
-    return new Date(d).toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
-  }
+    return () => controller.abort();
+  }, [session, search.veicolo_id, search.sede_id, daIso, aIso, navigate]);
 
   function formatPrice(price?: number) {
     if (price == null) return "Da definire";
@@ -134,17 +149,9 @@ function PrenotazionePage() {
     return undefined;
   }
 
-  function getWeeklyPrice(): number | undefined {
-    if (previsione?.prezzo_settimanale_previsto) return previsione.prezzo_settimanale_previsto;
-    if (veicolo?.prezzo_settimanale) return veicolo.prezzo_settimanale;
-    return undefined;
-  }
-
   function calculateDays() {
-    const da = new Date(search.da!);
-    const a = new Date(search.a!);
-    const diff = a.getTime() - da.getTime();
-    return Math.ceil(diff / (1000 * 60 * 60 * 24));
+    if (!daIso || !aIso) return 1;
+    return calcolaGiorniNoleggio(daIso, aIso);
   }
 
   function calculateTotal(): number | undefined {
@@ -156,7 +163,7 @@ function PrenotazionePage() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!veicolo) return;
+    if (!veicolo || !daIso || !aIso) return;
 
     // Basic validation
     if (!formData.nome_guidatore.trim() || !formData.email_guidatore.trim()) {
@@ -187,8 +194,8 @@ function PrenotazionePage() {
     try {
       const prenotazione = await createPrenotazione(session!.token, {
         veicolo_id: veicolo.id,
-        inizio: search.da!,
-        fine: search.a!,
+        inizio: daIso,
+        fine: aIso,
         assistenza_stradale: formData.assistenza_stradale,
         km_illimitati: formData.km_illimitati,
       });
@@ -223,7 +230,7 @@ function PrenotazionePage() {
             <AlertCircle className="h-12 w-12 mx-auto text-destructive/50 mb-4" />
             <h2 className="text-xl font-semibold mb-2">Veicolo non trovato</h2>
             <p className="text-muted-foreground mb-6">Il veicolo selezionato non è più disponibile.</p>
-            <button onClick={() => navigate({ to: "/clienti/veicoli", search: { sede_id: search.sede_id, da: search.da, a: search.a, tipo: undefined } })} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground">
+            <button onClick={() => navigate({ to: "/clienti/veicoli", search: { sede_id: search.sede_id, da: daIso, a: aIso, tipo: undefined } })} className="px-4 py-2 rounded-lg bg-primary text-primary-foreground">
               Torna alla ricerca
             </button>
           </div>
@@ -281,7 +288,7 @@ function PrenotazionePage() {
       <main className="min-w-0 flex-1 px-6 py-8 lg:px-10">
         <header className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div>
-            <button onClick={() => navigate({ to: "/clienti/veicoli", search: { sede_id: search.sede_id, da: search.da, a: search.a, tipo: undefined } })} className="mb-2 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+            <button onClick={() => navigate({ to: "/clienti/veicoli", search: { sede_id: search.sede_id, da: daIso, a: aIso, tipo: undefined } })} className="mb-2 flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
               <ChevronLeft className="h-4 w-4" /> Indietro
             </button>
             <h1 className="text-3xl font-semibold">Conferma prenotazione</h1>
@@ -308,17 +315,21 @@ function PrenotazionePage() {
                   <Icon className="h-8 w-8 text-primary" />
                 </div>
                 <div className="flex-1">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <div className="flex items-center gap-1.5">
                       <Icon className="h-5 w-5 text-primary" />
-                      <span className="font-display font-semibold text-xl">{veicolo.targa}</span>
+                      <span className="font-display font-semibold text-xl">{nomeVeicolo(veicolo) || veicolo.targa}</span>
                     </div>
+                    {nomeVeicolo(veicolo) && (
+                      <span className="text-sm text-muted-foreground">{veicolo.targa}</span>
+                    )}
                     <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold text-secondary">
-                      {TIPO_LABELS[veicolo.tipo] ?? veicolo.tipo}
+                      {veicolo.tipologia ?? TIPO_LABELS[veicolo.tipo] ?? TIPO[veicolo.tipo] ?? veicolo.tipo}
                     </span>
                   </div>
-                  <div className="mt-1 flex items-center gap-4 text-sm text-muted-foreground">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                     <span className="flex items-center gap-1"><User className="h-3 w-3" /> {SEDE_LABELS[veicolo.sede_id] ?? `Sede ${veicolo.sede_id}`}</span>
+                    {specificheVeicolo(veicolo) && <span>{specificheVeicolo(veicolo)}</span>}
                     <span className="flex items-center gap-1"><Car className="h-3 w-3" /> {veicolo.km.toLocaleString("it-IT")} km</span>
                     <span className="flex items-center gap-1"><Calendar className="h-3 w-3" /> {days} {days === 1 ? "giorno" : "giorni"}</span>
                   </div>
@@ -332,11 +343,11 @@ function PrenotazionePage() {
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="rounded-lg bg-muted/50 p-4">
                   <p className="text-xs text-muted-foreground mb-1">Ritiro</p>
-                  <p className="font-semibold">{formatDate(search.da!)}</p>
+                  <p className="font-semibold">{formattaDataOra(daIso!, "lungo")}</p>
                 </div>
                 <div className="rounded-lg bg-muted/50 p-4">
                   <p className="text-xs text-muted-foreground mb-1">Riconsegna</p>
-                  <p className="font-semibold">{formatDate(search.a!)}</p>
+                  <p className="font-semibold">{formattaDataOra(aIso!, "lungo")}</p>
                 </div>
               </div>
             </div>
@@ -490,13 +501,4 @@ function PrenotazionePage() {
       </main>
     </div>
   );
-}
-
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString("it-IT", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
-}
-
-function formatPrice(price?: number) {
-  if (!price) return "Da definire";
-  return new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(price);
 }

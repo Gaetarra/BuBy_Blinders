@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -15,6 +15,13 @@ class VeicoloOut(BaseModel):
     targa: str
     stato: str
     km: int
+    codice_veicolo: str | None = None
+    marca: str | None = None
+    modello: str | None = None
+    tipologia: str | None = None
+    alimentazione: str | None = None
+    posti: int | None = None
+    anno_immatricolazione: int | None = None
 
 
 class VeicoloDisponibileOut(VeicoloOut):
@@ -55,8 +62,20 @@ class PrenotazioneIn(BaseModel):
 
     @model_validator(mode="after")
     def controlla_date(self):
-        if self.fine <= self.inizio:
+        inizio = (
+            self.inizio.astimezone(timezone.utc).replace(tzinfo=None)
+            if self.inizio.tzinfo is not None
+            else self.inizio
+        )
+        fine = (
+            self.fine.astimezone(timezone.utc).replace(tzinfo=None)
+            if self.fine.tzinfo is not None
+            else self.fine
+        )
+        if fine <= inizio:
             raise ValueError("fine deve essere successiva a inizio")
+        self.inizio = inizio
+        self.fine = fine
         return self
 
 

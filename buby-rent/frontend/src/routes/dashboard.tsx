@@ -6,7 +6,7 @@ import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Searc
 import { getDashboardFlotta, getFermi, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type PrevisioneDomanda, type Sede } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
 import { demoDomanda, demoFermi, demoFlotta, SEDI } from "@/lib/demo";
-import { RUOLO, STATO_PREN, STATO_VEICOLO, TIPO } from "@/lib/labels";
+import { nomeVeicolo, RUOLO, specificheVeicolo, STATO_PREN, STATO_VEICOLO, TIPO } from "@/lib/labels";
 import { Logo } from "./index";
 
 export const Route = createFileRoute("/dashboard")({
@@ -111,7 +111,7 @@ function Dashboard() {
     return c;
   }, [data]);
   const veicoli = (data?.veicoli ?? []).filter((v) =>
-    `${v.targa} ${TIPO[v.tipo] ?? v.tipo} ${sede(v.sede_id)}`.toLowerCase().includes(filtro.toLowerCase()));
+    `${v.targa} ${nomeVeicolo(v)} ${v.tipologia ?? ""} ${v.alimentazione ?? ""} ${TIPO[v.tipo] ?? v.tipo} ${sede(v.sede_id)}`.toLowerCase().includes(filtro.toLowerCase()));
   const targa = (id: number) => data?.veicoli.find((v) => v.id === id)?.targa ?? `#${id}`;
 
   const tot = data?.veicoli.length ?? 0;
@@ -321,8 +321,11 @@ function Dashboard() {
                     <span className="font-display font-semibold">{f.veicolo.targa}</span>
                     <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{f.giorni_fermo} gg</span>
                   </div>
+                  {nomeVeicolo(f.veicolo) && (
+                    <p className="mt-0.5 text-xs font-medium">{nomeVeicolo(f.veicolo)}</p>
+                  )}
                   <p className="mt-1 text-sm text-muted-foreground">{f.motivo}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{TIPO[f.veicolo.tipo] ?? f.veicolo.tipo} · {sede(f.veicolo.sede_id)}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{f.veicolo.tipologia ?? TIPO[f.veicolo.tipo] ?? f.veicolo.tipo} · {sede(f.veicolo.sede_id)}</p>
                 </li>
               ))}
               {fermi.data?.length === 0 && <p className="text-sm text-muted-foreground">Nessun veicolo fermo.</p>}
@@ -355,21 +358,29 @@ function Dashboard() {
             action={
               <label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm">
                 <Search className="h-4 w-4 text-muted-foreground" />
-                <input value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder="Cerca targa, tipo, sede" className="w-48 bg-transparent outline-none" />
+                <input value={filtro} onChange={(e) => setFiltro(e.target.value)} placeholder="Cerca targa, modello, tipo, sede" className="w-56 bg-transparent outline-none" />
               </label>
             }>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr><th className="pb-3">Targa</th><th className="pb-3">Tipo</th><th className="pb-3">Sede</th><th className="pb-3 text-right">Km</th><th className="pb-3 pl-6">Stato</th><th className="pb-3">Modifica</th></tr>
+                  <tr><th className="pb-3">Veicolo</th><th className="pb-3">Tipo</th><th className="pb-3">Sede</th><th className="pb-3 text-right">Km</th><th className="pb-3 pl-6">Stato</th><th className="pb-3">Modifica</th></tr>
                 </thead>
                 <tbody>
                   {veicoli.map((v) => {
                     const s = STATO_VEICOLO[v.stato];
+                    const nome = nomeVeicolo(v);
+                    const specs = specificheVeicolo(v);
                     return (
                       <tr key={v.id} className="border-t">
-                        <td className="py-3 font-display font-semibold">{v.targa}</td>
-                        <td className="py-3">{TIPO[v.tipo] ?? v.tipo}</td>
+                        <td className="py-3">
+                          <div className="font-display font-semibold">{v.targa}</div>
+                          {nome && <div className="text-xs text-muted-foreground">{nome}</div>}
+                        </td>
+                        <td className="py-3">
+                          <div>{v.tipologia ?? TIPO[v.tipo] ?? v.tipo}</div>
+                          {specs && <div className="text-xs text-muted-foreground">{specs}</div>}
+                        </td>
                         <td className="py-3 text-muted-foreground">{sede(v.sede_id)}</td>
                         <td className="py-3 text-right tabular-nums">{v.km.toLocaleString("it-IT")}</td>
                         <td className="py-3 pl-6"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${s?.tone ?? "bg-muted"}`}>{s?.label ?? v.stato}</span></td>

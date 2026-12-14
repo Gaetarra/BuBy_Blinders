@@ -3,7 +3,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from ..availability import veicoli_disponibili
+from ..availability import normalizza_utc_senza_fuso, veicoli_disponibili
 from ..database import get_db
 from ..deps import richiedi_ruoli
 from ..models import Manutenzione, Utente, Veicolo
@@ -22,6 +22,10 @@ def disponibili(
     db: Session = Depends(get_db),
 ):
     """Ricerca pubblica: non richiede login."""
+    da = normalizza_utc_senza_fuso(da)
+    a = normalizza_utc_senza_fuso(a)
+    if a <= da:
+        raise HTTPException(422, "La data di riconsegna deve essere successiva al ritiro")
     veicoli = veicoli_disponibili(db, sede_id, da, a, tipo)
     tariffe = tariffe_veicoli_per_periodo(db, veicoli, da, a)
     risultati = []

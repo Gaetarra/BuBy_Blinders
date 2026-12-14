@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Calendar, CalendarClock, Car, ChevronLeft, Loader2, Truck, Bike, XCircle, CheckCircle, AlertCircle, Clock, MapPin, ArrowLeft, History, Plus, Search, type LucideIcon } from "lucide-react";
 import { annullaPrenotazione, getMyPrenotazioni, type PrenotazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
-import { TIPO, STATO_PREN, SEDE_LABELS } from "@/lib/labels";
+import { nomeVeicolo, specificheVeicolo, TIPO, STATO_PREN, SEDE_LABELS } from "@/lib/labels";
 import { Logo } from "../index";
 
 export const Route = createFileRoute("/clienti/prenotazioni")({
@@ -180,8 +180,15 @@ function PrenotazioniPage() {
                       <div className="flex items-center gap-2">
                         <TipoIcon className="h-6 w-6 text-primary" />
                         <div>
-                          <p className="font-display font-semibold">{p.veicolo?.targa ?? `Veicolo #${p.veicolo_id}`}</p>
-                          <p className="text-sm text-muted-foreground">{TIPO_LABELS[p.veicolo?.tipo ?? "auto"]} · {(p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`}</p>
+                          <p className="font-display font-semibold">{nomeVeicolo(p.veicolo) || p.veicolo?.targa || `Veicolo #${p.veicolo_id}`}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {[p.veicolo?.targa, p.veicolo?.tipologia ?? TIPO_LABELS[p.veicolo?.tipo ?? "auto"], (p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                          {specificheVeicolo(p.veicolo) && (
+                            <p className="text-xs text-muted-foreground">{specificheVeicolo(p.veicolo)}</p>
+                          )}
                         </div>
                       </div>
                       <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${statoConfig.tone}`}>
@@ -234,7 +241,9 @@ function PrenotazioniPage() {
                         </div>
                         <div className="flex justify-between gap-4">
                           <dt className="text-muted-foreground">Veicolo</dt>
-                          <dd className="font-medium">{p.veicolo?.targa ?? `Veicolo #${p.veicolo_id}`}</dd>
+                          <dd className="font-medium text-right">
+                            {[nomeVeicolo(p.veicolo), p.veicolo?.targa].filter(Boolean).join(" · ") || `Veicolo #${p.veicolo_id}`}
+                          </dd>
                         </div>
                         <div className="flex justify-between gap-4">
                           <dt className="text-muted-foreground">Sede</dt>
@@ -306,8 +315,13 @@ function PrenotazioniPage() {
                         <tr key={p.id} className="border-t hover:bg-muted/30">
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-2">
-                              <TipoIcon className="h-4 w-4 text-primary" />
-                              <span className="font-semibold">{p.veicolo?.targa ?? `#${p.veicolo_id}`}</span>
+                              <TipoIcon className="h-4 w-4 text-primary shrink-0" />
+                              <div>
+                                <div className="font-semibold">{nomeVeicolo(p.veicolo) || p.veicolo?.targa || `#${p.veicolo_id}`}</div>
+                                {nomeVeicolo(p.veicolo) && p.veicolo?.targa && (
+                                  <div className="text-xs text-muted-foreground">{p.veicolo.targa}</div>
+                                )}
+                              </div>
                             </div>
                           </td>
                           <td className="py-3 px-4 text-muted-foreground">{(p.veicolo?.sede_id != null && SEDE_LABELS[p.veicolo.sede_id]) || `Sede ${p.veicolo?.sede_id ?? "?"}`}</td>
