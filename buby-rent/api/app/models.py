@@ -110,6 +110,7 @@ class Tariffa(Base):
     tipo_veicolo: Mapped[str] = mapped_column(String(20), nullable=False)  # auto, furgone, ebike
     categoria_tariffaria: Mapped[str] = mapped_column(String(60), nullable=False)
     sede: Mapped[str] = mapped_column(String(100), default="", server_default="", nullable=False)
+    foto_tipologia_url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
 
     # Tariffe base (sempre presenti)
     tariffa_giorno_eur: Mapped[Decimal] = mapped_column(Numeric(8, 2), nullable=False)
