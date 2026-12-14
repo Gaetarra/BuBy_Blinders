@@ -18,12 +18,12 @@ Sedi: TOR, ALB, BAR, STR, CAS. CSV UTF-8, separatore `,`.
 ## Volumi
 | Sede | Noleggi unici | Righe noleggi (con duplicati) | Interventi | Comunicazioni |
 |---|---|---|---|---|
-| TOR | 1731 | 1782 | 297 | 789 |
-| ALB | 857 | 882 | 155 | 389 |
-| BAR | 677 | 697 | 115 | 298 |
-| STR | 921 | 948 | 156 | 391 |
-| CAS | 811 | 834 | 138 | 354 |
-| **Totale** | **4997** | 5143 | 861 | 2221 |
+| TOR | 3899 | 4011 | 635 | 1805 |
+| ALB | 2015 | 2074 | 341 | 903 |
+| BAR | 1701 | 1749 | 277 | 768 |
+| STR | 2059 | 2126 | 329 | 894 |
+| CAS | 1728 | 1776 | 283 | 755 |
+| **Totale** | **11402** | **11736** | **1865** | **5125** |
 
 ## Realismo incorporato
 - Stagionalità diversa per sede (Bardonecchia: sci e estate MTB; Stresa: primavera-estate; Alba: autunno/tartufo; Torino e Casale più costanti, agosto basso).
@@ -36,43 +36,43 @@ Sedi: TOR, ALB, BAR, STR, CAS. CSV UTF-8, separatore `,`.
 Date in formati misti (dd/mm/yyyy, ISO, dd/mm/yy, "12 mar 2026", mm/dd/yyyy ambiguo), id veicolo e targhe in varianti (minuscolo, senza trattino, id inesistente), nomi di sede/tipologie/stati/metodi di pagamento scritti in modi diversi, importi con "€", virgola/punto, "n.d."; valori mancanti o sentinella (`-`, `n.d.`, `0`), email/telefoni malformati, `km_fine` < `km_inizio` o con cifra in più, durate e totali incoerenti, importi x10 o negativi, valutazioni fuori scala, duplicati esatti e quasi-duplicati, righe fuori ordine.
 Nei testi: refusi, maiuscole/minuscole casuali, accenti persi (`e'`), caratteri corrotti (`Ã¨`), `&nbsp;`, abbreviazioni da SMS, firme e footer, messaggi vuoti o "vedi allegato", alcune email in inglese/francese/tedesco, reinvii duplicati.
 
-Conteggio difetti loggati: 21636
-- valore_variante: 5608
-- sede_nome_variante: 2736
-- mancante: 2135
-- canale_variante: 2052
-- nominativo_variante: 1735
-- formato_diverso: 1257
-- formato_data_non_standard: 1208
-- minuscolo: 827
+Conteggio difetti loggati: 58463
+- valore_variante: 17550
+- formato_diverso: 11489
+- sede_nome_variante: 6059
+- formato_data_non_standard: 5420
+- canale_variante: 4298
+- nominativo_variante: 3089
+- mancante: 2694
+- minuscolo: 1822
+- ragione_sociale_variante: 795
+- dominio_errato: 525
 - variante: 462
+- senza_chiocciola: 394
 - maiuscolo: 385
-- ragione_sociale_variante: 364
-- dominio_errato: 266
-- senza_trattino: 247
-- senza_chiocciola: 191
+- spazio_al_posto_del_trattino: 375
+- senza_trattino: 374
+- cifre_mancanti: 337
+- duplicato_esatto: 232
+- targa_al_posto_dell_id: 216
+- totale_non_coerente_con_componenti: 190
 - spazio_finale: 178
 - variante_o_mancante: 166
 - spazi: 153
-- cifre_mancanti: 153
 - formato_id: 152
 - formato_data_americano_ambiguo: 149
 - incoerente_con_date: 147
-- spazio_al_posto_del_trattino: 138
-- targa_al_posto_dell_id: 125
+- duplicato_con_formattazione_diversa: 143
+- minore_di_km_inizio: 142
 - mancante_con_noleggio_concluso: 111
-- duplicato_esatto: 101
 - zeri_iniziali_persi: 98
-- totale_non_coerente_con_componenti: 97
-- duplicato_con_formattazione_diversa: 65
-- minore_di_km_inizio: 64
+- comunicazione_duplicata_reinviata: 92
 - trattini: 40
-- comunicazione_duplicata_reinviata: 40
 - valore_impossibile: 32
 - id_veicolo_inesistente: 31
-- anno_errato_riconsegna_prima_del_ritiro: 22
 - fuori_scala: 22
 - cifra_in_piu: 22
+- anno_errato_riconsegna_prima_del_ritiro: 22
 - testo_non_numerico: 22
 - importo_x10: 20
 - importo_negativo: 10

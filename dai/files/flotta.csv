@@ -63,3 +63,89 @@ EB-STR-004,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalat
 EB-CAS-001,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-CAS-001,2025,1290,1,CAS,BTR,disponibile
 EB-CAS-002,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-CAS-002,2025,660,1,CAS,BTR,disponibile
 EB-CAS-003,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalata assistita),,EB-CAS-003,2024,920,1,CAS,BTR,disponibile
+TOR-18,auto,Utilitaria,Fiat,Panda 1.0 Hybrid,Ibrido,GT412AK,,2025,18400,5,TOR,UTI,disponibile
+TOR-19,auto,Utilitaria,Toyota,Aygo X 1.0,Benzina,GV104BC,,2025,6200,4,TOR,UTI,disponibile
+TOR-20,auto,Utilitaria,Citroën,C3 PureTech,Benzina,GN341DF,,2024,34600,5,TOR,UTI,disponibile
+TOR-21,auto,Utilitaria,Lancia,Ypsilon 1.2 Hybrid,Ibrido,GW205EG,,2025,4800,5,TOR,UTI,disponibile
+TOR-22,auto,Compatta,Volkswagen,Golf 1.5 eTSI,Ibrido,GT518FH,,2025,22900,5,TOR,CMP,disponibile
+TOR-23,auto,Compatta,Toyota,Yaris Hybrid,Ibrido,GV128JK,,2025,7400,5,TOR,CMP,disponibile
+TOR-24,auto,Compatta,Renault,Clio TCe GPL,GPL,GP415LM,,2025,26100,5,TOR,CMP,disponibile
+TOR-25,auto,Compatta,Peugeot,208 Hybrid,Ibrido,GW219NP,,2025,5300,5,TOR,CMP,disponibile
+TOR-26,auto,Elettrica,Fiat,500e,Elettrico,GV142PR,,2025,5100,4,TOR,ELE,disponibile
+TOR-27,auto,Elettrica,Renault,5 E-Tech,Elettrico,GT539RS,,2025,16800,5,TOR,ELE,disponibile
+TOR-28,auto,Elettrica,Peugeot,e-208,Elettrico,GV156ST,,2025,6900,5,TOR,ELE,disponibile
+TOR-29,auto,Elettrica,MG,MG4 Electric,Elettrico,GW234TV,,2025,4200,5,TOR,ELE,disponibile
+TOR-30,auto,Elettrica,Tesla,Model 3 RWD,Elettrico,GV173VW,,2025,8600,5,TOR,ELP,disponibile
+TOR-31,auto,Elettrica,BMW,i4 eDrive40,Elettrico,GW248WX,,2025,3900,5,TOR,ELP,disponibile
+TOR-32,auto,Station wagon,Skoda,Octavia Wagon 2.0 TDI,Diesel,GP462XY,,2025,29400,5,TOR,SWG,disponibile
+TOR-33,auto,Station wagon,Toyota,Corolla Touring Sports Hybrid,Ibrido,GV189YZ,,2025,9100,5,TOR,SWG,disponibile
+TOR-34,auto,SUV,Nissan,Qashqai 1.3 mHEV,Ibrido,GT574ZB,,2025,21300,5,TOR,SUV,disponibile
+TOR-35,auto,SUV,Jeep,Avenger 1.2 e-Hybrid,Ibrido,GW261AC,,2025,6400,5,TOR,SUV,disponibile
+TOR-36,auto,Monovolume 7 posti,Dacia,Jogger Hybrid 140,Ibrido,GV195BD,,2025,8200,7,TOR,MON,disponibile
+TOR-37,auto,Utilitaria cabrio,Fiat,500C Hybrid,Ibrido,GT588CE,,2025,14700,4,TOR,CAB,disponibile
+TOR-38,furgone,Furgone,Fiat,Doblò Cargo,Diesel,GN385DF,,2024,41200,3,TOR,FPC,disponibile
+TOR-39,furgone,Furgone,Citroën,Berlingo Van,Diesel,GV214EG,,2025,9800,3,TOR,FPC,disponibile
+TOR-40,furgone,Furgone,Fiat,Ducato L2H2,Diesel,GP491FH,,2025,31500,3,TOR,FGR,disponibile
+TOR-41,furgone,Furgone elettrico,Peugeot,e-Expert,Elettrico,GV227HJ,,2025,7300,3,TOR,FEL,disponibile
+TOR-42,furgone,Furgone elettrico,Fiat,E-Doblò Cargo,Elettrico,GW279KL,,2025,4600,3,TOR,FEL,disponibile
+ALB-09,auto,Utilitaria,Fiat,Panda 1.0 Hybrid,Ibrido,GT614MN,,2025,19200,5,ALB,UTI,disponibile
+ALB-10,auto,Compatta,Renault,Clio TCe,Benzina,GV308NP,,2025,7800,5,ALB,CMP,disponibile
+ALB-11,auto,Compatta,Toyota,Yaris Hybrid,Ibrido,GW312PR,,2025,5400,5,ALB,CMP,disponibile
+ALB-12,auto,Station wagon,Skoda,Octavia Wagon 2.0 TDI,Diesel,GP523RS,,2025,27600,5,ALB,SWG,disponibile
+ALB-13,auto,SUV,Toyota,Yaris Cross Hybrid,Ibrido,GV325ST,,2025,8900,5,ALB,SUV,disponibile
+ALB-14,auto,SUV,Jeep,Renegade 1.5 mHEV,Ibrido,GW337TV,,2025,6100,5,ALB,SUV,disponibile
+ALB-15,auto,SUV 4x4,Dacia,Duster 4x4,Benzina,GV349VW,,2025,9400,5,ALB,S4X,disponibile
+ALB-16,auto,Utilitaria cabrio,Fiat,500C Hybrid,Ibrido,GT638WX,,2025,13900,4,ALB,CAB,disponibile
+ALB-17,auto,Monovolume 7 posti,Dacia,Jogger 1.0 GPL,GPL,GW354XY,,2025,7200,7,ALB,MON,disponibile
+ALB-18,furgone,Furgone,Fiat,Scudo,Diesel,GN419YZ,,2024,43800,3,ALB,FPC,disponibile
+ALB-19,furgone,Furgone,Iveco,Daily 35S14,Diesel,GV362ZA,,2025,11400,3,ALB,FGR,disponibile
+BAR-08,auto,SUV 4x4,Toyota,RAV4 Hybrid AWD,Ibrido,GV415AB,,2025,8700,5,BAR,S4X,disponibile
+BAR-09,auto,SUV 4x4,Jeep,Compass 4xe,Ibrido plug-in,GW428BC,,2025,6300,5,BAR,S4X,disponibile
+BAR-10,auto,SUV 4x4,Skoda,Kodiaq 2.0 TDI 4x4,Diesel,GT712CD,,2025,24100,7,BAR,S4X,disponibile
+BAR-11,auto,Compatta 4x4,Suzuki,Ignis 4x4,Ibrido,GV436DE,,2025,7100,5,BAR,C4X,disponibile
+BAR-12,auto,Compatta 4x4,Suzuki,Swift 4x4 Hybrid,Ibrido,GW449EF,,2025,5200,5,BAR,C4X,disponibile
+BAR-13,auto,Station wagon,Skoda,Octavia Wagon 2.0 TDI,Diesel,GP618FG,,2025,28900,5,BAR,SWG,disponibile
+BAR-14,auto,Station wagon,Volkswagen,Passat Variant 2.0 TDI,Diesel,GV453GH,,2025,10200,5,BAR,SWG,disponibile
+BAR-15,auto,SUV,Dacia,Duster 1.2 mHEV,Ibrido,GW467HJ,,2025,6800,5,BAR,SUV,disponibile
+BAR-16,auto,Monovolume 7 posti,Dacia,Jogger Hybrid 140,Ibrido,GT735JK,,2025,19600,7,BAR,MON,disponibile
+BAR-17,furgone,Furgone,Fiat,Scudo,Diesel,GV479KL,,2025,11800,3,BAR,FPC,disponibile
+STR-08,auto,Utilitaria cabrio,Fiat,500C Hybrid,Ibrido,GV512LM,,2025,5600,4,STR,CAB,disponibile
+STR-09,auto,Utilitaria cabrio,Mini,Cooper Cabrio,Benzina,GW524MN,,2025,4400,4,STR,CAB,disponibile
+STR-10,auto,Elettrica,Fiat,500e,Elettrico,GT819NP,,2025,15200,4,STR,ELE,disponibile
+STR-11,auto,Elettrica,Renault,5 E-Tech,Elettrico,GV538PR,,2025,6700,5,STR,ELE,disponibile
+STR-12,auto,Elettrica,Tesla,Model 3 RWD,Elettrico,GW547RS,,2025,5900,5,STR,ELP,disponibile
+STR-13,auto,Utilitaria,Toyota,Aygo X 1.0,Benzina,GP704ST,,2025,21400,4,STR,UTI,disponibile
+STR-14,auto,Compatta,Volkswagen,Polo 1.0 TSI,Benzina,GV561TV,,2025,8300,5,STR,CMP,disponibile
+STR-15,auto,SUV,Renault,Captur Hybrid,Ibrido,GW573VW,,2025,6500,5,STR,SUV,disponibile
+STR-16,auto,SUV,Peugeot,2008 Hybrid,Ibrido,GT842WX,,2025,18900,5,STR,SUV,disponibile
+STR-17,auto,Station wagon,Toyota,Corolla Touring Sports Hybrid,Ibrido,GV586XY,,2025,9200,5,STR,SWG,disponibile
+STR-18,furgone,Furgone,Ford,Transit Custom L2,Diesel,GN527YZ,,2024,39700,3,STR,FGR,disponibile
+CAS-08,auto,Utilitaria,Fiat,Panda 1.0 Hybrid,Ibrido,GV614ZA,,2025,7500,5,CAS,UTI,disponibile
+CAS-09,auto,Utilitaria,Citroën,C3 PureTech,Benzina,GT906AB,,2025,22800,5,CAS,UTI,disponibile
+CAS-10,auto,Compatta,Dacia,Sandero Stepway GPL,GPL,GW628BC,,2025,6900,5,CAS,CMP,disponibile
+CAS-11,auto,Compatta,Renault,Clio TCe GPL,GPL,GV639CD,,2025,8100,5,CAS,CMP,disponibile
+CAS-12,auto,Station wagon,Fiat,Tipo SW,Benzina,GP812DE,,2025,26500,5,CAS,SWG,disponibile
+CAS-13,auto,SUV,Dacia,Duster GPL,GPL,GW645EF,,2025,7400,5,CAS,SUV,disponibile
+CAS-14,furgone,Furgone,Fiat,Doblò Cargo,Diesel,GN618FG,,2024,44300,3,CAS,FPC,disponibile
+CAS-15,furgone,Furgone,Fiat,Scudo,Diesel,GV657GH,,2025,10900,3,CAS,FPC,disponibile
+CAS-16,furgone,Furgone,Renault,Master L3H2,Diesel,GT924HJ,,2025,33600,3,CAS,FGR,disponibile
+EB-TOR-006,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-TOR-006,2025,640,1,TOR,BTR,disponibile
+EB-TOR-007,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-TOR-007,2025,280,1,TOR,BTR,disponibile
+EB-TOR-008,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalata assistita),,EB-TOR-008,2025,790,1,TOR,BTR,disponibile
+EB-TOR-009,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalata assistita),,EB-TOR-009,2025,310,1,TOR,BTR,disponibile
+EB-TOR-010,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-TOR-010,2025,190,1,TOR,BTR,disponibile
+EB-ALB-004,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-ALB-004,2025,850,1,ALB,BTR,disponibile
+EB-ALB-005,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalata assistita),,EB-ALB-005,2025,340,1,ALB,BTR,disponibile
+EB-ALB-006,e-bike,E-bike MTB,Thok,E-K2,Elettrico (pedalata assistita),,EB-ALB-006,2025,920,1,ALB,BMT,disponibile
+EB-ALB-007,e-bike,E-bike MTB,Cube,Reaction Hybrid,Elettrico (pedalata assistita),,EB-ALB-007,2025,410,1,ALB,BMT,disponibile
+EB-BAR-004,e-bike,E-bike MTB,Thok,E-K2,Elettrico (pedalata assistita),,EB-BAR-004,2025,1120,1,BAR,BMT,disponibile
+EB-BAR-005,e-bike,E-bike MTB,Cube,Reaction Hybrid,Elettrico (pedalata assistita),,EB-BAR-005,2025,460,1,BAR,BMT,disponibile
+EB-BAR-006,e-bike,E-bike MTB,Thok,E-K2,Elettrico (pedalata assistita),,EB-BAR-006,2025,330,1,BAR,BMT,disponibile
+EB-BAR-007,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-BAR-007,2025,250,1,BAR,BTR,disponibile
+EB-STR-005,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-STR-005,2025,760,1,STR,BTR,disponibile
+EB-STR-006,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalata assistita),,EB-STR-006,2025,290,1,STR,BTR,disponibile
+EB-STR-007,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalata assistita),,EB-STR-007,2025,220,1,STR,BTR,disponibile
+EB-STR-008,e-bike,E-bike MTB,Cube,Reaction Hybrid,Elettrico (pedalata assistita),,EB-STR-008,2025,380,1,STR,BMT,disponibile
+EB-CAS-004,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-CAS-004,2025,690,1,CAS,BTR,disponibile
+EB-CAS-005,e-bike,E-bike city/trekking,Bianchi,E-Omnia C-Type,Elettrico (pedalata assistita),,EB-CAS-005,2025,310,1,CAS,BTR,disponibile
+EB-CAS-006,e-bike,E-bike city/trekking,Cube,Kathmandu Hybrid,Elettrico (pedalata assistita),,EB-CAS-006,2025,180,1,CAS,BTR,disponibile

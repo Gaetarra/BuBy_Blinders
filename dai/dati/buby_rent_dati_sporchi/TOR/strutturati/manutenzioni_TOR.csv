@@ -304,3 +304,351 @@ INT-TOR-0158,EB-TOR-002,05/21/2026,05/24/2026,3,meccanica,GUASTO MECCANICO IN NO
 INT-TOR-0037,tor-03,02/12/2025,05/12/2025,2,carrozzeria,raffio superficiale,Carrozzeria Bruno,,84,SI,NOL-TOR-00125,chiuso
 INT-TOR-0105,EB-TOR-001,12/04/2026,13/04/2026,1,tagliando,taoliando programmato,bici service torino,2001,"41,00 €",,,chiuso
 INT-TOR-0252,tor-02,26/09/2026,02/10/2026,6,Elettrico,guasto  elettrico/batteria,AUTOFFICINA PIEMONTE SERVICE,67959 km,"597,00 €",NO,NOL-TOR-01443,chiuso
+INT-TOR-0298,TOR 18,2025-11-05,2025-11-06,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,26326,73.92,no,,chiuso
+INT-TOR-0299,TOR 18,2025-12-06,13/12/2025,7,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,20875,208.22,no,NOL-TOR-01737,chiuso
+INT-TOR-0300,TOR-18,2026-01-06,2026-01-08,2,carrozz.,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,23600,781.09,no,NOL-TOR-01742,chiuso
+INT-TOR-0301,TOR-18,22 mar 2026,25/03/2026,3,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,27550,181.10,si,NOL-TOR-01753,chiuso
+INT-TOR-0301,TOR-18,22 mar 2026,25/03/2026,3,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,27550,181.10,si,NOL-TOR-01753,chiuso
+INT-TOR-0302,TOR-18,02/04/2026,06/04/2026,4,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,28144,187.07,no,NOL-TOR-01755,chiuso
+INT-TOR-0303,tor-18,26/04/2026,2026-04-27,1,cambio gomme est.,cambio stagionale,Autofficina Piemonte Service,40399,81.19,no,,chiuso
+INT-TOR-0304,TOR-18,2026-05-01,09/05/2026,8,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29265,150.62,no,NOL-TOR-01757,chiuso
+INT-TOR-0305,TOR-18,2026-05-11,17/05/2026,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29476,"869,97 €",no,NOL-TOR-01759,chiuso
+INT-TOR-0306,TOR-18,2026-06-07,11/06/2026,4,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,31369,160.12,NO,NOL-TOR-01762,chiuso
+INT-TOR-0307,TOR-18,2026-06-26,2026-07-01,5,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,32604,571.06,no,NOL-TOR-01766,CHIUSO
+INT-TOR-0308,TOR-18,31-08-2026,2026-09-05,5,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,36950,508.56,no,NOL-TOR-01779,chiuso
+INT-TOR-0309,TOR-18,07/09/2026,2026-09-08,1,manutenzione ordinaria,tagliando periodico,Autofficina Piemonte Service,32086,175.46,NO,,chiuso
+INT-TOR-0310,TOR-19,07/11/2025,2025-11-08,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,19182,63.68,no,,chiuso
+INT-TOR-0311,TOR-19,25-01-2026,2026-02-01,7,gomme,sostituzione pneumatico danneggiato,AUTOFFICINA PIEMONTE SERVICE,11007,480.59,no,NOL-TOR-01804,CHIUSO
+INT-TOR-0312,TOR-19,2026-01-27,2026-02-03,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,11214,585.95,si,NOL-TOR-01805,chiuso
+INT-TOR-0313,TOR-19,2026-03-09,2026-03-10,1,tagliando,tagliando periodico,Autofficina Piemonte Service,18391,232.77,no,,chiuso
+INT-TOR-0314,TOR-19,2026-04-16,2026-04-17,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,11626,"€ 86,21",no,,chiuso
+INT-TOR-0315,TOR-19,2026-04-28,2026-05-01,3,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,15919,803.58,no,NOL-TOR-01818,
+INT-TOR-0316,TOR-19,2026-07-11,2026-07-15,4,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,19207,256.34,,NOL-TOR-01830,chiuso
+INT-TOR-0316,TOR-19,2026-07-11,2026-07-15,4,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,19207,256.34,,NOL-TOR-01830,chiuso
+INT-TOR-0317,TOR-20,2025-11-05,2025-11-06,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,37159,74.04,NO,,chiuso
+INT-TOR-0318,TOR-20,2025-11-14,2025-11-21,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,35616,369.82,no,NOL-TOR-01851,chiuso
+INT-TOR-0319,tor-20,2025-11-27,2025-12-01,4,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,36511,334.85,S,NOL-TOR-01857,chiuso
+INT-TOR-0320,TOR-20,2026-02-01,2026-02-07,6,carrozz.,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,40138,311.34,si,NOL-TOR-01864,
+INT-TOR-0321,TOR-20,11/02/2026,17/02/2026,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,40484,777.98,no,NOL-TOR-01866,chiuso
+INT-TOR-0322,TOR-20,06-03-2026,2026-03-12,6,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,41023,661.08,no,NOL-TOR-01870,chiuso
+INT-TOR-0323,TOR-20,2026-04-03,2026-04-10,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,42224,459.00,no,NOL-TOR-01873,chiuso
+INT-TOR-0324,TOR-20,2026-04-12,13/04/2026,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,47198,"72,96",no,,chiuso
+INT-TOR-0325,TOR-20,2026-04-23,25-04-2026,2,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,43440,227.42,no,NOL-TOR-01877,chiuso
+INT-TOR-0326,TOR-20,14/05/2026,19/05/2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,44900,823.98,SI,NOL-TOR-01882,chiuso
+INT-TOR-0327,TOR-20,2026-08-30,07-09-2026,8,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,51844,484.11,no,NOL-TOR-01905,CHIUSO
+INT-TOR-0328,tor-20,2026-09-06,2026-09-07,1,tagliando,tagliando periodico,Autofficina Piemonte Service,45923,"€ 181,98",no,,chiuso
+INT-TOR-0329,TOR-20,2026-10-14,22/10/2026,8,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,54064,189.72,SI,NOL-TOR-01912,chiuso
+INT-TOR-0330,TOR-20,29/10/2026,01/11/2026,3,Carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,55217,189.59,si,NOL-TOR-01917,chiuso
+INT-TOR-0331,TOR-21,2025-11-11,12 nov 2025,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,15952,78.46,no,,chiuso
+INT-TOR-0332,TOR-21,2026-02-19,26/02/2026,7,carrozz.,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,12150,678.47,no,NOL-TOR-01939,chiuso
+INT-TOR-0333,TOR-21,17/04/2026,2026-04-18,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,16107,"€ 75,91",,,CHIUSO
+INT-TOR-0334,TOR-21,13/05/2026,2026-05-18,5,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,16864,284.56,no,NOL-TOR-01956,chiuso
+INT-TOR-0335,TOR-21,05-07-2026,2026-07-10,5,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,20966,374.07,no,NOL-TOR-01964,chiuso
+INT-TOR-0336,TOR-21,2026-07-31,2026-08-04,4,cerchi/gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,23504,660.70,no,NOL-TOR-01969,chiuso
+INT-TOR-0337,tor-21,16/08/2026,2026-08-20,4,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,24383,831.33,,NOL-TOR-01972,chiuso
+INT-TOR-0338,tor-21,30-09-2026,2026-10-01,1,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,27576,38.41,si,NOL-TOR-01978,chiuso
+INT-TOR-0339,TOR-21,2026-10-01,03/10/26,2,tagliando,tagliando periodico,Autofficina Piemonte Service,16180,287.86,no,,chiuso ok
+INT-TOR-0340,TOR-21,17-10-2026,2026-10-23,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,27935,717.65,no,NOL-TOR-01980,chiuso
+INT-TOR-0341,TOR-22,08/11/2025,09/11/2025,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,31756,72.32,no,,chiuso
+INT-TOR-0342,TOR-22,2025-12-05,2025-12-10,5,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24113,602.51,no,NOL-TOR-01990,chiuso
+INT-TOR-0343,TOR-22,2025-12-27,2026-01-04,8,pneumatici,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,25601,656.02,N,NOL-TOR-01995,chiuso
+INT-TOR-0344,TOR 22,2026-03-01,06/03/2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29568,776.81,S,NOL-TOR-02005,chiuso
+INT-TOR-0345,TOR-22,05/04/26,2026-04-06,1,cambio gomme est.,cambio stagionale,Autofficina Piemonte Service,42394,73.88,no,,
+INT-TOR-0346,TOR-22,03/05/2026,2026-05-08,5,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,32562,475.24,si,NOL-TOR-02017,chiuso
+INT-TOR-0347,TOR-22,2026-05-21,2026-05-27,6,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,33056,381.34,,NOL-TOR-02023,chiuso
+INT-TOR-0348,TOR-22,2026-06-07,13/06/2026,6,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,34705,318.84,no,NOL-TOR-02028,CHIUSO
+INT-TOR-0348,TOR-22,2026-06-07,13/06/2026,6,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,34705,318.84,no,NOL-TOR-02028,CHIUSO
+INT-TOR-0349,TOR-22,2026-08-08,2026-08-09,1,TAGLIANDO,tagliando periodico,Autofficina Piemonte Service,23945,347.89,no,,chiuso
+INT-TOR-0350,TOR 22,2026-10-11,2026-10-13,2,tagliando,tagliando periodico,Autofficina Piemonte Service,37386,264.15,no,,chiuso
+INT-TOR-0351,TOR-23,2025-11-18,19-11-2025,1,cambio gomme invernali,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,31624,65.90,,,chiuso
+INT-TOR-0352,TOR-23,2025-12-04,2025-12-12,8,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,9905,753.86,no,NOL-TOR-02066,chiuso
+INT-TOR-0353,TOR-23,2026-04-13,2026-04-14,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,7998,61.72,no,,CHIUSO
+INT-TOR-0354,TOR-23,26 apr 2026,2026-04-28,2,tagl.,tagliando periodico,Autofficina Piemonte Service,8075,203.49,no,,
+INT-TOR-0355,TOR-23,2026-05-21,2026-05-29,8,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,20146,459.11,no,NOL-TOR-02090,chiuso
+INT-TOR-0356,TOR-23,2026-06-23,2026-06-26,3,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,22161,862.84,no,NOL-TOR-02097,chiuso
+INT-TOR-0357,TOR-23,2026-07-02,08-07-2026,6,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,22864,164.21,si,NOL-TOR-02098,chiuso ok
+INT-TOR-0358,TOR-23,14/07/2026,2026-07-16,2,manutenzione ordinaria,tagliando periodico,Autofficina Piemonte Service,8422,202.01,no,,chiuso
+INT-TOR-0359,TOR-23,14/07/26,2026-07-15,1,pulizia profonda,igienizzazione e lavaggio straordinario,AUTOFFICINA PIEMONTE SERVICE,24054,49.52,S,NOL-TOR-02100,chiuso ok
+INT-TOR-0360,TOR-23,2026-07-27,2026-07-31,4,GOMME,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24904,367.84,no,NOL-TOR-02103,chiuso
+INT-TOR-0361,TOR-23,08/09/2026,15/09/2026,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,27982,546.57,S,NOL-TOR-02113,chiuso
+INT-TOR-0361,TOR-23,08/09/2026,15/09/2026,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,27982,546.57,S,NOL-TOR-02113,chiuso
+INT-TOR-0362,tor-23,2026-09-29,2026-10-03,4,assistenza,recupero stradale e ripristino,AUTOFFICINA PIEMONTE SERVICE,29833,784.86,no,NOL-TOR-02118,chiuso
+INT-TOR-0363,TOR-24,2025-11-14,2025-11-15,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,33276,72.92,NO,,CHIUSO
+INT-TOR-0364,TOR-24,04/02/2026,2026-02-08,4,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,32202,"178,78",no,NOL-TOR-02144,chiuso
+INT-TOR-0365,TOR-24,11/03/2026,2026-03-16,5,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,33956,522.47,no,NOL-TOR-02149,chiuso
+INT-TOR-0365,TOR-24,11/03/2026,2026-03-16,5,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,33956,522.47,no,NOL-TOR-02149,chiuso
+INT-TOR-0366,TOR-24,2026-04-04,2026-04-11,7,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,35565,217.14,N,NOL-TOR-02154,chiuso
+INT-TOR-0367,tor-24,05/04/26,06-04-2026,1,TAGLIANDO,tagliando periodico,Autofficina Piemonte Service,39575,"232,58",no,,CHIUSO
+INT-TOR-0368,TOR-24,2026-04-19,2026-04-20,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,32558,58.74,no,,chiuso
+INT-TOR-0369,TOR-24,2026-04-19,26/04/2026,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,36296,569.80,N,NOL-TOR-02156,chiuso
+INT-TOR-0370,TOR-24,2026-05-15,2026-05-21,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,37954,184.29,si,NOL-TOR-02159,chiuso
+INT-TOR-0371,TOR-24,31 mag 2026,02/06/26,2,tagliando,tagliando periodico,Autofficina Piemonte Service,31687,318.78,no,,chiuso
+INT-TOR-0372,TOR-24,2026-06-20,2026-06-27,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,38833,150.25,no,NOL-TOR-02162,chiuso
+INT-TOR-0373,TOR-24,14 lug 2026,17/07/2026,3,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,40042,851.84,no,NOL-TOR-02167,chiuso
+INT-TOR-0374,TOR-24,2026-07-17,2026-07-25,8,meccanico,intervento meccanico straordinario,Autofficina Piemonte Service,40244,288.38,no,NOL-TOR-02169,chiuso
+INT-TOR-0374,TOR-24,2026-07-17,2026-07-25,8,meccanico,intervento meccanico straordinario,Autofficina Piemonte Service,40244,288.38,no,NOL-TOR-02169,chiuso
+INT-TOR-0375,TOR-24,2026-08-08,2026-08-15,7,cristalli,sostituzione parabrezza/cristallo,Carrozzeria Bruno,41207,677.29,NO,NOL-TOR-02172,CHIUSO
+INT-TOR-0376,TOR-24,22/10/2026,27/10/2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,45499,310.66,SI,NOL-TOR-02184,chiuso
+INT-TOR-0377,TOR-24,2026-10-27,2026-10-30,3,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,45808,199.83,no,NOL-TOR-02185,chiuso
+INT-TOR-0378,TOR-25,2025-11-24,2025-11-25,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,7560,84.01,no,,chiuso
+INT-TOR-0379,TOR-25,2026-02-06,2026-02-09,3,Carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,8495,546.10,no,NOL-TOR-02202,chiuso
+INT-TOR-0380,TOR-25,2026-02-11,2026-02-15,4,cerchi/gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,8650,224.91,no,NOL-TOR-02203,chiuso
+INT-TOR-0381,TOR-25,2026-04-06,2026-04-07,1,gomme estive,cambio stagionale,Autofficina Piemonte Service,9154,77.70,no,,chiuso
+INT-TOR-0382,tor-25,2026-04-27,02/05/26,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,12437,407.19,S,NOL-TOR-02216,chiuso
+INT-TOR-0383,TOR-25,28-04-2026,2026-04-29,1,tagl.,tagliando periodico,Autofficina Piemonte Service,18441,350.66,no,,chiuso
+INT-TOR-0384,TOR-25,2026-07-05,2026-07-06,1,tagliando,tagliando periodico,Autofficina Piemonte Service,18574,365.39,NO,,chiuso
+INT-TOR-0385,TOR-26,2025-11-22,23/11/2025,1,CAMBIO GOMME INV.,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,8482,87.42,no,,chiuso
+INT-TOR-0386,TOR-26,2025-12-31,2026-01-02,2,tagliando,tagliando periodico,Autofficina Piemonte Service,6061,282.71,no,,chiuso
+INT-TOR-0387,TOR-26,2026-03-06,2026-03-08,2,TAGLIANDO,tagliando periodico,Autofficina Piemonte Service,5323,235.01,NO,,chiuso
+INT-TOR-0388,TOR-26,2026-03-21,27/03/2026,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,9985,360.13,si,NOL-TOR-02265,CHIUSO
+INT-TOR-0389,TOR-26,16/04/2026,17/04/2026,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,6881,88.03,no,,chiuso
+INT-TOR-0390,TOR-26,2026-05-24,2026-05-25,1,pulizia profonda,igienizzazione e lavaggio straordinario,AUTOFFICINA PIEMONTE SERVICE,14488,59.25,si,NOL-TOR-02277,chiuso
+INT-TOR-0391,TOR-26,2026-09-04,06/09/2026,2,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,20773,197.02,no,NOL-TOR-02296,chiuso
+INT-TOR-0392,tor-27,2025-11-05,06/11/25,1,cambio gomme invernali,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,25609,91.93,no,,chiuso
+INT-TOR-0393,tor-27,30/01/2026,2026-02-05,6,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,22354,"358,19",N,NOL-TOR-02324,
+INT-TOR-0394,TOR-27,2026-04-15,18-04-2026,3,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,27110,715.13,no,NOL-TOR-02333,chiuso
+INT-TOR-0395,TOR-27,20/04/26,21/04/2026,1,cambio gomme estive,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,34157,"€ 61,03",N,,chiuso
+INT-TOR-0396,TOR-27,2026-04-29,2026-05-01,2,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,27789,534.10,,NOL-TOR-02336,chiuso
+INT-TOR-0397,TOR-27,2026-06-29,06/07/2026,7,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,31866,328.68,si,NOL-TOR-02349,chiuso
+INT-TOR-0398,TOR-27,2026-07-21,2026-07-22,1,TAGLIANDO,tagliando periodico,AUTOFFICINA PIEMONTE SERVICE,19116,377.45,no,,chiuso ok
+INT-TOR-0399,TOR-27,2026-09-07,2026-09-08,1,tagliando,tagliando periodico,Autofficina Piemonte Service,29005,234.20,no,,chiuso
+INT-TOR-0400,TOR-28,2025-11-16,2025-11-17,1,cambio gomme inv.,cambio stagionale,Autofficina Piemonte Service,24433,65.17,NO,,
+INT-TOR-0401,TOR-28,24/12/2025,2025-12-27,3,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,10122,388.16,,NOL-TOR-02384,chiuso ok
+INT-TOR-0402,TOR-28,24-01-2026,27/01/2026,3,mecc.,intervento meccanico straordinario,Autofficina Piemonte Service,12193,190.39,no,NOL-TOR-02388,chiuso
+INT-TOR-0403,TOR-28,2026-04-07,2026-04-08,1,tagliando,tagliando periodico,Autofficina Piemonte Service,14313,191.07,no,,chiuso
+INT-TOR-0404,TOR-28,2026-04-09,2026-04-10,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,21192,67.92,no,,chiuso
+INT-TOR-0405,TOR-28,2026-07-09,2026-07-14,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,21776,190.66,si,NOL-TOR-02416,CHIUSO
+INT-TOR-0406,TOR-28,2026-08-16,2026-08-18,2,tagl.,tagliando periodico,Autofficina Piemonte Service,27793,180.28,no,,
+INT-TOR-0407,TOR-28,2026-09-15,2026-09-23,8,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24926,133.18,no,NOL-TOR-02428,chiuso
+INT-TOR-0408,TOR-28,2026-10-25,2026-10-28,3,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,27249,433.51,no,NOL-TOR-02437,chiuso
+INT-TOR-0409,TOR-29,2025-11-04,2025-11-12,8,carrozz.,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,4499,444.11,si,NOL-TOR-02443,
+INT-TOR-0410,TOR-29,2025-11-17,2025-11-18,1,gomme invernali,cambio stagionale,Autofficina Piemonte Service,15065,65.44,no,,chiuso
+INT-TOR-0411,TOR-29,05/12/2025,06/12/2025,1,tagliando,tagliando periodico,Autofficina Piemonte Service,12185,196.99,no,,CHIUSO
+INT-TOR-0412,TOR-29,2026-04-02,09/04/2026,7,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,11365,814.34,NO,NOL-TOR-02465,chiuso
+INT-TOR-0413,TOR-29,2026-04-28,2026-04-29,1,gomme estive,cambio stagionale,Autofficina Piemonte Service,13040,65.52,no,,
+INT-TOR-0414,TOR-29,2026-06-22,2026-06-24,2,MECCANICA,intervento meccanico straordinario,Autofficina Piemonte Service,14773,565.13,no,NOL-TOR-02477,chiuso
+INT-TOR-0415,TOR-29,2026-06-26,2026-06-30,4,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,15262,344.26,si,NOL-TOR-02478,chiuso
+INT-TOR-0416,TOR-29,18/09/26,2026-09-22,4,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,21645,603.26,no,NOL-TOR-02492,chiuso
+INT-TOR-0417,TOR-29,2026-09-23,30-09-2026,7,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,22405,526.46,N,NOL-TOR-02493,chiuso
+INT-TOR-0418,TOR-29,2026-10-02,2026-10-03,1,manutenzione ordinaria,tagliando periodico,Autofficina Piemonte Service,9952,377.71,no,,chiuso
+INT-TOR-0419,TOR-29,2026-11-07,11/11/2026,4,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,24204,"759,38 €",no,NOL-TOR-02502,chiuso
+INT-TOR-0420,TOR-30,2025-11-05,6 nov 2025,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,24400,63.33,,,chiuso
+INT-TOR-0421,TOR-30,2026-01-08,2026-01-10,2,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,11786,305.52,no,NOL-TOR-02515,chiuso
+INT-TOR-0422,TOR 30,12/01/26,17/01/2026,5,gomme,sostituzione pneumatico danneggiato,AUTOFFICINA PIEMONTE SERVICE,12160,446.57,NO,NOL-TOR-02516,chiuso
+INT-TOR-0423,TOR-30,27-01-2026,03/02/2026,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,13590,790.58,,NOL-TOR-02518,chiuso
+INT-TOR-0424,TOR-30,04/02/2026,2026-02-05,1,tagliando,tagliando periodico,Autofficina Piemonte Service,9686,296.23,NO,,chiuso
+INT-TOR-0425,TOR-30,2026-03-18,2026-03-19,1,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,16449,36.33,si,NOL-TOR-02527,chiuso
+INT-TOR-0426,tor-30,2026-04-18,2026-04-23,5,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,18270,453.54,no,NOL-TOR-02534,CHIUSO
+INT-TOR-0427,TOR-30,2026-04-20,2026-04-21,1,cambio gomme est.,cambio stagionale,Autofficina Piemonte Service,21333,63.70,no,,chiuso
+INT-TOR-0428,TOR-30,20/04/2026,2026-04-25,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,18469,468.60,si,NOL-TOR-02535,chiuso
+INT-TOR-0429,TOR-30,2026-05-06,2026-05-07,1,tagliando,tagliando periodico,AUTOFFICINA PIEMONTE SERVICE,21900,254.76,no,,CHIUSO
+INT-TOR-0430,TOR 30,2026-05-12,20/05/2026,8,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,19816,309.43,,NOL-TOR-02540,chiuso
+INT-TOR-0431,TOR-30,13/07/2026,2026-07-15,2,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,23741,205.22,no,NOL-TOR-02549,chiuso
+INT-TOR-0432,TOR-30,2026-07-22,2026-07-27,5,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24397,674.64,no,NOL-TOR-02551,chiuso
+INT-TOR-0433,TOR-30,25/07/2026,2026-07-28,3,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24621,"671,85 €",no,NOL-TOR-02552,chiuso
+INT-TOR-0434,TOR-31,24-11-2025,2025-11-25,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,9036,62.79,no,,chiuso
+INT-TOR-0435,TOR-31,2025-12-03,2025-12-04,1,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,6262,53.46,si,NOL-TOR-02578,chiuso
+INT-TOR-0436,TOR-31,07/12/2025,2025-12-14,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,6403,566.85,no,NOL-TOR-02579,chiuso
+INT-TOR-0436,TOR-31,07/12/2025,2025-12-14,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,6403,566.85,no,NOL-TOR-02579,chiuso
+INT-TOR-0437,TOR-31,04/01/2026,2026-01-09,5,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,8878,"588,47 €",no,NOL-TOR-02583,chiuso
+INT-TOR-0438,TOR-31,2026-03-27,2026-03-29,2,MECCANICA,intervento meccanico straordinario,Autofficina Piemonte Service,14698,794.64,no,NOL-TOR-02597,
+INT-TOR-0439,TOR-31,2026-04-05,2026-04-06,1,gomme estive,cambio stagionale,Autofficina Piemonte Service,25032,76.97,no,,
+INT-TOR-0440,TOR-31,2026-04-28,2026-04-29,1,tagliando,tagliando periodico,Autofficina Piemonte Service,19656,179.30,no,,chiuso
+INT-TOR-0441,TOR-31,2026-05-15,2026-05-23,8,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,17041,865.56,N,NOL-TOR-02607,chiuso
+INT-TOR-0442,TOR-31,2026-08-25,27/08/26,2,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,22806,514.14,no,NOL-TOR-02625,chiuso
+INT-TOR-0443,TOR-31,08/09/2026,2026-09-15,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,23529,610.45,si,NOL-TOR-02628,chiuso
+INT-TOR-0444,TOR-31,2026-09-19,2026-09-25,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24129,263.43,si,NOL-TOR-02630,chiuso ok
+INT-TOR-0445,TOR-31,2026-10-11,16/10/2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,25388,141.40,S,NOL-TOR-02634,CHIUSO
+INT-TOR-0446,TOR-31,26/10/2026,28/10/2026,2,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,26538,796.53,no,NOL-TOR-02638,chiuso
+INT-TOR-0447,TOR-32,24 nov 2025,2025-11-25,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,41507,71.31,no,,chiuso
+INT-TOR-0448,TOR-32,24/11/2025,2025-11-26,2,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,30124,322.95,si,NOL-TOR-02646,chiuso
+INT-TOR-0449,TOR-32,02-01-2026,07/01/2026,5,soccorso,recupero stradale e ripristino,AUTOFFICINA PIEMONTE SERVICE,33460,393.02,no,NOL-TOR-02652,chiuso
+INT-TOR-0450,TOR-32,2026-02-22,2026-02-23,1,tagliando,tagliando periodico,AUTOFFICINA PIEMONTE SERVICE,45441,345.54,no,,chiuso
+INT-TOR-0451,TOR-32,2026-03-19,24-03-2026,5,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,38818,639.60,no,NOL-TOR-02663,chiuso
+INT-TOR-0452,TOR-32,2026-04-13,2026-04-14,1,gomme estive,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,44653,73.39,N,,chiuso
+INT-TOR-0453,TOR 32,18-04-2026,26/04/2026,8,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,40324,482.09,no,NOL-TOR-02668,chiuso
+INT-TOR-0454,TOR-32,2026-07-11,2026-07-13,2,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,45438,416.76,no,NOL-TOR-02681,chiuso
+INT-TOR-0455,TOR-32,16-07-2026,18/07/2026,2,tagliando,tagliando periodico,Autofficina Piemonte Service,39780,235.91,no,,chiuso
+INT-TOR-0456,TOR-32,2026-07-30,2026-08-05,6,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,46278,237.53,,NOL-TOR-02686,chiuso
+INT-TOR-0457,TOR-32,2026-09-22,2026-09-24,2,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,48749,389.98,,NOL-TOR-02696,chiuso
+INT-TOR-0458,TOR-32,09/10/2026,2026-10-11,2,meccanica,intervento meccanico straordinario,AUTOFFICINA PIEMONTE SERVICE,49522,241.79,N,NOL-TOR-02698,chiuso
+INT-TOR-0459,TOR-33,2025-11-19,20/11/2025,1,cambio gomme inv.,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,9713,84.78,no,,chiuso
+INT-TOR-0460,TOR-33,2026-02-25,2026-03-02,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,15449,479.42,no,NOL-TOR-02720,chiuso
+INT-TOR-0461,TOR-33,2026-04-08,2026-04-09,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,24508,82.72,,,chiuso
+INT-TOR-0462,TOR-33,2026-04-16,2026-04-19,3,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,17898,873.81,no,NOL-TOR-02726,chiuso
+INT-TOR-0463,TOR-33,26-07-2026,2026-07-28,2,tagliando,tagliando periodico,Autofficina Piemonte Service,20895,230.50,no,,chiuso
+INT-TOR-0464,TOR-33,2026-09-02,2026-09-03,1,tagliando,tagliando periodico,Autofficina Piemonte Service,27146,295.84,no,,chiuso
+INT-TOR-0465,TOR-33,2026-09-30,2026-10-05,5,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,26611,580.04,no,NOL-TOR-02755,chiuso
+INT-TOR-0466,TOR-34,19/11/2025,20/11/25,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,29509,74.50,no,,chiuso
+INT-TOR-0467,TOR-34,2026-01-21,2026-01-26,5,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,25646,379.33,no,NOL-TOR-02777,chiuso
+INT-TOR-0468,TOR-34,25/04/2026,26 apr 2026,1,cambio gomme estive,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,34389,78.98,,,CHIUSO
+INT-TOR-0469,TOR-34,04/06/2026,2026-06-05,1,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,34479,38.55,si,NOL-TOR-02803,chiuso
+INT-TOR-0470,TOR-34,2026-07-20,25/07/2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,37322,794.96,no,NOL-TOR-02808,chiuso
+INT-TOR-0470,TOR-34,2026-07-20,25/07/2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,37322,794.96,no,NOL-TOR-02808,chiuso
+INT-TOR-0471,TOR-34,2026-08-30,2026-09-01,2,tagliando,tagliando periodico,Autofficina Piemonte Service,31969,344.61,no,,chiuso
+INT-TOR-0472,TOR-34,2026-10-26,2026-10-31,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,45237,"822,76",S,NOL-TOR-02830,chiuso
+INT-TOR-0473,TOR-35,2025-11-09,10-11-2025,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,21806,79.29,N,,chiuso
+INT-TOR-0474,TOR-35,2025-12-26,2026-01-01,6,mecc.,intervento meccanico straordinario,Autofficina Piemonte Service,10564,655.64,no,NOL-TOR-02843,chiuso
+INT-TOR-0475,TOR-35,2026-01-17,2026-01-25,8,vetri,sostituzione parabrezza/cristallo,CARROZZERIA BRUNO,12274,"€ 624,19",no,NOL-TOR-02847,chiuso
+INT-TOR-0476,tor-35,04/03/2026,07/03/2026,3,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,13943,238.56,si,NOL-TOR-02853,chiuso
+INT-TOR-0477,TOR-35,2026-04-07,2026-04-08,1,pulizia straordinaria,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,16047,"€ 27,32",si,NOL-TOR-02861,chiuso
+INT-TOR-0478,TOR-35,2026-04-12,2026-04-13,1,cambio gomme est.,cambio stagionale,Autofficina Piemonte Service,29221,73.59,no,,chiuso
+INT-TOR-0479,TOR-35,08/06/2026,2026-06-13,5,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,20633,759.65,si,NOL-TOR-02874,chiuso
+INT-TOR-0480,TOR-35,2026-06-18,19 giu 2026,1,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,21757,56.56,si,NOL-TOR-02876,chiuso
+INT-TOR-0481,TOR-35,2026-07-06,11/07/2026,5,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,23504,255.14,no,NOL-TOR-02879,chiuso
+INT-TOR-0482,TOR-35,2026-07-10,2026-07-12,2,tagliando,tagliando periodico,Autofficina Piemonte Service,32143,221.18,N,,
+INT-TOR-0483,TOR-35,2026-07-11,2026-07-16,5,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24223,525.13,no,NOL-TOR-02880,chiuso
+INT-TOR-0484,TOR-35,03/09/2026,2026-09-04,1,tagliando,tagliando periodico,Autofficina Piemonte Service,32143,186.38,no,,chiuso
+INT-TOR-0485,TOR-35,2026-09-09,2026-09-14,5,assistenza,recupero stradale e ripristino,AUTOFFICINA PIEMONTE SERVICE,28568,614.60,no,NOL-TOR-02892,chiuso
+INT-TOR-0486,TOR-35,2026-09-16,2026-09-22,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29028,200.60,,NOL-TOR-02893,chiuso
+INT-TOR-0487,TOR-35,2026-09-30,2026-10-04,4,batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,29807,458.99,no,NOL-TOR-02895,chiuso ok
+INT-TOR-0488,TOR-35,22/10/2026,2026-10-26,4,mecc.,intervento meccanico straordinario,Autofficina Piemonte Service,31809,429.58,no,NOL-TOR-02899,chiuso
+INT-TOR-0489,TOR-36,2025-11-05,06/11/25,1,gomme invernali,cambio stagionale,Autofficina Piemonte Service,19229,65.86,no,,chiuso
+INT-TOR-0490,TOR-36,2025-12-19,26/12/2025,7,GOMME,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,10280,685.43,no,NOL-TOR-02911,
+INT-TOR-0491,TOR-36,2026-02-01,2026-02-03,2,tagliando,tagliando periodico,Autofficina Piemonte Service,10756,202.02,no,,CHIUSO
+INT-TOR-0492,TOR-36,2026-03-10,2026-03-11,1,tagliando,tagliando periodico,Autofficina Piemonte Service,24338,302.35,no,,chiuso
+INT-TOR-0493,TOR-36,25 mar 2026,30 mar 2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,14643,877.76,si,NOL-TOR-02924,chiuso
+INT-TOR-0494,TOR-36,2026-04-24,2026-04-25,1,CAMBIO GOMME EST.,cambio stagionale,Autofficina Piemonte Service,21172,"76,55 €",no,,chiuso
+INT-TOR-0495,TOR-36,2026-06-20,2026-06-26,6,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,19250,230.16,no,NOL-TOR-02940,chiuso ok
+INT-TOR-0496,TOR-36,2026-08-07,2026-08-11,4,ELETTRICO/BATTERIA,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,22266,710.26,,NOL-TOR-02954,chiuso
+INT-TOR-0496,TOR-36,2026-08-07,2026-08-11,4,ELETTRICO/BATTERIA,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,22266,710.26,,NOL-TOR-02954,chiuso
+INT-TOR-0497,TOR-36,2026-08-15,19 ago 2026,4,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,22730,736.47,no,NOL-TOR-02956,chiuso
+INT-TOR-0498,TOR-36,2026-09-26,2026-09-30,4,parabrezza,sostituzione parabrezza/cristallo,CARROZZERIA BRUNO,24655,289.73,NO,NOL-TOR-02961,chiuso
+INT-TOR-0499,TOR-37,2025-11-10,11-11-2025,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,24557,77.33,no,,chiuso
+INT-TOR-0500,TOR-37,23/11/2025,2025-11-30,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,15805,822.36,si,NOL-TOR-02978,chiuso
+INT-TOR-0501,TOR-37,2025-12-07,14/12/2025,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,16646,795.52,si,NOL-TOR-02982,
+INT-TOR-0502,TOR-37,2025-12-31,2026-01-06,6,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,19193,523.17,no,NOL-TOR-02985,chiuso
+INT-TOR-0503,TOR 37,2026-01-17,22-01-2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,20165,"318,69",no,NOL-TOR-02986,chiuso
+INT-TOR-0504,TOR-37,2026-02-07,2026-02-14,7,Carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,21010,606.32,si,NOL-TOR-02989,chiuso
+INT-TOR-0505,TOR-37,2026-02-17,22-02-2026,5,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,21678,569.64,no,NOL-TOR-02990,chiuso
+INT-TOR-0506,TOR-37,27 feb 2026,05/03/2026,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,21856,330.62,si,NOL-TOR-02992,chiuso
+INT-TOR-0507,TOR-37,2026-03-23,2026-03-28,5,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24036,"467,39",no,NOL-TOR-02995,chiuso
+INT-TOR-0508,TOR-37,20/04/2026,2026-04-22,2,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,26053,472.33,si,NOL-TOR-03001,chiuso
+INT-TOR-0509,TOR-37,2026-04-23,24 apr 2026,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,35598,87.87,no,,chiuso
+INT-TOR-0510,TOR-37,2026-06-09,11/06/2026,2,tagl.,tagliando periodico,Autofficina Piemonte Service,29024,268.53,no,,chiuso
+INT-TOR-0511,TOR-37,17 lug 2026,2026-07-21,4,meccanica,intervento meccanico straordinario,AUTOFFICINA PIEMONTE SERVICE,31881,502.20,,NOL-TOR-03019,chiuso
+INT-TOR-0512,TOR-37,2026-07-29,2026-08-03,5,ASSISTENZA,recupero stradale e ripristino,Autofficina Piemonte Service,32965,617.89,NO,NOL-TOR-03020,chiuso
+INT-TOR-0513,TOR-37,30/08/2026,31/08/2026,1,tagliando,tagliando periodico,AUTOFFICINA PIEMONTE SERVICE,22701,339.88,no,,chiuso
+INT-TOR-0514,TOR-37,2026-10-30,2026-11-04,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,39368,121.82,no,NOL-TOR-03041,chiuso
+INT-TOR-0515,TOR-38,2025-11-16,22/11/2025,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,42273,"451,54 €",si,NOL-TOR-03050,chiuso
+INT-TOR-0516,TOR-38,2025-11-17,2025-11-18,1,cambio gomme inv.,cambio stagionale,Autofficina Piemonte Service,42183,63.85,no,,
+INT-TOR-0517,TOR-38,2025-11-30,6 dic 2025,6,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,42861,715.15,si,NOL-TOR-03054,chiuso
+INT-TOR-0518,TOR-38,2025-12-19,2025-12-22,3,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,43386,819.89,no,NOL-TOR-03056,chiuso
+INT-TOR-0519,TOR-38,07/01/2026,12 gen 2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,44697,353.00,SI,NOL-TOR-03060,chiuso ok
+INT-TOR-0520,TOR-38,2026-03-21,2026-03-22,1,tagliando,tagliando periodico,Autofficina Piemonte Service,43974,180.41,no,,chiuso
+INT-TOR-0521,TOR-38,2026-04-05,2026-04-06,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,48321,72.17,N,,chiuso
+INT-TOR-0522,TOR-38,2026-07-09,2026-07-10,1,pulizia straordinaria,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,52976,64.61,si,NOL-TOR-03090,
+INT-TOR-0523,TOR-38,11-08-2026,2026-08-18,7,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,54870,634.06,N,NOL-TOR-03097,chiuso
+INT-TOR-0524,TOR-38,25 ott 2026,2026-10-26,1,pulizia straordinaria,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,58174,45.65,si,NOL-TOR-03110,chiuso
+INT-TOR-0525,TOR-39,2025-11-09,12 nov 2025,3,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,10407,497.41,no,NOL-TOR-03118,chiuso
+INT-TOR-0526,TOR-39,2025-11-12,2025-11-13,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,24901,75.20,no,,chiuso
+INT-TOR-0527,TOR-39,2025-11-23,2025-11-30,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,11279,182.83,NO,NOL-TOR-03121,chiuso
+INT-TOR-0528,TOR-39,2025-12-13,2025-12-16,3,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,12428,840.39,S,NOL-TOR-03124,chiuso
+INT-TOR-0529,TOR-39,2026-02-25,2026-03-05,8,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,17290,"846,59 €",no,NOL-TOR-03135,chiuso
+INT-TOR-0530,TOR-39,2026-03-03,2026-03-10,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,17926,319.26,si,NOL-TOR-03136,CHIUSO
+INT-TOR-0531,tor-39,2026-03-12,2026-03-17,5,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,18230,465.99,no,NOL-TOR-03138,chiuso
+INT-TOR-0532,TOR-39,2026-03-25,26 mar 2026,1,manutenzione ordinaria,tagliando periodico,AUTOFFICINA PIEMONTE SERVICE,23361,273.18,no,,chiuso
+INT-TOR-0533,TOR-39,15/04/2026,2026-04-16,1,cambio gomme estive,cambio stagionale,AUTOFFICINA PIEMONTE SERVICE,17392,64.91,no,,chiuso
+INT-TOR-0534,TOR-39,2026-05-10,2026-05-13,3,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,20146,"€ 211,71",N,NOL-TOR-03149,chiuso
+INT-TOR-0535,TOR-39,2026-05-21,2026-05-24,3,CARROZZERIA,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,20984,758.47,si,NOL-TOR-03152,chiuso
+INT-TOR-0536,TOR-39,2026-09-22,2026-09-26,4,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,28823,389.01,no,NOL-TOR-03174,chiuso
+INT-TOR-0537,TOR-39,2026-10-31,2026-11-01,1,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,31252,"59,20 €",si,NOL-TOR-03181,chiuso
+INT-TOR-0538,TOR-40,08/11/2025,2025-11-09,1,CAMBIO GOMME INV.,cambio stagionale,Autofficina Piemonte Service,36734,84.27,N,,chiuso
+INT-TOR-0539,TOR-40,09-01-2026,2026-01-17,8,cristalli,sostituzione parabrezza/cristallo,Carrozzeria Bruno,34929,296.72,no,NOL-TOR-03192,chiuso
+INT-TOR-0540,TOR-40,2026-02-23,2026-03-02,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,36388,807.84,no,NOL-TOR-03198,chiuso
+INT-TOR-0541,TOR-40,10/04/2026,2026-04-11,1,gomme estive,cambio stagionale,Autofficina Piemonte Service,44399,"€ 91,10",no,,chiuso ok
+INT-TOR-0542,TOR-40,24/04/2026,25/04/2026,1,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,38970,47.13,si,NOL-TOR-03207,chiuso
+INT-TOR-0543,TOR-40,2026-06-17,2026-06-19,2,tagl.,tagliando periodico,Autofficina Piemonte Service,40767,351.69,no,,chiuso
+INT-TOR-0544,TOR-40,27/08/2026,2026-09-04,8,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,44593,133.61,no,NOL-TOR-03228,chiuso
+INT-TOR-0545,TOR-41,2025-11-12,13/11/2025,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,18092,58.04,no,,chiuso
+INT-TOR-0546,TOR-41,2026-03-08,13/03/2026,5,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,12138,666.28,no,NOL-TOR-03262,chiuso ok
+INT-TOR-0547,TOR 41,12/04/2026,18 apr 2026,6,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,13897,194.70,no,NOL-TOR-03271,chiuso
+INT-TOR-0548,TOR-41,2026-04-15,2026-04-16,1,cambio gomme est.,cambio stagionale,Autofficina Piemonte Service,23044,83.01,no,,chiuso
+INT-TOR-0549,TOR 41,2026-05-02,05/05/26,3,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,16082,247.86,no,NOL-TOR-03275,chiuso
+INT-TOR-0550,TOR-41,2026-05-30,02/06/2026,3,vetri,sostituzione parabrezza/cristallo,CARROZZERIA BRUNO,17358,231.63,no,NOL-TOR-03279,chiuso
+INT-TOR-0551,TOR-41,2026-08-16,2026-08-21,5,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,20803,290.44,,NOL-TOR-03292,chiuso ok
+INT-TOR-0552,tor-41,2026-09-13,2026-09-21,8,vetri,sostituzione parabrezza/cristallo,CARROZZERIA BRUNO,23193,"€ 293,21",no,NOL-TOR-03298,chiuso
+INT-TOR-0553,TOR-41,2026-10-06,2026-10-08,2,tagliando,tagliando periodico,AUTOFFICINA PIEMONTE SERVICE,18912,314.02,no,,chiuso
+INT-TOR-0554,TOR-41,2026-10-07,13 ott 2026,6,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,24842,749.14,no,NOL-TOR-03304,chiuso ok
+INT-TOR-0555,TOR-41,2026-10-30,2026-11-06,7,carrozzeria,riparazione graffio/ammaccatura carrozzeria,CARROZZERIA BRUNO,25904,719.77,si,NOL-TOR-03309,chiuso
+INT-TOR-0556,TOR-42,25 nov 2025,2025-11-26,1,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,12629,89.56,no,,chiuso
+INT-TOR-0557,TOR-42,2025-12-30,2026-01-01,2,tagliando,tagliando periodico,Autofficina Piemonte Service,19016,249.04,no,,chiuso
+INT-TOR-0558,TOR-42,13/04/2026,2026-04-14,1,manutenzione ordinaria,tagliando periodico,Autofficina Piemonte Service,4949,339.83,no,,chiuso
+INT-TOR-0559,TOR-42,2026-04-18,2026-04-19,1,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,5046,58.35,no,,chiuso
+INT-TOR-0560,TOR-42,2026-08-27,2026-08-29,2,carrozz.,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,18153,854.27,no,NOL-TOR-03362,chiuso
+INT-TOR-0561,TOR-42,2026-10-07,13/10/26,6,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,21530,384.79,no,NOL-TOR-03367,CHIUSO
+INT-TOR-0562,EB-TOR-006,2025-11-05,2025-11-08,3,bici,riparazione componenti e-bike,Ciclofficina Lingotto,670,170.62,,NOL-TOR-03377,chiuso
+INT-TOR-0563,EB-TOR-006,2025-11-28,2025-12-02,4,BICI,riparazione componenti e-bike,Ciclofficina Lingotto,791,"119,44 €",,NOL-TOR-03383,chiuso
+INT-TOR-0564,EB-TOR-006,11-12-2025,2025-12-13,2,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2298,54.17,no,,chiuso
+INT-TOR-0565,EB-TOR-006,2025-12-30,01-01-2026,2,manutenzione ordinaria,"controllo freni, trasmissione e batteria",Bici Service Torino,1785,85.04,no,,chiuso
+INT-TOR-0566,EB-TOR-006,2026-03-23,24/03/26,1,tagliando,"controllo freni, trasmissione e batteria",BICI SERVICE TORINO,1738,65.50,no,,chiuso
+INT-TOR-0567,EB-TOR-006,13/05/2026,2026-05-15,2,Bici,riparazione componenti e-bike,Ciclofficina Lingotto,2415,161.12,,NOL-TOR-03429,
+INT-TOR-0568,eb-tor-006,2026-05-14,2026-05-16,2,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2313,50.44,no,,CHIUSO
+INT-TOR-0569,EB TOR 006,5 giu 2026,2026-06-09,4,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2659,183.27,no,NOL-TOR-03438,chiuso
+INT-TOR-0570,EB-TOR-006,2026-06-15,2026-06-19,4,Bici,riparazione componenti e-bike,Bici Service Torino,2693,315.63,no,NOL-TOR-03440,chiuso
+INT-TOR-0571,eb-tor-006,2026-07-02,2026-07-07,5,bici,riparazione componenti e-bike,Bici Service Torino,2788,97.05,no,NOL-TOR-03446,chiuso
+INT-TOR-0572,EB-TOR-006,2026-07-22,2026-07-24,2,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1387,98.47,,,chiuso ok
+INT-TOR-0573,EB-TOR-006,2026-09-21,2026-09-22,1,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1310,56.54,no,,
+INT-TOR-0574,EB-TOR-006,20/10/26,2026-10-22,2,bici,riparazione componenti e-bike,Bici Service Torino,3517,48.53,no,NOL-TOR-03471,chiuso
+INT-TOR-0575,eb-tor-006,2026-10-25,2026-10-29,4,pulizia straordinaria,lavaggio straordinario,Bici Service Torino,3576,112.89,si,NOL-TOR-03473,chiuso ok
+INT-TOR-0576,EB-TOR-007,02-11-2025,2025-11-05,3,pulizia profonda,lavaggio straordinario,Ciclofficina Lingotto,291,143.10,si,NOL-TOR-03478,chiuso
+INT-TOR-0577,EB-TOR-007,2025-11-27,2025-11-30,3,bici,riparazione componenti e-bike,Bici Service Torino,616,306.61,,NOL-TOR-03486,chiuso
+INT-TOR-0578,EB-TOR-007,2026-01-05,2026-01-09,4,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Lingotto,869,332.82,no,NOL-TOR-03499,chiuso
+INT-TOR-0579,EB-TOR-007,2026-01-14,16/01/26,2,tagliando,"controllo freni, trasmissione e batteria",BICI SERVICE TORINO,2665,84.76,no,,
+INT-TOR-0580,EB-TOR-007,18/01/2026,2026-01-20,2,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1358,58.03,no,,chiuso
+INT-TOR-0581,EB-TOR-007,2026-02-10,15/02/2026,5,meccanica,regolazione cambio/freni,Bici Service Torino,986,52.21,no,NOL-TOR-03504,chiuso
+INT-TOR-0582,EB-TOR-007,2026-03-29,2026-03-31,2,tagl.,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2313,95.37,no,,chiuso
+INT-TOR-0583,EB-TOR-007,03/04/26,2026-04-05,2,tagliando,"controllo freni, trasmissione e batteria",BICI SERVICE TORINO,1485,66.69,no,,CHIUSO
+INT-TOR-0584,EB-TOR-007,23 mag 2026,2026-05-25,2,manutenzione ordinaria,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2272,78.08,no,,chiuso
+INT-TOR-0585,EB-TOR-007,2026-07-17,18/07/26,1,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1709,54.83,no,,chiuso
+INT-TOR-0586,EB-TOR-007,2026-08-06,2026-08-11,5,pneumatici,sostituzione copertone,Bici Service Torino,2247,36.32,,NOL-TOR-03558,chiuso
+INT-TOR-0587,EB-TOR-007,11/08/2026,2026-08-16,5,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2279,86.97,no,NOL-TOR-03560,chiuso
+INT-TOR-0588,EB-TOR-007,12/09/2026,13/09/2026,1,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2633,"79,53",NO,,chiuso
+INT-TOR-0589,EB-TOR-007,19/09/2026,2026-09-23,4,meccanica,regolazione cambio/freni,Bici Service Torino,2573,167.08,no,NOL-TOR-03574,chiuso
+INT-TOR-0590,EB-TOR-007,18-10-2026,2026-10-19,1,GOMME,sostituzione copertone,Bici Service Torino,2927,266.29,NO,NOL-TOR-03582,chiuso
+INT-TOR-0591,EB-TOR-008,2025-11-02,2025-11-05,3,ASSISTENZA,recupero e-bike,Bici Service Torino,799,116.89,NO,NOL-TOR-03589,chiuso
+INT-TOR-0592,EB-TOR-008,2025-11-19,20/11/2025,1,bici,riparazione componenti e-bike,Ciclofficina Lingotto,1004,47.64,,NOL-TOR-03599,chiuso
+INT-TOR-0593,EB-TOR-008,2026-01-19,2026-01-23,4,ELETTRICO/BATTERIA,diagnosi motore e batteria,Ciclofficina Lingotto,1554,289.44,no,NOL-TOR-03612,CHIUSO
+INT-TOR-0594,eb-tor-008,2026-02-10,13 feb 2026,3,bici,riparazione componenti e-bike,Ciclofficina Lingotto,1696,267.11,no,NOL-TOR-03619,chiuso
+INT-TOR-0595,EB-TOR-008,2026-03-01,2026-03-05,4,gomme,sostituzione copertone,CICLOFFICINA LINGOTTO,1901,270.79,N,NOL-TOR-03626,CHIUSO
+INT-TOR-0596,EB-TOR-008,2026-04-21,2026-04-22,1,bici,riparazione componenti e-bike,Bici Service Torino,2337,"€ 66,63",no,NOL-TOR-03644,chiuso
+INT-TOR-0597,EB-TOR-008,06/06/2026,10 giu 2026,4,pulizia profonda,lavaggio straordinario,Ciclofficina Lingotto,2659,195.22,S,NOL-TOR-03660,
+INT-TOR-0598,EB-TOR-008,2026-06-12,2026-06-13,1,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1878,99.23,no,,chiuso
+INT-TOR-0599,EB-TOR-008,2026-06-23,2026-06-25,2,pulizia profonda,lavaggio straordinario,Bici Service Torino,2777,237.75,si,NOL-TOR-03668,chiuso
+INT-TOR-0600,EB-TOR-008,2026-07-05,2026-07-07,2,tagl.,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1931,"94,58 €",no,,CHIUSO
+INT-TOR-0601,EB TOR 008,2026-07-23,2026-07-24,1,tagl.,"controllo freni, trasmissione e batteria",Bici Service Torino,1220,89.31,no,,chiuso
+INT-TOR-0602,EB-TOR-008,26 lug 2026,2026-07-27,1,manutenzione ordinaria,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2914,66.41,no,,
+INT-TOR-0603,EB-TOR-008,2026-08-16,2026-08-21,5,meccanica,regolazione cambio/freni,Ciclofficina Lingotto,3087,318.11,no,NOL-TOR-03677,chiuso ok
+INT-TOR-0604,EB-TOR-008,2026-08-29,2026-08-30,1,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,3387,47.56,no,,chiuso
+INT-TOR-0605,EB-TOR-008,2026-09-18,19/09/2026,1,elettrico/batteria,diagnosi motore e batteria,Bici Service Torino,3272,95.53,no,NOL-TOR-03687,chiuso
+INT-TOR-0606,EB-TOR-008,28/09/26,2026-10-02,4,bici,riparazione componenti e-bike,Bici Service Torino,3340,271.68,no,NOL-TOR-03690,chiuso
+INT-TOR-0607,EB-TOR-008,2026-10-01,03/10/2026,2,bici,riparazione componenti e-bike,Bici Service Torino,3360,156.81,si,NOL-TOR-03691,
+INT-TOR-0608,EB-TOR-008,2026-10-05,2026-10-07,2,bici,riparazione componenti e-bike,BICI SERVICE TORINO,3386,233.89,no,NOL-TOR-03693,chiuso
+INT-TOR-0609,EB-TOR-008,2026-10-18,2026-10-21,3,pulizia profonda,lavaggio straordinario,Bici Service Torino,3434,143.45,si,NOL-TOR-03695,chiuso
+INT-TOR-0610,eb-tor-008,22/10/2026,25/10/2026,3,gomme,sostituzione copertone,CICLOFFICINA LINGOTTO,3448,338.37,no,NOL-TOR-03696,chiuso
+INT-TOR-0611,EB-TOR-009,2025-11-28,2025-11-29,1,TAGLIANDO,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2980,82.05,NO,,CHIUSO
+INT-TOR-0612,EB-TOR-009,2025-12-26,31 dic 2025,5,meccanica,regolazione cambio/freni,Ciclofficina Lingotto,837,38.81,no,NOL-TOR-03722,chiuso
+INT-TOR-0613,EB-TOR-009,28/12/2025,2025-12-30,2,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2496,96.12,NO,,chiuso
+INT-TOR-0614,EB-TOR-009,2025-12-31,2026-01-01,1,GOMME,sostituzione copertone,Ciclofficina Lingotto,878,47.23,no,NOL-TOR-03724,chiuso
+INT-TOR-0615,EB-TOR-009,2026-01-26,2026-01-31,5,bici,riparazione componenti e-bike,Ciclofficina Lingotto,1096,37.58,no,NOL-TOR-03729,chiuso ok
+INT-TOR-0616,EB-TOR-009,2026-04-02,2026-04-07,5,bici,riparazione componenti e-bike,Bici Service Torino,1554,"158,17 €",SI,NOL-TOR-03747,chiuso
+INT-TOR-0617,EB-TOR-009,10/05/2026,11/05/2026,1,gomme,sostituzione copertone,Ciclofficina Lingotto,1794,82.71,no,NOL-TOR-03759,chiuso
+INT-TOR-0618,EB-TOR-009,07/06/2026,2026-06-09,2,tagl.,"controllo freni, trasmissione e batteria",Bici Service Torino,2277,86.80,N,,chiuso ok
+INT-TOR-0619,EB-TOR-009,2026-06-12,2026-06-16,4,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2290,269.19,si,NOL-TOR-03774,chiuso ok
+INT-TOR-0620,EB-TOR-009,09/08/2026,2026-08-10,1,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,667,"€ 53,19",,,chiuso
+INT-TOR-0621,EB-TOR-009,2026-08-26,2026-08-27,1,TAGLIANDO,"controllo freni, trasmissione e batteria",Bici Service Torino,2122,48.31,N,,chiuso
+INT-TOR-0622,EB-TOR-009,2026-09-25,2026-09-26,1,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,666,"€ 94,56",N,,chiuso
+INT-TOR-0623,EB-TOR-010,2025-11-24,2025-11-29,5,gomme,sostituzione copertone,Bici Service Torino,330,202.03,NO,NOL-TOR-03814,chiuso ok
+INT-TOR-0624,EB-TOR-010,2026-01-29,2026-01-30,1,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1563,80.07,no,,chiuso
+INT-TOR-0625,EB-TOR-010,2026-03-26,2026-03-27,1,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1266,61.10,no,,chiuso
+INT-TOR-0626,EB-TOR-010,2026-03-30,04/04/26,5,bici,riparazione componenti e-bike,Bici Service Torino,1065,333.21,no,NOL-TOR-03840,chiuso
+INT-TOR-0627,EB TOR 010,2026-04-02,06/04/2026,4,mecc.,regolazione cambio/freni,Ciclofficina Lingotto,1084,296.15,no,NOL-TOR-03841,chiuso
+INT-TOR-0628,EB-TOR-010,2026-04-20,2026-04-25,5,PULIZIA PROFONDA,lavaggio straordinario,Bici Service Torino,1161,111.57,si,NOL-TOR-03845,chiuso
+INT-TOR-0629,EB-TOR-010,2026-05-17,2026-05-19,2,tagliando,"controllo freni, trasmissione e batteria",BICI SERVICE TORINO,1575,"97,95 €",no,,chiuso
+INT-TOR-0630,EB-TOR-010,2026-06-06,8 giu 2026,2,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2576,88.46,NO,,chiuso
+INT-TOR-0631,EB-TOR-010,12 lug 2026,2026-07-16,4,pulizia profonda,lavaggio straordinario,Bici Service Torino,1747,83.19,S,NOL-TOR-03870,chiuso
+INT-TOR-0632,EB-TOR-010,20-08-2026,2026-08-22,2,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,882,49.37,NO,,chiuso
+INT-TOR-0633,EB-TOR-010,2026-08-24,29/08/2026,5,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Lingotto,2166,"200,42",NO,NOL-TOR-03883,chiuso
+INT-TOR-0634,EB TOR 010,2026-09-22,2026-09-24,2,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2280,"213,34",si,NOL-TOR-03887,chiuso
+INT-TOR-0635,EB TOR 010,2026-10-28,2026-10-30,2,gomme,sostituzione copertone,Bici Service Torino,2472,316.38,no,NOL-TOR-03893,chiuso
+INT-TOR-0635,EB TOR 010,2026-10-28,2026-10-30,2,gomme,sostituzione copertone,Bici Service Torino,2472,316.38,no,NOL-TOR-03893,chiuso

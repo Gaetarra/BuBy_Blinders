@@ -292,3 +292,462 @@ COM-BAR-00290,NOL-BAR-00672,feedback_positivo,,bassa,positivo,no,,it
 COM-BAR-00291,NOL-BAR-00609,ritardo_riconsegna,,bassa,neutro,no,,it
 COM-BAR-00292,NOL-BAR-00528,multa_ztl_pedaggio,,bassa,neutro,no,,it
 COM-BAR-00293,NOL-BAR-00669,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00294,NOL-BAR-00694,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00295,NOL-BAR-00694,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00296,NOL-BAR-00706,danno_carrozzeria,portiera lato guida,bassa,neutro,si,5,it
+COM-BAR-00297,NOL-BAR-00709,foratura,pneumatico,media,negativo,si,1,it
+COM-BAR-00298,NOL-BAR-00700,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00299,NOL-BAR-00706,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,1,it
+COM-BAR-00300,NOL-BAR-00730,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-BAR-00301,NOL-BAR-00707,danno_carrozzeria,specchietto destro,media,neutro,no,,it
+COM-BAR-00302,NOL-BAR-00681,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00303,NOL-BAR-00699,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00304,NOL-BAR-00718,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-BAR-00305,NOL-BAR-00707,danno_carrozzeria,fanale posteriore,bassa,neutro,no,,it
+COM-BAR-00306,NOL-BAR-00732,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00307,NOL-BAR-00707,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00308,NOL-BAR-00696,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00309,NOL-BAR-00691,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00310,NOL-BAR-00697,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00311,NOL-BAR-00691,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00312,NOL-BAR-00731,guasto_meccanico,meccanica,alta,negativo,si,1,it
+COM-BAR-00313,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00314,NOL-BAR-00706,danno_carrozzeria,fanale posteriore,media,negativo,si,4,it
+COM-BAR-00315,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00316,NOL-BAR-00707,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,4,it
+COM-BAR-00317,NOL-BAR-00717,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,6,it
+COM-BAR-00318,NOL-BAR-00678,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-BAR-00319,NOL-BAR-00695,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00320,NOL-BAR-00723,guasto_meccanico,frizione,bassa,negativo,si,6,it
+COM-BAR-00321,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00322,NOL-BAR-00721,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-BAR-00323,NOL-BAR-00706,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,9,it
+COM-BAR-00324,NOL-BAR-00706,danno_carrozzeria,paraurti posteriore,media,negativo,si,3,it
+COM-BAR-00325,NOL-BAR-00769,assistenza_stradale,assistenza,media,negativo,si,6,it
+COM-BAR-00326,NOL-BAR-00746,danno_carrozzeria,specchietto destro,media,negativo,si,1,it
+COM-BAR-00327,NOL-BAR-00771,danno_carrozzeria,paraurti posteriore,media,neutro,si,3,it
+COM-BAR-00328,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00329,NOL-BAR-00753,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00330,NOL-BAR-00793,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00331,NOL-BAR-00774,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00332,NOL-BAR-00793,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00333,NOL-BAR-00793,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00334,NOL-BAR-00747,guasto_meccanico,freni,bassa,negativo,si,1,it
+COM-BAR-00335,NOL-BAR-00742,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00336,NOL-BAR-00783,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00337,NOL-BAR-00757,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00338,NOL-BAR-00791,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-BAR-00339,NOL-BAR-00753,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00340,NOL-BAR-00793,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00341,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00342,NOL-BAR-00739,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00343,NOL-BAR-00757,guasto_meccanico,cambio,bassa,negativo,si,6,it
+COM-BAR-00344,NOL-BAR-00746,danno_carrozzeria,fanale posteriore,media,negativo,si,6,it
+COM-BAR-00345,NOL-BAR-00793,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00346,NOL-BAR-00742,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00347,NOL-BAR-00794,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00348,NOL-BAR-00743,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00349,NOL-BAR-00794,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00350,NOL-BAR-00783,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00351,NOL-BAR-00746,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,1,it
+COM-BAR-00352,NOL-BAR-00793,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00353,NOL-BAR-00749,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00354,NOL-BAR-00761,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-BAR-00355,NOL-BAR-00741,guasto_meccanico,cambio,media,negativo,si,3,it
+COM-BAR-00356,NOL-BAR-00771,danno_carrozzeria,parafango anteriore,alta,negativo,no,,it
+COM-BAR-00357,NOL-BAR-00795,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00358,NOL-BAR-00821,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00359,NOL-BAR-00825,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00360,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00361,NOL-BAR-00821,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00362,NOL-BAR-00847,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00363,NOL-BAR-00838,assistenza_stradale,assistenza,alta,negativo,si,5,it
+COM-BAR-00364,NOL-BAR-00850,guasto_meccanico,freni,media,negativo,si,7,it
+COM-BAR-00365,NOL-BAR-00851,danno_carrozzeria,specchietto destro,bassa,neutro,si,5,it
+COM-BAR-00366,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00367,NOL-BAR-00815,danno_carrozzeria,parafango anteriore,bassa,neutro,no,,it
+COM-BAR-00368,NOL-BAR-00801,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00369,NOL-BAR-00827,foratura,pneumatico,media,negativo,si,3,it
+COM-BAR-00370,NOL-BAR-00837,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00371,NOL-BAR-00851,danno_carrozzeria,specchietto destro,media,negativo,si,8,it
+COM-BAR-00372,NOL-BAR-00820,guasto_elettrico_batteria,batteria,bassa,negativo,si,4,it
+COM-BAR-00373,NOL-BAR-00816,guasto_meccanico,cambio,bassa,negativo,si,5,it
+COM-BAR-00374,NOL-BAR-00854,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00375,NOL-BAR-00848,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00376,NOL-BAR-00854,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00377,NOL-BAR-00837,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00378,NOL-BAR-00851,danno_carrozzeria,cerchio anteriore,bassa,neutro,no,,it
+COM-BAR-00379,NOL-BAR-00851,danno_carrozzeria,cerchio anteriore,media,neutro,no,,it
+COM-BAR-00380,NOL-BAR-00805,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00381,NOL-BAR-00831,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00382,NOL-BAR-00815,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,13,it
+COM-BAR-00383,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00384,NOL-BAR-00851,danno_carrozzeria,cerchio anteriore,alta,neutro,si,7,it
+COM-BAR-00385,NOL-BAR-00849,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,1,it
+COM-BAR-00386,NOL-BAR-00815,danno_carrozzeria,portiera lato guida,media,neutro,si,3,it
+COM-BAR-00387,NOL-BAR-00815,danno_carrozzeria,paraurti posteriore,alta,negativo,si,4,it
+COM-BAR-00388,NOL-BAR-00809,assistenza_stradale,assistenza,bassa,negativo,si,3,it
+COM-BAR-00389,NOL-BAR-00809,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-BAR-00390,NOL-BAR-00829,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00391,NOL-BAR-00802,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00392,NOL-BAR-00850,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00393,NOL-BAR-00911,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00394,NOL-BAR-00885,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-BAR-00395,NOL-BAR-00896,guasto_elettrico_batteria,batteria,alta,negativo,si,5,it
+COM-BAR-00396,NOL-BAR-00887,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00397,NOL-BAR-00885,foratura,pneumatico,bassa,negativo,si,6,it
+COM-BAR-00398,NOL-BAR-00865,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00399,NOL-BAR-00864,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00400,NOL-BAR-00911,foratura,pneumatico,bassa,negativo,si,3,it
+COM-BAR-00401,NOL-BAR-00905,danno_carrozzeria,portiera lato guida,bassa,negativo,si,5,it
+COM-BAR-00402,NOL-BAR-00858,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00403,NOL-BAR-00905,danno_carrozzeria,fanale posteriore,bassa,neutro,si,3,it
+COM-BAR-00404,NOL-BAR-00865,danno_carrozzeria,cerchio anteriore,alta,negativo,si,1,it
+COM-BAR-00405,NOL-BAR-00865,danno_carrozzeria,cerchio anteriore,media,neutro,si,10,it
+COM-BAR-00406,NOL-BAR-00903,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00407,NOL-BAR-00882,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00408,NOL-BAR-00864,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00409,NOL-BAR-00907,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00410,NOL-BAR-00882,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00411,NOL-BAR-00865,danno_carrozzeria,portiera lato guida,alta,negativo,si,7,it
+COM-BAR-00412,NOL-BAR-00868,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00413,NOL-BAR-00865,danno_carrozzeria,specchietto destro,bassa,neutro,si,4,it
+COM-BAR-00414,NOL-BAR-00914,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00415,NOL-BAR-00864,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00416,NOL-BAR-00899,foratura,pneumatico,bassa,negativo,si,6,it
+COM-BAR-00417,NOL-BAR-00863,guasto_elettrico_batteria,display,bassa,negativo,si,6,it
+COM-BAR-00418,NOL-BAR-00904,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00419,NOL-BAR-00860,assistenza_stradale,assistenza,bassa,negativo,si,3,it
+COM-BAR-00420,NOL-BAR-00891,guasto_elettrico_batteria,batteria,bassa,negativo,si,4,it
+COM-BAR-00421,NOL-BAR-00887,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00422,NOL-BAR-00885,guasto_meccanico,frizione,media,negativo,si,7,it
+COM-BAR-00423,NOL-BAR-00868,danno_carrozzeria,fanale posteriore,bassa,neutro,si,14,it
+COM-BAR-00424,NOL-BAR-00881,incidente_sinistro,,alta,negativo,si,15,it
+COM-BAR-00425,NOL-BAR-00882,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00426,NOL-BAR-00943,guasto_meccanico,freni,alta,negativo,si,3,it
+COM-BAR-00427,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00428,NOL-BAR-00966,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00429,NOL-BAR-00925,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00430,NOL-BAR-00973,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00431,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00432,NOL-BAR-00916,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00433,NOL-BAR-00940,danno_carrozzeria,specchietto destro,media,neutro,si,3,it
+COM-BAR-00434,NOL-BAR-00971,danno_carrozzeria,portiera lato guida,alta,neutro,si,2,it
+COM-BAR-00435,NOL-BAR-00929,danno_carrozzeria,specchietto destro,media,negativo,si,7,it
+COM-BAR-00436,NOL-BAR-00964,guasto_elettrico_batteria,batteria,bassa,negativo,si,4,it
+COM-BAR-00437,NOL-BAR-00941,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00438,NOL-BAR-00977,guasto_meccanico,cambio,media,negativo,si,3,it
+COM-BAR-00439,NOL-BAR-00966,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00440,NOL-BAR-00925,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00441,NOL-BAR-00925,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00442,NOL-BAR-00923,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,8,it
+COM-BAR-00443,NOL-BAR-00941,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00444,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00445,NOL-BAR-00946,guasto_elettrico_batteria,batteria,bassa,negativo,si,3,it
+COM-BAR-00446,NOL-BAR-00916,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00447,NOL-BAR-00956,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00448,NOL-BAR-00967,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00449,NOL-BAR-00920,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00450,NOL-BAR-00933,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00451,NOL-BAR-00969,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-BAR-00452,NOL-BAR-00945,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00453,NOL-BAR-00958,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00454,NOL-BAR-00958,guasto_meccanico,cambio,alta,negativo,si,1,it
+COM-BAR-00455,NOL-BAR-00950,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00456,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00457,NOL-BAR-01028,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00458,NOL-BAR-00992,danno_carrozzeria,parafango anteriore,bassa,neutro,si,5,it
+COM-BAR-00459,NOL-BAR-01023,danno_carrozzeria,fanale posteriore,bassa,neutro,si,12,it
+COM-BAR-00460,NOL-BAR-01010,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00461,NOL-BAR-01009,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00462,NOL-BAR-01006,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00463,NOL-BAR-01029,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-BAR-00464,NOL-BAR-00984,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00465,NOL-BAR-01023,danno_carrozzeria,paraurti posteriore,bassa,negativo,no,,it
+COM-BAR-00466,NOL-BAR-00994,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00467,NOL-BAR-01013,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00468,NOL-BAR-01040,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00469,NOL-BAR-01018,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00470,NOL-BAR-00991,danno_carrozzeria,specchietto destro,bassa,neutro,si,11,it
+COM-BAR-00471,NOL-BAR-00994,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00472,NOL-BAR-01000,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00473,NOL-BAR-00989,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00474,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00475,NOL-BAR-00999,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00476,NOL-BAR-00980,danno_carrozzeria,specchietto destro,media,neutro,si,12,it
+COM-BAR-00477,NOL-BAR-00992,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,2,it
+COM-BAR-00478,NOL-BAR-00986,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00479,NOL-BAR-00991,danno_carrozzeria,fanale posteriore,media,negativo,si,7,it
+COM-BAR-00480,NOL-BAR-01014,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00481,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00482,NOL-BAR-00979,guasto_meccanico,frizione,bassa,negativo,si,5,it
+COM-BAR-00483,NOL-BAR-01022,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00484,NOL-BAR-00993,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00485,NOL-BAR-01032,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-BAR-00486,NOL-BAR-00985,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00487,NOL-BAR-00983,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-BAR-00488,NOL-BAR-01031,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00489,NOL-BAR-01091,incidente_sinistro,,alta,negativo,si,5,it
+COM-BAR-00490,NOL-BAR-01074,danno_carrozzeria,parafango anteriore,media,negativo,no,,it
+COM-BAR-00491,NOL-BAR-01074,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,10,it
+COM-BAR-00492,NOL-BAR-01050,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00493,NOL-BAR-01062,danno_carrozzeria,paraurti posteriore,media,neutro,si,7,it
+COM-BAR-00494,NOL-BAR-01100,guasto_elettrico_batteria,batteria,bassa,negativo,si,1,it
+COM-BAR-00495,NOL-BAR-01090,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00496,NOL-BAR-01072,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00497,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00498,NOL-BAR-01074,danno_carrozzeria,specchietto destro,media,negativo,no,,it
+COM-BAR-00499,NOL-BAR-01064,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00500,NOL-BAR-01096,guasto_elettrico_batteria,batteria,bassa,negativo,si,2,it
+COM-BAR-00501,NOL-BAR-01060,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00502,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00503,NOL-BAR-01054,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00504,NOL-BAR-01086,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00505,NOL-BAR-01074,danno_carrozzeria,cerchio anteriore,alta,negativo,si,8,it
+COM-BAR-00506,NOL-BAR-01062,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,14,it
+COM-BAR-00507,NOL-BAR-01081,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00508,NOL-BAR-01069,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00509,NOL-BAR-01090,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00510,NOL-BAR-01062,danno_carrozzeria,portiera lato guida,media,negativo,no,,it
+COM-BAR-00511,NOL-BAR-01090,assistenza_stradale,assistenza,bassa,negativo,si,5,it
+COM-BAR-00512,NOL-BAR-01063,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00513,NOL-BAR-01071,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00514,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00515,NOL-BAR-01093,guasto_meccanico,freni,bassa,negativo,si,1,it
+COM-BAR-00516,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00517,NOL-BAR-01085,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00518,NOL-BAR-01043,guasto_meccanico,freni,media,negativo,si,6,it
+COM-BAR-00519,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00520,NOL-BAR-01092,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00521,,richiesta_info,,bassa,neutro,no,,en
+COM-BAR-00522,NOL-BAR-01062,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,5,it
+COM-BAR-00523,NOL-BAR-01126,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00524,NOL-BAR-01114,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00525,NOL-BAR-01148,danno_carrozzeria,parafango anteriore,media,negativo,si,11,it
+COM-BAR-00526,NOL-BAR-01120,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00527,NOL-BAR-01148,danno_carrozzeria,parafango anteriore,alta,neutro,si,9,it
+COM-BAR-00528,NOL-BAR-01138,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00529,NOL-BAR-01141,danno_carrozzeria,portiera lato guida,bassa,negativo,si,7,it
+COM-BAR-00530,NOL-BAR-01108,danno_carrozzeria,portiera lato guida,media,negativo,si,4,it
+COM-BAR-00531,NOL-BAR-01124,guasto_elettrico_batteria,display,bassa,negativo,si,5,it
+COM-BAR-00532,NOL-BAR-01156,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00533,NOL-BAR-01126,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00534,NOL-BAR-01126,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00535,NOL-BAR-01139,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00536,NOL-BAR-01147,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,7,it
+COM-BAR-00537,NOL-BAR-01153,guasto_meccanico,cambio,bassa,negativo,si,2,it
+COM-BAR-00538,NOL-BAR-01120,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00539,NOL-BAR-01123,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-BAR-00540,NOL-BAR-01142,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00541,NOL-BAR-01111,assistenza_stradale,assistenza,bassa,negativo,si,1,it
+COM-BAR-00542,NOL-BAR-01108,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00543,NOL-BAR-01148,danno_carrozzeria,portiera lato guida,media,negativo,si,4,it
+COM-BAR-00544,NOL-BAR-01126,incidente_sinistro,,media,negativo,si,15,it
+COM-BAR-00545,NOL-BAR-01120,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00546,NOL-BAR-01136,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00547,NOL-BAR-01108,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,8,it
+COM-BAR-00548,NOL-BAR-01121,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00549,NOL-BAR-01108,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00550,NOL-BAR-01157,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00551,NOL-BAR-01148,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,1,it
+COM-BAR-00552,NOL-BAR-01147,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00553,NOL-BAR-01108,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,1,it
+COM-BAR-00554,NOL-BAR-01116,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00555,NOL-BAR-01148,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00556,NOL-BAR-01108,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00557,NOL-BAR-01151,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00558,NOL-BAR-01106,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-BAR-00559,NOL-BAR-01168,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00560,NOL-BAR-01190,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00561,NOL-BAR-01195,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00562,NOL-BAR-01187,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00563,NOL-BAR-01216,danno_carrozzeria,fanale posteriore,bassa,neutro,si,5,it
+COM-BAR-00564,NOL-BAR-01180,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00565,NOL-BAR-01196,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-BAR-00566,NOL-BAR-01216,danno_carrozzeria,fanale posteriore,bassa,neutro,si,5,it
+COM-BAR-00567,NOL-BAR-01216,danno_carrozzeria,specchietto destro,media,negativo,si,10,it
+COM-BAR-00568,NOL-BAR-01168,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00569,NOL-BAR-01170,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00570,NOL-BAR-01198,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00571,NOL-BAR-01165,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00572,NOL-BAR-01187,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-BAR-00573,NOL-BAR-01180,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00574,NOL-BAR-01168,danno_carrozzeria,parafango anteriore,media,neutro,si,12,it
+COM-BAR-00575,NOL-BAR-01217,incidente_sinistro,,media,negativo,si,17,it
+COM-BAR-00576,NOL-BAR-01216,danno_carrozzeria,fanale posteriore,media,negativo,si,9,it
+COM-BAR-00577,NOL-BAR-01216,danno_carrozzeria,cerchio anteriore,bassa,negativo,no,,it
+COM-BAR-00578,NOL-BAR-01180,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00579,NOL-BAR-01190,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00580,NOL-BAR-01200,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00581,NOL-BAR-01180,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00582,NOL-BAR-01187,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00583,NOL-BAR-01216,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,3,it
+COM-BAR-00584,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00585,NOL-BAR-01166,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00586,NOL-BAR-01166,guasto_elettrico_batteria,batteria,media,negativo,si,5,it
+COM-BAR-00587,NOL-BAR-01181,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00588,NOL-BAR-01168,danno_carrozzeria,specchietto destro,bassa,neutro,si,13,it
+COM-BAR-00589,NOL-BAR-01169,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00590,NOL-BAR-01216,danno_carrozzeria,portiera lato guida,media,neutro,no,,it
+COM-BAR-00591,NOL-BAR-01168,danno_carrozzeria,cerchio anteriore,media,negativo,si,1,it
+COM-BAR-00592,NOL-BAR-01208,guasto_elettrico_batteria,display,bassa,negativo,si,5,it
+COM-BAR-00593,NOL-BAR-01259,danno_carrozzeria,portiera lato guida,media,negativo,si,5,it
+COM-BAR-00594,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00595,NOL-BAR-01267,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00596,NOL-BAR-01247,guasto_meccanico,climatizzatore,alta,negativo,si,3,it
+COM-BAR-00597,NOL-BAR-01237,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00598,NOL-BAR-01270,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00599,NOL-BAR-01259,danno_carrozzeria,paraurti posteriore,media,negativo,si,10,it
+COM-BAR-00600,NOL-BAR-01234,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00601,NOL-BAR-01240,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00602,NOL-BAR-01265,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00603,NOL-BAR-01259,danno_carrozzeria,specchietto destro,bassa,neutro,si,11,it
+COM-BAR-00604,NOL-BAR-01263,incidente_sinistro,,media,negativo,si,8,it
+COM-BAR-00605,NOL-BAR-01234,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00606,NOL-BAR-01266,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00607,NOL-BAR-01276,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-BAR-00608,NOL-BAR-01267,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00609,NOL-BAR-01266,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00610,NOL-BAR-01259,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,5,it
+COM-BAR-00611,NOL-BAR-01246,guasto_meccanico,meccanica,bassa,negativo,si,4,it
+COM-BAR-00612,NOL-BAR-01247,assistenza_stradale,assistenza,bassa,negativo,si,3,it
+COM-BAR-00613,NOL-BAR-01265,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00614,NOL-BAR-01230,danno_carrozzeria,specchietto destro,bassa,negativo,si,11,it
+COM-BAR-00615,NOL-BAR-01234,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00616,NOL-BAR-01240,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00617,NOL-BAR-01266,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00618,NOL-BAR-01265,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00619,NOL-BAR-01259,danno_carrozzeria,paraurti posteriore,media,neutro,si,11,it
+COM-BAR-00620,NOL-BAR-01238,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00621,NOL-BAR-01263,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00622,NOL-BAR-01230,danno_carrozzeria,paraurti posteriore,media,neutro,si,4,it
+COM-BAR-00623,NOL-BAR-01269,incidente_sinistro,,alta,negativo,si,16,it
+COM-BAR-00624,NOL-BAR-01265,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00625,NOL-BAR-01266,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00626,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00627,NOL-BAR-01329,danno_carrozzeria,paraurti posteriore,media,neutro,si,10,it
+COM-BAR-00628,NOL-BAR-01383,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00629,NOL-BAR-01327,danno_carrozzeria,parafango anteriore,bassa,negativo,si,13,it
+COM-BAR-00630,NOL-BAR-01342,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00631,NOL-BAR-01378,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00632,NOL-BAR-01366,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00633,NOL-BAR-01387,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00634,NOL-BAR-01380,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,1,it
+COM-BAR-00635,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00636,NOL-BAR-01329,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,6,it
+COM-BAR-00637,NOL-BAR-01300,guasto_meccanico,freni,bassa,negativo,si,2,it
+COM-BAR-00638,NOL-BAR-01360,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-BAR-00639,NOL-BAR-01333,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00640,NOL-BAR-01381,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00641,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00642,NOL-BAR-01310,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00643,NOL-BAR-01329,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-BAR-00644,NOL-BAR-01286,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00645,NOL-BAR-01344,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00646,NOL-BAR-01382,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-BAR-00647,NOL-BAR-01311,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00648,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00649,NOL-BAR-01286,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-BAR-00650,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00651,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00652,NOL-BAR-01385,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00653,NOL-BAR-01369,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00654,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00655,NOL-BAR-01334,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00656,NOL-BAR-01348,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00657,NOL-BAR-01440,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00658,NOL-BAR-01433,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00659,NOL-BAR-01404,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00660,NOL-BAR-01493,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,10,it
+COM-BAR-00661,NOL-BAR-01432,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00662,NOL-BAR-01457,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00663,NOL-BAR-01440,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00664,NOL-BAR-01463,modifica_prenotazione,,bassa,neutro,no,,it
+COM-BAR-00665,NOL-BAR-01402,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00666,NOL-BAR-01424,guasto_meccanico,cambio,bassa,negativo,si,5,it
+COM-BAR-00667,NOL-BAR-01475,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00668,NOL-BAR-01474,guasto_meccanico,cambio,bassa,negativo,si,6,it
+COM-BAR-00669,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00670,NOL-BAR-01466,foratura,pneumatico,media,negativo,si,5,it
+COM-BAR-00671,NOL-BAR-01423,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00672,NOL-BAR-01421,danno_carrozzeria,paraurti posteriore,media,neutro,si,10,it
+COM-BAR-00673,NOL-BAR-01407,guasto_elettrico_batteria,batteria,bassa,negativo,si,6,it
+COM-BAR-00674,NOL-BAR-01405,assistenza_stradale,assistenza,bassa,negativo,si,4,it
+COM-BAR-00675,NOL-BAR-01456,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00676,NOL-BAR-01467,danno_carrozzeria,specchietto destro,media,negativo,si,9,it
+COM-BAR-00677,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00678,NOL-BAR-01485,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-BAR-00679,NOL-BAR-01401,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-BAR-00680,NOL-BAR-01396,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00681,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00682,NOL-BAR-01463,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00683,NOL-BAR-01401,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00684,NOL-BAR-01480,danno_carrozzeria,fanale posteriore,bassa,neutro,no,,it
+COM-BAR-00685,NOL-BAR-01444,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-BAR-00686,NOL-BAR-01410,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00687,NOL-BAR-01490,incidente_sinistro,,media,negativo,si,19,it
+COM-BAR-00688,NOL-BAR-01408,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00689,NOL-BAR-01521,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00690,NOL-BAR-01508,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00691,NOL-BAR-01549,guasto_meccanico,meccanica,bassa,negativo,si,6,it
+COM-BAR-00692,NOL-BAR-01506,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-BAR-00693,NOL-BAR-01545,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00694,NOL-BAR-01582,incidente_sinistro,,alta,negativo,si,13,it
+COM-BAR-00695,NOL-BAR-01531,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-BAR-00696,NOL-BAR-01589,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-BAR-00697,NOL-BAR-01542,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00698,NOL-BAR-01568,danno_carrozzeria,fanale posteriore,bassa,neutro,si,3,it
+COM-BAR-00699,NOL-BAR-01564,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00700,NOL-BAR-01557,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-BAR-00701,NOL-BAR-01573,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00702,NOL-BAR-01538,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00703,NOL-BAR-01501,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00704,NOL-BAR-01540,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-BAR-00705,NOL-BAR-01510,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00706,NOL-BAR-01557,danno_carrozzeria,portiera lato guida,bassa,negativo,si,2,it
+COM-BAR-00707,NOL-BAR-01568,danno_carrozzeria,parafango anteriore,media,negativo,si,13,it
+COM-BAR-00708,NOL-BAR-01525,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00709,NOL-BAR-01499,guasto_elettrico_batteria,display,bassa,negativo,si,7,it
+COM-BAR-00710,NOL-BAR-01526,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00711,NOL-BAR-01497,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00712,NOL-BAR-01495,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00713,NOL-BAR-01579,danno_carrozzeria,fanale posteriore,bassa,negativo,si,10,it
+COM-BAR-00714,NOL-BAR-01574,danno_carrozzeria,specchietto destro,bassa,neutro,si,12,it
+COM-BAR-00715,NOL-BAR-01568,danno_carrozzeria,parafango anteriore,media,negativo,si,9,it
+COM-BAR-00716,NOL-BAR-01540,guasto_meccanico,frizione,bassa,negativo,si,5,it
+COM-BAR-00717,NOL-BAR-01579,danno_carrozzeria,fanale posteriore,media,negativo,si,13,it
+COM-BAR-00718,NOL-BAR-01552,danno_carrozzeria,specchietto destro,media,negativo,si,13,it
+COM-BAR-00719,NOL-BAR-01557,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,8,it
+COM-BAR-00720,NOL-BAR-01584,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,6,it
+COM-BAR-00721,NOL-BAR-01650,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00722,NOL-BAR-01620,guasto_elettrico_batteria,batteria,bassa,negativo,si,6,it
+COM-BAR-00723,NOL-BAR-01607,danno_carrozzeria,specchietto destro,alta,neutro,no,,it
+COM-BAR-00724,NOL-BAR-01690,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00725,NOL-BAR-01697,danno_carrozzeria,parafango anteriore,alta,negativo,si,9,it
+COM-BAR-00726,NOL-BAR-01648,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-BAR-00727,NOL-BAR-01689,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00728,NOL-BAR-01654,guasto_meccanico,freni,bassa,negativo,si,2,it
+COM-BAR-00729,NOL-BAR-01627,incidente_sinistro,,media,negativo,si,22,it
+COM-BAR-00730,NOL-BAR-01682,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-BAR-00731,NOL-BAR-01611,incidente_sinistro,,media,negativo,si,22,it
+COM-BAR-00732,NOL-BAR-01638,danno_carrozzeria,specchietto destro,alta,negativo,si,2,it
+COM-BAR-00733,NOL-BAR-01638,danno_carrozzeria,paraurti posteriore,bassa,negativo,no,,it
+COM-BAR-00734,NOL-BAR-01621,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-BAR-00735,NOL-BAR-01623,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-BAR-00736,NOL-BAR-01640,feedback_positivo,,bassa,positivo,no,,it
+COM-BAR-00737,NOL-BAR-01598,danno_carrozzeria,portiera lato guida,bassa,negativo,si,13,it
+COM-BAR-00738,NOL-BAR-01607,danno_carrozzeria,cerchio anteriore,alta,negativo,no,,it
+COM-BAR-00739,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00740,NOL-BAR-01700,danno_carrozzeria,cerchio anteriore,media,negativo,si,13,it
+COM-BAR-00741,NOL-BAR-01602,foratura,pneumatico,bassa,negativo,si,7,it
+COM-BAR-00742,NOL-BAR-01610,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-BAR-00743,NOL-BAR-01689,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00744,NOL-BAR-01669,danno_carrozzeria,specchietto destro,media,negativo,si,3,it
+COM-BAR-00745,NOL-BAR-01701,danno_carrozzeria,cerchio anteriore,bassa,negativo,no,,it
+COM-BAR-00746,NOL-BAR-01606,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-BAR-00747,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00748,NOL-BAR-01632,reclamo_addebito,,media,negativo,no,,it
+COM-BAR-00749,NOL-BAR-01606,cancellazione,,bassa,neutro,no,,it
+COM-BAR-00750,NOL-BAR-01607,danno_carrozzeria,specchietto destro,bassa,neutro,si,5,it
+COM-BAR-00751,,richiesta_info,,bassa,neutro,no,,it
+COM-BAR-00752,,richiesta_info,,bassa,neutro,no,,it

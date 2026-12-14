@@ -128,7 +128,7 @@ INT-CAS-0126,CAS-03,2026-10-10,2026-10-12,2.0,carrozzeria,segni di sfregamento,A
 INT-CAS-0127,EB-CAS-001,2026-10-14,2026-10-15,1.0,tagliando,tagliando programmato,Bici Service Monferrato,4211,75.0,,,chiuso
 INT-CAS-0128,CAS-06,2026-10-17,2026-10-20,3.0,carrozzeria,leggera ammaccatura,Carrozzeria Po,57028,130.0,no,NOL-CAS-00738,chiuso
 INT-CAS-0129,CAS-07,2026-10-18,2026-10-22,4.0,elettrico/batteria,guasto elettrico/batteria,Carrozzeria Po,135549,563.0,,NOL-CAS-00770,chiuso
-INT-CAS-0130,CAS-04,2026-10-21,2026-11-08,18.0,carrozzeria,danni da sinistro stradale,Autofficina Monferrato,48014,3947.0,no,NOL-CAS-00723,chiuso
+INT-CAS-0130,CAS-04,2026-10-21,2026-11-08,18.0,carrozzeria,danni da sinistro stradale,Autofficina Monferrato,48014,394.7,no,NOL-CAS-00723,chiuso
 INT-CAS-0131,EB-CAS-002,2026-10-23,2026-10-24,1.0,meccanica,guasto meccanico in noleggio,Bici Service Monferrato,3416,188.0,no,NOL-CAS-00769,chiuso
 INT-CAS-0132,EB-CAS-003,2026-10-23,2026-10-24,1.0,tagliando,tagliando programmato,Bici Service Monferrato,4555,69.0,no,,chiuso
 INT-CAS-0133,EB-CAS-002,2026-10-23,2026-10-24,1.0,tagliando,tagliando programmato,Bici Service Monferrato,3416,93.0,no,,chiuso
@@ -137,3 +137,148 @@ INT-CAS-0135,CAS-01,2026-11-06,2026-11-08,2.0,meccanica,guasto meccanico in nole
 INT-CAS-0136,CAS-03,2026-11-06,2026-11-09,3.0,tagliando,tagliando programmato,Autofficina Monferrato,56573,313.0,no,,chiuso
 INT-CAS-0137,CAS-07,2026-11-07,,,carrozzeria,deformazione importante,Carrozzeria,136966,606.6,no,NOL-CAS-00800,in corso
 INT-CAS-0138,CAS-05,2026-11-10,,,carrozzeria,rottura con perdita di liquidi,Carrozzeria Po,50810,3265.0,no,NOL-CAS-00805,in corso
+INT-CAS-0139,CAS-08,2025-11-13,2025-11-15,2.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,8851,182.78,no,NOL-CAS-00813,chiuso
+INT-CAS-0140,CAS-08,2025-11-19,2025-11-21,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,9643,685.86,no,NOL-CAS-00815,chiuso
+INT-CAS-0141,CAS-08,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,13832,82.4,no,,chiuso
+INT-CAS-0142,CAS-08,2025-12-10,2025-12-16,6.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,10543,672.59,no,NOL-CAS-00819,chiuso
+INT-CAS-0143,CAS-08,2026-03-14,2026-03-20,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,16625,721.56,si,NOL-CAS-00830,chiuso
+INT-CAS-0144,CAS-08,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,23837,89.22,no,,chiuso
+INT-CAS-0145,CAS-08,2026-05-27,2026-05-29,2.0,assistenza,recupero stradale e ripristino,Autofficina Monferrato,21393,555.39,no,NOL-CAS-00843,chiuso
+INT-CAS-0146,CAS-08,2026-05-28,2026-05-29,1.0,tagliando,tagliando periodico,Autofficina Monferrato,11225,300.5,no,,chiuso
+INT-CAS-0147,CAS-08,2026-08-27,2026-08-30,3.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,27026,715.74,no,NOL-CAS-00859,chiuso
+INT-CAS-0148,CAS-08,2026-09-22,2026-09-24,2.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,27818,472.82,no,NOL-CAS-00864,chiuso
+INT-CAS-0149,CAS-08,2026-10-21,2026-10-24,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,29507,851.33,no,NOL-CAS-00870,chiuso
+INT-CAS-0150,CAS-09,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,28943,61.43,,,chiuso
+INT-CAS-0151,CAS-09,2025-11-17,2025-11-18,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,23192,36.3,si,NOL-CAS-00876,chiuso
+INT-CAS-0152,CAS-09,2025-12-02,2025-12-06,4.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,24874,289.46,no,NOL-CAS-00879,chiuso
+INT-CAS-0153,CAS-09,2026-02-03,2026-02-11,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,29658,485.57,no,NOL-CAS-00891,chiuso
+INT-CAS-0154,CAS-09,2026-02-12,2026-02-14,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,29955,690.48,no,NOL-CAS-00893,chiuso
+INT-CAS-0155,CAS-09,2026-02-15,2026-02-16,1.0,tagliando,tagliando periodico,Autofficina Monferrato,44668,270.03,no,,chiuso
+INT-CAS-0156,CAS-09,2026-02-21,2026-02-23,2.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,30031,641.39,no,NOL-CAS-00894,chiuso
+INT-CAS-0157,CAS-09,2026-04-21,2026-04-22,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,23496,72.87,,,chiuso
+INT-CAS-0158,CAS-09,2026-10-12,2026-10-16,4.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,44102,402.18,no,NOL-CAS-00940,chiuso
+INT-CAS-0159,CAS-10,2025-11-18,2025-11-19,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,11022,78.86,,,chiuso
+INT-CAS-0160,CAS-10,2025-12-27,2025-12-29,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,9281,241.55,no,NOL-CAS-00950,chiuso
+INT-CAS-0161,CAS-10,2025-12-30,2026-01-07,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,9582,430.29,no,NOL-CAS-00951,chiuso
+INT-CAS-0162,CAS-10,2026-01-14,2026-01-17,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,10037,558.75,no,NOL-CAS-00953,chiuso
+INT-CAS-0163,CAS-10,2026-03-02,2026-03-05,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,11113,521.8,no,NOL-CAS-00956,chiuso
+INT-CAS-0164,CAS-10,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,12971,76.9,no,,chiuso
+INT-CAS-0165,CAS-10,2026-04-14,2026-04-20,6.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,14071,423.65,no,NOL-CAS-00964,chiuso
+INT-CAS-0166,CAS-10,2026-06-21,2026-06-29,8.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,20234,318.23,no,NOL-CAS-00979,chiuso
+INT-CAS-0167,CAS-10,2026-06-26,2026-06-28,2.0,tagliando,tagliando periodico,Autofficina Monferrato,14646,231.1,no,,chiuso
+INT-CAS-0168,CAS-10,2026-08-05,2026-08-10,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,21880,867.82,no,NOL-CAS-00986,chiuso
+INT-CAS-0169,CAS-10,2026-08-17,2026-08-21,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,21970,150.27,si,NOL-CAS-00987,chiuso
+INT-CAS-0170,CAS-10,2026-09-13,2026-09-14,1.0,tagliando,tagliando periodico,Autofficina Monferrato,13377,336.26,no,,chiuso
+INT-CAS-0171,CAS-10,2026-10-27,2026-10-31,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,26267,454.25,no,NOL-CAS-01003,chiuso
+INT-CAS-0172,CAS-11,2025-11-12,2025-11-13,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,9976,64.13,no,,chiuso
+INT-CAS-0173,CAS-11,2026-01-02,2026-01-06,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,10115,839.86,si,NOL-CAS-01015,chiuso
+INT-CAS-0174,CAS-11,2026-02-14,2026-02-16,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,11205,673.69,no,NOL-CAS-01019,chiuso
+INT-CAS-0175,CAS-11,2026-04-07,2026-04-14,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,12699,597.98,si,NOL-CAS-01026,chiuso
+INT-CAS-0176,CAS-11,2026-04-19,2026-04-20,1.0,tagliando,tagliando periodico,Autofficina Monferrato,20580,204.52,no,,chiuso
+INT-CAS-0177,CAS-11,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,20762,86.79,no,,chiuso
+INT-CAS-0178,CAS-11,2026-04-23,2026-04-28,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,12858,505.44,si,NOL-CAS-01027,chiuso
+INT-CAS-0179,CAS-11,2026-06-23,2026-06-26,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,16688,787.25,si,NOL-CAS-01041,chiuso
+INT-CAS-0180,CAS-11,2026-06-24,2026-06-25,1.0,tagliando,tagliando periodico,Autofficina Monferrato,12260,387.72,no,,chiuso
+INT-CAS-0181,CAS-11,2026-07-11,2026-07-14,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,17150,273.92,no,NOL-CAS-01045,chiuso
+INT-CAS-0182,CAS-11,2026-07-17,2026-07-22,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,17317,120.48,no,NOL-CAS-01046,chiuso
+INT-CAS-0183,CAS-11,2026-08-18,2026-08-26,8.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,19800,360.15,,NOL-CAS-01052,chiuso
+INT-CAS-0184,CAS-11,2026-09-08,2026-09-14,6.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,20703,709.54,no,NOL-CAS-01055,chiuso
+INT-CAS-0185,CAS-12,2025-11-25,2025-11-26,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,28463,59.21,no,,chiuso
+INT-CAS-0186,CAS-12,2025-12-03,2025-12-08,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,28180,550.4,no,NOL-CAS-01076,chiuso
+INT-CAS-0187,CAS-12,2026-01-01,2026-01-03,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,30197,317.79,no,NOL-CAS-01081,chiuso
+INT-CAS-0188,CAS-12,2026-04-16,2026-04-18,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,36891,649.57,no,NOL-CAS-01093,chiuso
+INT-CAS-0189,CAS-12,2026-04-23,2026-04-24,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,39388,75.2,no,,chiuso
+INT-CAS-0190,CAS-12,2026-05-27,2026-06-01,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,38567,210.93,no,NOL-CAS-01100,chiuso
+INT-CAS-0191,CAS-12,2026-08-04,2026-08-05,1.0,tagliando,tagliando periodico,Autofficina Monferrato,46016,284.92,,,chiuso
+INT-CAS-0192,CAS-12,2026-08-22,2026-08-24,2.0,tagliando,tagliando periodico,Autofficina Monferrato,31035,187.44,no,,chiuso
+INT-CAS-0193,CAS-12,2026-11-01,2026-11-03,2.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,47233,561.14,no,NOL-CAS-01130,chiuso
+INT-CAS-0194,CAS-13,2025-11-16,2025-11-24,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,9104,436.52,si,NOL-CAS-01134,chiuso
+INT-CAS-0195,CAS-13,2025-11-18,2025-11-19,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,23886,62.86,no,,chiuso
+INT-CAS-0196,CAS-13,2026-02-10,2026-02-17,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,13288,208.9,no,NOL-CAS-01148,chiuso
+INT-CAS-0197,CAS-13,2026-03-13,2026-03-14,1.0,tagliando,tagliando periodico,Autofficina Monferrato,9649,175.82,no,,chiuso
+INT-CAS-0198,CAS-13,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,21871,87.12,no,,chiuso
+INT-CAS-0199,CAS-13,2026-05-17,2026-05-25,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,17899,220.83,no,NOL-CAS-01162,chiuso
+INT-CAS-0200,CAS-13,2026-06-21,2026-06-23,2.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,20786,813.95,,NOL-CAS-01169,chiuso
+INT-CAS-0201,CAS-13,2026-08-13,2026-08-19,6.0,assistenza,recupero stradale e ripristino,Autofficina Monferrato,23217,720.14,no,NOL-CAS-01180,chiuso
+INT-CAS-0202,CAS-13,2026-08-30,2026-09-01,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,24154,781.46,no,NOL-CAS-01182,chiuso
+INT-CAS-0203,CAS-13,2026-10-14,2026-10-15,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,26164,38.54,si,NOL-CAS-01190,chiuso
+INT-CAS-0204,CAS-14,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,59739,77.31,no,,chiuso
+INT-CAS-0205,CAS-14,2025-11-29,2025-12-02,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,45210,174.68,no,NOL-CAS-01205,chiuso
+INT-CAS-0206,CAS-14,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,59947,68.3,no,,chiuso
+INT-CAS-0207,CAS-14,2026-04-11,2026-04-16,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,51157,332.54,si,NOL-CAS-01224,chiuso
+INT-CAS-0208,CAS-14,2026-05-08,2026-05-15,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,53117,758.03,no,NOL-CAS-01228,chiuso
+INT-CAS-0209,CAS-14,2026-05-27,2026-06-03,7.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,54120,522.18,no,NOL-CAS-01232,chiuso
+INT-CAS-0210,CAS-14,2026-06-18,2026-06-20,2.0,tagliando,tagliando periodico,Autofficina Monferrato,47666,388.94,no,,chiuso
+INT-CAS-0211,CAS-15,2025-11-12,2025-11-15,3.0,assistenza,recupero stradale e ripristino,Autofficina Monferrato,11416,776.45,no,NOL-CAS-01267,chiuso
+INT-CAS-0212,CAS-15,2025-11-21,2025-11-22,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,14228,62.75,no,,chiuso
+INT-CAS-0213,CAS-15,2026-04-28,2026-04-29,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,17090,86.43,no,,chiuso
+INT-CAS-0214,CAS-15,2026-05-13,2026-05-21,8.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,16496,743.22,no,NOL-CAS-01292,chiuso
+INT-CAS-0215,CAS-15,2026-07-13,2026-07-21,8.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,18655,193.33,no,NOL-CAS-01303,chiuso
+INT-CAS-0216,CAS-15,2026-07-17,2026-07-19,2.0,tagliando,tagliando periodico,Autofficina Monferrato,17568,244.82,no,,chiuso
+INT-CAS-0217,CAS-15,2026-09-11,2026-09-18,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,21538,138.44,no,NOL-CAS-01315,chiuso
+INT-CAS-0218,CAS-15,2026-09-25,2026-10-01,6.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,21814,223.54,si,NOL-CAS-01316,chiuso
+INT-CAS-0219,CAS-16,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,52301,85.88,no,,chiuso
+INT-CAS-0220,CAS-16,2025-12-24,2025-12-26,2.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,36453,657.89,no,NOL-CAS-01336,chiuso
+INT-CAS-0221,CAS-16,2026-02-08,2026-02-12,4.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,38339,178.09,no,NOL-CAS-01343,chiuso
+INT-CAS-0222,CAS-16,2026-03-29,2026-04-03,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,41380,476.13,no,NOL-CAS-01352,chiuso
+INT-CAS-0223,CAS-16,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,53032,61.07,no,,chiuso
+INT-CAS-0224,CAS-16,2026-04-17,2026-04-18,1.0,tagliando,tagliando periodico,Autofficina Monferrato,46542,254.44,no,,chiuso
+INT-CAS-0225,CAS-16,2026-04-20,2026-04-21,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,42547,26.37,si,NOL-CAS-01356,chiuso
+INT-CAS-0226,CAS-16,2026-05-06,2026-05-09,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,43469,662.42,no,NOL-CAS-01360,chiuso
+INT-CAS-0227,CAS-16,2026-06-18,2026-06-25,7.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,44992,368.31,no,NOL-CAS-01368,chiuso
+INT-CAS-0228,CAS-16,2026-09-03,2026-09-04,1.0,tagliando,tagliando periodico,Autofficina Monferrato,47888,374.48,no,,chiuso
+INT-CAS-0229,CAS-16,2026-09-24,2026-09-25,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,49924,25.71,si,NOL-CAS-01384,chiuso
+INT-CAS-0230,CAS-16,2026-10-29,2026-11-01,3.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,52813,414.51,no,NOL-CAS-01395,chiuso
+INT-CAS-0231,EB-CAS-004,2025-11-07,2025-11-12,5.0,meccanica,regolazione cambio/freni,Bici Service Monferrato,741,284.29,no,NOL-CAS-01400,chiuso
+INT-CAS-0232,EB-CAS-004,2025-12-21,2025-12-26,5.0,meccanica,regolazione cambio/freni,Bici Service Monferrato,1046,228.09,no,NOL-CAS-01416,chiuso
+INT-CAS-0233,EB-CAS-004,2026-01-07,2026-01-09,2.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Monferrato,1212,252.17,no,NOL-CAS-01421,chiuso
+INT-CAS-0234,EB-CAS-004,2026-01-23,2026-01-25,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,1431,60.5,no,,chiuso
+INT-CAS-0235,EB-CAS-004,2026-02-03,2026-02-04,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1225,83.57,no,,chiuso
+INT-CAS-0236,EB-CAS-004,2026-04-03,2026-04-04,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1601,101.24,no,,chiuso
+INT-CAS-0237,EB-CAS-004,2026-04-16,2026-04-18,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,3532,71.92,no,,chiuso
+INT-CAS-0238,EB-CAS-004,2026-06-09,2026-06-10,1.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Monferrato,2335,248.26,,NOL-CAS-01462,chiuso
+INT-CAS-0239,EB-CAS-004,2026-07-16,2026-07-20,4.0,pulizia profonda,lavaggio straordinario,Bici Service Monferrato,2739,67.21,si,NOL-CAS-01470,chiuso
+INT-CAS-0240,EB-CAS-004,2026-08-07,2026-08-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,2462,48.78,no,,chiuso
+INT-CAS-0241,EB-CAS-004,2026-08-12,2026-08-13,1.0,bici,riparazione componenti e-bike,Ciclofficina Casale,2936,324.92,,NOL-CAS-01479,chiuso
+INT-CAS-0242,EB-CAS-004,2026-09-03,2026-09-05,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1036,85.83,no,,chiuso
+INT-CAS-0243,EB-CAS-004,2026-09-29,2026-10-01,2.0,gomme,sostituzione copertone,Bici Service Monferrato,3351,218.77,no,NOL-CAS-01490,chiuso
+INT-CAS-0244,EB-CAS-004,2026-10-02,2026-10-05,3.0,bici,riparazione componenti e-bike,Bici Service Monferrato,3395,260.82,no,NOL-CAS-01493,chiuso
+INT-CAS-0245,EB-CAS-004,2026-10-09,2026-10-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,2459,96.69,no,,chiuso
+INT-CAS-0246,EB-CAS-005,2025-11-28,2025-11-30,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,691,58.67,no,,chiuso
+INT-CAS-0247,EB-CAS-005,2025-12-30,2026-01-02,3.0,meccanica,regolazione cambio/freni,Bici Service Monferrato,685,148.25,no,NOL-CAS-01517,chiuso
+INT-CAS-0248,EB-CAS-005,2026-01-16,2026-01-20,4.0,pulizia profonda,lavaggio straordinario,Bici Service Monferrato,772,147.74,si,NOL-CAS-01521,chiuso
+INT-CAS-0249,EB-CAS-005,2026-02-06,2026-02-08,2.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,818,35.29,no,NOL-CAS-01524,chiuso
+INT-CAS-0250,EB-CAS-005,2026-02-09,2026-02-11,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,541,103.34,no,,chiuso
+INT-CAS-0251,EB-CAS-005,2026-02-15,2026-02-19,4.0,bici,riparazione componenti e-bike,Bici Service Monferrato,859,327.17,si,NOL-CAS-01526,chiuso
+INT-CAS-0252,EB-CAS-005,2026-03-20,2026-03-23,3.0,gomme,sostituzione copertone,Ciclofficina Casale,1016,190.86,no,NOL-CAS-01535,chiuso
+INT-CAS-0253,EB-CAS-005,2026-03-31,2026-04-01,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,3160,61.95,no,,chiuso
+INT-CAS-0254,EB-CAS-005,2026-04-19,2026-04-20,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,588,98.95,no,,chiuso
+INT-CAS-0255,EB-CAS-005,2026-04-21,2026-04-23,2.0,bici,riparazione componenti e-bike,Bici Service Monferrato,1223,207.28,no,NOL-CAS-01543,chiuso
+INT-CAS-0256,EB-CAS-005,2026-05-06,2026-05-11,5.0,bici,riparazione componenti e-bike,Ciclofficina Casale,1322,245.01,si,NOL-CAS-01547,chiuso
+INT-CAS-0257,EB-CAS-005,2026-05-23,2026-05-25,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,1086,99.65,no,,chiuso
+INT-CAS-0258,EB-CAS-005,2026-06-04,2026-06-05,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,2016,73.81,no,,chiuso
+INT-CAS-0259,EB-CAS-005,2026-06-23,2026-06-24,1.0,gomme,sostituzione copertone,Ciclofficina Casale,1722,221.58,no,NOL-CAS-01564,chiuso
+INT-CAS-0260,EB-CAS-005,2026-07-25,2026-07-27,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,1711,84.78,no,,chiuso
+INT-CAS-0261,EB-CAS-005,2026-07-30,2026-07-31,1.0,assistenza,recupero e-bike,Bici Service Monferrato,2104,338.31,no,NOL-CAS-01579,chiuso
+INT-CAS-0262,EB-CAS-005,2026-09-05,2026-09-08,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Casale,2370,253.31,si,NOL-CAS-01592,chiuso
+INT-CAS-0263,EB-CAS-005,2026-09-27,2026-09-29,2.0,bici,riparazione componenti e-bike,Bici Service Monferrato,2578,320.1,no,NOL-CAS-01602,chiuso
+INT-CAS-0264,EB-CAS-005,2026-10-05,2026-10-08,3.0,bici,riparazione componenti e-bike,Bici Service Monferrato,2610,183.46,no,NOL-CAS-01605,chiuso
+INT-CAS-0265,EB-CAS-005,2026-11-03,2026-11-04,1.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,3151,262.07,no,NOL-CAS-01616,chiuso
+INT-CAS-0266,EB-CAS-006,2025-12-09,2025-12-13,4.0,bici,riparazione componenti e-bike,Ciclofficina Casale,364,48.66,no,NOL-CAS-01626,chiuso
+INT-CAS-0267,EB-CAS-006,2025-12-30,2026-01-02,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Casale,391,169.08,si,NOL-CAS-01628,chiuso
+INT-CAS-0268,EB-CAS-006,2026-01-07,2026-01-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1875,95.83,no,,chiuso
+INT-CAS-0269,EB-CAS-006,2026-01-22,2026-01-23,1.0,bici,riparazione componenti e-bike,Bici Service Monferrato,477,144.28,si,NOL-CAS-01633,chiuso
+INT-CAS-0270,EB-CAS-006,2026-02-01,2026-02-02,1.0,bici,riparazione componenti e-bike,Bici Service Monferrato,544,122.78,no,NOL-CAS-01635,chiuso
+INT-CAS-0271,EB-CAS-006,2026-02-05,2026-02-09,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Casale,570,138.7,no,NOL-CAS-01636,chiuso
+INT-CAS-0272,EB-CAS-006,2026-03-04,2026-03-05,1.0,gomme,sostituzione copertone,Ciclofficina Casale,703,310.67,,NOL-CAS-01644,chiuso
+INT-CAS-0273,EB-CAS-006,2026-04-10,2026-04-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1083,102.65,no,,chiuso
+INT-CAS-0274,EB-CAS-006,2026-05-10,2026-05-11,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,2676,95.15,no,,chiuso
+INT-CAS-0275,EB-CAS-006,2026-05-18,2026-05-23,5.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,1275,310.16,no,NOL-CAS-01666,chiuso
+INT-CAS-0276,EB-CAS-006,2026-06-08,2026-06-10,2.0,bici,riparazione componenti e-bike,Ciclofficina Casale,1347,53.77,no,NOL-CAS-01671,chiuso
+INT-CAS-0277,EB-CAS-006,2026-06-27,2026-06-30,3.0,bici,riparazione componenti e-bike,Ciclofficina Casale,1591,122.15,si,NOL-CAS-01681,chiuso
+INT-CAS-0278,EB-CAS-006,2026-07-31,2026-08-01,1.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,2257,218.49,no,NOL-CAS-01693,chiuso
+INT-CAS-0279,EB-CAS-006,2026-08-20,2026-08-22,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,3190,70.75,no,,chiuso
+INT-CAS-0280,EB-CAS-006,2026-10-11,2026-10-13,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,3076,92.16,no,,chiuso
+INT-CAS-0281,EB-CAS-006,2026-10-15,2026-10-18,3.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Monferrato,2919,314.95,no,NOL-CAS-01717,chiuso
+INT-CAS-0282,EB-CAS-006,2026-10-26,2026-10-30,4.0,bici,riparazione componenti e-bike,Bici Service Monferrato,2992,117.6,no,NOL-CAS-01720,chiuso
+INT-CAS-0283,EB-CAS-006,2026-10-27,2026-10-28,1.0,bici,riparazione componenti e-bike,Ciclofficina Casale,3041,221.24,no,NOL-CAS-01721,chiuso
