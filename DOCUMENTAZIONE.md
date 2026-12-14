@@ -182,9 +182,11 @@ Implementate nel codice: `Sede`, `Veicolo` (con `codice_tariffa` opzionale), `Ta
 Un veicolo è prenotabile in un periodo solo se:
 
 - il suo stato non è `in_manutenzione`, `danneggiato` o `in_trasferimento`;
+- non ha noleggi `in_corso` con data di fine già scaduta (mezzo non ancora rientrato con check-out);
+- se è in stato `noleggiato` deve avere un noleggio `in_corso` con fine futura certa (altrimenti è bloccato su tutte le date finché non rientra); analogamente, se è in stato `prenotato` deve avere una prenotazione attiva con fine futura certa;
 - non ha prenotazioni attive (`richiesta`, `confermata`, `in_corso`) che si sovrappongono al periodo.
 
-Due periodi A e B si sovrappongono quando `inizio_A < fine_B` e `fine_A > inizio_B`.
+Due periodi A e B si sovrappongono quando `inizio_A < fine_B` e `fine_A > inizio_B`. `GET /veicoli/disponibili` verifica l'intervallo (`422` se `a <= da`) e normalizza le date in UTC senza fuso; nella ricerca cliente il form include data e ora di ritiro/riconsegna (default `09:00` e `18:00`) e il calcolo dei giorni di noleggio è allineato tra frontend e backend a scatti di 24 ore arrotondati per eccesso (`ceil`).
 
 Per evitare doppie prenotazioni simultanee, `POST /prenotazioni` blocca la riga del veicolo (`SELECT ... FOR UPDATE`) all'interno della transazione: due richieste sullo stesso mezzo si accodano e la seconda trova la sovrapposizione e riceve `409`.
 
@@ -384,7 +386,7 @@ Regole:
 | PATCH | `/auth/me` | cliente | Rettifica il proprio nome (art. 16 GDPR) |
 | GET | `/auth/me/dati` | autenticato | Esporta tutti i propri dati personali in JSON (artt. 15 e 20 GDPR) |
 | DELETE | `/auth/me` | cliente | Cancella l'account e anonimizza l'anagrafica (art. 17 GDPR). `409` con prenotazioni attive |
-| GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo con prezzi dalla tariffa DAI (`prezzo_giornaliero`, `prezzo_settimanale`, `sconto`) e supplementi (`km_illimitati`, `assistenza_stradale`) se la tariffa valida li definisce. `da` e `a` in formato ISO 8601 |
+| GET | `/veicoli/disponibili?sede_id=&da=&a=&tipo=` | pubblico | Veicoli liberi nel periodo con metadati (`codice_veicolo`, `marca`, `modello`, `tipologia`, `alimentazione`, `posti`, `anno_immatricolazione`), prezzi dalla tariffa DAI (`prezzo_giornaliero`, `prezzo_settimanale`, `sconto`) e supplementi (`km_illimitati`, `assistenza_stradale`) se la tariffa valida li definisce. `da` e `a` in formato ISO 8601 |
 | PATCH | `/veicoli/{id}/stato` | operatore, admin | Cambia lo stato. L'operatore solo nella propria sede. `403`, `404`, `422` |
 | POST | `/veicoli/{id}/rientro-servizio` | operatore, admin | Riporta il veicolo a `disponibile` e chiude le manutenzioni aperte; l'operatore solo nella propria sede |
 | POST | `/prenotazioni` | autenticato | Crea una prenotazione e restituisce i dati veicolo e le opzioni `assistenza_stradale` e `km_illimitati`. `422` se l'extra selezionato non ha una tariffa configurata |
@@ -553,7 +555,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - Cifratura di nome ed email, con impronta HMAC per login e duplicati, e rotazione delle chiavi
 - Diritti GDPR di accesso, portabilità, rettifica e cancellazione, e registrazione dell'accettazione dell'informativa
 - Dati demo e sedi allineate a quelle del team DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato)
-- Import dei CSV del team DAI (64 veicoli, 38 tariffe, 4.905 prenotazioni: `python -m app.import_dai /dai`); le tariffe si associano ai veicoli via `tariffa_id` e le sedi ricevono il codice DAI; le segnalazioni restano escluse finché la classificazione non compila `categoria`
+- Import dei CSV del team DAI (150 veicoli, 38 tariffe, 11.306 prenotazioni: `python -m app.import_dai /dai`); l'importatore arricchisce i veicoli con i metadati (`codice_veicolo`, `marca`, `modello`, `tipologia`, `alimentazione`, `posti`, `anno_immatricolazione`, `km_iniziali`) e associa le tariffe via `tariffa_id` da `dai/files/flotta_con_tariffe.csv`; le segnalazioni restano escluse finché la classificazione non compila `categoria`
 - Migrazioni database con Alembic (10 revisioni: baseline `0001`, `0002` rimuove Supabase, `0003` analytics, `0004` KPI DAI, `0005` foto+audit, `0006` tariffe/opzioni, schema DAI completo `ecfd7`/`e76d7`/`5b8f0`/`b7e09`, applicate all'avvio da `docker compose up`)
 - Architettura backend modulare: services/ + routers/ per separazione logica/HTTP
 - Endpoint admin per gestione utenti (crea, aggiorna, elimina operatori)

@@ -347,3 +347,397 @@ COM-CAS-00345,NOL-CAS-00792,feedback_positivo,,bassa,positivo,no,,it
 COM-CAS-00346,NOL-CAS-00797,reclamo_addebito,,media,negativo,no,,it
 COM-CAS-00347,NOL-CAS-00805,danno_carrozzeria,passaruota anteriore,alta,neutro,si,13,it
 COM-CAS-00348,NOL-CAS-00805,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00349,NOL-CAS-00838,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00350,NOL-CAS-00859,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00351,NOL-CAS-00819,danno_carrozzeria,specchietto destro,alta,neutro,si,7,it
+COM-CAS-00352,NOL-CAS-00835,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-CAS-00353,NOL-CAS-00870,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00354,NOL-CAS-00874,guasto_elettrico_batteria,display,media,negativo,si,4,it
+COM-CAS-00355,NOL-CAS-00865,assistenza_stradale,assistenza,bassa,negativo,si,6,it
+COM-CAS-00356,NOL-CAS-00839,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00357,NOL-CAS-00815,danno_carrozzeria,portiera lato guida,alta,neutro,si,10,it
+COM-CAS-00358,NOL-CAS-00815,danno_carrozzeria,cerchio anteriore,bassa,negativo,no,,it
+COM-CAS-00359,NOL-CAS-00852,foratura,pneumatico,bassa,negativo,si,4,it
+COM-CAS-00360,NOL-CAS-00873,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-CAS-00361,NOL-CAS-00836,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00362,NOL-CAS-00870,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00363,NOL-CAS-00870,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00364,NOL-CAS-00825,assistenza_stradale,assistenza,bassa,negativo,si,6,it
+COM-CAS-00365,NOL-CAS-00856,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00366,NOL-CAS-00813,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,4,it
+COM-CAS-00367,NOL-CAS-00847,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00368,NOL-CAS-00862,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00369,NOL-CAS-00854,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00370,NOL-CAS-00838,foratura,pneumatico,bassa,negativo,si,6,it
+COM-CAS-00371,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00372,NOL-CAS-00819,danno_carrozzeria,portiera lato guida,media,negativo,no,,it
+COM-CAS-00373,NOL-CAS-00870,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00374,NOL-CAS-00859,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00375,NOL-CAS-00865,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00376,NOL-CAS-00818,richiesta_info,,bassa,neutro,no,,fr
+COM-CAS-00377,NOL-CAS-00835,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-CAS-00378,NOL-CAS-00824,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00379,NOL-CAS-00854,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00380,NOL-CAS-00842,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00381,NOL-CAS-00878,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00382,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00383,NOL-CAS-00879,danno_carrozzeria,specchietto destro,media,neutro,si,4,it
+COM-CAS-00384,NOL-CAS-00943,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00385,NOL-CAS-00928,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00386,,richiesta_info,,bassa,neutro,no,,de
+COM-CAS-00387,NOL-CAS-00920,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00388,NOL-CAS-00879,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,14,it
+COM-CAS-00389,NOL-CAS-00879,danno_carrozzeria,paraurti posteriore,media,negativo,no,,it
+COM-CAS-00390,NOL-CAS-00900,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00391,NOL-CAS-00911,guasto_meccanico,climatizzatore,media,negativo,si,1,it
+COM-CAS-00392,NOL-CAS-00911,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00393,NOL-CAS-00876,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00394,NOL-CAS-00879,danno_carrozzeria,fanale posteriore,media,negativo,si,2,it
+COM-CAS-00395,NOL-CAS-00901,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00396,NOL-CAS-00934,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00397,NOL-CAS-00894,danno_carrozzeria,specchietto destro,media,negativo,si,6,it
+COM-CAS-00398,NOL-CAS-00942,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00399,NOL-CAS-00886,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00400,NOL-CAS-00925,guasto_meccanico,climatizzatore,media,negativo,si,6,it
+COM-CAS-00401,NOL-CAS-00925,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00402,NOL-CAS-00885,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00403,NOL-CAS-00942,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00404,NOL-CAS-00911,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00405,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00406,NOL-CAS-00920,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00407,NOL-CAS-00889,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00408,NOL-CAS-00880,assistenza_stradale,assistenza,bassa,negativo,si,4,it
+COM-CAS-00409,NOL-CAS-00910,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00410,NOL-CAS-00911,incidente_sinistro,,media,negativo,si,19,it
+COM-CAS-00411,NOL-CAS-00910,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00412,NOL-CAS-00889,assistenza_stradale,assistenza,media,negativo,si,7,it
+COM-CAS-00413,NOL-CAS-00889,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00414,NOL-CAS-00939,guasto_meccanico,meccanica,media,negativo,si,6,it
+COM-CAS-00415,NOL-CAS-00876,incidente_sinistro,,alta,negativo,si,16,it
+COM-CAS-00416,NOL-CAS-00879,danno_carrozzeria,cerchio anteriore,media,negativo,si,9,it
+COM-CAS-00417,NOL-CAS-00961,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-CAS-00418,NOL-CAS-00968,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00419,NOL-CAS-01006,foratura,pneumatico,bassa,negativo,si,7,it
+COM-CAS-00420,NOL-CAS-00968,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00421,NOL-CAS-00979,guasto_meccanico,frizione,media,negativo,si,4,it
+COM-CAS-00422,NOL-CAS-00975,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00423,NOL-CAS-00952,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00424,NOL-CAS-00948,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00425,NOL-CAS-01008,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00426,NOL-CAS-01007,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,3,it
+COM-CAS-00427,NOL-CAS-00995,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00428,NOL-CAS-00968,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00429,,richiesta_info,,bassa,neutro,no,,fr
+COM-CAS-00430,NOL-CAS-00955,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00431,NOL-CAS-00959,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00432,NOL-CAS-00962,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-CAS-00433,NOL-CAS-00953,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,1,it
+COM-CAS-00434,NOL-CAS-00953,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00435,NOL-CAS-00972,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00436,NOL-CAS-00979,danno_carrozzeria,fanale posteriore,media,negativo,no,,it
+COM-CAS-00437,NOL-CAS-00968,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00438,NOL-CAS-00987,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-CAS-00439,NOL-CAS-00948,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00440,NOL-CAS-00982,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00441,NOL-CAS-00957,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00442,NOL-CAS-00948,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00443,NOL-CAS-00948,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00444,NOL-CAS-00999,guasto_meccanico,freni,bassa,negativo,si,5,it
+COM-CAS-00445,NOL-CAS-00979,danno_carrozzeria,parafango anteriore,alta,negativo,si,5,it
+COM-CAS-00446,NOL-CAS-00975,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00447,NOL-CAS-01045,danno_carrozzeria,fanale posteriore,media,neutro,si,14,it
+COM-CAS-00448,NOL-CAS-01046,guasto_elettrico_batteria,batteria,alta,negativo,si,3,it
+COM-CAS-00449,NOL-CAS-01023,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00450,NOL-CAS-01031,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00451,NOL-CAS-01050,guasto_meccanico,meccanica,bassa,negativo,si,2,it
+COM-CAS-00452,NOL-CAS-01010,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00453,NOL-CAS-01042,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00454,NOL-CAS-01061,guasto_meccanico,frizione,alta,negativo,si,2,it
+COM-CAS-00455,NOL-CAS-01052,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00456,NOL-CAS-01052,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,6,it
+COM-CAS-00457,NOL-CAS-01026,richiesta_info,,bassa,neutro,no,,en
+COM-CAS-00458,NOL-CAS-01039,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00459,NOL-CAS-01022,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00460,NOL-CAS-01022,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00461,NOL-CAS-01051,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00462,NOL-CAS-01027,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00463,NOL-CAS-01062,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00464,NOL-CAS-01053,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00465,NOL-CAS-01035,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00466,NOL-CAS-01030,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00467,NOL-CAS-01052,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00468,NOL-CAS-01034,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00469,NOL-CAS-01045,danno_carrozzeria,portiera lato guida,bassa,neutro,si,12,it
+COM-CAS-00470,NOL-CAS-01052,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00471,NOL-CAS-01045,danno_carrozzeria,paraurti posteriore,media,neutro,no,,it
+COM-CAS-00472,NOL-CAS-01052,danno_carrozzeria,specchietto destro,bassa,neutro,no,,it
+COM-CAS-00473,NOL-CAS-01011,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00474,NOL-CAS-01011,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-CAS-00475,NOL-CAS-01051,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00476,NOL-CAS-01052,danno_carrozzeria,parafango anteriore,bassa,negativo,si,3,it
+COM-CAS-00477,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00478,NOL-CAS-01020,incidente_sinistro,,alta,negativo,si,11,it
+COM-CAS-00479,NOL-CAS-01063,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00480,NOL-CAS-01047,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00481,NOL-CAS-01022,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00482,NOL-CAS-01016,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00483,NOL-CAS-01130,danno_carrozzeria,fanale posteriore,bassa,negativo,no,,it
+COM-CAS-00484,NOL-CAS-01098,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00485,NOL-CAS-01094,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00486,NOL-CAS-01088,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00487,NOL-CAS-01127,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00488,NOL-CAS-01075,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00489,NOL-CAS-01091,incidente_sinistro,,media,negativo,si,11,it
+COM-CAS-00490,NOL-CAS-01110,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00491,NOL-CAS-01075,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00492,NOL-CAS-01070,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00493,NOL-CAS-01081,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00494,NOL-CAS-01123,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-CAS-00495,NOL-CAS-01088,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00496,NOL-CAS-01114,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00497,NOL-CAS-01074,guasto_elettrico_batteria,batteria,media,negativo,si,2,it
+COM-CAS-00498,NOL-CAS-01114,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00499,NOL-CAS-01117,foratura,pneumatico,bassa,negativo,si,4,it
+COM-CAS-00500,NOL-CAS-01081,danno_carrozzeria,cerchio anteriore,bassa,negativo,no,,it
+COM-CAS-00501,NOL-CAS-01083,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00502,NOL-CAS-01080,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-CAS-00503,NOL-CAS-01081,danno_carrozzeria,portiera lato guida,bassa,negativo,si,5,it
+COM-CAS-00504,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00505,NOL-CAS-01073,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00506,NOL-CAS-01115,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-CAS-00507,NOL-CAS-01081,danno_carrozzeria,parafango anteriore,alta,neutro,no,,it
+COM-CAS-00508,NOL-CAS-01095,assistenza_stradale,assistenza,bassa,negativo,si,6,it
+COM-CAS-00509,NOL-CAS-01076,danno_carrozzeria,specchietto destro,bassa,neutro,si,6,it
+COM-CAS-00510,NOL-CAS-01081,danno_carrozzeria,paraurti posteriore,media,negativo,no,,it
+COM-CAS-00511,NOL-CAS-01073,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00512,NOL-CAS-01125,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00513,NOL-CAS-01076,danno_carrozzeria,fanale posteriore,media,neutro,si,4,it
+COM-CAS-00514,NOL-CAS-01114,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00515,NOL-CAS-01067,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00516,NOL-CAS-01076,danno_carrozzeria,specchietto destro,bassa,neutro,si,13,it
+COM-CAS-00517,NOL-CAS-01067,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00518,NOL-CAS-01170,guasto_meccanico,freni,media,negativo,si,7,it
+COM-CAS-00519,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00520,NOL-CAS-01185,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00521,NOL-CAS-01135,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-CAS-00522,NOL-CAS-01186,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00523,NOL-CAS-01188,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00524,NOL-CAS-01161,guasto_meccanico,climatizzatore,bassa,negativo,si,4,it
+COM-CAS-00525,NOL-CAS-01164,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00526,NOL-CAS-01139,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00527,NOL-CAS-01135,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00528,NOL-CAS-01134,danno_carrozzeria,cerchio anteriore,alta,negativo,si,7,it
+COM-CAS-00529,NOL-CAS-01133,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00530,NOL-CAS-01185,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00531,NOL-CAS-01195,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00532,NOL-CAS-01171,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00533,NOL-CAS-01169,danno_carrozzeria,paraurti posteriore,alta,neutro,si,13,it
+COM-CAS-00534,NOL-CAS-01146,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00535,NOL-CAS-01148,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,2,it
+COM-CAS-00536,NOL-CAS-01140,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00537,NOL-CAS-01193,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00538,NOL-CAS-01145,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,4,it
+COM-CAS-00539,NOL-CAS-01189,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00540,NOL-CAS-01191,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00541,NOL-CAS-01146,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00542,NOL-CAS-01169,foratura,pneumatico,bassa,negativo,si,2,it
+COM-CAS-00543,NOL-CAS-01169,danno_carrozzeria,fanale posteriore,bassa,neutro,si,6,it
+COM-CAS-00544,NOL-CAS-01190,danno_carrozzeria,specchietto destro,alta,negativo,si,7,it
+COM-CAS-00545,NOL-CAS-01186,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00546,NOL-CAS-01172,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-CAS-00547,NOL-CAS-01163,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00548,NOL-CAS-01180,danno_carrozzeria,specchietto destro,bassa,negativo,si,4,it
+COM-CAS-00549,NOL-CAS-01137,assistenza_stradale,assistenza,bassa,negativo,si,1,it
+COM-CAS-00550,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00551,NOL-CAS-01190,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,5,it
+COM-CAS-00552,NOL-CAS-01158,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00553,NOL-CAS-01201,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00554,NOL-CAS-01198,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00555,NOL-CAS-01205,danno_carrozzeria,fanale posteriore,bassa,neutro,si,11,it
+COM-CAS-00556,NOL-CAS-01244,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00557,NOL-CAS-01246,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00558,NOL-CAS-01205,danno_carrozzeria,cerchio anteriore,media,negativo,si,11,it
+COM-CAS-00559,NOL-CAS-01231,guasto_elettrico_batteria,display,media,negativo,si,7,it
+COM-CAS-00560,NOL-CAS-01205,danno_carrozzeria,fanale posteriore,bassa,negativo,si,10,it
+COM-CAS-00561,NOL-CAS-01250,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00562,NOL-CAS-01229,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-CAS-00563,NOL-CAS-01205,danno_carrozzeria,cerchio anteriore,media,neutro,si,9,it
+COM-CAS-00564,NOL-CAS-01224,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00565,NOL-CAS-01245,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00566,NOL-CAS-01242,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00567,,richiesta_info,,bassa,neutro,no,,en
+COM-CAS-00568,NOL-CAS-01200,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00569,NOL-CAS-01249,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00570,NOL-CAS-01265,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00571,NOL-CAS-01203,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00572,NOL-CAS-01228,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00573,NOL-CAS-01217,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00574,NOL-CAS-01205,danno_carrozzeria,portiera lato guida,media,neutro,si,12,it
+COM-CAS-00575,NOL-CAS-01243,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00576,NOL-CAS-01228,danno_carrozzeria,parafango anteriore,alta,negativo,si,3,it
+COM-CAS-00577,NOL-CAS-01228,danno_carrozzeria,cerchio anteriore,alta,neutro,si,7,it
+COM-CAS-00578,NOL-CAS-01244,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00579,NOL-CAS-01218,guasto_elettrico_batteria,batteria,bassa,negativo,si,1,it
+COM-CAS-00580,NOL-CAS-01201,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00581,NOL-CAS-01249,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00582,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00583,NOL-CAS-01243,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-CAS-00584,NOL-CAS-01290,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00585,NOL-CAS-01316,danno_carrozzeria,specchietto destro,media,negativo,no,,it
+COM-CAS-00586,NOL-CAS-01324,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-CAS-00587,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00588,NOL-CAS-01267,danno_carrozzeria,parafango anteriore,bassa,negativo,si,4,it
+COM-CAS-00589,NOL-CAS-01306,incidente_sinistro,,alta,negativo,si,18,it
+COM-CAS-00590,NOL-CAS-01267,danno_carrozzeria,parafango anteriore,bassa,neutro,si,1,it
+COM-CAS-00591,NOL-CAS-01268,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00592,NOL-CAS-01316,danno_carrozzeria,parafango anteriore,bassa,neutro,si,4,it
+COM-CAS-00593,NOL-CAS-01268,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00594,NOL-CAS-01315,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,9,it
+COM-CAS-00595,NOL-CAS-01287,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00596,NOL-CAS-01277,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00597,NOL-CAS-01312,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00598,NOL-CAS-01272,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00599,NOL-CAS-01291,guasto_meccanico,frizione,media,negativo,si,1,it
+COM-CAS-00600,NOL-CAS-01312,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00601,NOL-CAS-01294,guasto_elettrico_batteria,batteria,alta,negativo,si,3,it
+COM-CAS-00602,NOL-CAS-01299,assistenza_stradale,assistenza,alta,negativo,si,2,it
+COM-CAS-00603,NOL-CAS-01268,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00604,NOL-CAS-01268,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00605,NOL-CAS-01269,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-CAS-00606,NOL-CAS-01267,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00607,NOL-CAS-01312,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00608,NOL-CAS-01316,danno_carrozzeria,parafango anteriore,alta,neutro,si,2,it
+COM-CAS-00609,NOL-CAS-01268,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00610,NOL-CAS-01315,danno_carrozzeria,parafango anteriore,alta,neutro,si,5,it
+COM-CAS-00611,NOL-CAS-01267,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,10,it
+COM-CAS-00612,NOL-CAS-01273,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00613,NOL-CAS-01315,danno_carrozzeria,fanale posteriore,bassa,negativo,si,8,it
+COM-CAS-00614,NOL-CAS-01272,assistenza_stradale,assistenza,media,negativo,si,7,it
+COM-CAS-00615,NOL-CAS-01366,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00616,NOL-CAS-01345,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00617,NOL-CAS-01329,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-CAS-00618,NOL-CAS-01366,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00619,NOL-CAS-01386,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00620,NOL-CAS-01335,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00621,NOL-CAS-01395,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00622,NOL-CAS-01351,guasto_meccanico,climatizzatore,bassa,negativo,si,6,it
+COM-CAS-00623,NOL-CAS-01387,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00624,NOL-CAS-01340,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-CAS-00625,NOL-CAS-01395,danno_carrozzeria,portiera lato guida,bassa,neutro,si,1,it
+COM-CAS-00626,NOL-CAS-01395,danno_carrozzeria,parafango anteriore,bassa,neutro,si,11,it
+COM-CAS-00627,NOL-CAS-01354,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00628,NOL-CAS-01381,guasto_meccanico,frizione,bassa,negativo,si,4,it
+COM-CAS-00629,NOL-CAS-01355,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00630,NOL-CAS-01367,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-CAS-00631,NOL-CAS-01331,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00632,NOL-CAS-01392,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00633,NOL-CAS-01395,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00634,NOL-CAS-01395,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00635,NOL-CAS-01337,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00636,NOL-CAS-01384,danno_carrozzeria,fanale posteriore,bassa,neutro,si,2,it
+COM-CAS-00637,NOL-CAS-01364,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00638,NOL-CAS-01368,danno_carrozzeria,paraurti posteriore,alta,neutro,si,12,it
+COM-CAS-00639,NOL-CAS-01368,danno_carrozzeria,portiera lato guida,bassa,neutro,si,5,it
+COM-CAS-00640,NOL-CAS-01340,guasto_elettrico_batteria,display,media,negativo,si,2,it
+COM-CAS-00641,NOL-CAS-01384,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,6,it
+COM-CAS-00642,NOL-CAS-01350,incidente_sinistro,,media,negativo,si,20,it
+COM-CAS-00643,NOL-CAS-01379,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00644,NOL-CAS-01368,danno_carrozzeria,specchietto destro,bassa,neutro,si,5,it
+COM-CAS-00645,NOL-CAS-01349,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00646,NOL-CAS-01359,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00647,NOL-CAS-01368,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,10,it
+COM-CAS-00648,NOL-CAS-01349,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00649,NOL-CAS-01358,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-CAS-00650,NOL-CAS-01426,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00651,NOL-CAS-01418,foratura,pneumatico,bassa,negativo,si,2,it
+COM-CAS-00652,NOL-CAS-01480,guasto_meccanico,freni,bassa,negativo,si,7,it
+COM-CAS-00653,NOL-CAS-01493,danno_carrozzeria,specchietto destro,bassa,negativo,si,5,it
+COM-CAS-00654,NOL-CAS-01493,danno_carrozzeria,cerchio anteriore,media,neutro,si,12,it
+COM-CAS-00655,NOL-CAS-01418,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00656,NOL-CAS-01485,reclamo_addebito,,media,negativo,no,,it
+COM-CAS-00657,NOL-CAS-01416,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,10,it
+COM-CAS-00658,NOL-CAS-01457,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-CAS-00659,NOL-CAS-01493,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,10,it
+COM-CAS-00660,NOL-CAS-01493,danno_carrozzeria,parafango anteriore,bassa,neutro,si,4,it
+COM-CAS-00661,NOL-CAS-01406,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00662,NOL-CAS-01416,danno_carrozzeria,fanale posteriore,media,negativo,si,8,it
+COM-CAS-00663,NOL-CAS-01419,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00664,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00665,NOL-CAS-01431,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00666,NOL-CAS-01491,foratura,pneumatico,bassa,negativo,si,2,it
+COM-CAS-00667,NOL-CAS-01475,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-CAS-00668,NOL-CAS-01479,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00669,NOL-CAS-01414,incidente_sinistro,,media,negativo,si,18,it
+COM-CAS-00670,NOL-CAS-01462,danno_carrozzeria,cerchio anteriore,alta,neutro,si,2,it
+COM-CAS-00671,NOL-CAS-01410,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00672,NOL-CAS-01408,guasto_elettrico_batteria,batteria,bassa,negativo,si,5,it
+COM-CAS-00673,NOL-CAS-01497,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00674,NOL-CAS-01493,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,1,it
+COM-CAS-00675,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00676,NOL-CAS-01492,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-CAS-00677,NOL-CAS-01442,guasto_meccanico,climatizzatore,bassa,negativo,si,3,it
+COM-CAS-00678,NOL-CAS-01445,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-CAS-00679,NOL-CAS-01416,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00680,NOL-CAS-01462,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,3,it
+COM-CAS-00681,NOL-CAS-01433,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-CAS-00682,NOL-CAS-01400,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00683,NOL-CAS-01612,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00684,NOL-CAS-01524,danno_carrozzeria,fanale posteriore,bassa,neutro,si,1,it
+COM-CAS-00685,NOL-CAS-01566,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00686,NOL-CAS-01567,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00687,NOL-CAS-01542,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00688,NOL-CAS-01535,danno_carrozzeria,cerchio anteriore,alta,neutro,si,11,it
+COM-CAS-00689,NOL-CAS-01522,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00690,NOL-CAS-01527,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00691,NOL-CAS-01616,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,3,it
+COM-CAS-00692,NOL-CAS-01563,guasto_elettrico_batteria,impianto elettrico,alta,negativo,si,6,it
+COM-CAS-00693,NOL-CAS-01614,guasto_meccanico,frizione,bassa,negativo,si,5,it
+COM-CAS-00694,NOL-CAS-01510,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-CAS-00695,NOL-CAS-01524,danno_carrozzeria,fanale posteriore,media,neutro,si,6,it
+COM-CAS-00696,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00697,NOL-CAS-01599,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,5,it
+COM-CAS-00698,,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00699,NOL-CAS-01567,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00700,NOL-CAS-01603,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00701,NOL-CAS-01562,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,2,it
+COM-CAS-00702,NOL-CAS-01504,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-CAS-00703,NOL-CAS-01556,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00704,NOL-CAS-01616,danno_carrozzeria,fanale posteriore,bassa,neutro,si,2,it
+COM-CAS-00705,NOL-CAS-01512,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00706,NOL-CAS-01517,danno_carrozzeria,fanale posteriore,alta,neutro,no,,it
+COM-CAS-00707,NOL-CAS-01618,guasto_meccanico,freni,alta,negativo,si,6,it
+COM-CAS-00708,NOL-CAS-01598,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00709,NOL-CAS-01535,danno_carrozzeria,fanale posteriore,alta,neutro,si,14,it
+COM-CAS-00710,NOL-CAS-01581,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00711,NOL-CAS-01524,danno_carrozzeria,paraurti posteriore,alta,neutro,si,9,it
+COM-CAS-00712,NOL-CAS-01598,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00713,NOL-CAS-01713,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00714,NOL-CAS-01671,guasto_meccanico,freni,bassa,negativo,si,5,it
+COM-CAS-00715,NOL-CAS-01698,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00716,NOL-CAS-01670,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00717,NOL-CAS-01674,richiesta_info,,bassa,neutro,no,,it
+COM-CAS-00718,NOL-CAS-01626,danno_carrozzeria,parafango anteriore,media,neutro,si,14,it
+COM-CAS-00719,NOL-CAS-01663,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00720,NOL-CAS-01685,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00721,NOL-CAS-01641,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00722,NOL-CAS-01694,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00723,NOL-CAS-01656,guasto_elettrico_batteria,display,bassa,negativo,si,4,it
+COM-CAS-00724,NOL-CAS-01700,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-CAS-00725,NOL-CAS-01685,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00726,NOL-CAS-01719,guasto_elettrico_batteria,display,bassa,negativo,si,7,it
+COM-CAS-00727,NOL-CAS-01641,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-CAS-00728,NOL-CAS-01694,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00729,NOL-CAS-01637,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00730,NOL-CAS-01635,danno_carrozzeria,fanale posteriore,media,neutro,no,,it
+COM-CAS-00731,NOL-CAS-01683,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,5,it
+COM-CAS-00732,NOL-CAS-01635,danno_carrozzeria,fanale posteriore,media,negativo,si,13,it
+COM-CAS-00733,NOL-CAS-01656,feedback_positivo,,bassa,positivo,no,,it
+COM-CAS-00734,NOL-CAS-01676,modifica_prenotazione,,bassa,neutro,no,,it
+COM-CAS-00735,NOL-CAS-01628,danno_carrozzeria,parafango anteriore,bassa,neutro,no,,it
+COM-CAS-00736,NOL-CAS-01633,danno_carrozzeria,fanale posteriore,bassa,neutro,si,14,it
+COM-CAS-00737,NOL-CAS-01670,cancellazione,,bassa,neutro,no,,it
+COM-CAS-00738,NOL-CAS-01633,danno_carrozzeria,fanale posteriore,media,negativo,si,2,it
+COM-CAS-00739,NOL-CAS-01717,danno_carrozzeria,portiera lato guida,media,negativo,si,12,it
+COM-CAS-00740,NOL-CAS-01628,danno_carrozzeria,specchietto destro,bassa,neutro,si,10,it
+COM-CAS-00741,NOL-CAS-01721,danno_carrozzeria,portiera lato guida,media,negativo,no,,it
+COM-CAS-00742,NOL-CAS-01690,modifica_prenotazione,,bassa,neutro,no,,it

@@ -1,13 +1,14 @@
+import math
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from ..availability import ha_sovrapposizioni
+from ..availability import ha_sovrapposizioni, veicolo_bloccato_per_stato
 from ..database import get_db
 from ..deps import utente_corrente
 from ..email_uscita import accoda_email
 from ..models import (
-    STATI_NON_NOLEGGIABILI,
     STATI_PRENOTAZIONE_ANNULLABILI,
     Cliente,
     Prenotazione,
@@ -47,7 +48,7 @@ def crea(
         raise HTTPException(404, "Veicolo non trovato")
     if db.get(Cliente, cliente_id) is None:
         raise HTTPException(404, "Cliente non trovato")
-    if veicolo.stato in STATI_NON_NOLEGGIABILI:
+    if veicolo_bloccato_per_stato(db, veicolo):
         raise HTTPException(409, "Veicolo non noleggiabile")
     if db.scalar(select(ha_sovrapposizioni(veicolo.id, dati.inizio, dati.fine))):
         raise HTTPException(409, "Veicolo gia prenotato nel periodo richiesto")
@@ -62,10 +63,8 @@ def crea(
     ):
         raise HTTPException(422, "Assistenza stradale non disponibile per il periodo")
 
-    # Calcola il numero di giorni
-    giorni = (dati.fine - dati.inizio).days
-    if giorni < 1:
-        giorni = 1
+    # Calcola il numero di giorni a scatti di 24 ore arrotondati per eccesso
+    giorni = max(1, math.ceil((dati.fine - dati.inizio).total_seconds() / 86400))
 
     # Calcola supplementi
     supplemento_km = 0

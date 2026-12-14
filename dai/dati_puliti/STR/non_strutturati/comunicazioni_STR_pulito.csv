@@ -104,7 +104,7 @@ COM-STR-00069,NOL-STR-00192,2026-03-07 16:57:00,nota_tecnico,tecnico,Davide,,STR
 COM-STR-00070,NOL-STR-00187,2026-03-10 00:00:00,nota_tecnico,tecnico,Davide,,STR-01 - frizione da sostituine. fermo 4gg. Gianni
 COM-STR-00058,NOL-STR-00089,2026-02-15 09:38:00,email,cliente,simone.ravera@example.it,Re: Piccolo incidente di parcheggio,"Buongiorno,
 Hello, I scratched the bumper while parking near il Mottarone. How should I proceed with the deposit?"
-COM-STR-00072,NOL-STR-00213,2026-03-12 15:50:00,email,cliente,vialeni31@example.it,I: Preventivo,"Quanti km sono inclusi nella tariffa giornaliera e quanto costano quelli extra?
+COM-STR-00072,NOL-STR-00170,2026-03-12 15:50:00,email,cliente,vialeni31@example.it,I: Preventivo,"Quanti km sono inclusi nella tariffa giornaliera e quanto costano quelli extra?
 Grazie mille
 Nicolò Viale"
 COM-STR-00073,NOL-STR-00219,2026-03-13 13:29:00,email,cliente,mferraris@example.it,Preventivo,"Spett.le Buby Rent,
@@ -152,7 +152,7 @@ COM-STR-00097,NOL-STR-00266,2026-04-07 02:39:00,email,cliente,rossist99@example.
 Posso cambiare il mezzo con uno piu' grande? siamo in piu' persone del previsto
 Grazie mille
 Stefano Rossi"
-COM-STR-00098,NOL-STR-00266,2026-04-07 19:03:00,modulo_web,cliente,rossist99@example.net,Richiesta assistenza,"Nome: Rossi Stefano | Email: rossist99@example.net | Tel: 3666773690 | Messaggio: ottima assistenza quando abbiamo avuto bisogno, grazie davvero"
+COM-STR-00098,NOL-STR-00162,2026-04-07 19:03:00,modulo_web,cliente,rossist99@example.net,Richiesta assistenza,"Nome: Rossi Stefano | Email: rossist99@example.net | Tel: 3666773690 | Messaggio: ottima assistenza quando abbiamo avuto bisogno, grazie davvero"
 COM-STR-00099,NOL-STR-00252,2026-04-08 11:59:00,telefonata_trascritta,cliente,3282430652,,"Trascr. chiamata ore 11:20 (op. Pietro) - cliente Luca Rosso: gomma a terra sulla bici Bitnchi E-Omnia, potete mandare qualcuno?"
 COM-STR-00100,NOL-STR-00234,2026-04-09 05:27:00,telefonata_trascritta,cliente,3862475895,,"Trascr. chiamata ore 12:26 (op. Chiara) - cliente RAVERA EDILIZIA: mi avete addebitat un danno che non ho fatto, era gia' presente neelle foto al ritiro. Contesto l'impoorto di 120 euro"
 COM-STR-00101,NOL-STR-00279,2026-04-10 14:29:00,nota_tecnico,tecnico,Andrea,,"RIT STR-03: interno molto sporco (peli di animali), pulizia straordinaria, addebito 50€ al cliente. Sara"
@@ -271,7 +271,7 @@ COM-STR-00164,NOL-STR-00453,2026-05-28 07:39:00,email,cliente,davide.tosco@examp
 accettate carte di debito per la cauzione o serve per foorrza la cata di credito?
 cordialmente
 tosco davide"
-COM-STR-00165,NOL-STR-00430,2026-05-29 17:46:00,nota_operatore,operatore,Pietro,,"verbale EB-STR-003 - Lesa - vtolaziene art.142, comunicaziene dati conducnte inviata. spese 80â¬"
+COM-STR-00165,NOL-STR-00420,2026-05-29 17:46:00,nota_operatore,operatore,Pietro,,"verbale EB-STR-003 - Lesa - vtolaziene art.142, comunicaziene dati conducnte inviata. spese 80â¬"
 COM-STR-00166,NOL-STR-00425,2026-05-29 23:09:00,nota_tecnico,tecnico,Stefano,,"EB-STR-002 rientrata piena di fango, lavaggio completo. addebito pulizia 15€. Fabio"
 COM-STR-00167,NOL-STR-00436,2026-05-30 15:31:00,telefonata_trascritta,cliente,3678987505,,"Trascr. chiamata ore 19:10 (op. Chiara) - cliente Dellavalle Giorgio: sto arrivando ma ho traffico sul lungolago, tra 3 ore sono da voi"
 COM-STR-00168,NOL-STR-00430,2026-05-30 00:00:00,nota_tecnico,tecnico,Fabio,,"RIT EB-STR-003 4389km - pedale cerchio storto. foto in cartella, addebito da valutare. fermo 2gg. Davide"
@@ -416,7 +416,7 @@ Elisa"
 COM-STR-00156,NOL-STR-00403,2026-05-17 08:31:00,telefonata_trascritta,cliente,3879557058,,"Trascr. chiamata re 19:02 (op. Piettro) - cliente Mari: pneumatico a terra, il kit di riparrzione non funzioa. Mezzo STR-06"
 COM-STR-00254,NOL-STR-00505,2026-07-30 22:32:00,nota_tecnico,tecnico,Stefano,,"EB-STR-002 rientrata piena di fango, lavaggio completo. addebito pulizia 15€. M."
 COM-STR-00255,NOL-STR-00651,2026-07-31 14:49:00,nota_tecnico,tecnico,Andrea,,STR-06 rientrato. Danno cerchio ant. sx: leggera ammaccatura. da lucidare. Foto ok in cartella. Stima fermo 1gg (Paolo)
-COM-STR-00256,NOL-STR-00634,2026-07-31 17:58:00,nota_tecnico,tecnico,Sara,,"EB-STR-002 RIENTRATA PIENA DI FANGO, LAVAGGIO COMPLETO. ADDEBITO PULIZIA 15€. FABIO"
+COM-STR-00256,NOL-STR-00518,2026-07-31 17:58:00,nota_tecnico,tecnico,Sara,,"EB-STR-002 RIENTRATA PIENA DI FANGO, LAVAGGIO COMPLETO. ADDEBITO PULIZIA 15€. FABIO"
 COM-STR-00257,NOL-STR-00669,2026-08-01 00:00:00,telefonata_trascritta,cliente,3420575611,,Trascr. chiamata ore 12:38 (op. Chiara) - cliente Mario: quanti km sono inclusi nella tariffa giornaliera e ruanto costano quelli extra?
 COM-STR-00258,NOL-STR-00505,2026-08-01 20:20:00,email,cliente,andrea.perotti@example.net,Ottimo servizio,"Buongiorno a tutti,
 Grazie, tutto perfetto, personale gentile e mezzo pulito. Torneremo sicuramente
@@ -619,3 +619,881 @@ COM-STR-00221,NOL-STR-00578,2026-06-07 20:21:00,nota_tecnico,tecnico,Davide,,EB-
 COM-STR-00382,NOL-STR-00738,2026-11-08 00:00:00,nota_operatore,operatore,Pietro,,"ricevnto verbalo del comune di baveno per ztl/eccesso di velocita', targa eb-str-001. da addebitare al cliente + 60€ gestione pratica"
 COM-STR-00383,NOL-STR-00921,2026-11-10 15:50:00,nota_tecnico,tecnico,Paolo,,"EB-STR-001 - clima non funzionante, gas da rricaricare. fermo 1gg. Fabio"
 COM-STR-00384,NOL-STR-00889,2026-11-11 10:21:00,whatsapp,cliente,3396133594,,"mi sono accorto di aver lasciato la giacca nel mezzo, potrei passare domani"
+COM-STR-00385,NOL-STR-00979,2026-10-26 18:36:00,telefonata_trascritta,cliente,3592898459,,"Trascr. chiamata ore 11:26 (op. Chiara) - cliente Giulia Rossi: Segnalo un'ammaccatura su cerchio anteriore rilevata su Fiat 500C Hybrid a Domodossola, il veicolo comunque marcia regolarmente."
+COM-STR-00386,NOL-STR-00931,2026-02-19 18:32:00,whatsapp,cliente,3451889406,,"Segnalo un'ammaccatura su paraurti posteriore rilevata su STR-08 a Stresa, il veicolo comunque marcia regolarmente."
+COM-STR-00387,NOL-STR-00922,2025-11-06 13:40:00,email,cliente,luca.santoro.492@example.com,Ritardo riconsegna,"Salve,
+Ritardo di 3h per coda sulla strada da Novara, scusate. Mezzo Fiat 500C Hybrid
+Luca Santoro"
+COM-STR-00388,NOL-STR-00971,2026-09-07 12:00:00,whatsapp,cliente,3277770697,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00389,NOL-STR-00922,2025-11-04 12:27:00,whatsapp,cliente,3326149927,,"Ritardo di 4h per coda sulla strada da Domodossola, scusate. Mezzo Fiat 500C Hybid"
+COM-STR-00390,NOL-STR-00946,2026-05-27 20:41:00,sms,cliente,3329260222,,Contesto l'addebito di 85 euro sul noleggio di Fiat 500C Hybrid: i chilometri extra non tornano con il contachilometri.
+COM-STR-00391,NOL-STR-00931,2026-02-26 10:14:00,whatsapp,cliente,3451889406,,"Ottimo servizio alla sede, il veicolo (Fiat 500C Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00392,NOL-STR-00950,2026-05-30 10:53:00,nota_tecnico,tecnico,Marco,,"RIT STR-08: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 20 euro. L.G."
+COM-STR-00393,NOL-STR-00978,2026-10-15 10:50:00,email,cliente,fabio.lombardo.405@example.it,Cancellazione prenotazione,"Egregi signori,
+Devo disdire la prenotazione per imprevisto familiare, cnfermate l'annullamento?
+Distinti saluti
+Fabio Lombardo"
+COM-STR-00394,NOL-STR-00922,2025-11-04 15:57:00,modulo_web,cliente,luca.santoro.492@example.com,Avviso ritardo,Nome: Luca Santoro | Email: luca.santoro.492@example.com | Tel: 3326149927 | Messaggio: Posso consegare il mezzo (Fiat 500C Hybrid) con 3 ore di ritardo? Il treno da Orta San Giulio e' in ritardo.
+COM-STR-00395,NOL-STR-00947,2026-05-20 15:51:00,email,cliente,davide.amato.436@example.it,Annullo noleggio,"Salve,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Distinti saluti
+Davide Amato"
+COM-STR-00396,NOL-STR-00931,2026-02-24 20:29:00,sms,cliente,3451889406,,"Segnalo un'ammaccatura su portiera lato guida rilevata su STR-08 a Novara, il veicolo comunque marcia regolarmente."
+COM-STR-00397,NOL-STR-00924,2025-11-18 14:48:00,whatsapp,cliente,3533248788,,"Non riesco ad arrivare in orario per il rientro di Fiat 500C Hybrid, traffico itenso vicino a Stresa, arrivo tra 3 ore."
+COM-STR-00398,NOL-STR-00974,2026-10-01 11:47:00,email,cliente,paolo.dangelo.388@example.org,Contestazione addebito,"Gentile Buby Rent,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 120 euro per un danno gia' presente al ritiro (STR-08).
+Paolo D'Angelo"
+COM-STR-00399,NOL-STR-00944,2026-04-29 10:13:00,telefonata_trascritta,cliente,3588230851,,"Trascr. chiamata ore 09:28 (op. Luca) - cliente Serena Longo: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00400,NOL-STR-00954,2026-06-29 09:44:00,nota_tecnico,tecnico,Davide,,"STR-08 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 4gg. Davide"
+COM-STR-00401,NOL-STR-00946,2026-05-24 13:44:00,whatsapp,cliente,3329260222,,"Esprienza eccellente nei dintorni di Arona, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-STR-00402,NOL-STR-00928,2026-01-21 21:26:00,modulo_web,cliente,valentina.deluca.391@example.net,Danno GV512LM,"Nome: Valentina De Luca | Email: valentina.deluca.391@example.net | Tel: 3932035537 | Messaggio: Segnalo un'ammaccatura su paraurti posteriore rilevata su GV512LM a Novara, il veicolo comunque marcia regolarmente."
+COM-STR-00403,NOL-STR-00934,2026-03-12 21:20:00,email,cliente,nicola.giordano.470@example.com,Disponibilita',"Egregi signori,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Nicola Giordano"
+COM-STR-00404,NOL-STR-00948,2026-05-19 08:20:00,sms,cliente,3254787242,,Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-STR-00405,NOL-STR-00944,2026-05-11 19:30:00,nota_tecnico,tecnico,Davide,,"RIT STR-08: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 20 euro. L.G."
+COM-STR-00406,NOL-STR-00965,2026-08-19 12:02:00,email,cliente,giorgio.lombardo.357@example.net,Annullo noleggio,"Egregi signori,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Giorgio Lombardo"
+COM-STR-00407,NOL-STR-00978,2026-10-19 17:21:00,email,cliente,fabio.lombardo.405@example.it,Annullo noleggio,"Salve,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Distinti saluti
+Fabio Lombardo"
+COM-STR-00408,NOL-STR-00941,2026-04-21 21:25:00,email,cliente,matteo.ferraro.372@example.it,Problema batteria,"Buongiorno,
+Il batteria del mezzo Fiat 500C Hybrid non si ricarica e segnala errore vicino a Stresa, potete darci indicazioni?
+Distinti saluti
+Matteo Ferraro"
+COM-STR-00409,NOL-STR-00931,2026-02-19 13:25:00,email,cliente,nicola.fabbri.512@example.com,Graffio al veicolo,"Buongiorno,
+Buongiorno, durante il parcheggio vicino a Baveno ho graffiato il paraurti posteriore del mezzo (GV512LM). Allego foto appena possibile.
+Nicola Fabbri"
+COM-STR-00410,NOL-STR-00955,2026-07-02 21:53:00,nota_tecnico,tecnico,Davide,,"STR-08 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 5gg. Elena"
+COM-STR-00411,NOL-STR-00956,2026-07-04 11:15:00,sms,cliente,3329260222,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00412,NOL-STR-00928,2026-01-21 17:27:00,nota_tecnico,tecnico,M.R.,,"STR-08: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. M.R."
+COM-STR-00413,NOL-STR-00924,2025-11-20 17:45:00,email,cliente,lorenzo.rinaldi.463@example.it,Ritardo riconsegna,"Gentile Buby Rent,
+Ritardo di 2h per coda sulla strada da Baveno, scusate. Mezzo STR-08
+Grazie e saluti
+Lorenzo Rinaldi"
+COM-STR-00414,NOL-STR-00964,2026-08-30 11:45:00,email,cliente,fabio.coppola.335@example.com,Oggetto smarrito in auto,"Salve,
+Credo di aver dimenticato caricabatterie nel bagagliaio di Fiat 500C Hybrid alla riconsegna. Si puo' recuperare?
+Fabio Coppola"
+COM-STR-00415,NOL-STR-00980,2026-11-10 15:24:00,telefonata_trascritta,cliente,3365870983,,"Trascr. chiamata ore 13:07 (op. Giulia) - cliente Daniele Gerbino: Ottimo servizio alla sede, il veicolo (Fiat 500C Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00416,NOL-STR-00979,2026-10-27 13:53:00,nota_tecnico,tecnico,Davide,,"STR-08: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Stefano"
+COM-STR-00417,NOL-STR-00934,2026-03-10 15:23:00,whatsapp,cliente,3436178992,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00418,NOL-STR-00938,2026-03-28 08:10:00,nota_tecnico,tecnico,Davide,,"STR-08 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 3gg. Elena"
+COM-STR-00419,NOL-STR-01479,2026-08-23 13:24:00,sms,cliente,3452941582,,"Devo disdire la penotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00420,NOL-STR-00971,2026-09-10 21:16:00,whatsapp,cliente,3277770697,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00421,NOL-STR-00979,2026-10-26 15:11:00,whatsapp,cliente,3592898459,,"Purtroppo un sasso/urto in manovra a Verbania ha danneggiato il paraurti poseriore (GV512LM), come procediamo?"
+COM-STR-00422,NOL-STR-00991,2026-01-09 10:06:00,nota_tecnico,tecnico,L.G.,,"STR-09: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 25gg. Marco"
+COM-STR-00423,NOL-STR-00985,2025-12-02 21:05:00,email,cliente,fabio.olivero.337@example.net,Contestazione addebito,"Gentile Buby Rent,
+Chiedo verifica della fattura per Mini Cooper Cabrio, l'importo addebitato e' superiore di 60 euro rispetto al preventivo.
+Fabio Olivero"
+COM-STR-00424,NOL-STR-01025,2026-07-01 11:15:00,whatsapp,cliente,3416898300,,Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+COM-STR-00425,NOL-STR-01004,2026-04-02 17:56:00,email,cliente,riccardo.ferraro.362@example.org,Sinistro GW524MN,"Buongiorno,
+Incidente stradale vicino a Verbania con il mezzo (GW524MN): tamponamento a bassa velocita', nessuno ferito, compilato CID.
+Riccardo Ferraro"
+COM-STR-00426,NOL-STR-00991,2026-01-11 15:58:00,modulo_web,cliente,info@moretti74.example.com,URGENTE incidente,"Nome: Moretti Distribuzione Srl | Email: info@moretti74.example.com | Tel: 3676517832 | Messaggio: Incidente stradale vicino a Stresa con il mezzo (GW524MN): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-STR-00427,NOL-STR-01036,2026-09-06 09:24:00,email,cliente,alessandro.amato.407@example.org,Chiarimento fattura,"Gentile Buby Rent,
+Chiedo verifica della fattura per STR-09, l'importo addebitato e' superiore di 120 euro rispetto al preventivo.
+Distinti saluti
+Alessandro Amato"
+COM-STR-00428,NOL-STR-01010,2026-05-06 09:17:00,sms,cliente,3587560896,,Posso consegnare il mezzo (Mini Cooper Cabrio) con 2 ore di ritardo? Il treno da Stresa e' in ritardo.
+COM-STR-00429,NOL-STR-00981,2025-11-01 21:31:00,modulo_web,cliente,laura.bianchi.383@example.com,Disponibilita',Nome: Laura Bianchi | Email: laura.bianchi.383@example.com | Tel: 3428328640 | Messaggio: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00430,NOL-STR-01027,2026-07-22 10:18:00,nota_tecnico,tecnico,Marco,,"RIT STR-09: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 30 euro. Stefano"
+COM-STR-00431,NOL-STR-01039,2026-09-02 18:18:00,nota_tecnico,tecnico,Elena,,"STR-09: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Stefano"
+COM-STR-00432,NOL-STR-01007,2026-04-27 14:01:00,email,cliente,silvia.santoro.509@example.net,Grazie!,"Buongiorno,
+Ottimo servizio alla sede, il veicolo (Mini Cooper Cabrio) era in perfetto stato e il ritiro rapidissimo.
+Grazie e saluti
+Silvia Santoro"
+COM-STR-00433,NOL-STR-00999,2026-03-01 11:07:00,nota_tecnico,tecnico,Davide,,"STR-09 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 1gg. Stefano"
+COM-STR-00434,NOL-STR-00986,2025-12-08 17:33:00,nota_tecnico,tecnico,M.R.,,"STR-09 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 1gg. L.G."
+COM-STR-00435,NOL-STR-01035,2026-09-04 19:07:00,email,cliente,info@bruno89.example.net,Chiarimento fattura,"Egregi signori,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 85 euro per un danno gia' presente al ritiro (STR-09).
+Distinti saluti
+Bruno Meccanica Spa"
+COM-STR-00436,NOL-STR-01015,2026-05-24 13:42:00,email,cliente,chiara.santoro.360@example.org,Annullo noleggio,"Buongiorno,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullae la prenotazione. Come funziona il rimborso?
+Chiara Santoro"
+COM-STR-00437,NOL-STR-01047,2026-11-01 10:44:00,telefonata_trascritta,cliente,3552024569,,Trascr. chiamata ore 15:26 (op. Giulia) - cliente Vitale Meccanica Spa: Credo di aver dimenticato zaino nel bagagliaio di GW524MN alla riconsegna. Si puo' recuperare?
+COM-STR-00438,NOL-STR-01003,2026-03-28 08:49:00,email,cliente,beatrice.ferrero.384@example.it,Graffio al veicolo,"Gentile Buby Rent,
+Purtropo un sasso/urto in manovra a Verbania ha danneggiato il specchietto destro (STR-09), come procediamo?
+Beatrice Ferrero"
+COM-STR-00439,NOL-STR-01033,2026-08-30 20:40:00,email,cliente,info@fontana122.example.net,Re: Cauzione,"Egregi signori,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 60 euro per un danno gia' presente al riiro (GW524MN).
+Grazie e saluti
+Fontana Vini & Sapori Srl"
+COM-STR-00440,NOL-STR-01037,2026-08-30 08:43:00,email,cliente,monica.olivero.448@example.com,Ritardo riconsegna,"Egregi signori,
+Posso consegnare il mezzo (GW524MN) con 2 ore di ritardo? Il treno da Novara e' in ritardo.
+Distinti saluti
+Monica Olivero"
+COM-STR-00441,NOL-STR-01035,2026-08-30 20:01:00,nota_tecnico,tecnico,Stefano,,"STR-09 - recupero con carro attrezzi da Novara, mezzo rientrato in officina. fermo 5gg. M.R."
+COM-STR-00442,NOL-STR-00994,2026-01-24 11:06:00,nota_tecnico,tecnico,Stefano,,"STR-09 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 2gg. Davide"
+COM-STR-00443,NOL-STR-01269,2026-05-29 12:40:00,modulo_web,cliente,serena.santoro.520@example.it,Richiesta informazioni,"Nome: Serena Santoro | Email: serena.santoro.520@example.it | Tel: 3599197952 | Messaggio: Ho la patente da 2 anni, posso noeggiare un'auto o serve un'eta' minima?"
+COM-STR-00444,NOL-STR-01021,2026-06-21 08:43:00,nota_tecnico,tecnico,Elena,,"STR-09: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Stefano"
+COM-STR-00445,NOL-STR-01015,2026-06-07 16:21:00,sms,cliente,3721957426,,Contesto l'addebito di 85 euro sul noleggio di Mini Cooper Cabrio: i chilometri extra non tornano con il contachilometri.
+COM-STR-00446,NOL-STR-01010,2026-05-07 16:06:00,sms,cliente,3587560896,,Posso consegnare il mezzo (STR-09) con 4 ore di ritardo? Il treno da Baveno e' in ritardo.
+COM-STR-00447,NOL-STR-01021,2026-06-19 20:20:00,nota_tecnico,tecnico,M.R.,,"STR-09: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Marco"
+COM-STR-00448,NOL-STR-01009,2026-04-30 16:52:00,nota_tecnico,tecnico,Elena,,"STR-09: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 15gg. Stefano"
+COM-STR-00449,NOL-STR-01039,2026-09-03 14:28:00,nota_tecnico,tecnico,Elena,,"STR-09: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Davide"
+COM-STR-00450,NOL-STR-01037,2026-08-31 21:11:00,whatsapp,cliente,3594447515,,"Ritardo di 1h per coda sulla strada da Stresa, scusate. Mezzo Mini Cooper Cabrio"
+COM-STR-00451,NOL-STR-01037,2026-08-30 08:25:00,modulo_web,cliente,monica.olivero.448@example.com,Riconsegna GW524MN,"Nome: Monica Olivero | Email: monica.olivero.448@example.com | Tel: 3594447515 | Messaggio: Ritardo di 4h per coda sulla strada da Verbania, scusate. Mezzo Mini Cooer Cabrio"
+COM-STR-00452,NOL-STR-01081,2026-06-24 10:37:00,nota_tecnico,tecnico,Stefano,,"STR-10: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. Marco"
+COM-STR-00453,NOL-STR-01072,2026-04-27 09:21:00,email,cliente,francesca.gallo.586@example.com,Contestazione addebito,"Gentile Buby Rent,
+Contesto l'addebito di 60 euro sul noleggio di Fiat 500e: i chilometi extra non tornano con il contachilometri.
+Grazie e saluti
+Francesca Gallo"
+COM-STR-00454,NOL-STR-01051,2025-11-08 20:42:00,whatsapp,cliente,3818058842,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00455,NOL-STR-01063,2026-03-01 19:04:00,email,cliente,info@leone79.example.net,Ritardo riconsegna,"Gentile Buby Rent,
+Non riesco ad arrivare in orario per il rientro di GT819NP, traffico intenso vicino a Baveno, arrivo tra 3 ore.
+Grazie e saluti
+Leone Architettura Studio"
+COM-STR-00456,NOL-STR-01089,2026-07-18 09:57:00,modulo_web,cliente,matteo.ferraro.372@example.it,Preventivo,"Nome: Matteo Ferraro | Email: matteo.ferraro.372@example.it | Tel: 3912429086 | Messaggio: Buongiorno, possiamo ritirare il mezzo fuori orario a Verbania? Arriviamo in treno la sera."
+COM-STR-00457,NOL-STR-01097,2026-08-27 08:07:00,telefonata_trascritta,cliente,3804851220,,"Trascr. chiamata ore 16:37 (op. Chiara) - cliente Laura Ferrero: Buongiorno, durante il parcheggio vicino a Domodossola ho graffiato il cerchio anteriore del mezzo (Fiat 500e). Allego foto appena possibile."
+COM-STR-00458,NOL-STR-01067,2026-03-25 21:27:00,modulo_web,cliente,francesca.bosio.524@example.net,Avviso ritardo,"Nome: Francesca Bosio | Email: francesca.bosio.524@example.net | Tel: 3506621579 | Messaggio: Ritardo di 4h per coda sulla strada da Novara, scusate. Mezzo Fiat 500e"
+COM-STR-00459,NOL-STR-01050,2025-11-10 10:27:00,nota_operatore,operatore,Paola,,"verbale GT819NP - Arona - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-STR-00460,NOL-STR-01066,2026-03-16 21:49:00,nota_operatore,operatore,Chiara,,"verbale GT819NP - Arona - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 85 euro"
+COM-STR-00461,NOL-STR-01099,2026-09-07 08:24:00,nota_tecnico,tecnico,Marco,,"STR-10 - recupero con carro attrezzi da Domodossola, mezzo rientrato in officina. fermo 7gg. Elena"
+COM-STR-00462,NOL-STR-01063,2026-03-01 17:24:00,email,cliente,info@leone79.example.net,Ritardo riconsegna,"Gentile Buby Rent,
+Non riesco ad arrivare in orario per il riento di STR-10, traffico intenso vicino a Baveno, arrivo tra 4 ore.
+Leone Architettura Studio"
+COM-STR-00463,NOL-STR-01092,2026-08-02 08:59:00,modulo_web,cliente,info@bruno144.example.it,Annullo noleggio,"Nome: Bruno Architettura Studio | Email: info@bruno144.example.it | Tel: 3227138562 | Messaggio: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00464,NOL-STR-01065,2026-03-19 19:09:00,sms,cliente,3809951278,,Credo di aver dimenticato zaino nel bagagliaio di STR-10 alla riconsegna. Si puo' recuperare?
+COM-STR-00465,NOL-STR-01083,2026-07-08 16:31:00,nota_tecnico,tecnico,Davide,,"STR-10 - recupero con carro attrezzi da Omegna, mezzo rientrato in officina. fermo 5gg. Elena"
+COM-STR-00466,NOL-STR-01091,2026-08-04 18:47:00,email,cliente,francesca.rizzo.442@example.it,Contestazione addebito,"Buongiorno,
+Contesto l'addebito di 50 euro sul noleggio di GT819NP: i chilometri extra non tornano con il contachilometri.
+Francesca Rizzo"
+COM-STR-00467,NOL-STR-01054,2025-12-01 08:47:00,modulo_web,cliente,nicola.ferrari.418@example.com,Segnalazione danno,"Nome: Nicola Ferrari | Email: nicola.ferrari.418@example.com | Tel: 3424318103 | Messaggio: Purtroppo un sasso/urto in manovra a Domodossola ha dannggiato il paraurti posteriore (Fiat 500e), come procediamo?"
+COM-STR-00468,NOL-STR-01054,2025-11-30 19:49:00,nota_tecnico,tecnico,Stefano,,"STR-10: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Stefano"
+COM-STR-00469,NOL-STR-01083,2026-07-12 20:58:00,telefonata_trascritta,cliente,3738242333,,"Trascr. chiamata ore 09:40 (op. Franco) - cliente Martina Mariani: Al ritiro il mezzo (GT819NP) presentava sporco all'interno (fango), segnalo per correttezza."
+COM-STR-00470,NOL-STR-01075,2026-05-15 16:35:00,whatsapp,cliente,3238341557,,"Esperienza eccellente nei dintorni di Baveno, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-STR-00471,NOL-STR-01051,2025-11-07 12:44:00,whatsapp,cliente,3818058842,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00472,NOL-STR-01099,2026-09-07 09:21:00,nota_tecnico,tecnico,L.G.,,"STR-10 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 6gg. Stefano"
+COM-STR-00473,NOL-STR-01081,2026-06-23 16:05:00,nota_tecnico,tecnico,L.G.,,"STR-10: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Stefano"
+COM-STR-00474,NOL-STR-01098,2026-08-31 09:45:00,nota_tecnico,tecnico,L.G.,,"STR-10: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Stefano"
+COM-STR-00475,NOL-STR-01055,2025-12-19 17:53:00,whatsapp,cliente,3234355632,,"Ottimo servizio alla sede, il veicolo (Fiat 500e) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00476,NOL-STR-01054,2025-11-29 21:44:00,nota_tecnico,tecnico,Elena,,"STR-10: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. Davide"
+COM-STR-00477,NOL-STR-01104,2026-09-25 16:14:00,email,cliente,info@santoro137.example.org,Richiesta informazioni,"Egregi signori,
+Ho la paente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Distinti saluti
+Santoro Consulting Srl"
+COM-STR-00478,NOL-STR-01074,2026-05-10 11:08:00,email,cliente,info@deluca119.example.com,URGENTE incidente,"Egregi signori,
+Incidente stradale vicino a Milano con il mezzo (Fiat 500e): tamponamento a bassa velocita', nessuno ferito, compilato CID.
+Grazie e saluti
+DeLuca Vini & Sapori Srl"
+COM-STR-00479,NOL-STR-01111,2026-11-03 15:12:00,email,cliente,info@colombo130.example.it,Grazie!,"Salve,
+Grazie mille, tutto perfetto con STR-10: personale gentile e mezzo pulitissimo. Tornereo sicuramente!
+Colombo Service Srl"
+COM-STR-00480,NOL-STR-01082,2026-06-26 11:32:00,modulo_web,cliente,silvia.coppola.434@example.it,Graffio al veicolo,"Nome: Silvia Coppola | Email: silvia.coppola.434@example.it | Tel: 3865373214 | Messaggio: Segnalo un'ammaccatura su cerchio anteriore rilevata su GT819NP a Omegna, il veicolo comunque marcia regolarmente."
+COM-STR-00481,NOL-STR-01060,2025-12-23 20:18:00,whatsapp,cliente,3592898459,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-STR-00482,NOL-STR-01101,2026-09-11 16:12:00,nota_tecnico,tecnico,Elena,,"STR-10 - guasto meccanica riscontrato al rientro, ricambio ordinato in officina. fermo 6gg. M.R."
+COM-STR-00483,NOL-STR-01098,2026-09-02 21:50:00,nota_tecnico,tecnico,Marco,,"STR-10: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Stefano"
+COM-STR-00484,NOL-STR-01082,2026-06-25 17:15:00,nota_tecnico,tecnico,M.R.,,"STR-10: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. Davide"
+COM-STR-00485,NOL-STR-01089,2026-08-04 15:43:00,nota_tecnico,tecnico,L.G.,,"RIT STR-10: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 60 euro. L.G."
+COM-STR-00486,NOL-STR-01054,2025-11-29 08:41:00,nota_tecnico,tecnico,Marco,,"STR-10: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Elena"
+COM-STR-00487,NOL-STR-01163,2026-07-18 12:37:00,telefonata_trascritta,cliente,3416898300,,"Trascr. chiamata ore 19:16 (op. Chiara) - cliente Serra Vini & Sapori Srl: Il mezzo (GV538PR) non parte piu' vicino a Baveno, serve urgentemente assistenza stradale / carro attrezzi."
+COM-STR-00488,NOL-STR-01130,2026-03-11 11:22:00,nota_tecnico,tecnico,Davide,,"STR-11: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. Davide"
+COM-STR-00489,NOL-STR-01168,2026-08-14 08:53:00,sms,cliente,3463371445,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-STR-00490,NOL-STR-01159,2026-06-30 19:31:00,nota_tecnico,tecnico,Elena,,"STR-11: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. M.R."
+COM-STR-00491,NOL-STR-01130,2026-03-10 10:26:00,nota_tecnico,tecnico,Stefano,,"STR-11: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. Marco"
+COM-STR-00492,NOL-STR-01113,2025-11-14 09:19:00,email,cliente,roberta.conti.495@example.com,Ritardo riconsegna,"Salve,
+Non riesco ad arrivare in orario per il rientro di GV538PR, traffico intenso vicino a Stresa, arrivo tra 4 ore.
+Roberta Conti"
+COM-STR-00493,NOL-STR-01120,2025-12-18 18:15:00,nota_tecnico,tecnico,Stefano,,"STR-11: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. M.R."
+COM-STR-00494,NOL-STR-01112,2025-11-08 21:31:00,email,cliente,info@martinelli113.example.org,Chiarimento fattura,"Egregi signori,
+Contesto l'addebito di 50 euro sul noleggio di STR-11: i chilometri extra non tornano con il contachilometri.
+Distinti saluti
+Martinelli Consulting Srl"
+COM-STR-00495,NOL-STR-01529,2026-08-07 11:27:00,email,cliente,info@costa81.example.com,Preventivo,"Egregi signori,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Costa Logistica Srl"
+COM-STR-00496,NOL-STR-01149,2026-05-20 17:52:00,nota_tecnico,tecnico,Davide,,"STR-11: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. L.G."
+COM-STR-00497,NOL-STR-01160,2026-07-02 12:40:00,email,cliente,federica.ricci.392@example.com,Estensione noleggio,"Buongiorno,
+Vorrei proungare il noleggio di STR-11 di altri 2 giorni, il mezzo e' libero?
+Federica Ricci"
+COM-STR-00498,NOL-STR-01140,2026-04-10 21:18:00,telefonata_trascritta,cliente,3955148007,,"Trascr. chiamata ore 18:24 (op. Chiara) - cliente Filippo Martinelli: Il viaggio e' stato rimandato, ciedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00499,NOL-STR-01120,2025-12-20 21:58:00,whatsapp,cliente,3329260222,,"Segnalo un'ammaccatura su parafango anteriore rilevata su GV538PR a Novara, il veicoo comunque marcia regolarmente."
+COM-STR-00500,NOL-STR-01159,2026-06-29 14:18:00,nota_tecnico,tecnico,Davide,,"STR-11: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. M.R."
+COM-STR-00501,NOL-STR-01168,2026-08-02 09:12:00,email,cliente,simone.gamba.441@example.it,Annullo noleggio,"Egregi signori,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Grazie e saluti
+Simone Gamba"
+COM-STR-00502,NOL-STR-01129,2026-02-23 18:15:00,telefonata_trascritta,cliente,3319771893,,Trascr. chiamata ore 15:54 (op. Paola) - cliente Rinaldi Distribuzione Srl: Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-STR-00503,NOL-STR-01144,2026-05-02 16:11:00,modulo_web,cliente,federica.bianchi.437@example.com,Cancellazione prenotazione,"Nome: Federica Bianchi | Email: federica.bianchi.437@example.com | Tel: 3666215884 | Messaggio: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00504,NOL-STR-01120,2025-12-19 19:13:00,email,cliente,nicola.coppola.553@example.com,Graffio al veicolo,"Buongiorno,
+Purtroppo un sasso/urto in manovra a Novara ha danneggiato il parafango anteriore (GV538PR), come procediamo?
+Distinti saluti
+Nicola Coppola"
+COM-STR-00505,NOL-STR-01180,2026-10-10 09:44:00,whatsapp,cliente,3496521450,,Posso consegnare il mezzo (GV538PR) con 2 ore di ritardo? Il treno da Baveno e' in ritardo.
+COM-STR-00506,NOL-STR-01180,2026-10-10 20:17:00,nota_tecnico,tecnico,Marco,,"STR-11: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. Marco"
+COM-STR-00507,NOL-STR-01146,2026-05-08 15:40:00,whatsapp,cliente,3696406526,,"Vorrei prolungare il noleggio di Renault 5 E-Tech di altri 2 giorni, il mezzo e' libero?"
+COM-STR-00508,NOL-STR-01134,2026-03-21 15:47:00,email,cliente,nicola.ferrari.418@example.com,Grazie!,"Egregi signori,
+Ottimo servizio alla sede, il veicolo (Renault 5 E-Tech) era in perfetto stato e il ritiro rapidissimo.
+Nicola Ferrari"
+COM-STR-00509,NOL-STR-01171,2026-08-14 14:58:00,modulo_web,cliente,fabio.olivero.337@example.net,Preventivo,Nome: Fabio Olivero | Email: fabio.olivero.337@example.net | Tel: 3882521101 | Messaggio: I chilometri illimitati si possono aggiungere anche al momento del rtiro in sede?
+COM-STR-00510,NOL-STR-01174,2026-09-17 11:09:00,email,cliente,nicola.ferrari.418@example.com,Chiarimento fattura,"Egregi signori,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 60 euro per un danno gia' presente al ritiro (STR-11).
+Distinti saluti
+Nicola Ferrari"
+COM-STR-00511,NOL-STR-01155,2026-06-23 14:55:00,email,cliente,beatrice.ferrari.571@example.net,Feedback noleggio,"Buongiorno,
+Ottimo srvizio alla sede, il veicolo (Renault 5 E-Tech) era in perfetto stato e il ritiro rapidissimo.
+Beatrice Ferrari"
+COM-STR-00512,NOL-STR-01180,2026-10-09 14:08:00,whatsapp,cliente,3496521450,,"Ritaro di 3h per coda sulla strada da Stresa, scusate. Mezzo STR-11"
+COM-STR-00513,NOL-STR-01112,2025-11-06 08:19:00,sms,cliente,3472995311,,"Non riesco ad arrivare in orario per il rientro di STR-11, traffico intenso vicino a Omegna, arrivo tra 1 ore."
+COM-STR-00514,NOL-STR-01130,2026-03-12 21:07:00,nota_tecnico,tecnico,M.R.,,"STR-11: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. Marco"
+COM-STR-00515,NOL-STR-01180,2026-10-08 15:26:00,nota_tecnico,tecnico,L.G.,,"STR-11: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Marco"
+COM-STR-00516,NOL-STR-01171,2026-08-25 10:30:00,nota_operatore,operatore,Franco,,"verbale GV538PR - Baveno - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-STR-00517,NOL-STR-01129,2026-03-02 16:54:00,nota_tecnico,tecnico,L.G.,,"RIT STR-11: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 30 euro. M.R."
+COM-STR-00518,NOL-STR-01170,2026-08-21 14:27:00,nota_tecnico,tecnico,M.R.,,"STR-11 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 7gg. Elena"
+COM-STR-00519,NOL-STR-01171,2026-09-01 17:23:00,nota_operatore,operatore,Giulia,,"verbale GV538PR - Stresa - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-STR-00520,NOL-STR-01159,2026-07-01 17:53:00,whatsapp,cliente,3225562140,,"Ritardo di 1h per coda sulla srada da Novara, scusate. Mezzo GV538PR"
+COM-STR-00521,NOL-STR-01112,2025-11-02 18:21:00,telefonata_trascritta,cliente,3472995311,,"Trascr. chiamata ore 13:02 (op. Chiara) - cliente Martinelli Consulting Srl: Rtardo di 1h per coda sulla strada da Milano, scusate. Mezzo STR-11"
+COM-STR-00522,NOL-STR-01165,2026-08-04 21:11:00,modulo_web,cliente,beatrice.ferrero.384@example.it,Re: Cauzione,"Nome: Beatrice Ferrero | Email: beatrice.ferrero.384@example.it | Tel: 3942058725 | Messaggio: Chiedo verifica della fattura per STR-11, l'importo addebitato e' superiore di 35 euro rispetto al preventivo."
+COM-STR-00523,NOL-STR-01154,2026-06-15 08:54:00,modulo_web,cliente,info@bianchi123.example.org,Ottimo servizio,"Nome: Bianchi Vini & Sapori Srl | Email: info@bianchi123.example.org | Tel: 3232669731 | Messaggio: Grazie mille, tutto perfetto con Renault 5 E-Tech: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-STR-00524,NOL-STR-01187,2025-11-10 10:27:00,email,cliente,nicola.bruno.590@example.com,Annullo noleggio,"Salve,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Grazie e saluti
+Nicola Bruno"
+COM-STR-00525,NOL-STR-01213,2026-06-03 08:35:00,email,cliente,info@costa76.example.it,Danno GW547RS,"Gentile Buby Rent,
+Segnalo un'ammaccatura su fanale posteriore rilevata su GW547RS a Baveno, il veicolo comunque marcia regolarmente.
+Costa Cantine Srl"
+COM-STR-00526,NOL-STR-01210,2026-05-09 19:10:00,email,cliente,beatrice.esposito.519@example.net,URGENTE incidente,"Gentile Buby Rent,
+Incidente stradale vicino a Verbania con il mezzo (GW547RS): tamponamento a bassa velocita', nessuno ferito, compilato CID.
+Beatrice Esposito"
+COM-STR-00527,NOL-STR-01220,2026-07-01 17:40:00,sms,cliente,3254787242,,"Chiedo verifica della fattura per Tesla Model 3 RWD, l'importo addebitato e' superiore di 35 euro rispetto al preventivo."
+COM-STR-00528,NOL-STR-01232,2026-09-05 16:10:00,sms,cliente,3743242158,,Posso consegnare il mezzo (STR-12) con 1 ore di ritardo? Il treno da Milano e' in ritardo.
+COM-STR-00529,NOL-STR-01223,2026-07-24 12:18:00,nota_tecnico,tecnico,Davide,,"RIT STR-12: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 30 euro. Davide"
+COM-STR-00530,NOL-STR-01208,2026-05-05 17:54:00,nota_tecnico,tecnico,Marco,,"RIT STR-12: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 45 euro. Stefano"
+COM-STR-00531,NOL-STR-01239,2026-10-10 18:38:00,email,cliente,daniele.lombardo.349@example.it,Cancellazione prenotazione,"Egregi signori,
+Devo disdire la prenotazione per imprvisto familiare, confermate l'annullamento?
+Distinti saluti
+Daniele Lombardo"
+COM-STR-00532,NOL-STR-01238,2026-10-21 21:13:00,whatsapp,cliente,3599197952,,"Al ritiro il mezzo (Tesla Model 3 RWD) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza."
+COM-STR-00533,NOL-STR-01201,2026-03-19 18:25:00,nota_tecnico,tecnico,M.R.,,"STR-12: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 5gg. L.G."
+COM-STR-00534,NOL-STR-01226,2026-08-01 10:13:00,modulo_web,cliente,info@romano136.example.it,Modifica prenotazione,Nome: Romano Service Srl | Email: info@romano136.example.it | Tel: 3933011111 | Messaggio: Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-STR-00535,NOL-STR-01204,2026-04-09 10:51:00,modulo_web,cliente,giulia.sacco.529@example.org,Pulizia veicolo,"Nome: Giulia Sacco | Email: giulia.sacco.529@example.org | Tel: 3541929019 | Messaggio: Al ritiro il mezzo (GW547RS) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza."
+COM-STR-00536,NOL-STR-01219,2026-07-01 15:14:00,email,cliente,andrea.olivero.468@example.net,Segnalazione igiene,"Buongiorno,
+Al ritiro il mezzo (GW547RS) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza.
+Grazie e saluti
+Andrea Olivero"
+COM-STR-00537,NOL-STR-01220,2026-06-14 08:02:00,telefonata_trascritta,cliente,3254787242,,Trascr. chiamata ore 13:04 (op. Chiara) - cliente Martina Mancini: I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-STR-00538,NOL-STR-01236,2026-09-25 13:24:00,whatsapp,cliente,3986008150,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00539,NOL-STR-01234,2026-09-26 13:21:00,whatsapp,cliente,3918685035,,"Grazie mille, tutto perfetto con Tesla Model 3 RWD: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-STR-00540,NOL-STR-01206,2026-04-22 15:37:00,sms,cliente,3312755467,,Posso consegnare il mezzo (GW547RS) con 4 ore di ritardo? Il treno da Milano e' in ritardo.
+COM-STR-00541,NOL-STR-01188,2025-11-23 10:45:00,nota_tecnico,tecnico,Stefano,,"RIT STR-12: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 20 euro. M.R."
+COM-STR-00542,NOL-STR-01237,2026-10-06 15:50:00,email,cliente,info@costa76.example.it,Danno GW547RS,"Gentile Buby Rent,
+Segnalo un'ammaccatura su specchietto destro rilevata su Tesla Model 3 RWD a Orta San Giulio, il veicolo comunque marcia regolarmente.
+Grazie e saluti
+Costa Cantine Srl"
+COM-STR-00543,NOL-STR-01206,2026-04-20 08:01:00,email,cliente,claudio.lombardi.398@example.it,Ritardo riconsegna,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di GW547RS, traffico intenso vicino a Orta San Giulio, arrivo tra 2 ore.
+Claudio Lombardi"
+COM-STR-00544,NOL-STR-01209,2026-05-04 16:41:00,nota_tecnico,tecnico,Marco,,"STR-12 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 2gg. Marco"
+COM-STR-00545,NOL-STR-01228,2026-08-22 14:03:00,modulo_web,cliente,valentina.deluca.391@example.net,Disponibilita',"Nome: Valentina De Luca | Email: valentina.deluca.391@example.net | Tel: 3932035537 | Messaggio: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-STR-00546,NOL-STR-01204,2026-04-04 10:50:00,nota_tecnico,tecnico,Davide,,"STR-12 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 5gg. M.R."
+COM-STR-00547,NOL-STR-01213,2026-05-29 10:17:00,nota_tecnico,tecnico,Stefano,,"STR-12: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Stefano"
+COM-STR-00548,NOL-STR-01237,2026-10-06 19:39:00,email,cliente,info@costa76.example.it,Graffio al veicolo,"Buongiorno,
+Buongiorno, durante il parcheggio vicino a Omegna ho graffiato il cerchio anteriore del mezzo (Tesla Model 3 RWD). Allego foto appena possibile.
+Costa Cantine Srl"
+COM-STR-00549,NOL-STR-01187,2025-11-21 15:19:00,email,cliente,nicola.bruno.590@example.com,Feedback noleggio,"Buongiorno,
+Esperienza eccellente nei dintorni di Novara, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Nicola Bruno"
+COM-STR-00550,NOL-STR-01239,2026-10-09 17:21:00,email,cliente,daniele.lombardo.349@example.it,Cancellazione prenotazione,"Buongiorno,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Grazie e saluti
+Daniele Lombardo"
+COM-STR-00551,NOL-STR-01232,2026-09-05 21:18:00,modulo_web,cliente,francesca.giordano.479@example.org,Ritardo riconsegna,"Nome: Francesca Giordano | Email: francesca.giordano.479@example.org | Tel: 3743242158 | Messaggio: Ritardo di 4h per coda sulla strada da Omegna, scusate. Mezzo GW547RS"
+COM-STR-00552,NOL-STR-01212,2026-05-16 09:13:00,whatsapp,cliente,3768959444,,"Purtroppo un sasso/urto in manovra a Arona ha danneggiato il paraurti posteriore (Tesla Model 3 RWD), come procediamo?"
+COM-STR-00553,NOL-STR-01213,2026-06-03 19:06:00,nota_tecnico,tecnico,Elena,,"STR-12: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Davide"
+COM-STR-00554,NOL-STR-01274,2026-06-07 08:36:00,whatsapp,cliente,3219916543,,"Purtroppo un sasso/urto in manovra a Verbania ha danneggiato il cerchio anteriore (Toyota Aygo X 1.0), come procediamo?"
+COM-STR-00555,NOL-STR-01293,2026-10-02 17:43:00,whatsapp,cliente,3327032922,,"Non riesco ad arrivare in orario per il rientro di Toyota Aygo X 1.0, traffico intenso vicino a Stresa, arrivo tra 2 ore."
+COM-STR-00556,NOL-STR-01292,2026-09-27 21:05:00,email,cliente,serena.desantis.461@example.it,Richiesta informazioni,"Egregi signori,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Serena De Santis"
+COM-STR-00557,NOL-STR-01291,2026-09-26 14:34:00,whatsapp,cliente,3699636940,,"Grazie mille, tutto perfetto con Toyota Aygo X 1.0: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-STR-00558,NOL-STR-01297,2026-10-22 15:08:00,whatsapp,cliente,3742131699,,"Purtroppo un sasso/urto in manovra a Milano ha danneggiato il paraurti posteriore (Toyota Aygo X 1.0), come procediamo?"
+COM-STR-00559,NOL-STR-01267,2026-05-13 19:16:00,modulo_web,cliente,cristina.perotti.401@example.it,Grazie!,"Nome: Cristina Perotti | Email: cristina.perotti.401@example.it | Tel: 3277770697 | Messaggio: Ottimo servizio alla sede, il veicolo (Toyota Aygo X 1.0) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00560,NOL-STR-01245,2025-11-08 16:27:00,whatsapp,cliente,3511742556,,"Il mezzo (Toyota Aygo X 1.0) non parte piu' vicino a Omegna, serve urgentemente assistenza stradale / carro attrezzi."
+COM-STR-00561,NOL-STR-01265,2026-04-28 14:59:00,telefonata_trascritta,cliente,3305533656,,"Trascr. chiamata ore 17:12 (op. Chiara) - cliente Martina Bosio: Buongiorno, durante il parcheggio vicino a Domodossola ho graffiato il fanale posteriore del mezzo (STR-13). Allego foto appena possibile."
+COM-STR-00562,NOL-STR-01293,2026-10-02 10:13:00,email,cliente,giulia.bruno.566@example.net,Riconsegna GP704ST,"Salve,
+Non riesco ad arrivare in orario per il rientro di GP704ST, traffico intenso vicino a Baveno, arrivo tra 3 ore.
+Distinti saluti
+Giulia Bruno"
+COM-STR-00563,NOL-STR-01261,2026-04-08 13:42:00,nota_tecnico,tecnico,L.G.,,"STR-13: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. L.G."
+COM-STR-00564,NOL-STR-01300,2026-11-05 10:57:00,email,cliente,serena.galli.394@example.com,Segnalazione igiene,"Buongiorno,
+Al ritiro il mezzo (STR-13) presentava sporco all'interno (fango), segnalo per correttezza.
+Grazie e saluti
+Serena Galli"
+COM-STR-00565,NOL-STR-01266,2026-04-30 19:33:00,modulo_web,cliente,alessandro.tosco.501@example.com,Cancellazione prenotazione,"Nome: Alessandro Tosco | Email: alessandro.tosco.501@example.com | Tel: 3212602284 | Messaggio: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00566,NOL-STR-01252,2026-01-23 20:16:00,email,cliente,simone.rossi.454@example.org,Richiesta informazioni,"Buongiorno,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Distinti saluti
+Simone Rossi"
+COM-STR-00567,NOL-STR-01293,2026-09-30 15:51:00,modulo_web,cliente,giulia.bruno.566@example.net,Foratura GP704ST,"Nome: Giulia Bruno | Email: giulia.bruno.566@example.net | Tel: 3327032922 | Messaggio: Ho bucato una gomma con Toyota Aygo X 1.0 vicino a Orta San Giulio, c'e' il kit riparazione o mandte un gommista?"
+COM-STR-00568,NOL-STR-01295,2026-09-30 18:27:00,telefonata_trascritta,cliente,3402990688,,"Trascr. chiamata ore 08:16 (op. Luca) - cliente Mancini Consulting Srl: Vorrei prolungare il noleggio di GP704ST di altri 2 giorni, il mezzo e' libero?"
+COM-STR-00569,NOL-STR-01282,2026-07-28 15:12:00,modulo_web,cliente,stefano.rizzo.595@example.net,Richiesta informazioni,"Nome: Stefano Rizzo | Email: stefano.rizzo.595@example.net | Tel: 3999873394 | Messaggio: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-STR-00570,NOL-STR-01265,2026-05-02 12:05:00,nota_tecnico,tecnico,Stefano,,"STR-13: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. L.G."
+COM-STR-00571,NOL-STR-01285,2026-08-08 14:31:00,whatsapp,cliente,3927365821,,"Devo disdire la prenotazione per imprevisto familiare, confrmate l'annullamento?"
+COM-STR-00572,NOL-STR-01283,2026-08-11 15:23:00,nota_tecnico,tecnico,Davide,,"STR-13 - recupero con carro attrezzi da Domodossola, mezzo rientrato in officina. fermo 4gg. Elena"
+COM-STR-00573,NOL-STR-01279,2026-07-12 13:25:00,nota_operatore,operatore,Chiara,,"verbale GP704ST - Milano - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-STR-00574,NOL-STR-01249,2025-12-19 10:52:00,whatsapp,cliente,3273420060,,La cauzione non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (Toyota Aygo X 1.0).
+COM-STR-00575,NOL-STR-01265,2026-04-28 20:19:00,nota_tecnico,tecnico,Davide,,"STR-13: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 12gg. Elena"
+COM-STR-00576,NOL-STR-01261,2026-04-07 13:55:00,nota_tecnico,tecnico,L.G.,,"STR-13: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. Stefano"
+COM-STR-00577,NOL-STR-01297,2026-10-18 11:49:00,telefonata_trascritta,cliente,3742131699,,"Trascr. chiamata ore 17:33 (op. Chiara) - cliente Nicola Gamba: Buongiorno, durante il parcheggio vicino a Novara ho graffiato il parafango anteriore del mezzo (Toyota Aygo X 1.0). Allego foto appena possibile."
+COM-STR-00578,NOL-STR-01270,2026-05-17 21:42:00,whatsapp,cliente,3493322717,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00579,NOL-STR-01281,2026-08-02 20:37:00,email,cliente,info@gentile114.example.com,Segnalazione igiene,"Gentile Buby Rent,
+Al ritiro il mezzo (GP704ST) presentava sporco all'interno (fango), segnalo per correttezza.
+Distinti saluti
+Gentile Trasporti Spa"
+COM-STR-00580,NOL-STR-01265,2026-05-03 09:14:00,nota_tecnico,tecnico,M.R.,,"STR-13: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Elena"
+COM-STR-00581,NOL-STR-01280,2026-07-09 13:17:00,telefonata_trascritta,cliente,3212121025,,"Trascr. chiamata ore 19:52 (op. Luca) - cliente Claudio Greco: Il viaggio e' stato rimandato, chiedo la cancellazone del noleggio prenotato. Qual e' la penale?"
+COM-STR-00582,NOL-STR-01257,2026-03-09 12:26:00,nota_tecnico,tecnico,M.R.,,"STR-13: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. Stefano"
+COM-STR-00583,NOL-STR-01926,2026-09-27 19:27:00,email,cliente,francesca.gallo.586@example.com,Richiesta informazioni,"Gentile Buby Rent,
+Hallo, ist es moeglich das Fahrzeug am Abend abzuholen und Winterreifen zu bekommen?
+Distinti saluti
+Francesca Gallo"
+COM-STR-00584,NOL-STR-01256,2026-03-10 15:12:00,email,cliente,federico.tosco.556@example.it,Pulizia veicolo,"Salve,
+Al ritiro il mezzo (GP704ST) presentava sporco all'interno (fango), segnalo per correttezza.
+Distinti saluti
+Federico Tosco"
+COM-STR-00585,NOL-STR-01266,2026-05-07 20:57:00,email,cliente,alessandro.tosco.501@example.com,URGENTE furto/smarrimento,"Buongiorno,
+Purtroppo il mezzo (GP704ST) e' stato rubato mentre era parcheggiato a Baveno, ho gia' sporto denuncia ai carabinieri. Cosa devo fare?
+Distinti saluti
+Alessandro Tosco"
+COM-STR-00586,NOL-STR-01261,2026-04-08 12:42:00,nota_tecnico,tecnico,Elena,,"STR-13: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. Davide"
+COM-STR-00587,NOL-STR-01247,2025-11-24 16:37:00,nota_tecnico,tecnico,M.R.,,"STR-13 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 1gg. M.R."
+COM-STR-00588,NOL-STR-01261,2026-04-07 15:34:00,nota_tecnico,tecnico,Davide,,"STR-13: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Davide"
+COM-STR-00589,NOL-STR-01284,2026-08-15 09:11:00,nota_tecnico,tecnico,M.R.,,"STR-13 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 3gg. Davide"
+COM-STR-00590,NOL-STR-01318,2026-02-21 20:19:00,email,cliente,stefano.rizzo.595@example.net,Preventivo,"Buongiorno,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Stefano Rizzo"
+COM-STR-00591,NOL-STR-01327,2026-04-29 13:37:00,sms,cliente,3932412816,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-STR-00592,NOL-STR-01343,2026-08-01 11:31:00,whatsapp,cliente,3533248788,,"Ritardo di 4h per coda sulla strada da Orta San Giulio, scusate. Mezzo GV561TV"
+COM-STR-00593,NOL-STR-01350,2026-09-11 19:05:00,nota_tecnico,tecnico,M.R.,,"RIT STR-14: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 45 euro. M.R."
+COM-STR-00594,NOL-STR-01309,2025-12-21 18:49:00,telefonata_trascritta,cliente,3536321394,,"Trascr. chiamata ore 14:06 (op. Luca) - cliente Nicola Gentile: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00595,NOL-STR-01338,2026-06-19 18:00:00,telefonata_trascritta,cliente,3742131699,,Trascr. chiamata ore 09:49 (op. Giulia) - cliente Nicola Gamba: Posso consegnare il mezzo (GV561TV) con 4 ore di ritardo? Il treno da Stresa e' in ritardo.
+COM-STR-00596,NOL-STR-01306,2025-12-09 16:19:00,sms,cliente,3647786789,,"Al ritiro il mezzo (GV561TV) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-STR-00597,NOL-STR-01320,2026-03-13 09:54:00,modulo_web,cliente,nicola.ferrari.418@example.com,Chiarimento fattura,Nome: Nicola Ferrari | Email: nicola.ferrari.418@example.com | Tel: 3424318103 | Messaggio: Contesto l'addebito di 120 euro sul noleggio di GV561TV: i chilometri extra non tornano con il contachilometri.
+COM-STR-00598,NOL-STR-01346,2026-08-25 21:18:00,email,cliente,paola.fabbri.453@example.org,Ottimo servizio,"Salve,
+Esperienza eccellente nei dintorni di Baveno, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Paola Fabbri"
+COM-STR-00599,NOL-STR-01335,2026-06-12 21:46:00,email,cliente,valentina.deluca.391@example.net,Richiesta carro attrezzi,"Salve,
+Hi, the vehicle (STR-14) won't start near Verbania. Can you send roadside assistance please?
+Valentina De Luca"
+COM-STR-00600,NOL-STR-01311,2026-01-03 11:31:00,nota_tecnico,tecnico,Stefano,,"STR-14: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Stefano"
+COM-STR-00601,NOL-STR-01333,2026-06-06 18:26:00,modulo_web,cliente,info@gallo141.example.com,Oggetto dimenticato,Nome: Gallo Tech Srl | Email: info@gallo141.example.com | Tel: 3455664985 | Messaggio: Credo di aver dimenticato occhiali da sole nel bagagliaio di STR-14 alla riconsegna. Si puo' recuperare?
+COM-STR-00602,NOL-STR-01321,2026-03-13 20:04:00,email,cliente,info@fontana122.example.net,Modifica prenotazione,"Gentile Buby Rent,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Grazie e saluti
+Fontana Vini & Sapori Srl"
+COM-STR-00603,NOL-STR-01347,2026-08-28 09:23:00,email,cliente,info@ferraro145.example.it,Danno GV561TV,"Salve,
+Purtroppo un sasso/urto in manovra a Verbania ha danneggiato il cerchio anteriore (STR-14), come procediamo?
+Distinti saluti
+Ferraro Meccanica Spa"
+COM-STR-00604,NOL-STR-01355,2026-10-04 09:05:00,whatsapp,cliente,3959999723,,"Il display del mezzo Volkswagen Polo 1.0 TSI non si ricarica e segnala errore vicino a Stresa, potete darci indicazioni?"
+COM-STR-00605,NOL-STR-01307,2025-12-14 12:45:00,modulo_web,cliente,cristina.perotti.401@example.it,Guasto GV561TV,Nome: Cristina Perotti | Email: cristina.perotti.401@example.it | Tel: 3277770697 | Messaggio: Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Orta San Giulio (GV561TV).
+COM-STR-00606,NOL-STR-01347,2026-08-27 13:04:00,email,cliente,info@ferraro145.example.it,Danno GV561TV,"Egregi signori,
+Segnalo un'ammaccatura su portiera lato guida rilevata su STR-14 a Verbania, il veicolo comunque marcia regolarmente.
+Ferraro Meccanica Spa"
+COM-STR-00607,NOL-STR-01325,2026-05-05 14:49:00,modulo_web,cliente,emanuele.rinaldi.584@example.it,Pulizia veicolo,"Nome: Emanuele Rinaldi | Email: emanuele.rinaldi.584@example.it | Tel: 3646127952 | Messaggio: Al ritiro il mezzo (STR-14) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza."
+COM-STR-00608,NOL-STR-01150,2026-05-24 14:47:00,modulo_web,cliente,elena.leone.506@example.org,Feedback noleggio,"Nome: Elena Leone | Email: elena.leone.506@example.org | Tel: 3227062588 | Messaggio: Ottimo servizio alla sede, il veicolo (Volkswagen Polo 1.0 TSI) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00609,NOL-STR-01329,2026-05-05 11:46:00,email,cliente,emanuele.mariani.350@example.it,Cancellazione prenotazione,"Buongiorno,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Grazie e saluti
+Emanuele Mariani"
+COM-STR-00610,NOL-STR-01899,2026-08-02 10:08:00,modulo_web,cliente,paola.fabbri.453@example.org,Disponibilita',Nome: Paola Fabbri | Email: paola.fabbri.453@example.org | Tel: 3822324753 | Messaggio: Per un'azienda con partita IVA c'e' una tarifa agevolata sui noleggi settimanali?
+COM-STR-00611,NOL-STR-01316,2026-02-19 17:46:00,nota_tecnico,tecnico,L.G.,,"RIT STR-14: interno sporco (fango), lavaggio straordinario, addebito pulizia 30 euro. Davide"
+COM-STR-00612,NOL-STR-01320,2026-03-14 17:40:00,sms,cliente,3424318103,,"Ottimo servizio alla sede, il veicolo (Volkswagen Polo 1.0 TSI) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00613,NOL-STR-01328,2026-05-09 13:45:00,nota_tecnico,tecnico,Stefano,,"STR-14 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 1gg. Elena"
+COM-STR-00614,NOL-STR-01318,2026-02-12 21:14:00,sms,cliente,3999873394,,"Vorrei prolungare il noleggio di STR-14 di altri 2 giorni, il mezzo e' libero?"
+COM-STR-00615,NOL-STR-01317,2026-02-21 21:30:00,whatsapp,cliente,3849364672,,Credo di aver dimenticato giacca nel bagagliaio di Volkswagen Polo 1.0 TSI alla riconsegna. Si puo' recuperare?
+COM-STR-00616,NOL-STR-01311,2026-01-11 10:24:00,email,cliente,camilla.moretti.366@example.com,Ottimo servizio,"Gentile Buby Rent,
+Esperienza eccellente nei dintorni di Baveno, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Camilla Moretti"
+COM-STR-00617,NOL-STR-01347,2026-09-06 12:25:00,whatsapp,cliente,3789750411,,"Ottimo servizio alla sede, il veicolo (Volkswagen Polo 1.0 TSI) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00618,NOL-STR-01337,2026-06-20 19:47:00,email,cliente,paola.fabbri.453@example.org,Chiarimento fattura,"Egregi signori,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 60 euro per un danno gia' presente al ritiro (STR-14).
+Grazie e saluti
+Paola Fabbri"
+COM-STR-00619,NOL-STR-01319,2026-02-28 12:17:00,nota_operatore,operatore,Franco,,"verbale GV561TV - Verbania - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-STR-00620,NOL-STR-01309,2025-12-20 21:45:00,sms,cliente,3536321394,,"Devo didire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00621,NOL-STR-01347,2026-09-01 14:59:00,nota_tecnico,tecnico,Elena,,"STR-14 - recupero con carro attrezzi da Domodossola, mezzo rientrato in officina. fermo 5gg. Davide"
+COM-STR-00622,NOL-STR-01377,2026-02-14 18:49:00,email,cliente,monica.sacco.497@example.it,Disponibilita',"Egregi signori,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Monica Sacco"
+COM-STR-00623,NOL-STR-01412,2026-08-25 21:27:00,modulo_web,cliente,paolo.lombardi.552@example.org,Annullo noleggio,"Nome: Paolo Lombardi | Email: paolo.lombardi.552@example.org | Tel: 3317573574 | Messaggio: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00624,NOL-STR-01407,2026-08-12 14:01:00,nota_tecnico,tecnico,M.R.,,"RIT STR-15: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 45 euro. Stefano"
+COM-STR-00625,NOL-STR-01423,2026-10-16 15:44:00,email,cliente,luca.santoro.492@example.com,Chiarimento fattura,"Buongiorno,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (STR-15).
+Grazie e saluti
+Luca Santoro"
+COM-STR-00626,NOL-STR-01398,2026-06-27 18:08:00,modulo_web,cliente,info@ricci120.example.net,Modifica prenotazione,"Nome: Ricci Architettura Studio | Email: info@ricci120.example.net | Tel: 3927788154 | Messaggio: Vorrei prolungare il nolggio di STR-15 di altri 2 giorni, il mezzo e' libero?"
+COM-STR-00627,NOL-STR-01387,2026-05-17 09:41:00,email,cliente,info@ferraro132.example.com,Segnalazione danno,"Buongiorno,
+Purtroppo un sasso/urto in manovra a Verbania ha danneggiato il paraurti posteriore (STR-15), come procediamo?
+Grazie e saluti
+Ferraro Architettura Studio"
+COM-STR-00628,NOL-STR-01428,2026-11-01 12:38:00,nota_tecnico,tecnico,Davide,,"STR-15: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 17gg. Stefano"
+COM-STR-00629,NOL-STR-01368,2025-12-28 08:51:00,telefonata_trascritta,cliente,3424318103,,Trascr. chiamata ore 16:02 (op. Paola) - cliente Nicola Ferrari: Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+COM-STR-00630,NOL-STR-01368,2026-01-07 10:04:00,telefonata_trascritta,cliente,3424318103,,Trascr. chiamata ore 18:58 (op. Paola) - cliente Nicola Ferrari: Contesto l'addebito di 85 euro sul noleggio di GW573VW: i chilometri extra non tornano con il contachilometri.
+COM-STR-00631,NOL-STR-01383,2026-04-14 14:10:00,telefonata_trascritta,cliente,3279961299,,Trascr. chiamata ore 17:15 (op. Franco) - cliente Ilaria Tosco: La cauzione non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (GW573VW).
+COM-STR-00632,NOL-STR-01413,2026-08-29 21:14:00,telefonata_trascritta,cliente,3494810132,,"Trascr. chiamata ore 09:03 (op. Giulia) - cliente Serena Tosco: Esperienza eccellente nei dintorni di Verbania, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-STR-00633,NOL-STR-01389,2026-06-04 14:12:00,nota_tecnico,tecnico,M.R.,,"STR-15 - guasto cambio riscontrato al rientro, ricambio ordinato in officina. fermo 6gg. M.R."
+COM-STR-00634,NOL-STR-01201,2026-03-12 18:56:00,whatsapp,cliente,3317491131,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00635,NOL-STR-01399,2026-07-11 14:04:00,email,cliente,sara.giordano.330@example.it,Riconsegna GW573VW,"Buongiorno,
+Ritardo di 1h per coda sulla strada da Omegna, scusate. Mezzo GW573VW
+Distinti saluti
+Sara Giordano"
+COM-STR-00636,NOL-STR-01398,2026-06-30 10:57:00,email,cliente,info@ricci120.example.net,Annullo noleggio,"Salve,
+Il viaggio e' stato rimandato, chiedo la cancellazioe del noleggio prenotato. Qual e' la penale?
+Distinti saluti
+Ricci Architettura Studio"
+COM-STR-00637,NOL-STR-01426,2026-10-26 21:16:00,sms,cliente,3856664186,,"Al ritiro il mezzo (GW573VW) presentava sporco all'interno (odore fumo), segnalo per correttezza."
+COM-STR-00638,NOL-STR-01399,2026-07-16 15:51:00,nota_operatore,operatore,Luca,,"verbale GW573VW - Arona - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-STR-00639,NOL-STR-01368,2026-01-05 17:33:00,email,cliente,nicola.ferrari.418@example.com,Graffio al veicolo,"Salve,
+Purtroppo un sasso/urto in maovra a Novara ha danneggiato il portiera lato guida (GW573VW), come procediamo?
+Nicola Ferrari"
+COM-STR-00640,NOL-STR-01400,2026-07-10 14:03:00,telefonata_trascritta,cliente,3538009170,,Trascr. chiamata ore 19:24 (op. Paola) - cliente Sara Giordano: Posso consegnare il mezzo (STR-15) con 4 ore di ritardo? Il treno da Omegna e' in ritardo.
+COM-STR-00641,NOL-STR-01403,2026-07-30 18:39:00,email,cliente,fabio.marchetti.440@example.it,Re: Cauzione,"Buongiorno,
+Chiedo verifica della fattura per STR-15, l'importo addebitato e' superiore di 50 euro rispetto al preventivo.
+Grazie e saluti
+Fabio Marchetti"
+COM-STR-00642,NOL-STR-01406,2026-08-09 20:41:00,sms,cliente,3747289620,,Si e' accesa una spia motore e sento un rumore anomalo su meccanica guidando vicino a Arona (STR-15).
+COM-STR-00643,NOL-STR-01410,2026-08-22 14:21:00,email,cliente,nicola.giordano.470@example.com,Richiesta informazioni,"Salve,
+Hi, can I pick up the vehicle late in the evening? We arrive by train and have luggage.
+Distinti saluti
+Nicola Giordano"
+COM-STR-00644,NOL-STR-01399,2026-07-10 11:44:00,sms,cliente,3538009170,,Posso consegnare il mezzo (Renault Captur Hybrid) con 2 ore di ritardo? Il treno da Stresa e' in ritardo.
+COM-STR-00645,NOL-STR-01394,2026-06-26 14:43:00,nota_tecnico,tecnico,L.G.,,"STR-15: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 12gg. M.R."
+COM-STR-00646,NOL-STR-01368,2026-01-09 15:47:00,email,cliente,nicola.ferrari.418@example.com,Feedback noleggio,"Salve,
+Ottimo servizio alla sede, il veicolo (Renault Captur Hybrid) era in perfetto stato e il ritiro rapidissimo.
+Nicola Ferrari"
+COM-STR-00647,NOL-STR-01429,2026-11-08 16:11:00,nota_tecnico,tecnico,Stefano,,"STR-15 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 1gg. M.R."
+COM-STR-00648,NOL-STR-01399,2026-07-11 15:59:00,whatsapp,cliente,3538009170,,"Non riesco ad arrivare in orario per il rientro di Renault Captur Hybrid, traffico intenso vicino a Arona, arrivo tra 1 ore."
+COM-STR-00649,NOL-STR-01369,2026-01-18 13:54:00,nota_tecnico,tecnico,Elena,,"RIT STR-15: interno sporco (fango), lavaggio straordinario, addebito pulizia 45 euro. Marco"
+COM-STR-00650,NOL-STR-01387,2026-05-17 20:06:00,email,cliente,info@ferraro132.example.com,Danno GW573VW,"Gentile Buby Rent,
+Purtroppo un sasso/urto in manovra a Orta San Giulio ha danneggiato il parafango anteriore (Renault Captur Hybrid), come procediamo?
+Ferraro Architettura Studio"
+COM-STR-00651,NOL-STR-01382,2026-04-17 14:07:00,nota_operatore,operatore,Giulia,,"verbale GW573VW - Orta San Giulio - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 85 euro"
+COM-STR-00652,NOL-STR-01464,2026-05-30 21:04:00,nota_tecnico,tecnico,L.G.,,"STR-16: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. M.R."
+COM-STR-00653,NOL-STR-01446,2026-03-10 12:44:00,nota_tecnico,tecnico,Davide,,"STR-16: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. L.G."
+COM-STR-00654,NOL-STR-01475,2026-07-23 13:42:00,telefonata_trascritta,cliente,3294743262,,"Trascr. chiamata ore 17:19 (op. Luca) - cliente Gabriele Santoro: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00655,NOL-STR-01445,2026-03-04 17:53:00,whatsapp,cliente,3365870983,,"Ottimo servizio alla sede, il veicolo (Peugeot 2008 Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00656,NOL-STR-01469,2026-06-25 20:16:00,whatsapp,cliente,3605504372,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00657,NOL-STR-01466,2026-06-16 09:15:00,whatsapp,cliente,3933011111,,"Non riesco ad arrivare in orario per il rientro di GT842WX, traffico intenso vicino a Orta San Giulio, arrivo tra 1 ore."
+COM-STR-00658,NOL-STR-01466,2026-06-17 08:06:00,email,cliente,info@romano136.example.it,Avviso ritardo,"Salve,
+Non riesco ad arrivare in orario per il rientro di STR-16, traffico intenso vicino a Baveno, arrivo tra 3 ore.
+Romano Service Srl"
+COM-STR-00659,NOL-STR-01464,2026-05-26 16:20:00,whatsapp,cliente,3638054729,,Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+COM-STR-00660,NOL-STR-01483,2026-09-02 12:06:00,nota_tecnico,tecnico,Marco,,"STR-16: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 23gg. Stefano"
+COM-STR-00661,NOL-STR-01464,2026-06-01 17:18:00,email,cliente,info@martinelli143.example.it,Segnalazione danno,"Salve,
+Purtroppo un sasso/urto in manovra a Orta San Giulio ha danneggiato il parafango anteriore (Peugeot 2008 Hybrid), come procediamo?
+Grazie e saluti
+Martinelli Logistica Srl"
+COM-STR-00662,NOL-STR-01478,2026-08-20 18:35:00,email,cliente,silvia.bosio.537@example.org,Chiarimento fattura,"Gentile Buby Rent,
+Contesto l'addebito di 35 euro sul noleggio di Peueot 2008 Hybrid: i chilometri extra non tornano con il contachilometri.
+Distinti saluti
+Silvia Bosio"
+COM-STR-00663,NOL-STR-01469,2026-06-24 14:17:00,sms,cliente,3605504372,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00664,NOL-STR-01434,2025-12-24 11:58:00,modulo_web,cliente,fabio.coppola.335@example.com,Segnalazione igiene,"Nome: Fabio Coppola | Email: fabio.coppola.335@example.com | Tel: 3995775217 | Messaggio: Al ritiro il mezzo (GT842WX) presentava sporco all'interno (sedili macchiati), segnalo per correttezza."
+COM-STR-00665,NOL-STR-01490,2026-11-06 20:44:00,telefonata_trascritta,cliente,3783137616,,"Trascr. chiamata ore 10:59 (op. Chiara) - cliente Bianchi Vini & Sapori Srl: Ritardo di 3h per coda sulla strada da Stresa, scusate. Mezzo GT842WX"
+COM-STR-00666,NOL-STR-01460,2026-05-13 21:36:00,email,cliente,federica.ricci.592@example.net,Richiesta informazioni,"Gentile Buby Rent,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Federica Ricci"
+COM-STR-00667,NOL-STR-01444,2026-02-17 08:55:00,nota_tecnico,tecnico,Elena,,"STR-16: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 14gg. Elena"
+COM-STR-00668,NOL-STR-01431,2025-11-17 08:48:00,email,cliente,laura.galli.460@example.org,Oggetto smarrito in auto,"Gentile Buby Rent,
+Credo di aver dimenticato occhiali da sole nel bagagliaio di Peueot 2008 Hybrid alla riconsegna. Si puo' recuperare?
+Laura Galli"
+COM-STR-00669,NOL-STR-01446,2026-03-10 18:14:00,nota_tecnico,tecnico,M.R.,,"STR-16: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. L.G."
+COM-STR-00670,NOL-STR-01478,2026-08-21 10:52:00,telefonata_trascritta,cliente,3814533164,,"Trascr. chiamata ore 10:40 (op. Giulia) - cliente Silvia Bosio: Esperienza eccellente nei dintorni di Baveno, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-STR-00671,NOL-STR-01456,2026-04-24 09:07:00,nota_tecnico,tecnico,Elena,,"STR-16 - guasto freni riscontrato al rientro, ricambio ordinato in officina. fermo 2gg. M.R."
+COM-STR-00672,NOL-STR-01446,2026-03-11 21:34:00,whatsapp,cliente,3552024569,,"Segnalo un'ammaccatura su paraurti posteriore rilevata su GT842WX a Verbania, il veicolo comunque marcia regolarmente."
+COM-STR-00673,NOL-STR-01463,2026-05-30 15:37:00,nota_tecnico,tecnico,Elena,,"STR-16: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. M.R."
+COM-STR-00674,NOL-STR-01434,2025-12-16 17:55:00,email,cliente,fabio.coppola.335@example.com,Avviso ritardo,"Buongiorno,
+Non riesco ad arrivare in orario per il rientro di Peugeot 2008 Hybrid, traffico intenso vicino a Arona, arrivo tra 4 ore.
+Distinti saluti
+Fabio Coppola"
+COM-STR-00675,NOL-STR-01449,2026-03-21 10:50:00,nota_tecnico,tecnico,Stefano,,"RIT STR-16: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 45 euro. Elena"
+COM-STR-00676,NOL-STR-01453,2026-04-08 11:17:00,nota_tecnico,tecnico,Elena,,"STR-16 - guasto frizione riscontrato al rientro, ricambio ordinato in officina. fermo 3gg. Elena"
+COM-STR-00677,NOL-STR-01460,2026-05-17 19:22:00,nota_tecnico,tecnico,L.G.,,"RIT STR-16: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 30 euro. Elena"
+COM-STR-00678,NOL-STR-01461,2026-05-25 09:47:00,modulo_web,cliente,info@vitale146.example.com,Contestazione addebito,Nome: Vitale Impianti Snc | Email: info@vitale146.example.com | Tel: 3884756232 | Messaggio: La cauzione non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (GT842WX).
+COM-STR-00679,NOL-STR-01468,2026-06-22 08:55:00,sms,cliente,3618341308,,"Vorrei prolungare il noleggio di STR-16 di altri 2 giorni, il mezzo e' libero?"
+COM-STR-00680,NOL-STR-01457,2026-04-18 17:13:00,email,cliente,francesca.ferrari.596@example.it,Cancellazione prenotazione,"Salve,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Distinti saluti
+Francesca Ferrari"
+COM-STR-00681,NOL-STR-01474,2026-07-27 09:07:00,whatsapp,cliente,3829329376,,"Esperienza eccellente nei dintorni di Omegna, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-STR-00682,NOL-STR-01434,2025-12-14 18:38:00,sms,cliente,3995775217,,Si e' accesa una spia motore e sento un rumore anomalo su climatizzatore guidando vicino a Novara (STR-16).
+COM-STR-00683,NOL-STR-01434,2025-12-19 20:51:00,email,cliente,fabio.coppola.335@example.com,Avviso ritardo,"Salve,
+Ritardo di 1h per coda sulla strada da Domodossola, scusate. Mezzo GT842WX
+Fabio Coppola"
+COM-STR-00684,NOL-STR-01519,2026-06-17 10:04:00,email,cliente,info@martinelli116.example.com,Ritardo riconsegna,"Buongiorno,
+Posso consegnare il mezzo (GV586XY) con 3 ore di ritardo? Il treno da Baveno e' in ritardo.
+Grazie e saluti
+Martinelli Impianti Snc"
+COM-STR-00685,NOL-STR-01541,2026-09-12 18:50:00,email,cliente,serena.santoro.520@example.it,Cancellazione prenotazione,"Gentile Buby Rent,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Serena Santoro"
+COM-STR-00686,NOL-STR-01542,2026-09-17 17:58:00,nota_tecnico,tecnico,Marco,,"RIT STR-17: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 60 euro. Elena"
+COM-STR-00687,NOL-STR-01548,2026-10-28 11:37:00,nota_tecnico,tecnico,L.G.,,"RIT STR-17: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 30 euro. L.G."
+COM-STR-00688,NOL-STR-01551,2026-11-12 16:51:00,email,cliente,giorgio.desantis.499@example.net,Oggetto dimenticato,"Salve,
+Credo di aver dimenticato zaino nel bagagliaio di Toyota Corolla Touring Sports Hybrid alla riconsegna. Si puo' recuperare?
+Giorgio De Santis"
+COM-STR-00689,NOL-STR-01522,2026-06-28 14:03:00,telefonata_trascritta,cliente,3956591767,,"Trascr. chiamata ore 09:37 (op. Paola) - cliente Elisa Mancini: Ho bucato una gomma con Toyota Corolla Touring Sports Hybrid vicino a Baveno, c'e' il kit riparazione o mandate un gommista?"
+COM-STR-00690,NOL-STR-01533,2026-08-19 15:05:00,nota_tecnico,tecnico,Elena,,"STR-17: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 16gg. M.R."
+COM-STR-00691,NOL-STR-01524,2026-07-16 09:44:00,modulo_web,cliente,roberta.conti.495@example.com,Grazie!,"Nome: Roberta Conti | Email: roberta.conti.495@example.com | Tel: 3786589255 | Messaggio: Ottimo servizio alla sede, il veicolo (Toyota Corolla Touring Sports Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-STR-00692,NOL-STR-01534,2026-08-29 13:15:00,modulo_web,cliente,lorenzo.rinaldi.406@example.it,Oggetto smarrito in auto,Nome: Lorenzo Rinaldi | Email: lorenzo.rinaldi.406@example.it | Tel: 3528903400 | Messaggio: Credo di aver dimenticato caricabatterie nel bagagliaio di Toyota Corolla Touring Sports Hybrid alla riconsegna. Si puo' recuperare?
+COM-STR-00693,NOL-STR-01518,2026-06-09 21:13:00,sms,cliente,3581974654,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00694,NOL-STR-01525,2026-07-17 17:46:00,sms,cliente,3576781545,,"Purtroppo un sasso/urto in manovra a Milano ha danneggiato il portiera lato guida (Toyota Corolla Touring Sports Hybrid), come procediamo?"
+COM-STR-00695,NOL-STR-01536,2026-09-16 10:59:00,whatsapp,cliente,3379128890,,"Al ritiro il mezzo (STR-17) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-STR-00696,NOL-STR-01540,2026-09-12 19:22:00,whatsapp,cliente,3549765651,,Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Baveno (GV586XY).
+COM-STR-00697,NOL-STR-01548,2026-10-22 16:42:00,whatsapp,cliente,3618291398,,"Segnalo un'ammaccatura su portiera lato guida rilevata su GV586XY a Omegna, il veicolo comunque marcia regolarmente."
+COM-STR-00698,NOL-STR-01503,2026-04-03 11:49:00,telefonata_trascritta,cliente,3435906983,,Trascr. chiamata ore 12:44 (op. Chiara) - cliente Beatrice Fontana: Posso consegnare il mezzo (GV586XY) con 4 ore di ritardo? Il treno da Omegna e' in ritardo.
+COM-STR-00699,NOL-STR-01538,2026-09-02 12:50:00,email,cliente,serena.santoro.520@example.it,Segnalazione danno,"Salve,
+Segnalo un'ammaccatura su specchietto destro rilevata su STR-17 a Novara, il veicolo comunque marcia regolarmente.
+Serena Santoro"
+COM-STR-00700,NOL-STR-01548,2026-10-22 17:24:00,email,cliente,luca.ricci.471@example.it,Segnalazione danno,"Egregi signori,
+Buongiorno, durante il parcheggio vicino a Domodossola ho graffiato il paraurti posteriore del mezzo (STR-17). Allego foto appena possibile.
+Luca Ricci"
+COM-STR-00701,NOL-STR-01495,2025-12-27 18:11:00,email,cliente,valentina.fontana.515@example.it,Avviso ritardo,"Buongiorno,
+Ritardo di 3h per coda sulla strada da Baveno, scusate. Mezzo STR-17
+Valentina Fontana"
+COM-STR-00702,NOL-STR-01548,2026-10-21 15:46:00,nota_tecnico,tecnico,Elena,,"STR-17: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Stefano"
+COM-STR-00703,NOL-STR-01540,2026-09-12 20:36:00,modulo_web,cliente,camilla.perotti.551@example.it,Oggetto smarrito in auto,Nome: Camilla Perotti | Email: camilla.perotti.551@example.it | Tel: 3379128890 | Messaggio: Credo di aver dimenticato ombrello nel bagagliaio di GV586XY alla riconsegna. Si puo' recuperare?
+COM-STR-00704,NOL-STR-01538,2026-09-02 20:03:00,email,cliente,serena.santoro.520@example.it,Danno GV586XY,"Gentile Buby Rent,
+Purtroppo un sasso/urto in manovra a Arona ha danneggiato il paraurti posteriore (GV586XY), come procediamo?
+Grazie e saluti
+Serena Santoro"
+COM-STR-00705,NOL-STR-01511,2026-05-16 14:30:00,email,cliente,info@romano77.example.it,Ottimo servizio,"Gentile Buby Rent,
+Ottimo servizio alla sede, il veicolo (Toyota Corolla Touring Sports Hybrid) era in perfetto stato e il ritiro rapidissimo.
+Distinti saluti
+Romano Meccanica Spa"
+COM-STR-00706,NOL-STR-01543,2026-09-29 18:13:00,email,cliente,andrea.ferrari.538@example.it,Danno GV586XY,"Gentile Buby Rent,
+Segnalo un'ammaccatura su portiera lato guida rilevata su GV586XY a Verbania, il veicolo comunque marcia regolarmente.
+Andrea Ferrari"
+COM-STR-00707,NOL-STR-01529,2026-08-09 09:52:00,nota_tecnico,tecnico,Davide,,"STR-17 - guasto climatizzatore riscontrato al rientro, ricambio ordinato in officina. fermo 6gg. Marco"
+COM-STR-00708,NOL-STR-01538,2026-09-02 09:08:00,nota_tecnico,tecnico,Marco,,"STR-17: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Elena"
+COM-STR-00709,NOL-STR-01548,2026-10-15 14:31:00,modulo_web,cliente,luca.ricci.471@example.it,Preventivo,"Nome: Luca Ricci | Email: luca.ricci.471@example.it | Tel: 3618291398 | Messaggio: Buongiorno, possiamo ritirare il mezzo fuori orario a Orta San Giulio? Arriviamo in treno la sera."
+COM-STR-00710,NOL-STR-01505,2026-04-18 20:56:00,email,cliente,silvia.bosio.537@example.org,Feedback noleggio,"Buongiorno,
+Esperieza eccellente nei dintorni di Milano, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Silvia Bosio"
+COM-STR-00711,NOL-STR-01497,2026-01-23 10:03:00,email,cliente,matteo.colombo.409@example.net,Richiesta informazioni,"Salve,
+Buongiorno, possiamo ritirare il mezzo fuori orario a Novara? Arriviamo in treno la sera.
+Grazie e saluti
+Matteo Colombo"
+COM-STR-00712,NOL-STR-01545,2026-10-16 08:20:00,email,cliente,roberta.costa.518@example.it,Chiarimento fattura,"Egregi signori,
+Contesto l'addebito di 35 euro sul noleggio di STR-17: i chilometri extra non tornano con il contachilometri.
+Distinti saluti
+Roberta Costa"
+COM-STR-00713,NOL-STR-01548,2026-10-18 09:48:00,email,cliente,luca.ricci.471@example.it,Estensione noleggio,"Salve,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Luca Ricci"
+COM-STR-00714,NOL-STR-01542,2026-09-22 08:58:00,email,cliente,matteo.vitale.508@example.net,Richiesta informazioni,"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Distinti saluti
+Matteo Vitale"
+COM-STR-00715,NOL-STR-01503,2026-04-03 10:42:00,email,cliente,beatrice.fontana.332@example.org,Riconsegna GV586XY,"Gentile Buby Rent,
+Non riesco ad arrivare in orario per il rientro di GV586XY, traffico intenso vicino a Baveno, arrivo tra 3 ore.
+Beatrice Fontana"
+COM-STR-00716,NOL-STR-01551,2026-11-09 17:09:00,email,cliente,giorgio.desantis.499@example.net,Preventivo,"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Giorgio De Santis"
+COM-STR-00717,NOL-STR-01503,2026-04-03 16:38:00,email,cliente,beatrice.fontana.332@example.org,Ritardo riconsegna,"Egregi signori,
+Posso consegnare il mezzo (GV586XY) con 4 ore di ritardo? Il treno da Orta San Giulio e' in ritardo.
+Distinti saluti
+Beatrice Fontana"
+COM-STR-00718,NOL-STR-01514,2026-05-30 11:05:00,modulo_web,cliente,info@serra118.example.org,Grazie!,"Nome: Serra Vini & Sapori Srl | Email: info@serra118.example.org | Tel: 3416898300 | Messaggio: Esperienza eccellente nei dintorni di Domodossola, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-STR-00719,NOL-STR-01506,2026-04-24 12:14:00,email,cliente,simone.gamba.441@example.it,Feedback noleggio,"Gentile Buby Rent,
+Grazie mille, tutto perfetto con GV586XY: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Simone Gamba"
+COM-STR-00720,NOL-STR-01566,2026-01-25 13:12:00,nota_tecnico,tecnico,Marco,,"RIT STR-18: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 45 euro. Elena"
+COM-STR-00721,NOL-STR-01605,2026-08-19 21:25:00,email,cliente,info@rinaldi103.example.org,Estensione noleggio,"Salve,
+Vorrei prolungare il noleggio di GN527YZ di altri 2 giorni, il mezzo e' libero?
+Rinaldi Service Srl"
+COM-STR-00722,NOL-STR-01624,2026-11-09 13:11:00,whatsapp,cliente,3744098096,,"Segnalo un'ammaccatura su paraurti posteriore rilevata su GN527YZ a Orta San Giulio, il veicolo comunque marcia regolarmente."
+COM-STR-00723,NOL-STR-01606,2026-08-15 15:39:00,email,cliente,info@rinaldi103.example.org,Annullo noleggio,"Gentile Buby Rent,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Rinaldi Service Srl"
+COM-STR-00724,NOL-STR-01566,2026-01-17 12:00:00,email,cliente,info@martinelli83.example.com,Disponibilita',"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Martinelli Consulting Srl"
+COM-STR-00725,NOL-STR-01570,2026-02-25 14:59:00,whatsapp,cliente,3641750298,,Posso consegnare il mezzo (GN527YZ) con 2 ore di ritardo? Il treno da Stresa e' in ritardo.
+COM-STR-00726,NOL-STR-01571,2026-03-03 11:04:00,email,cliente,laura.costa.597@example.it,Modifica prenotazione,"Buongiorno,
+Vorrei proungare il noleggio di GN527YZ di altri 2 giorni, il mezzo e' libero?
+Laura Costa"
+COM-STR-00727,NOL-STR-01600,2026-08-04 17:16:00,nota_tecnico,tecnico,Elena,,"RIT STR-18: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 60 euro. M.R."
+COM-STR-00728,NOL-STR-01557,2025-12-09 20:48:00,email,cliente,marco.gallo.375@example.it,Guasto GN527YZ,"Egregi signori,
+Si e' accesa una spia motore e sento un rumore anomalo su climatizzatore guidando vicino a Domodossola (GN527YZ).
+Grazie e saluti
+Marco Gallo"
+COM-STR-00729,NOL-STR-01570,2026-02-25 19:26:00,email,cliente,simone.rinaldi.387@example.com,Ritardo riconsegna,"Egregi signori,
+Ritardo di 3h per coda sulla strada da Verbania, scusate. Mezzo Ford Transit Custom L2
+Simone Rinaldi"
+COM-STR-00730,NOL-STR-01582,2026-05-01 08:00:00,email,cliente,info@esposito109.example.com,Assistenza stradale urgente,"Salve,
+Il mezzo (GN527YZ) non parte piu' vicino a Verbania, serve urgentemente assistenza stradale / carro attrezzi.
+Esposito Service Srl"
+COM-STR-00731,NOL-STR-01591,2026-06-08 17:44:00,telefonata_trascritta,cliente,3577298878,,"Trascr. chiamata ore 19:56 (op. Chiara) - cliente Riccardo Ferraro: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00732,NOL-STR-01611,2026-09-10 10:54:00,nota_tecnico,tecnico,M.R.,,"STR-18: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. M.R."
+COM-STR-00733,NOL-STR-01618,2026-10-14 13:27:00,sms,cliente,3959999723,,"Purtroppo un sasso/urto in manovra a Domodossola ha danneggiato il portiera lato guida (Ford Transit Custom L2), come procediamo?"
+COM-STR-00734,NOL-STR-01587,2026-06-01 21:19:00,whatsapp,cliente,3273420060,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00735,NOL-STR-01570,2026-02-25 21:30:00,email,cliente,simone.rinaldi.387@example.com,Avviso ritardo,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di GN527YZ, traffico intenso vicino a Orta San Giulio, arrivo tra 2 ore.
+Distinti saluti
+Simone Rinaldi"
+COM-STR-00736,NOL-STR-01618,2026-10-15 19:21:00,nota_tecnico,tecnico,M.R.,,"STR-18: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. L.G."
+COM-STR-00737,NOL-STR-01603,2026-08-09 16:53:00,email,cliente,camilla.lombardi.427@example.org,Disdetta,"Gentile Buby Rent,
+Purtoppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Camilla Lombardi"
+COM-STR-00738,NOL-STR-01611,2026-09-10 17:41:00,nota_tecnico,tecnico,L.G.,,"STR-18: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Davide"
+COM-STR-00739,NOL-STR-01595,2026-06-28 12:46:00,sms,cliente,3571291890,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00740,NOL-STR-01583,2026-05-11 13:08:00,whatsapp,cliente,3583470180,,Si e' accesa una spia motore e sento un rumore anomalo su cambio guidando vicino a Arona (GN527YZ).
+COM-STR-00741,NOL-STR-01568,2026-02-16 13:08:00,email,cliente,alessandro.tosco.501@example.com,Ritardo riconsegna,"Buongiorno,
+Ritardo di 3h per coda sulla strada da Baveno, scusate. Mezzo GN527YZ
+Grazie e saluti
+Alessandro Tosco"
+COM-STR-00742,NOL-STR-01603,2026-08-09 16:23:00,email,cliente,camilla.lombardi.427@example.org,Modifica prenotazione,"Buongiorno,
+Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+Grazie e saluti
+Camilla Lombardi"
+COM-STR-00743,NOL-STR-01609,2026-09-05 17:33:00,modulo_web,cliente,info@colombo130.example.it,Contestazione addebito,Nome: Colombo Service Srl | Email: info@colombo130.example.it | Tel: 3712432239 | Messaggio: La cauzione non e' anora stata sbloccata e vedo un addebito di 60 euro per un danno gia' presente al ritiro (Ford Transit Custom L2).
+COM-STR-00744,NOL-STR-01610,2026-09-03 11:26:00,email,cliente,elena.leone.506@example.org,Estensione noleggio,"Salve,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Grazie e saluti
+Elena Leone"
+COM-STR-00745,NOL-STR-01608,2026-09-01 16:41:00,telefonata_trascritta,cliente,3547486732,,Trascr. chiamata ore 09:09 (op. Chiara) - cliente Sara Romano: La cauzione non e' ancora stata sbloccata e vedo un addebito di 85 euro per un danno gia' presente al ritiro (Ford Transit Custom L2).
+COM-STR-00746,NOL-STR-01612,2026-09-13 11:37:00,nota_tecnico,tecnico,Stefano,,"STR-18: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 19gg. Elena"
+COM-STR-00747,NOL-STR-01614,2026-09-18 18:48:00,sms,cliente,3238341557,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00748,NOL-STR-01590,2026-06-12 13:22:00,telefonata_trascritta,cliente,3234355632,,"Trascr. chiamata ore 10:22 (op. Giulia) - cliente Serena De Santis: Il mezzo (GN527YZ) non parte piu' vicino a Omegna, serve urgentemente assistenza stradale / carro attrezzi."
+COM-STR-00749,NOL-STR-01616,2026-09-30 17:14:00,email,cliente,martina.mancini.504@example.org,Guasto elettrico GN527YZ,"Buongiorno,
+Il impiano elettrico del mezzo Ford Transit Custom L2 non si ricarica e segnala errore vicino a Novara, potete darci indicazioni?
+Martina Mancini"
+COM-STR-00750,NOL-STR-01655,2026-03-11 10:37:00,nota_tecnico,tecnico,Elena,,"EB-STR-005: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Davide"
+COM-STR-00751,NOL-STR-01659,2026-03-28 19:50:00,nota_tecnico,tecnico,Stefano,,"EB-STR-005: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. M.R."
+COM-STR-00752,NOL-STR-01638,2025-12-30 15:34:00,whatsapp,cliente,3329260222,,"Ho la paente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-STR-00753,NOL-STR-01652,2026-03-03 19:31:00,whatsapp,cliente,3366991453,,"Segnalo un'ammaccatura su portiera lato guida rilevata su EB-STR-005 a Orta San Giulio, il veicolo comunque marcia regolarmente."
+COM-STR-00754,NOL-STR-01701,2026-07-30 15:28:00,whatsapp,cliente,3869004993,,La cauzione non e' ancora stata sbloccata e vedo un addebito di 120 euro per un danno gia' presente al ritiro (EB-STR-005).
+COM-STR-00755,NOL-STR-01733,2026-10-08 19:02:00,modulo_web,cliente,fabio.gentile.535@example.org,Richiesta informazioni,Nome: Fabio Gentile | Email: fabio.gentile.535@example.org | Tel: 3686583244 | Messaggio: I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-STR-00756,NOL-STR-01740,2026-11-02 16:05:00,whatsapp,cliente,3695052055,,Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-STR-00757,NOL-STR-01640,2026-01-13 09:05:00,nota_tecnico,tecnico,Davide,,"EB-STR-005: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 21gg. Stefano"
+COM-STR-00758,NOL-STR-01679,2026-05-30 16:47:00,nota_tecnico,tecnico,Marco,,"EB-STR-005 - guasto freni riscontrato al rientro, ricambio ordinato in officina. fermo 3gg. L.G."
+COM-STR-00759,NOL-STR-01728,2026-09-19 09:10:00,nota_tecnico,tecnico,Elena,,"EB-STR-005 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 2gg. Stefano"
+COM-STR-00760,NOL-STR-01653,2026-03-07 08:25:00,nota_tecnico,tecnico,Elena,,"EB-STR-005: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. M.R."
+COM-STR-00761,NOL-STR-01702,2026-07-23 08:07:00,email,cliente,serena.marino.416@example.it,Guasto EB-STR-005,"Buongiorno,
+Si e' accsa una spia motore e sento un rumore anomalo su climatizzatore guidando vicino a Verbania (EB-STR-005).
+Grazie e saluti
+Serena Marino"
+COM-STR-00762,NOL-STR-01640,2025-12-31 10:46:00,telefonata_trascritta,cliente,3475095178,,"Trascr. chiamata ore 10:26 (op. Luca) - cliente Longo Meccanica Spa: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-STR-00763,NOL-STR-01662,2026-04-07 18:56:00,modulo_web,cliente,info@martinelli83.example.com,Pulizia veicolo,"Nome: Martinelli Consulting Srl | Email: info@martinelli83.example.com | Tel: 3838056926 | Messaggio: Al ritiro il mezzo (EB-STR-005) presentava sporco all'interno (sedili macchiati), segnalo per correttezza."
+COM-STR-00764,NOL-STR-01654,2026-02-28 12:54:00,modulo_web,cliente,fabio.coppola.335@example.com,Richiesta informazioni,Nome: Fabio Coppola | Email: fabio.coppola.335@example.com | Tel: 3995775217 | Messaggio: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00765,NOL-STR-01709,2026-08-03 12:01:00,email,cliente,giorgio.desantis.499@example.net,Cancellazione prenotazione,"Buongiorno,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Giorgio De Santis"
+COM-STR-00766,NOL-STR-01649,2026-02-23 12:03:00,nota_tecnico,tecnico,L.G.,,"EB-STR-005: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 19gg. M.R."
+COM-STR-00767,NOL-STR-01632,2025-11-30 21:31:00,email,cliente,ilaria.esposito.573@example.net,Disdetta,"Buongiorno,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Ilaria Esposito"
+COM-STR-00768,NOL-STR-01725,2026-09-05 17:22:00,email,cliente,elisa.longo.544@example.net,Preventivo,"Gentile Buby Rent,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Elisa Longo"
+COM-STR-00769,NOL-STR-01677,2026-05-23 18:47:00,nota_tecnico,tecnico,M.R.,,"EB-STR-005 - anomalia display, diagnosi centralina e sostituzione batteria. fermo 6gg. Elena"
+COM-STR-00770,NOL-STR-01698,2026-07-08 15:33:00,modulo_web,cliente,matteo.vitale.508@example.net,Cancellazione prenotazione,"Nome: Matteo Vitale | Email: matteo.vitale.508@example.net | Tel: 3612670200 | Messaggio: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00771,NOL-STR-01736,2026-10-26 09:30:00,email,cliente,elisa.fabbri.393@example.net,Ottimo servizio,"Buongiorno,
+Grazie mille, tutto perftto con EB-STR-005: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Grazie e saluti
+Elisa Fabbri"
+COM-STR-00772,NOL-STR-01688,2026-06-13 18:15:00,email,cliente,info@colombo130.example.it,Pulizia veicolo,"Buongiorno,
+Al ritiro il mezzo (Cube Kathmandu Hybrid) presentava sporco all'interno (peli animale), segnalo per correttezza.
+Distinti saluti
+Colombo Service Srl"
+COM-STR-00773,NOL-STR-01702,2026-07-21 16:25:00,whatsapp,cliente,3983956324,,"Purtroppo non posso piu' partire per motvi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-STR-00774,NOL-STR-01693,2026-06-21 12:24:00,email,cliente,francesca.ricci.370@example.com,Ritardo riconsegna,"Buongiorno,
+Non riesco ad arrivare in orario per il rientro di EB-STR-005, traffico intenso vicino a Baveno, arrivo tra 1 ore.
+Francesca Ricci"
+COM-STR-00775,NOL-STR-01638,2026-01-01 19:34:00,telefonata_trascritta,cliente,3329260222,,Trascr. chiamata ore 16:58 (op. Giulia) - cliente Nicola Coppola: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00776,NOL-STR-01705,2026-07-29 16:29:00,email,cliente,elisa.moretti.554@example.it,Pedaggio / ZTL,"Gentile Buby Rent,
+Ho ricevuto una notifica per ingresso ZTL vicino a Milano con il veicolo EB-STR-005, come saldo la pratica?
+Distinti saluti
+Elisa Moretti"
+COM-STR-00777,NOL-STR-01271,2026-05-24 08:59:00,email,cliente,info@rinaldi78.example.net,Preventivo,"Gentile Buby Rent,
+Ho la patente da 2 anni, posso noleggire un'auto o serve un'eta' minima?
+Rinaldi Logistica Srl"
+COM-STR-00778,NOL-STR-01685,2026-06-06 08:46:00,sms,cliente,3995315175,,Posso consegnare il mezzo (EB-STR-005) con 3 ore di ritardo? Il treno da Orta San Giulio e' in ritardo.
+COM-STR-00779,NOL-STR-01683,2026-06-04 13:50:00,nota_tecnico,tecnico,Marco,,"RIT EB-STR-005: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 30 euro. Stefano"
+COM-STR-00780,NOL-STR-01652,2026-03-03 13:06:00,whatsapp,cliente,3366991453,,"Segnalo un'ammaccatura su paraurti posteriore rilevata su EB-STR-005 a Arona, il veicolo comunque marcia regolarmente."
+COM-STR-00781,NOL-STR-01636,2025-12-22 08:26:00,nota_tecnico,tecnico,Stefano,,"RIT EB-STR-005: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 20 euro. Stefano"
+COM-STR-00782,NOL-STR-01702,2026-07-17 15:11:00,modulo_web,cliente,serena.marino.416@example.it,Annullo noleggio,"Nome: Serena Marino | Email: serena.marino.416@example.it | Tel: 3983956324 | Messaggio: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00783,NOL-STR-01681,2026-05-30 09:00:00,nota_tecnico,tecnico,Davide,,"EB-STR-005: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Davide"
+COM-STR-00784,NOL-STR-01670,2026-04-26 18:28:00,nota_tecnico,tecnico,Stefano,,"EB-STR-005 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 6gg. L.G."
+COM-STR-00785,NOL-STR-01733,2026-10-10 16:21:00,telefonata_trascritta,cliente,3686583244,,Trascr. chiamata ore 08:40 (op. Franco) - cliente Fabio Gentile: Contesto l'addebito di 85 euro sul noleggio di EB-STR-005: i chilometri extra non tornano con il contachilometri.
+COM-STR-00786,NOL-STR-01647,2026-02-18 20:07:00,nota_tecnico,tecnico,Davide,,"EB-STR-005: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 12gg. Stefano"
+COM-STR-00787,NOL-STR-01766,2026-03-23 18:30:00,whatsapp,cliente,3472995311,,"Al ritiro il mezzo (Bianchi E-Omnia C-Type) presentava sporco all'interno (odore fumo), segnalo per correttezza."
+COM-STR-00788,NOL-STR-01745,2025-11-10 13:55:00,email,cliente,marco.gallo.507@example.net,Contestazione addebito,"Salve,
+La cazione non e' ancora stata sbloccata e vedo un addebito di 85 euro per un danno gia' presente al ritiro (EB-STR-006).
+Distinti saluti
+Marco Gallo"
+COM-STR-00789,NOL-STR-01782,2026-05-04 20:51:00,sms,cliente,3982045636,,Contesto l'addebito di 85 euro sul noleggio di EB-STR-006: i chilometri extra non tornano con il contachilometri.
+COM-STR-00790,NOL-STR-01836,2026-10-23 14:37:00,modulo_web,cliente,chiara.colombo.374@example.net,Preventivo,"Nome: Chiara Colombo | Email: chiara.colombo.374@example.net | Tel: 3817134842 | Messaggio: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-STR-00791,NOL-STR-01755,2026-01-20 14:24:00,nota_tecnico,tecnico,Stefano,,"EB-STR-006 - anomalia display, diagnosi centralina e sostituzione batteria. fermo 6gg. Elena"
+COM-STR-00792,NOL-STR-01798,2026-07-04 15:29:00,telefonata_trascritta,cliente,3289618794,,"Trascr. chiamata ore 17:30 (op. Giulia) - cliente Valentina Esposito: Devo disire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00793,NOL-STR-01777,2026-04-18 18:28:00,nota_tecnico,tecnico,M.R.,,"EB-STR-006: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Davide"
+COM-STR-00794,NOL-STR-01811,2026-07-30 13:35:00,email,cliente,cristina.perotti.401@example.it,Richiesta informazioni,"Gentile Buby Rent,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Cristina Perotti"
+COM-STR-00795,NOL-STR-01777,2026-04-18 13:24:00,nota_tecnico,tecnico,Stefano,,"EB-STR-006: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Davide"
+COM-STR-00796,NOL-STR-01796,2026-06-29 13:25:00,nota_tecnico,tecnico,L.G.,,"EB-STR-006: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. L.G."
+COM-STR-00797,NOL-STR-01789,2026-05-31 16:54:00,email,cliente,riccardo.perotti.464@example.net,Modifica prenotazione,"Salve,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Distinti saluti
+Riccardo Perotti"
+COM-STR-00798,NOL-STR-01789,2026-06-08 11:53:00,sms,cliente,3529313534,,"Al ritiro il mezzo (EB-STR-006) presentava sporco all'interno (fango), segnalo per correttezza."
+COM-STR-00799,NOL-STR-01780,2026-04-20 21:33:00,email,cliente,paolo.lombardi.552@example.org,Disponibilita',"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Grazie e saluti
+Paolo Lombardi"
+COM-STR-00800,NOL-STR-01796,2026-06-29 16:52:00,modulo_web,cliente,claudio.martinelli.432@example.org,Segnalazione danno,"Nome: Claudio Martinelli | Email: claudio.martinelli.432@example.org | Tel: 3541566662 | Messaggio: Segnalo un'ammaccatura su cerchio anteriore rilevata su EB-STR-006 a Milano, il veicolo comunque marcia regolarmente."
+COM-STR-00801,NOL-STR-01788,2026-05-31 08:56:00,nota_tecnico,tecnico,Davide,,"EB-STR-006 - recupero con carro attrezzi da Verbania, mezzo rientrato in officina. fermo 1gg. M.R."
+COM-STR-00802,NOL-STR-01754,2026-01-22 08:45:00,email,cliente,info@bosio108.example.it,Ottimo servizio,"Salve,
+Ottimo servizio alla sede, il veicolo (Bianchi E-Omnia C-Type) era in perfetto stato e il ritiro rapidissimo.
+Bosio Cantine Srl"
+COM-STR-00803,NOL-STR-01777,2026-04-18 14:43:00,modulo_web,cliente,andrea.moretti.345@example.com,Danno EB-STR-006,"Nome: Andrea Moretti | Email: andrea.moretti.345@example.com | Tel: 3368158882 | Messaggio: Segnalo un'ammaccatura su fanale posteriore rilevata su Bianchi E-Omnia C-Type a Arona, il veicolo comunque marcia regolarmente."
+COM-STR-00804,NOL-STR-01796,2026-06-29 12:21:00,email,cliente,claudio.martinelli.432@example.org,Graffio al veicolo,"Buongiorno,
+Purtroppo un sasso/urto in manovra a Baveno ha danneggiato il cerchio anteriore (EB-STR-006), come procediamo?
+Distinti saluti
+Claudio Martinelli"
+COM-STR-00805,NOL-STR-01822,2026-09-11 19:55:00,modulo_web,cliente,silvia.dangelo.356@example.it,Ritardo riconsegna,Nome: Silvia D'Angelo | Email: silvia.dangelo.356@example.it | Tel: 3493884679 | Messaggio: Posso consegnare il mezzo (Bianchi E-Omnia C-Type) con 2 ore di ritardo? Il treno da Novara e' in ritardo.
+COM-STR-00806,NOL-STR-01819,2026-08-15 09:04:00,telefonata_trascritta,cliente,3417580455,,Trascr. chiamata ore 17:58 (op. Luca) - cliente Galli Service Srl: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00807,NOL-STR-01786,2026-05-20 09:43:00,nota_tecnico,tecnico,Marco,,"EB-STR-006 - guasto climatizzatore riscontrato al rientro, ricambio ordinato in officina. fermo 7gg. L.G."
+COM-STR-00808,NOL-STR-01831,2026-10-08 10:00:00,telefonata_trascritta,cliente,3691495242,,Trascr. chiamata ore 16:40 (op. Chiara) - cliente Leone Consulting Srl: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-STR-00809,NOL-STR-01777,2026-04-18 16:28:00,whatsapp,cliente,3368158882,,"Purtroppo un sasso/urto in manovra a Arona ha danneggiato il fanale posteriore (EB-STR-006), come procediamo?"
+COM-STR-00810,NOL-STR-01786,2026-05-20 12:55:00,nota_tecnico,tecnico,Elena,,"EB-STR-006 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 1gg. Marco"
+COM-STR-00811,NOL-STR-01752,2026-01-07 13:20:00,modulo_web,cliente,riccardo.pellegrino.340@example.net,Contestazione addebito,Nome: Riccardo Pellegrino | Email: riccardo.pellegrino.340@example.net | Tel: 3457618625 | Messaggio: La cauzione non e' ancora stata sbloccata e vedo un addebito di 50 euro per un danno gia' presente al ritiro (EB-STR-006).
+COM-STR-00812,NOL-STR-01777,2026-04-18 09:03:00,telefonata_trascritta,cliente,3368158882,,"Trascr. chiamata ore 11:24 (op. Chiara) - cliente Andrea Moretti: Buongiorno, durante il parcheggio vicino a Stresa ho graffiato il fanale posteriore del mezzo (EB-STR-006). Allego foto appena possibile."
+COM-STR-00813,NOL-STR-01805,2026-07-24 08:29:00,email,cliente,info@santoro137.example.org,Guasto EB-STR-006,"Buongiorno,
+Si e' accesa una spia motore e sento un rumore anomalo su climatizzatore guidando vicino a Arona (EB-STR-006).
+Distinti saluti
+Santoro Consulting Srl"
+COM-STR-00814,NOL-STR-01768,2026-03-27 11:02:00,nota_operatore,operatore,Paola,,"verbale EB-STR-006 - Baveno - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-STR-00815,NOL-STR-01777,2026-04-18 17:33:00,nota_tecnico,tecnico,L.G.,,"EB-STR-006: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Marco"
+COM-STR-00816,NOL-STR-01830,2026-10-08 09:30:00,email,cliente,alessandro.gerbino.570@example.com,Notifica verbale,"Buongiorno,
+Ho ricevuto una noifica per ingresso ZTL vicino a Stresa con il veicolo EB-STR-006, come saldo la pratica?
+Distinti saluti
+Alessandro Gerbino"
+COM-STR-00817,NOL-STR-01853,2026-01-06 10:06:00,telefonata_trascritta,cliente,3232669731,,Trascr. chiamata ore 18:45 (op. Franco) - cliente Bianchi Vini & Sapori Srl: Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+COM-STR-00818,NOL-STR-01900,2026-07-25 18:36:00,email,cliente,info@martinelli116.example.com,Modifica prenotazione,"Gentile Buby Rent,
+Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+Grazie e saluti
+Martinelli Impianti Snc"
+COM-STR-00819,NOL-STR-01849,2025-12-26 19:52:00,sms,cliente,3865181379,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00820,NOL-STR-01941,2026-11-12 16:46:00,email,cliente,luca.gamba.342@example.org,Segnalazione igiene,"Egregi signori,
+Al ritiro il mezzo (EB-STR-007) presentava sporco all'interno (sedili macchiati), segnalo per correttezza.
+Luca Gamba"
+COM-STR-00821,NOL-STR-01879,2026-05-15 20:49:00,email,cliente,elisa.longo.411@example.com,Grazie!,"Egregi signori,
+Ottimo serizio alla sede, il veicolo (Bianchi E-Omnia C-Type) era in perfetto stato e il ritiro rapidissimo.
+Distinti saluti
+Elisa Longo"
+COM-STR-00822,NOL-STR-01921,2026-09-18 17:57:00,whatsapp,cliente,3534790372,,"Non riesco ad arrivare in orario per il rientro di EB-STR-007, traffico intenso vicino a Omegna, arrivo tra 2 ore."
+COM-STR-00823,NOL-STR-01927,2026-10-02 14:19:00,nota_tecnico,tecnico,Davide,,"EB-STR-007: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Elena"
+COM-STR-00824,NOL-STR-01884,2026-06-03 13:20:00,sms,cliente,3378926673,,"Ritardo di 1h per coda sulla strada da Verbania, scusate. Mezzo Bianchi E-Omnia C-Type"
+COM-STR-00825,NOL-STR-01887,2026-06-14 16:08:00,telefonata_trascritta,cliente,3574223342,,"Trascr. chiamata ore 10:08 (op. Franco) - cliente Francesca Ricci: Vorrei prolungre il noleggio di EB-STR-007 di altri 2 giorni, il mezzo e' libero?"
+COM-STR-00826,NOL-STR-01859,2026-01-30 14:36:00,whatsapp,cliente,3293313075,,"Buongiorno, possiamo riirare il mezzo fuori orario a Stresa? Arriviamo in treno la sera."
+COM-STR-00827,NOL-STR-01885,2026-06-07 09:26:00,nota_operatore,operatore,Luca,,"verbale EB-STR-007 - Novara - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 85 euro"
+COM-STR-00828,NOL-STR-01927,2026-10-02 14:43:00,nota_tecnico,tecnico,L.G.,,"EB-STR-007: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. M.R."
+COM-STR-00829,NOL-STR-01930,2026-10-05 18:41:00,email,cliente,laura.galli.460@example.org,Graffio al veicolo,"Buongiorno,
+Buongiorno, durante il parcheggio vicino a Stresa ho graffiato il parafango anteriore del mezzo (EB-STR-007). Allego foto appena possibile.
+Distinti saluti
+Laura Galli"
+COM-STR-00830,NOL-STR-01872,2026-04-04 21:54:00,email,cliente,info@coppola125.example.net,Segnalazione igiene,"Buongiorno,
+Al ritiro il mezzo (EB-STR-007) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza.
+Grazie e saluti
+Coppola Edilizia Srl"
+COM-STR-00831,NOL-STR-01885,2026-06-06 10:50:00,nota_tecnico,tecnico,M.R.,,"EB-STR-007: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Elena"
+COM-STR-00832,NOL-STR-01919,2026-09-10 14:52:00,email,cliente,silvia.santoro.509@example.net,Modifica prenotazione,"Buongiorno,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Distinti saluti
+Silvia Santoro"
+COM-STR-00833,NOL-STR-01911,2026-08-24 17:21:00,email,cliente,info@greco131.example.com,Ritardo riconsegna,"Egregi signori,
+Ritardo di 4h per coda sulla strada da Baveno, scusate. Mezzo Bianchi E-Omnia C-Type
+Grazie e saluti
+Greco Logistica Srl"
+COM-STR-00834,NOL-STR-01904,2026-08-10 12:23:00,nota_tecnico,tecnico,Stefano,,"EB-STR-007 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 2gg. Marco"
+COM-STR-00835,NOL-STR-01847,2025-12-26 17:49:00,whatsapp,cliente,3712432239,,"Chiedo verifica della fattura per EB-STR-007, l'importo addebitato e' superiore di 60 euro rispetto al preventivo."
+COM-STR-00836,NOL-STR-01844,2025-12-15 12:05:00,nota_tecnico,tecnico,Davide,,"EB-STR-007: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. L.G."
+COM-STR-00837,NOL-STR-01899,2026-07-28 21:59:00,sms,cliente,3822324753,,"Esperienza eccellente nei dintorni di Domodossola, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-STR-00838,NOL-STR-01911,2026-08-24 12:27:00,email,cliente,info@greco131.example.com,Avviso ritardo,"Egregi signori,
+Posso consegnare il mezzo (EB-STR-007) con 2 ore di ritardo? Il treno da Novara e' in ritardo.
+Greco Logistica Srl"
+COM-STR-00839,NOL-STR-01931,2026-10-06 11:23:00,nota_tecnico,tecnico,Marco,,"EB-STR-007: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Stefano"
+COM-STR-00840,NOL-STR-01921,2026-09-18 11:18:00,email,cliente,beatrice.barbieri.583@example.com,Ritardo riconsegna,"Gentile Buby Rent,
+Posso consegnare il mezzo (Bianchi E-Omnia C-Type) con 2 ore di ritardo? Il treno da Omegna e' in ritardo.
+Grazie e saluti
+Beatrice Barbieri"
+COM-STR-00841,NOL-STR-01923,2026-09-20 20:43:00,email,cliente,simone.esposito.534@example.com,Cancellazione prenotazione,"Buongiorno,
+Purtoppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Simone Esposito"
+COM-STR-00842,NOL-STR-01931,2026-10-06 13:44:00,email,cliente,sara.giordano.330@example.it,Danno EB-STR-007,"Salve,
+Buongiorno, durante il parcheggio vicino a Domodossola ho graffiato il specchietto destro del mezzo (EB-STR-007). Allego foto appena possibile.
+Sara Giordano"
+COM-STR-00843,NOL-STR-01932,2026-10-03 14:45:00,email,cliente,federico.perotti.351@example.org,Annullo noleggio,"Salve,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Distinti saluti
+Federico Perotti"
+COM-STR-00844,NOL-STR-01847,2025-12-22 15:46:00,nota_tecnico,tecnico,M.R.,,"EB-STR-007: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Stefano"
+COM-STR-00845,NOL-STR-01897,2026-07-25 21:49:00,email,cliente,laura.ferrero.540@example.it,Ottimo servizio,"Gentile Buby Rent,
+Esperienza eccellente nei dintorni di Milano, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Laura Ferrero"
+COM-STR-00846,NOL-STR-01862,2026-02-19 14:53:00,email,cliente,francesca.bosio.524@example.net,Richiesta informazioni,"Buongiorno,
+Buongiorno, possiamo ritirare il mezzo fuori orario a Orta San Giulio? Arriviamo in treno la sera.
+Grazie e saluti
+Francesca Bosio"
+COM-STR-00847,NOL-STR-02002,2026-06-18 17:49:00,telefonata_trascritta,cliente,3851843973,,"Trascr. chiamata ore 15:05 (op. Chiara) - cliente Barbieri Service Srl: Non riesco ad arrivare in orario per il rientro di EB-STR-008, traffico intenso vicino a Omegna, arrivo tra 1 ore."
+COM-STR-00848,NOL-STR-02014,2026-07-16 09:43:00,whatsapp,cliente,3776626978,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00849,NOL-STR-01966,2026-03-13 19:17:00,email,cliente,riccardo.pellegrino.340@example.net,Feedback noleggio,"Gentile Buby Rent,
+Grazie mille, tutto perfetto con EB-STR-008: peronale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Riccardo Pellegrino"
+COM-STR-00850,NOL-STR-01990,2026-05-18 17:29:00,whatsapp,cliente,3417124111,,"Ritardo di 4h per coda sulla strada da Verbania, scusate. Mezzo EB-STR-008"
+COM-STR-00851,NOL-STR-01949,2025-12-01 19:24:00,sms,cliente,3349558394,,Credo di aver dimenticato zaino nel bagagliaio di EB-STR-008 alla riconsegna. Si puo' recuperare?
+COM-STR-00852,NOL-STR-02007,2026-06-19 17:24:00,email,cliente,giorgio.marino.380@example.net,Disdetta,"Salve,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Giorgio Marino"
+COM-STR-00853,NOL-STR-01987,2026-05-09 16:48:00,nota_tecnico,tecnico,M.R.,,"EB-STR-008: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 14gg. M.R."
+COM-STR-00854,NOL-STR-01987,2026-05-09 16:51:00,modulo_web,cliente,info@gerbino91.example.org,Danno EB-STR-008,"Nome: Gerbino Impianti Snc | Email: info@gerbino91.example.org | Tel: 3849364672 | Messaggio: Purtroppo un sasso/urto in manovra a Orta San Giulio ha danneggiato il portiera lato guida (Cube Reaction Hybrid), come procediamo?"
+COM-STR-00855,NOL-STR-01971,2026-04-01 16:17:00,nota_tecnico,tecnico,Elena,,"RIT EB-STR-008: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 20 euro. M.R."
+COM-STR-00856,NOL-STR-01961,2026-02-10 17:26:00,whatsapp,cliente,3401586764,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-STR-00857,NOL-STR-02049,2026-10-01 17:50:00,nota_operatore,operatore,Chiara,,"verbale EB-STR-008 - Omegna - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-STR-00858,NOL-STR-01980,2026-04-23 08:54:00,telefonata_trascritta,cliente,3809951278,,"Trascr. chiamata ore 16:57 (op. Paola) - cliente Matteo Marchetti: Grazie mille, tutto perfetto con EB-STR-008: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-STR-00859,NOL-STR-01976,2026-04-16 20:03:00,telefonata_trascritta,cliente,3435906983,,Trascr. chiamata ore 14:30 (op. Franco) - cliente Beatrice Fontana: Contesto l'addebito di 85 euro sul noleggio di Cube Reaction Hybrid: i chilometri extra non tornano con il contachilometri.
+COM-STR-00860,NOL-STR-01963,2026-02-18 19:08:00,whatsapp,cliente,3596328021,,"Purtroppo un sasso/urto in manovra a Novara ha danneggiato il specchietto desro (Cube Reaction Hybrid), come procediamo?"
+COM-STR-00861,NOL-STR-01985,2026-05-03 16:12:00,modulo_web,cliente,laura.perotti.445@example.it,Riconsegna EB-STR-008,Nome: Laura Perotti | Email: laura.perotti.445@example.it | Tel: 3942872428 | Messaggio: Posso consegnare il mezzo (EB-STR-008) con 4 ore di ritardo? Il treno da Baveno e' in ritardo.
+COM-STR-00862,NOL-STR-01990,2026-05-18 12:37:00,email,cliente,giulia.gamba.577@example.org,Guasto EB-STR-008,"Buongiorno,
+Si e' accesa una spia motore e sento un rumore anomalo su frizione guidando vicino a Omegna (EB-STR-008).
+Giulia Gamba"
+COM-STR-00863,NOL-STR-02056,2026-10-31 20:23:00,whatsapp,cliente,3277770697,,"Al ritiro il mezzo (Cube Reaction Hybrid) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-STR-00864,NOL-STR-02016,2026-07-24 19:18:00,email,cliente,paolo.amato.358@example.com,Problema meccanico,"Buongiorno,
+Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Orta San Giulio (Cube Reaction Hybrid).
+Paolo Amato"
+COM-STR-00865,NOL-STR-02027,2026-08-09 20:20:00,email,cliente,serena.santoro.520@example.it,Danno EB-STR-008,"Egregi signori,
+Buongiorno, durante il parcheggio vicino a Omegna ho graffiato il portiera lato guida del mezzo (EB-STR-008). Allego foto appena possibile.
+Distinti saluti
+Serena Santoro"
+COM-STR-00866,NOL-STR-01963,2026-02-15 11:25:00,email,cliente,matteo.colombo.409@example.net,Estensione noleggio,"Buongiorno,
+Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+Matteo Colombo"
+COM-STR-00867,NOL-STR-01960,2026-02-20 11:34:00,nota_tecnico,tecnico,M.R.,,"RIT EB-STR-008: interno sporco (fango), lavaggio straordinario, addebito pulizia 45 euro. Stefano"
+COM-STR-00868,NOL-STR-01953,2025-12-22 13:14:00,nota_tecnico,tecnico,Elena,,"EB-STR-008: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. Marco"
+COM-STR-00869,NOL-STR-02014,2026-07-16 20:15:00,telefonata_trascritta,cliente,3776626978,,"Trascr. chiamata ore 13:54 (op. Chiara) - cliente Federico Tosco: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00870,NOL-STR-01985,2026-05-04 16:37:00,email,cliente,laura.perotti.445@example.it,Avviso ritardo,"Salve,
+Ritardo di 4h per coda sulla strada da Milano, scusate. Mezzo EB-STR-008
+Laura Perotti"
+COM-STR-00871,NOL-STR-02002,2026-06-19 09:53:00,whatsapp,cliente,3399538930,,"Grazie mille, tutto perfetto con EB-STR-008: personale gentile e mezzo pulitissimo. Tornermo sicuramente!"
+COM-STR-00872,NOL-STR-01964,2026-02-24 16:32:00,whatsapp,cliente,3417580455,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-STR-00873,NOL-STR-02037,2026-09-10 08:44:00,email,cliente,giulia.gamba.577@example.org,Gomma forata,"Gentile Buby Rent,
+Ho bucato una gomma con EB-STR-008 vicino a Verbania, c'e' il kit riparazione o mandate un gommista?
+Giulia Gamba"
+COM-STR-00874,NOL-STR-02008,2026-07-07 21:55:00,email,cliente,info@marino110.example.net,Segnalazione igiene,"Gentile Buby Rent,
+Al ritiro il mezzo (Cube Reaction Hybrid) presentava sporco all'interno (peli animale), segnalo per correttezza.
+Distinti saluti
+Marino Edilizia Srl"
+COM-STR-00875,NOL-STR-01948,2025-11-28 10:28:00,nota_operatore,operatore,Luca,,"verbale EB-STR-008 - Domodossola - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-STR-00876,NOL-STR-01980,2026-04-27 15:40:00,nota_operatore,operatore,Franco,,"verbale EB-STR-008 - Baveno - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-STR-00877,NOL-STR-01960,2026-02-15 12:25:00,modulo_web,cliente,alessia.serra.450@example.net,Problema meccanico,Nome: Alessia Serra | Email: alessia.serra.450@example.net | Tel: 3812858718 | Messaggio: Si e' accesa una spia motore e sento un rumore anomalo su frizione guidando vicino a Verbania (EB-STR-008).
+COM-STR-00878,NOL-STR-01971,2026-04-02 13:00:00,email,cliente,claudio.lombardi.398@example.it,Contestazione addebito,"Salve,
+Chiedo verifica della fattura per EB-STR-008, l'importo addebitato e' superiore di 35 euro rispetto al preventivo.
+Claudio Lombardi"
+COM-STR-00879,NOL-STR-01945,2025-11-21 14:58:00,modulo_web,cliente,beatrice.pellegrino.510@example.net,Grazie!,"Nome: Beatrice Pellegrino | Email: beatrice.pellegrino.510@example.net | Tel: 3498849832 | Messaggio: Grazie mille, tutto perfetto con EB-STR-008: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"

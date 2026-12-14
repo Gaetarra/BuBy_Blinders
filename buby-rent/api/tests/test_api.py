@@ -611,3 +611,243 @@ def test_transfer_workflow(client: TestClient):
     # Vehicle should now be at sede 2
     veicoli_sede2 = client.get("/dashboard/flotta?sede_id=2", headers=headers)
     assert any(v["id"] == 1 for v in veicoli_sede2.json()["veicoli"])
+
+
+def test_noleggiato_e_prenotato_senza_rientro_futuro_sono_bloccati(client: TestClient):
+    admin_token = login(client, "admin@example.test", "admin-test-password")
+    admin_headers = {"Authorization": f"Bearer {admin_token}"}
+    customer_token = login(client, "cliente@example.test", "customer-test-password")
+    customer_headers = {"Authorization": f"Bearer {customer_token}"}
+    inizio, fine = _periodo()
+
+    assert (
+        client.patch(
+            "/veicoli/1/stato", headers=admin_headers, json={"stato": "noleggiato"}
+        ).status_code
+        == 200
+    )
+    assert (
+        client.patch(
+            "/veicoli/2/stato", headers=admin_headers, json={"stato": "prenotato"}
+        ).status_code
+        == 200
+    )
+
+    disponibili = client.get(
+        "/veicoli/disponibili", params={"sede_id": 1, "da": inizio, "a": fine}
+    )
+    assert disponibili.status_code == 200
+    assert disponibili.json() == []
+
+    for veicolo_id in (1, 2):
+        tentativo = client.post(
+            "/prenotazioni",
+            headers=customer_headers,
+            json={"veicolo_id": veicolo_id, "inizio": inizio, "fine": fine},
+        )
+        assert tentativo.status_code == 409
+        assert tentativo.json()["detail"] == "Veicolo non noleggiabile"
+
+
+def test_noleggiato_con_rientro_futuro_certo_e_prenotabile_dopo_la_fine(client: TestClient):
+    admin_token = login(client, "admin@example.test", "admin-test-password")
+    admin_headers = {"Authorization": f"Bearer {admin_token}"}
+    customer_token = login(client, "cliente@example.test", "customer-test-password")
+    customer_headers = {"Authorization": f"Bearer {customer_token}"}
+
+    adesso = datetime.now().replace(microsecond=0)
+    inizio_attuale = (adesso + timedelta(hours=2)).isoformat()
+    fine_attuale = (adesso + timedelta(days=2)).isoformat()
+
+    pren = client.post(
+        "/prenotazioni",
+        headers=admin_headers,
+        json={
+            "veicolo_id": 1,
+            "cliente_id": 1,
+            "inizio": inizio_attuale,
+            "fine": fine_attuale,
+        },
+    )
+    assert pren.status_code == 201
+    assert (
+        client.post(
+            f"/prenotazioni/{pren.json()['id']}/checkin",
+            headers=admin_headers,
+            json={"km": 100},
+        ).status_code
+        == 200
+    )
+
+    # Durante il noleggio in_corso: non disponibile
+    sovrapposto = client.get(
+        "/veicoli/disponibili",
+        params={
+            "sede_id": 1,
+            "da": (adesso + timedelta(days=1)).isoformat(),
+            "a": (adesso + timedelta(days=3)).isoformat(),
+        },
+    )
+    assert sovrapposto.status_code == 200
+    assert all(v["id"] != 1 for v in sovrapposto.json())
+
+    # Dopo la fine certa del noleggio in_corso: disponibile e prenotabile
+    dopo_inizio = (adesso + timedelta(days=3)).isoformat()
+    dopo_fine = (adesso + timedelta(days=4)).isoformat()
+    futuro = client.get(
+        "/veicoli/disponibili",
+        params={"sede_id": 1, "da": dopo_inizio, "a": dopo_fine},
+    )
+    assert futuro.status_code == 200
+    assert any(v["id"] == 1 for v in futuro.json())
+
+    nuova = client.post(
+        "/prenotazioni",
+        headers=customer_headers,
+        json={"veicolo_id": 1, "inizio": dopo_inizio, "fine": dopo_fine},
+    )
+    assert nuova.status_code == 201
+
+
+def test_noleggio_in_corso_scaduto_blocca_fino_al_checkout(client: TestClient):
+    from app.database import get_db
+    from app.models import Prenotazione, Veicolo
+
+    admin_token = login(client, "admin@example.test", "admin-test-password")
+    admin_headers = {"Authorization": f"Bearer {admin_token}"}
+    customer_token = login(client, "cliente@example.test", "customer-test-password")
+    customer_headers = {"Authorization": f"Bearer {customer_token}"}
+
+    adesso = datetime.now().replace(microsecond=0)
+    db_gen = app.dependency_overrides[get_db]()
+    db = next(db_gen)
+    try:
+        veicolo = db.get(Veicolo, 1)
+        veicolo.stato = "noleggiato"
+        pren = Prenotazione(
+            veicolo_id=1,
+            cliente_id=1,
+            sede_ritiro_id=1,
+            sede_riconsegna_id=1,
+            inizio=adesso - timedelta(days=5),
+            fine=adesso - timedelta(days=2),
+            stato="in_corso",
+        )
+        db.add(pren)
+        db.commit()
+        pren_id = pren.id
+    finally:
+        db_gen.close()
+
+    inizio, fine = _periodo()
+    bloccati = client.get(
+        "/veicoli/disponibili", params={"sede_id": 1, "da": inizio, "a": fine}
+    )
+    assert bloccati.status_code == 200
+    assert all(v["id"] != 1 for v in bloccati.json())
+
+    rifiutata = client.post(
+        "/prenotazioni",
+        headers=customer_headers,
+        json={"veicolo_id": 1, "inizio": inizio, "fine": fine},
+    )
+    assert rifiutata.status_code == 409
+    assert rifiutata.json()["detail"] == "Veicolo non noleggiabile"
+
+    # Dopo il check-out il veicolo torna disponibile
+    checkout = client.post(
+        f"/prenotazioni/{pren_id}/checkout",
+        headers=admin_headers,
+        json={"km": 120},
+    )
+    assert checkout.status_code == 200
+
+    liberi = client.get(
+        "/veicoli/disponibili", params={"sede_id": 1, "da": inizio, "a": fine}
+    )
+    assert liberi.status_code == 200
+    assert any(v["id"] == 1 for v in liberi.json())
+
+
+def test_prenotato_con_prenotazione_futura_segue_il_calendario(client: TestClient):
+    admin_token = login(client, "admin@example.test", "admin-test-password")
+    admin_headers = {"Authorization": f"Bearer {admin_token}"}
+    adesso = datetime.now().replace(microsecond=0)
+
+    inizio_pren = (adesso + timedelta(days=2)).isoformat()
+    fine_pren = (adesso + timedelta(days=3)).isoformat()
+    assert (
+        client.post(
+            "/prenotazioni",
+            headers=admin_headers,
+            json={
+                "veicolo_id": 1,
+                "cliente_id": 1,
+                "inizio": inizio_pren,
+                "fine": fine_pren,
+            },
+        ).status_code
+        == 201
+    )
+    assert (
+        client.patch(
+            "/veicoli/1/stato", headers=admin_headers, json={"stato": "prenotato"}
+        ).status_code
+        == 200
+    )
+
+    occupato = client.get(
+        "/veicoli/disponibili",
+        params={"sede_id": 1, "da": inizio_pren, "a": fine_pren},
+    )
+    assert all(v["id"] != 1 for v in occupato.json())
+
+    libero = client.get(
+        "/veicoli/disponibili",
+        params={
+            "sede_id": 1,
+            "da": (adesso + timedelta(days=5)).isoformat(),
+            "a": (adesso + timedelta(days=6)).isoformat(),
+        },
+    )
+    assert any(v["id"] == 1 for v in libero.json())
+
+
+def test_disponibili_valida_intervallo_e_giorni_extra_ceil_con_orari(client: TestClient):
+    from app.database import get_db
+    from app.models import Prenotazione
+
+    customer_token = login(client, "cliente@example.test", "customer-test-password")
+    headers = {"Authorization": f"Bearer {customer_token}"}
+
+    invalido = client.get(
+        "/veicoli/disponibili",
+        params={
+            "sede_id": 1,
+            "da": "2026-12-20T18:00:00",
+            "a": "2026-12-20T09:00:00",
+        },
+    )
+    assert invalido.status_code == 422
+
+    # 1 giorno e 9 ore (33h) -> 2 giorni a scatti di 24h -> 2 * 10€ = 20€
+    created = client.post(
+        "/prenotazioni",
+        headers=headers,
+        json={
+            "veicolo_id": 1,
+            "inizio": "2026-12-20T09:00:00",
+            "fine": "2026-12-21T18:00:00",
+            "km_illimitati": True,
+        },
+    )
+    assert created.status_code == 201
+    pren_id = created.json()["id"]
+
+    db_gen = app.dependency_overrides[get_db]()
+    db = next(db_gen)
+    try:
+        pren = db.get(Prenotazione, pren_id)
+        assert float(pren.extra_servizi_eur) == 20.0
+    finally:
+        db_gen.close()

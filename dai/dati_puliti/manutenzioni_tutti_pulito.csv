@@ -36,7 +36,7 @@ INT-ALB-0034,ALB-02,2026-02-12,2026-02-18,6.0,elettrico/batteria,guasto elettric
 INT-ALB-0035,ALB-04,2026-02-15,2026-02-18,3.0,meccanica,,Carrozzeria Gallo,116728,548.0,no,NOL-ALB-00177,chiuso
 INT-ALB-0036,ALB-03,2026-02-16,2026-02-17,1.0,pulizia profonda,pulizia straordinaria,Autofficina Langhe,44051,30.0,si,NOL-ALB-00210,chiuso
 INT-ALB-0037,ALB-01,2026-02-23,2026-02-24,1.0,vetri,striscio di ernice,Autofficina Langhe,86631,166.0,si,NOL-ALB-00219,chiuso
-INT-ALB-0038,EB-ALB-003,2026-02-23,2026-03-12,17.0,bici,,Ciclofficina Alba,895,109.4,no,NOL-ALB-00151,chiuso
+INT-ALB-0038,EB-ALB-003,2026-02-23,2026-03-12,17.0,bici,,Ciclofficina Alba,895,1094.0,no,NOL-ALB-00151,chiuso
 INT-ALB-0039,ALB-08,2026-02-27,2026-03-01,2.0,meccanica,guasto meccanico in noleggio,Autofficina Langhe,63735,462.0,,NOL-ALB-00228,chiuso
 INT-ALB-0040,EB-ALB-001,2026-03-06,2026-03-07,1.0,tagliando,tagliando programmato,Bici Service Langhe,2310,98.0,no,,chiuso
 INT-ALB-0041,ALB-06,2026-03-10,2026-03-12,2.0,tagliando,tagliando programmato,Carrozzeria Gallo,52469,305.0,no,,chiuso
@@ -75,13 +75,13 @@ INT-ALB-0073,ALB-04,2026-05-06,2026-05-07,1.0,cambio gomme estive,cambio stagion
 INT-ALB-0074,EB-ALB-002,2026-05-09,2026-05-11,2.0,bici,graffi sul telaio,Bici Service Langhe,3215,58.0,si,NOL-ALB-00386,chiuso
 INT-ALB-0075,EB-ALB-003,2026-05-09,2026-05-10,1.0,elettrico/batteria,guasto elettrico/batteria,Ciclofficina Alba,1561,162.0,no,NOL-ALB-00392,chiuso
 INT-ALB-0076,EB-ALB-003,2026-05-12,2026-05-15,3.0,bici,display rotio,Bici Service Langhe,1584,157.0,no,NOL-ALB-00335,chiuso
-INT-ALB-0077,ALB-07,2026-05-16,2026-06-23,38.0,carrozzeria,deformazione importante,Carrozzeria Gallo,49138,3530.0,si,NOL-ALB-00351,chiuso
+INT-ALB-0077,ALB-07,2026-05-16,2026-06-23,38.0,carrozzeria,deformazione importante,Carrozzeria Gallo,49138,353.0,si,NOL-ALB-00351,chiuso
 INT-ALB-0078,ALB-08,2026-05-16,2026-05-19,3.0,carrozzeria,,Autofficina Langhe,71171,167.0,si,NOL-ALB-00425,chiuso
 INT-ALB-0079,ALB-05,2026-05-17,2026-05-25,8.0,meccanica,guasto meccanico in noleggio,Carrozzeria Gallo,45573,255.0,no,NOL-ALB-00426,chiuso
 INT-ALB-0080,ALB-01,2026-05-19,2026-05-28,9.0,meccanica,guasto meccanico in noleggio,Carrozzeria Gallo,96200,75.0,no,,chiuso
 INT-ALB-0081,ALB-03,2026-05-21,2026-05-22,1.0,tagliando,tagliando programmato,Autofficina Langhe,55516,328.0,no,,chiuso
 INT-ALB-0082,ALB-02,2026-05-21,2026-05-23,2.0,pulizia profonda,pulizia straordinaria,Carrozzeria Gallo,99404,20.0,si,NOL-ALB-00436,chiuso
-INT-ALB-0083,EB-ALB-003,2026-05-22,2026-06-01,10.0,bici,forcella e ruoti da sostituire,Bici Service Langhe,1754,111.9,si,NOL-ALB-00454,chiuso
+INT-ALB-0083,EB-ALB-003,2026-05-22,2026-06-01,10.0,bici,forcella e ruoti da sostituire,Bici Service Langhe,1754,1119.0,si,NOL-ALB-00454,chiuso
 INT-ALB-0084,EB-ALB-002,2026-05-23,2026-05-24,1.0,tagliando,tagliando programmato,Ciclofficina Alba,3394,44.0,no,,chiuso
 INT-ALB-0085,ALB-02,2026-05-23,2026-05-29,6.0,elettrico/batteria,suasto elettrico/batteri,Autofficina Langhe,99465,614.0,no,NOL-ALB-00362,chiuso
 INT-ALB-0086,EB-ALB-003,2026-05-31,2026-06-01,1.0,tagliando,tagliando programmato,Ciclofficina Alba,1754,75.0,no,,chiuso
@@ -111,7 +111,7 @@ INT-ALB-0109,ALB-04,2026-07-20,2026-07-21,1.0,tagliando,tagliando programmato,Au
 INT-ALB-0110,ALB-08,2026-07-23,2026-08-13,21.0,carrozzeria,danni da sinistro stradale,Autofficina Langhe,76965,2540.0,no,NOL-ALB-00593,chiuso
 INT-ALB-0111,EB-ALB-002,2026-07-25,2026-07-29,4.0,bici,cambio posteriore rotto,Ciclofficina Alba,4606,305.0,no,NOL-ALB-00605,chiuso
 INT-ALB-0112,EB-ALB-003,2026-07-26,2026-07-27,1.0,tagliando,tagliando programmato,Ciclofficina Alba,2808,93.0,no,,chiuso
-INT-ALB-0113,ALB-06,2026-07-29,2026-09-04,37.0,carrozzeria,rottura con perdita di liquidi,Autofficina Langhe,64910,3742.0,no,NOL-ALB-00610,chiuso
+INT-ALB-0113,ALB-06,2026-07-29,2026-09-04,37.0,carrozzeria,rottura con perdita di liquidi,Autofficina Langhe,64910,374.2,no,NOL-ALB-00610,chiuso
 INT-ALB-0114,ALB-06,2026-07-29,2026-08-04,6.0,gomme,sostituzione pneumatico [incomprensibile],Carrozzeria Gallo,64910,432.0,,NOL-ALB-00610,chiuso
 INT-ALB-0115,ALB-01,2026-08-02,2026-08-04,2.0,carrozzeria,segni di sfregamento,Carrozzeria Gallo,104444,201.0,si,NOL-ALB-00510,chiuso
 INT-ALB-0116,ALB-05,2026-08-08,2026-08-10,2.0,tagliando,tagliando programmato,Autofficina,52220,170.0,no,,chiuso
@@ -120,7 +120,7 @@ INT-ALB-0118,ALB-03,2026-08-11,2026-08-13,2.0,carrozzeria,segni di sfregamento,C
 INT-ALB-0119,ALB-02,2026-08-12,2026-08-13,1.0,tagliando,tagliando programmato,Autofficina Langhe,106220,167.0,no,,chiuso
 INT-ALB-0120,EB-ALB-001,2026-08-14,2026-08-16,2.0,tagliando,tagliando programmato,Bici Service Langhe,4755,75.0,no,,chiuso
 INT-ALB-0121,ALB-07,2026-08-19,2026-08-21,2.0,pulizia profonda,pulizia straordinaria,Autofficina Langhe,51539,45.0,si,NOL-ALB-00629,chiuso
-INT-ALB-0122,ALB-08,2026-08-21,2026-09-21,31.0,carrozzeria,deformazione importante,Carrozzeria Gallo,77266,3617.0,si,NOL-ALB-00657,chiuso
+INT-ALB-0122,ALB-08,2026-08-21,2026-09-21,31.0,carrozzeria,deformazione importante,Carrozzeria Gallo,77266,361.7,si,NOL-ALB-00657,chiuso
 INT-ALB-0123,EB-ALB-003,2026-08-27,2026-08-30,3.0,elettrico/batteria,guasto elettrico/batteria,Bici Service Langhe,3089,249.0,no,NOL-ALB-00659,chiuso
 INT-ALB-0124,EB-ALB-002,2026-08-29,2026-08-30,1.0,tagliando,tagliando programmato,Ciclofficina Alba,4988,70.0,no,,chiuso
 INT-ALB-0125,ALB-02,2026-08-29,2026-08-31,2.0,gomme,sostituziine pneumatico [incomprensibile],Autofficina Langhe,107848,206.0,no,NOL-ALB-00619,chiuso
@@ -154,6 +154,192 @@ INT-ALB-0152,EB-ALB-002,2026-10-31,2026-11-01,1.0,pulizia profonda,pulizia strao
 INT-ALB-0153,ALB-03,2026-10-31,2026-11-03,3.0,tagliando,tagliando programmato,Carrozzeria Gallo,71263,391.0,no,,chiuso
 INT-ALB-0154,EB-ALB-003,2026-10-31,2026-11-02,2.0,tagliando,tagliando programmato,Bici Service Langhe,4095,62.0,no,,chiuso
 INT-ALB-0155,EB-ALB-001,2026-11-10,2026-11-11,1.0,tagliando,tagliando programmato,Bici Service Langhe,5778,79.0,no,,chiuso
+INT-ALB-0156,ALB-09,2025-11-21,2025-11-26,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,19976,738.81,no,NOL-ALB-00861,chiuso
+INT-ALB-0157,ALB-09,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,30151,63.89,,,chiuso
+INT-ALB-0158,ALB-09,2026-02-16,2026-02-18,2.0,tagliando,tagliando periodico,Autofficina Langhe,20144,384.59,no,,chiuso
+INT-ALB-0159,ALB-09,2026-04-25,2026-04-26,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,23621,72.12,no,,chiuso
+INT-ALB-0160,ALB-09,2026-05-07,2026-05-11,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,26483,829.04,si,NOL-ALB-00883,chiuso
+INT-ALB-0161,ALB-09,2026-06-07,2026-06-14,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,29502,403.72,si,NOL-ALB-00891,chiuso
+INT-ALB-0162,ALB-09,2026-07-03,2026-07-05,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,31495,828.35,no,NOL-ALB-00897,chiuso
+INT-ALB-0163,ALB-09,2026-07-10,2026-07-17,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,32028,168.75,si,NOL-ALB-00899,chiuso
+INT-ALB-0164,ALB-09,2026-09-24,2026-09-30,6.0,assistenza,recupero stradale e ripristino,Autofficina Langhe,35399,457.83,no,NOL-ALB-00915,chiuso
+INT-ALB-0165,ALB-09,2026-10-09,2026-10-13,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,36601,617.52,no,NOL-ALB-00919,chiuso
+INT-ALB-0166,ALB-10,2025-11-06,2025-11-07,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,19397,86.59,no,,chiuso
+INT-ALB-0167,ALB-10,2025-12-04,2025-12-06,2.0,tagliando,tagliando periodico,Autofficina Langhe,20154,167.16,,,chiuso
+INT-ALB-0168,ALB-10,2025-12-04,2025-12-05,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,9518,54.84,si,NOL-ALB-00935,chiuso
+INT-ALB-0169,ALB-10,2026-02-21,2026-02-23,2.0,tagliando,tagliando periodico,Autofficina Langhe,19596,268.63,no,,chiuso
+INT-ALB-0170,ALB-10,2026-03-08,2026-03-11,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,15171,201.09,no,NOL-ALB-00951,chiuso
+INT-ALB-0171,ALB-10,2026-03-26,2026-03-30,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,16010,627.8,si,NOL-ALB-00954,chiuso
+INT-ALB-0172,ALB-10,2026-04-06,2026-04-07,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,17603,64.37,no,,chiuso
+INT-ALB-0173,ALB-10,2026-06-16,2026-06-17,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,20516,44.93,si,NOL-ALB-00972,chiuso
+INT-ALB-0174,ALB-10,2026-07-22,2026-07-27,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,22863,798.94,no,NOL-ALB-00979,chiuso
+INT-ALB-0175,ALB-10,2026-09-29,2026-10-03,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,26611,182.45,no,NOL-ALB-00991,chiuso
+INT-ALB-0176,ALB-11,2025-11-20,2025-11-21,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,25385,79.58,no,,chiuso
+INT-ALB-0177,ALB-11,2025-11-29,2025-12-01,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,5904,267.38,si,NOL-ALB-01005,chiuso
+INT-ALB-0178,ALB-11,2026-01-16,2026-01-18,2.0,tagliando,tagliando periodico,Autofficina Langhe,10151,169.27,no,,chiuso
+INT-ALB-0179,ALB-11,2026-02-09,2026-02-13,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,7409,466.17,no,NOL-ALB-01012,chiuso
+INT-ALB-0180,ALB-11,2026-04-11,2026-04-12,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,16094,70.66,no,,chiuso
+INT-ALB-0181,ALB-11,2026-04-20,2026-04-24,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,12468,286.32,no,NOL-ALB-01026,chiuso
+INT-ALB-0182,ALB-11,2026-05-01,2026-05-04,3.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,12957,245.84,no,NOL-ALB-01027,chiuso
+INT-ALB-0183,ALB-11,2026-05-08,2026-05-11,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,13384,233.6,no,NOL-ALB-01028,chiuso
+INT-ALB-0184,ALB-11,2026-07-31,2026-08-03,3.0,assistenza,recupero stradale e ripristino,Autofficina Langhe,18019,181.23,no,NOL-ALB-01042,chiuso
+INT-ALB-0185,ALB-11,2026-08-25,2026-08-29,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,19178,455.23,si,NOL-ALB-01044,chiuso
+INT-ALB-0186,ALB-11,2026-11-04,2026-11-07,3.0,assistenza,recupero stradale e ripristino,Autofficina Langhe,25092,218.7,no,NOL-ALB-01059,chiuso
+INT-ALB-0187,ALB-12,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,42764,58.31,,,chiuso
+INT-ALB-0188,ALB-12,2026-01-17,2026-01-19,2.0,tagliando,tagliando periodico,Autofficina Langhe,36980,194.63,no,,chiuso
+INT-ALB-0189,ALB-12,2026-02-05,2026-02-07,2.0,tagliando,tagliando periodico,Autofficina Langhe,33331,310.15,no,,chiuso
+INT-ALB-0190,ALB-12,2026-03-01,2026-03-07,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,36000,413.05,,NOL-ALB-01082,chiuso
+INT-ALB-0191,ALB-12,2026-04-09,2026-04-10,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,41714,81.01,no,,chiuso
+INT-ALB-0192,ALB-12,2026-05-26,2026-05-30,4.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,41210,654.78,no,NOL-ALB-01100,chiuso
+INT-ALB-0193,ALB-12,2026-07-24,2026-08-01,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,44857,268.93,no,NOL-ALB-01109,chiuso
+INT-ALB-0194,ALB-12,2026-11-10,,7.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,51790,519.0,si,NOL-ALB-01130,in corso
+INT-ALB-0195,ALB-13,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,24149,75.71,no,,chiuso
+INT-ALB-0196,ALB-13,2025-12-09,2025-12-17,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,11223,716.55,no,NOL-ALB-01138,chiuso
+INT-ALB-0197,ALB-13,2026-02-14,2026-02-16,2.0,tagliando,tagliando periodico,Autofficina Langhe,22973,347.76,no,,chiuso
+INT-ALB-0198,ALB-13,2026-03-03,2026-03-09,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,14645,663.48,no,NOL-ALB-01150,chiuso
+INT-ALB-0199,ALB-13,2026-04-19,2026-04-20,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,9707,63.6,no,,chiuso
+INT-ALB-0200,ALB-13,2026-06-19,2026-06-26,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20384,480.71,no,NOL-ALB-01174,chiuso
+INT-ALB-0201,ALB-13,2026-06-21,2026-06-24,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20568,416.4,si,NOL-ALB-01175,chiuso
+INT-ALB-0202,ALB-13,2026-06-29,2026-07-04,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20725,214.76,no,NOL-ALB-01177,chiuso
+INT-ALB-0203,ALB-13,2026-07-28,2026-08-04,7.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,23376,834.17,no,NOL-ALB-01183,chiuso
+INT-ALB-0204,ALB-13,2026-08-09,2026-08-10,1.0,tagliando,tagliando periodico,Autofficina Langhe,16604,379.89,no,,chiuso
+INT-ALB-0205,ALB-13,2026-10-17,2026-10-19,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,27155,426.23,no,NOL-ALB-01199,chiuso
+INT-ALB-0206,ALB-14,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,26741,75.82,no,,chiuso
+INT-ALB-0207,ALB-14,2025-11-28,2025-12-03,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,7301,493.62,si,NOL-ALB-01207,chiuso
+INT-ALB-0208,ALB-14,2025-12-09,2025-12-11,2.0,tagliando,tagliando periodico,Autofficina Langhe,11072,272.48,no,,chiuso
+INT-ALB-0209,ALB-14,2025-12-29,2026-01-06,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,8540,327.44,no,NOL-ALB-01213,chiuso
+INT-ALB-0210,ALB-14,2026-01-18,2026-01-19,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,10367,25.99,si,NOL-ALB-01216,chiuso
+INT-ALB-0211,ALB-14,2026-01-22,2026-01-28,6.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,10574,268.33,no,NOL-ALB-01217,chiuso
+INT-ALB-0212,ALB-14,2026-04-17,2026-04-18,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,21212,80.0,no,,chiuso
+INT-ALB-0213,ALB-14,2026-04-23,2026-04-29,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,15351,340.49,,NOL-ALB-01232,chiuso
+INT-ALB-0214,ALB-14,2026-05-15,2026-05-17,2.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,16696,211.73,no,NOL-ALB-01236,chiuso
+INT-ALB-0215,ALB-14,2026-05-29,2026-05-31,2.0,tagliando,tagliando periodico,Autofficina Langhe,13040,199.77,no,,chiuso
+INT-ALB-0216,ALB-14,2026-07-06,2026-07-07,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,20844,63.53,si,NOL-ALB-01242,chiuso
+INT-ALB-0217,ALB-14,2026-09-02,2026-09-06,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,22162,208.84,no,NOL-ALB-01251,chiuso
+INT-ALB-0218,ALB-14,2026-10-01,2026-10-07,6.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,23689,202.56,no,NOL-ALB-01257,chiuso
+INT-ALB-0219,ALB-15,2025-11-17,2025-11-18,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,20609,67.9,no,,chiuso
+INT-ALB-0220,ALB-15,2025-12-09,2025-12-10,1.0,tagliando,tagliando periodico,Autofficina Langhe,24050,220.11,no,,chiuso
+INT-ALB-0221,ALB-15,2026-03-20,2026-03-21,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,15695,47.42,si,NOL-ALB-01287,chiuso
+INT-ALB-0222,ALB-15,2026-04-14,2026-04-15,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,12738,59.34,no,,chiuso
+INT-ALB-0223,ALB-15,2026-06-21,2026-06-22,1.0,tagliando,tagliando periodico,Autofficina Langhe,26809,327.71,,,chiuso
+INT-ALB-0224,ALB-15,2026-10-18,2026-10-20,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,27264,497.8,no,NOL-ALB-01325,chiuso
+INT-ALB-0225,ALB-15,2026-11-10,,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,28574,584.88,no,NOL-ALB-01330,in corso
+INT-ALB-0226,ALB-16,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,35687,89.11,no,,chiuso
+INT-ALB-0227,ALB-16,2026-01-11,2026-01-18,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,18738,599.29,no,NOL-ALB-01342,chiuso
+INT-ALB-0228,ALB-16,2026-01-16,2026-01-18,2.0,tagliando,tagliando periodico,Autofficina Langhe,19831,282.42,no,,chiuso
+INT-ALB-0229,ALB-16,2026-02-24,2026-03-04,8.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,20895,112.73,no,NOL-ALB-01348,chiuso
+INT-ALB-0230,ALB-16,2026-04-22,2026-04-23,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,16066,75.86,no,,chiuso
+INT-ALB-0231,ALB-16,2026-05-18,2026-05-22,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,26058,444.51,no,NOL-ALB-01361,chiuso
+INT-ALB-0232,ALB-16,2026-07-20,2026-07-28,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Langhe,30841,707.75,no,NOL-ALB-01374,chiuso
+INT-ALB-0233,ALB-16,2026-08-08,2026-08-12,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,32503,621.31,no,NOL-ALB-01376,chiuso
+INT-ALB-0234,ALB-16,2026-08-24,2026-09-01,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,32750,380.66,,NOL-ALB-01377,chiuso
+INT-ALB-0235,ALB-16,2026-10-10,2026-10-11,1.0,tagliando,tagliando periodico,Autofficina Langhe,24233,360.5,no,,chiuso
+INT-ALB-0236,ALB-17,2025-11-11,2025-11-15,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,7651,869.26,no,NOL-ALB-01398,chiuso
+INT-ALB-0237,ALB-17,2025-11-16,2025-11-20,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,7891,582.32,no,NOL-ALB-01399,chiuso
+INT-ALB-0238,ALB-17,2025-11-20,2025-11-21,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,10727,85.76,no,,chiuso
+INT-ALB-0239,ALB-17,2026-02-13,2026-02-20,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,12977,262.47,no,NOL-ALB-01412,chiuso
+INT-ALB-0240,ALB-17,2026-03-26,2026-03-29,3.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,14948,869.66,no,NOL-ALB-01417,chiuso
+INT-ALB-0241,ALB-17,2026-04-10,2026-04-12,2.0,tagliando,tagliando periodico,Autofficina Langhe,24371,386.58,no,,chiuso
+INT-ALB-0242,ALB-17,2026-04-12,2026-04-13,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,16875,72.07,no,,chiuso
+INT-ALB-0243,ALB-17,2026-05-05,2026-05-08,3.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,16456,418.24,no,NOL-ALB-01425,chiuso
+INT-ALB-0244,ALB-17,2026-06-06,2026-06-13,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,18771,683.79,si,NOL-ALB-01429,chiuso
+INT-ALB-0245,ALB-17,2026-06-26,2026-07-04,8.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,20095,863.9,no,NOL-ALB-01434,chiuso
+INT-ALB-0246,ALB-17,2026-08-11,2026-08-12,1.0,tagliando,tagliando periodico,Autofficina Langhe,24901,340.43,no,,chiuso
+INT-ALB-0247,ALB-17,2026-09-20,2026-09-27,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,23296,501.94,si,NOL-ALB-01448,chiuso
+INT-ALB-0248,ALB-17,2026-10-02,2026-10-07,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,23983,730.79,no,NOL-ALB-01452,chiuso
+INT-ALB-0249,ALB-17,2026-11-04,2026-11-12,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,27463,669.21,si,NOL-ALB-01456,chiuso
+INT-ALB-0250,ALB-18,2025-11-15,2025-11-16,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,60720,65.14,no,,chiuso
+INT-ALB-0251,ALB-18,2025-11-15,2025-11-22,7.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,44475,393.08,no,NOL-ALB-01461,chiuso
+INT-ALB-0252,ALB-18,2025-11-29,2025-12-03,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,45110,406.54,si,NOL-ALB-01464,chiuso
+INT-ALB-0253,ALB-18,2026-04-09,2026-04-13,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,51635,767.22,no,NOL-ALB-01480,chiuso
+INT-ALB-0254,ALB-18,2026-04-17,2026-04-18,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,59159,78.13,,,chiuso
+INT-ALB-0255,ALB-18,2026-04-30,2026-05-02,2.0,tagliando,tagliando periodico,Autofficina Langhe,49813,203.68,,,chiuso
+INT-ALB-0256,ALB-18,2026-05-16,2026-05-17,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,52677,26.5,si,NOL-ALB-01488,chiuso
+INT-ALB-0257,ALB-18,2026-05-26,2026-05-27,1.0,tagliando,tagliando periodico,Autofficina Langhe,60606,326.89,no,,chiuso
+INT-ALB-0258,ALB-18,2026-09-01,2026-09-09,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,57120,447.14,no,NOL-ALB-01499,chiuso
+INT-ALB-0259,ALB-18,2026-10-13,2026-10-19,6.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,59450,335.37,,NOL-ALB-01509,chiuso
+INT-ALB-0260,ALB-18,2026-10-25,2026-10-27,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,60545,403.75,no,NOL-ALB-01512,chiuso
+INT-ALB-0261,ALB-19,2025-11-14,2025-11-15,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,22938,88.42,no,,chiuso
+INT-ALB-0262,ALB-19,2025-11-23,2025-12-01,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,12083,495.7,no,NOL-ALB-01517,chiuso
+INT-ALB-0263,ALB-19,2025-12-23,2025-12-28,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,14001,781.42,si,NOL-ALB-01523,chiuso
+INT-ALB-0264,ALB-19,2026-03-02,2026-03-08,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,16176,752.9,no,NOL-ALB-01533,chiuso
+INT-ALB-0265,ALB-19,2026-04-11,2026-04-12,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,25161,75.01,no,,chiuso
+INT-ALB-0266,ALB-19,2026-06-16,2026-06-20,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20814,653.53,,NOL-ALB-01547,chiuso
+INT-ALB-0267,ALB-19,2026-06-20,2026-06-25,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,20993,683.32,si,NOL-ALB-01549,chiuso
+INT-ALB-0268,ALB-19,2026-06-23,2026-06-26,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,21447,112.53,,NOL-ALB-01550,chiuso
+INT-ALB-0269,ALB-19,2026-06-24,2026-06-25,1.0,tagliando,tagliando periodico,Autofficina Langhe,12836,320.65,,,chiuso
+INT-ALB-0270,ALB-19,2026-08-01,2026-08-04,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,22773,479.71,,NOL-ALB-01554,chiuso
+INT-ALB-0271,ALB-19,2026-08-13,2026-08-17,4.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,23250,629.09,no,NOL-ALB-01556,chiuso
+INT-ALB-0272,ALB-19,2026-10-19,2026-10-20,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,26353,41.5,si,NOL-ALB-01567,chiuso
+INT-ALB-0273,EB-ALB-004,2025-12-31,2026-01-01,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1807,79.94,no,,chiuso
+INT-ALB-0274,EB-ALB-004,2026-01-07,2026-01-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,3334,78.8,no,,chiuso
+INT-ALB-0275,EB-ALB-004,2026-03-02,2026-03-03,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1327,88.68,no,,chiuso
+INT-ALB-0276,EB-ALB-004,2026-03-05,2026-03-06,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,2150,96.0,no,,chiuso
+INT-ALB-0277,EB-ALB-004,2026-03-08,2026-03-12,4.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1450,301.9,,NOL-ALB-01598,chiuso
+INT-ALB-0278,EB-ALB-004,2026-04-02,2026-04-04,2.0,assistenza,recupero e-bike,Bici Service Langhe,1606,108.39,no,NOL-ALB-01603,chiuso
+INT-ALB-0279,EB-ALB-004,2026-04-17,2026-04-19,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1757,99.17,no,,chiuso
+INT-ALB-0280,EB-ALB-004,2026-05-20,2026-05-22,2.0,assistenza,recupero e-bike,Bici Service Langhe,1959,79.27,no,NOL-ALB-01617,chiuso
+INT-ALB-0281,EB-ALB-004,2026-05-26,2026-05-27,1.0,meccanica,regolazione cambio/freni,Ciclofficina Alba,2061,293.53,no,NOL-ALB-01619,chiuso
+INT-ALB-0282,EB-ALB-004,2026-06-21,2026-06-23,2.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,2321,153.11,no,NOL-ALB-01628,chiuso
+INT-ALB-0283,EB-ALB-004,2026-07-19,2026-07-20,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,3398,61.46,no,,chiuso
+INT-ALB-0284,EB-ALB-004,2026-09-14,2026-09-16,2.0,assistenza,recupero e-bike,Bici Service Langhe,2924,224.86,no,NOL-ALB-01650,chiuso
+INT-ALB-0285,EB-ALB-004,2026-10-03,2026-10-04,1.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,3022,95.1,no,NOL-ALB-01655,chiuso
+INT-ALB-0286,EB-ALB-004,2026-10-21,2026-10-25,4.0,bici,riparazione componenti e-bike,Bici Service Langhe,3149,271.36,si,NOL-ALB-01662,chiuso
+INT-ALB-0287,EB-ALB-005,2025-11-26,2025-11-27,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1659,63.05,no,,chiuso
+INT-ALB-0288,EB-ALB-005,2025-12-20,2025-12-22,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,800,68.61,,,chiuso
+INT-ALB-0289,EB-ALB-005,2025-12-20,2025-12-23,3.0,assistenza,recupero e-bike,Bici Service Langhe,761,242.43,no,NOL-ALB-01689,chiuso
+INT-ALB-0290,EB-ALB-005,2026-01-03,2026-01-06,3.0,bici,riparazione componenti e-bike,Ciclofficina Alba,859,197.39,,NOL-ALB-01693,chiuso
+INT-ALB-0291,EB-ALB-005,2026-01-21,2026-01-22,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1986,59.3,no,,chiuso
+INT-ALB-0292,EB-ALB-005,2026-01-22,2026-01-24,2.0,bici,riparazione componenti e-bike,Bici Service Langhe,959,189.14,no,NOL-ALB-01696,chiuso
+INT-ALB-0293,EB-ALB-005,2026-04-10,2026-04-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1291,59.61,no,,chiuso
+INT-ALB-0294,EB-ALB-005,2026-04-18,2026-04-20,2.0,bici,riparazione componenti e-bike,Bici Service Langhe,1325,324.04,si,NOL-ALB-01714,chiuso
+INT-ALB-0295,EB-ALB-005,2026-04-27,2026-05-02,5.0,pulizia profonda,lavaggio straordinario,Ciclofficina Alba,1428,165.77,si,NOL-ALB-01719,chiuso
+INT-ALB-0296,EB-ALB-005,2026-05-12,2026-05-13,1.0,assistenza,recupero e-bike,Bici Service Langhe,1687,174.51,no,NOL-ALB-01727,chiuso
+INT-ALB-0297,EB-ALB-005,2026-06-01,2026-06-05,4.0,bici,riparazione componenti e-bike,Bici Service Langhe,1891,134.04,si,NOL-ALB-01734,chiuso
+INT-ALB-0298,EB-ALB-005,2026-07-11,2026-07-13,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,575,79.48,no,,chiuso
+INT-ALB-0299,EB-ALB-005,2026-08-07,2026-08-09,2.0,meccanica,regolazione cambio/freni,Bici Service Langhe,2241,43.36,no,NOL-ALB-01754,chiuso
+INT-ALB-0300,EB-ALB-005,2026-09-08,2026-09-12,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,2466,180.85,no,NOL-ALB-01763,chiuso
+INT-ALB-0301,EB-ALB-005,2026-09-11,2026-09-15,4.0,gomme,sostituzione copertone,Ciclofficina Alba,2500,301.24,no,NOL-ALB-01765,chiuso
+INT-ALB-0302,EB-ALB-005,2026-09-13,2026-09-14,1.0,assistenza,recupero e-bike,Ciclofficina Alba,2519,275.28,,NOL-ALB-01766,chiuso
+INT-ALB-0303,EB-ALB-005,2026-10-05,2026-10-07,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1893,92.91,no,,chiuso
+INT-ALB-0304,EB-ALB-005,2026-10-09,2026-10-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1184,80.09,no,,chiuso
+INT-ALB-0305,EB-ALB-005,2026-10-09,2026-10-13,4.0,bici,riparazione componenti e-bike,Bici Service Langhe,2684,81.97,si,NOL-ALB-01774,chiuso
+INT-ALB-0306,EB-ALB-006,2025-11-08,2025-11-12,4.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1125,305.73,si,NOL-ALB-01793,chiuso
+INT-ALB-0307,EB-ALB-006,2026-02-24,2026-02-25,1.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Langhe,1769,178.12,no,NOL-ALB-01820,chiuso
+INT-ALB-0308,EB-ALB-006,2026-03-21,2026-03-26,5.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1946,315.44,si,NOL-ALB-01828,chiuso
+INT-ALB-0309,EB-ALB-006,2026-04-12,2026-04-13,1.0,bici,riparazione componenti e-bike,Bici Service Langhe,2027,121.76,no,NOL-ALB-01833,chiuso
+INT-ALB-0310,EB-ALB-006,2026-04-17,2026-04-21,4.0,pulizia profonda,lavaggio straordinario,Ciclofficina Alba,2062,159.53,si,NOL-ALB-01835,chiuso
+INT-ALB-0311,EB-ALB-006,2026-04-29,2026-04-30,1.0,bici,riparazione componenti e-bike,Ciclofficina Alba,2150,77.61,si,NOL-ALB-01839,chiuso
+INT-ALB-0312,EB-ALB-006,2026-05-26,2026-05-28,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2055,88.88,no,,chiuso
+INT-ALB-0313,EB-ALB-006,2026-05-29,2026-05-31,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2545,52.7,no,,chiuso
+INT-ALB-0314,EB-ALB-006,2026-06-10,2026-06-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1221,68.6,,,chiuso
+INT-ALB-0315,EB-ALB-006,2026-07-28,2026-07-31,3.0,bici,riparazione componenti e-bike,Bici Service Langhe,2808,304.79,no,NOL-ALB-01868,chiuso
+INT-ALB-0316,EB-ALB-006,2026-08-21,2026-08-23,2.0,bici,riparazione componenti e-bike,Bici Service Langhe,2992,96.9,no,NOL-ALB-01876,chiuso
+INT-ALB-0317,EB-ALB-006,2026-08-24,2026-08-26,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2815,58.5,no,,chiuso
+INT-ALB-0318,EB-ALB-006,2026-09-10,2026-09-11,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2438,98.48,no,,chiuso
+INT-ALB-0319,EB-ALB-006,2026-09-23,2026-09-24,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1821,47.2,no,,chiuso
+INT-ALB-0320,EB-ALB-006,2026-10-17,2026-10-18,1.0,bici,riparazione componenti e-bike,Bici Service Langhe,3342,327.5,si,NOL-ALB-01892,chiuso
+INT-ALB-0321,EB-ALB-007,2025-11-07,2025-11-09,2.0,bici,riparazione componenti e-bike,Ciclofficina Alba,447,200.79,si,NOL-ALB-01900,chiuso
+INT-ALB-0322,EB-ALB-007,2025-11-18,2025-11-19,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1127,88.73,no,,chiuso
+INT-ALB-0323,EB-ALB-007,2025-12-06,2025-12-08,2.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Langhe,580,221.43,no,NOL-ALB-01906,chiuso
+INT-ALB-0324,EB-ALB-007,2026-01-30,2026-02-01,2.0,pulizia profonda,lavaggio straordinario,Bici Service Langhe,702,236.16,si,NOL-ALB-01914,chiuso
+INT-ALB-0325,EB-ALB-007,2026-02-22,2026-02-26,4.0,bici,riparazione componenti e-bike,Ciclofficina Alba,796,335.88,si,NOL-ALB-01917,chiuso
+INT-ALB-0326,EB-ALB-007,2026-02-24,2026-02-25,1.0,meccanica,regolazione cambio/freni,Bici Service Langhe,820,67.81,no,NOL-ALB-01918,chiuso
+INT-ALB-0327,EB-ALB-007,2026-04-11,2026-04-14,3.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,992,202.16,no,NOL-ALB-01928,chiuso
+INT-ALB-0328,EB-ALB-007,2026-04-16,2026-04-18,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1893,97.92,no,,chiuso
+INT-ALB-0329,EB-ALB-007,2026-04-19,2026-04-21,2.0,meccanica,regolazione cambio/freni,Ciclofficina Alba,1040,185.06,no,NOL-ALB-01932,chiuso
+INT-ALB-0330,EB-ALB-007,2026-04-28,2026-04-30,2.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1096,116.07,si,NOL-ALB-01936,chiuso
+INT-ALB-0331,EB-ALB-007,2026-05-28,2026-05-29,1.0,bici,riparazione componenti e-bike,Bici Service Langhe,1393,253.07,si,NOL-ALB-01946,chiuso
+INT-ALB-0332,EB-ALB-007,2026-06-05,2026-06-08,3.0,bici,riparazione componenti e-bike,Bici Service Langhe,1551,322.83,no,NOL-ALB-01951,chiuso
+INT-ALB-0333,EB-ALB-007,2026-07-01,2026-07-06,5.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Langhe,2013,284.44,no,NOL-ALB-01960,chiuso
+INT-ALB-0334,EB-ALB-007,2026-07-08,2026-07-09,1.0,pulizia profonda,lavaggio straordinario,Ciclofficina Alba,2144,316.05,si,NOL-ALB-01964,chiuso
+INT-ALB-0335,EB-ALB-007,2026-07-22,2026-07-24,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,3251,58.9,no,,chiuso
+INT-ALB-0336,EB-ALB-007,2026-08-10,2026-08-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,3223,57.61,no,,chiuso
+INT-ALB-0337,EB-ALB-007,2026-08-27,2026-08-28,1.0,bici,riparazione componenti e-bike,Ciclofficina Alba,2586,256.07,no,NOL-ALB-01985,chiuso
+INT-ALB-0338,EB-ALB-007,2026-09-16,2026-09-18,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,2892,86.58,no,,chiuso
+INT-ALB-0339,EB-ALB-007,2026-09-23,2026-09-27,4.0,pulizia profonda,lavaggio straordinario,Bici Service Langhe,2825,279.11,si,NOL-ALB-01995,chiuso
+INT-ALB-0340,EB-ALB-007,2026-10-11,2026-10-12,1.0,gomme,sostituzione copertone,Ciclofficina Alba,3010,108.75,no,NOL-ALB-02005,chiuso
+INT-ALB-0341,EB-ALB-007,2026-10-17,2026-10-18,1.0,bici,riparazione componenti e-bike,Ciclofficina Alba,3105,268.99,si,NOL-ALB-02008,chiuso
 INT-BAR-0001,BAR-02,2025-11-04,2025-11-16,12.0,carrozzeria,danni da sinistro stradale,Carrozzeria Frejus,66620,3110.0,no,NOL-BAR-00013,chiuso
 INT-BAR-0002,BAR-06,2025-11-07,2025-11-08,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,84949,91.0,,,chiuso
 INT-BAR-0003,BAR-04,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Carrozzeria Frejus,35174,77.0,,,chiuso
@@ -269,6 +455,168 @@ INT-BAR-0112,BAR-05,2026-10-18,2026-10-21,3.0,tagliando,tagliando programmato,Of
 INT-BAR-0113,EB-BAR-002,2026-10-23,2026-10-24,1.0,bici,graffi sul telaio,Ciclofficina,4451,79.0,,,chiuso
 INT-BAR-0114,EB-BAR-002,2026-10-31,2026-11-01,1.0,tagliando,tagliando programmato,Ciclofficina Valsusa,4869,44.0,no,,chiuso
 INT-BAR-0115,EB-BAR-003,2026-10-31,2026-11-03,3.0,bici,graffi sul telaio,Ciclofficina Valsusa,3215,45.0,no,NOL-BAR-00648,chiuso
+INT-BAR-0116,BAR-08,2025-11-20,2025-11-21,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,21586,70.26,no,,chiuso
+INT-BAR-0117,BAR-08,2026-01-09,2026-01-13,4.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,13349,425.42,no,NOL-BAR-00689,chiuso
+INT-BAR-0118,BAR-08,2026-02-02,2026-02-10,8.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,15037,864.11,no,NOL-BAR-00695,chiuso
+INT-BAR-0119,BAR-08,2026-03-27,2026-04-01,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,18332,548.93,si,NOL-BAR-00706,chiuso
+INT-BAR-0120,BAR-08,2026-04-12,2026-04-20,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,19536,533.73,no,NOL-BAR-00707,chiuso
+INT-BAR-0121,BAR-08,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,25922,73.07,no,,chiuso
+INT-BAR-0122,BAR-08,2026-05-16,2026-05-18,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,21557,233.29,si,NOL-BAR-00712,chiuso
+INT-BAR-0123,BAR-08,2026-10-10,2026-10-11,1.0,tagliando,tagliando periodico,Officina Alta Valle,16492,236.94,no,,chiuso
+INT-BAR-0124,BAR-09,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,11275,90.44,no,,chiuso
+INT-BAR-0125,BAR-09,2025-12-24,2025-12-26,2.0,tagliando,tagliando periodico,Officina Alta Valle,22091,285.07,no,,chiuso
+INT-BAR-0126,BAR-09,2026-01-13,2026-01-21,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,7492,717.41,no,NOL-BAR-00746,chiuso
+INT-BAR-0127,BAR-09,2026-04-25,2026-04-26,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,10904,89.94,no,,chiuso
+INT-BAR-0128,BAR-09,2026-05-31,2026-06-08,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,13662,540.63,,NOL-BAR-00763,chiuso
+INT-BAR-0129,BAR-09,2026-06-29,2026-07-04,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,15927,329.26,,NOL-BAR-00771,chiuso
+INT-BAR-0130,BAR-09,2026-09-03,2026-09-08,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,21334,385.53,no,NOL-BAR-00786,chiuso
+INT-BAR-0131,BAR-10,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,35586,83.93,no,,chiuso
+INT-BAR-0132,BAR-10,2025-12-29,2026-01-05,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,28072,282.47,no,NOL-BAR-00805,chiuso
+INT-BAR-0133,BAR-10,2026-03-10,2026-03-12,2.0,tagliando,tagliando periodico,Officina Alta Valle,27770,170.1,no,,chiuso
+INT-BAR-0134,BAR-10,2026-03-30,2026-04-04,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,31997,177.91,no,NOL-BAR-00815,chiuso
+INT-BAR-0135,BAR-10,2026-04-22,2026-04-23,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,32561,77.89,no,,chiuso
+INT-BAR-0136,BAR-10,2026-07-03,2026-07-04,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,35538,55.3,si,NOL-BAR-00830,chiuso
+INT-BAR-0137,BAR-10,2026-08-03,2026-08-11,8.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,36973,561.39,no,NOL-BAR-00834,chiuso
+INT-BAR-0138,BAR-10,2026-08-12,2026-08-13,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,37260,50.1,si,NOL-BAR-00836,chiuso
+INT-BAR-0139,BAR-10,2026-10-04,2026-10-06,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,40872,870.39,si,NOL-BAR-00851,chiuso
+INT-BAR-0140,BAR-11,2025-11-13,2025-11-14,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,21166,78.86,no,,chiuso
+INT-BAR-0141,BAR-11,2026-01-26,2026-01-30,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,10581,120.21,si,NOL-BAR-00865,chiuso
+INT-BAR-0142,BAR-11,2026-02-04,2026-02-05,1.0,tagliando,tagliando periodico,Officina Alta Valle,23592,384.99,no,,chiuso
+INT-BAR-0143,BAR-11,2026-02-19,2026-02-26,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,12146,326.4,si,NOL-BAR-00868,chiuso
+INT-BAR-0144,BAR-11,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,8609,70.64,,,chiuso
+INT-BAR-0145,BAR-11,2026-04-22,2026-04-29,7.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,15781,768.49,no,NOL-BAR-00876,chiuso
+INT-BAR-0146,BAR-11,2026-07-05,2026-07-11,6.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,19315,382.11,no,NOL-BAR-00893,chiuso
+INT-BAR-0147,BAR-11,2026-08-25,2026-08-30,5.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,22785,135.63,no,NOL-BAR-00903,chiuso
+INT-BAR-0148,BAR-11,2026-08-29,2026-08-30,1.0,tagliando,tagliando periodico,Officina Alta Valle,16845,185.14,no,,chiuso
+INT-BAR-0149,BAR-11,2026-09-23,2026-09-24,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,23483,50.35,si,NOL-BAR-00905,chiuso
+INT-BAR-0150,BAR-11,2026-10-03,2026-10-08,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Frejus,24497,150.99,si,NOL-BAR-00908,chiuso
+INT-BAR-0151,BAR-12,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,15254,91.87,,,chiuso
+INT-BAR-0152,BAR-12,2025-12-20,2025-12-23,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,7699,361.91,si,NOL-BAR-00923,chiuso
+INT-BAR-0153,BAR-12,2026-01-17,2026-01-23,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,9808,639.04,no,NOL-BAR-00929,chiuso
+INT-BAR-0154,BAR-12,2026-01-20,2026-01-21,1.0,tagliando,tagliando periodico,Officina Alta Valle,18069,346.91,no,,chiuso
+INT-BAR-0155,BAR-12,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,24137,63.19,no,,chiuso
+INT-BAR-0156,BAR-12,2026-04-08,2026-04-11,3.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,12301,375.84,no,NOL-BAR-00938,chiuso
+INT-BAR-0157,BAR-12,2026-04-17,2026-04-24,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,12637,856.02,si,NOL-BAR-00940,chiuso
+INT-BAR-0158,BAR-12,2026-06-25,2026-07-01,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,15942,321.39,no,NOL-BAR-00950,chiuso
+INT-BAR-0159,BAR-12,2026-09-29,2026-10-02,3.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,22802,412.77,no,NOL-BAR-00971,chiuso
+INT-BAR-0160,BAR-12,2026-10-01,2026-10-02,1.0,tagliando,tagliando periodico,Officina Alta Valle,9537,286.79,no,,chiuso
+INT-BAR-0161,BAR-13,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,48183,83.15,no,,chiuso
+INT-BAR-0162,BAR-13,2025-11-30,2025-12-07,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,30933,553.07,no,NOL-BAR-00980,chiuso
+INT-BAR-0163,BAR-13,2026-01-07,2026-01-10,3.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Frejus,32938,648.91,no,NOL-BAR-00984,chiuso
+INT-BAR-0164,BAR-13,2026-01-20,2026-01-28,8.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,33750,776.81,no,NOL-BAR-00987,chiuso
+INT-BAR-0165,BAR-13,2026-01-25,2026-02-02,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,34403,305.73,no,NOL-BAR-00988,chiuso
+INT-BAR-0166,BAR-13,2026-02-15,2026-02-21,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,35172,263.14,no,NOL-BAR-00991,chiuso
+INT-BAR-0167,BAR-13,2026-02-22,2026-02-26,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,35728,316.58,si,NOL-BAR-00992,chiuso
+INT-BAR-0168,BAR-13,2026-04-09,2026-04-10,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,36089,65.19,no,,chiuso
+INT-BAR-0169,BAR-13,2026-05-30,2026-06-07,8.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,41095,699.26,no,NOL-BAR-01006,chiuso
+INT-BAR-0170,BAR-13,2026-08-08,2026-08-16,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,47473,630.58,no,NOL-BAR-01023,chiuso
+INT-BAR-0171,BAR-13,2026-08-24,2026-08-29,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,48805,363.28,no,NOL-BAR-01027,chiuso
+INT-BAR-0172,BAR-13,2026-10-06,2026-10-08,2.0,tagliando,tagliando periodico,Officina Alta Valle,38959,388.77,no,,chiuso
+INT-BAR-0173,BAR-13,2026-10-12,2026-10-15,3.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,51961,425.46,no,NOL-BAR-01037,chiuso
+INT-BAR-0174,BAR-14,2025-11-25,2025-11-26,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,11695,69.23,no,,chiuso
+INT-BAR-0175,BAR-14,2026-01-17,2026-01-24,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,13162,607.86,si,NOL-BAR-01053,chiuso
+INT-BAR-0176,BAR-14,2026-02-05,2026-02-06,1.0,tagliando,tagliando periodico,Officina Alta Valle,12498,299.98,no,,chiuso
+INT-BAR-0177,BAR-14,2026-03-17,2026-03-20,3.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,17799,623.83,no,NOL-BAR-01062,chiuso
+INT-BAR-0178,BAR-14,2026-04-12,2026-04-13,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,16518,73.89,no,,chiuso
+INT-BAR-0179,BAR-14,2026-06-21,2026-06-22,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,23118,27.04,si,NOL-BAR-01074,chiuso
+INT-BAR-0180,BAR-14,2026-07-03,2026-07-08,5.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,24345,245.47,no,NOL-BAR-01079,chiuso
+INT-BAR-0181,BAR-14,2026-08-11,2026-08-13,2.0,tagliando,tagliando periodico,Officina Alta Valle,24302,263.04,no,,chiuso
+INT-BAR-0182,BAR-15,2025-11-19,2025-11-20,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,18942,72.52,no,,chiuso
+INT-BAR-0183,BAR-15,2025-12-28,2026-01-01,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,9097,832.14,si,NOL-BAR-01106,chiuso
+INT-BAR-0184,BAR-15,2026-01-05,2026-01-09,4.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,9719,307.16,no,NOL-BAR-01108,chiuso
+INT-BAR-0185,BAR-15,2026-02-13,2026-02-15,2.0,tagliando,tagliando periodico,Officina Alta Valle,20671,332.59,no,,chiuso
+INT-BAR-0186,BAR-15,2026-03-28,2026-03-30,2.0,tagliando,tagliando periodico,Officina Alta Valle,21381,302.16,no,,chiuso
+INT-BAR-0187,BAR-15,2026-04-07,2026-04-08,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,13034,77.4,no,,chiuso
+INT-BAR-0188,BAR-15,2026-05-05,2026-05-08,3.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,15101,400.23,no,NOL-BAR-01124,chiuso
+INT-BAR-0189,BAR-15,2026-07-30,2026-08-07,8.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,19394,847.51,no,NOL-BAR-01136,chiuso
+INT-BAR-0190,BAR-15,2026-08-16,2026-08-23,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,20488,508.63,si,NOL-BAR-01141,chiuso
+INT-BAR-0191,BAR-15,2026-09-13,2026-09-18,5.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,22104,196.08,no,NOL-BAR-01148,chiuso
+INT-BAR-0192,BAR-16,2025-11-07,2025-11-08,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,23231,65.0,no,,chiuso
+INT-BAR-0193,BAR-16,2026-01-02,2026-01-10,8.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,22891,571.83,no,NOL-BAR-01168,chiuso
+INT-BAR-0194,BAR-16,2026-01-08,2026-01-10,2.0,tagliando,tagliando periodico,Officina Alta Valle,24846,210.47,no,,chiuso
+INT-BAR-0195,BAR-16,2026-01-14,2026-01-18,4.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,23393,788.48,no,NOL-BAR-01170,chiuso
+INT-BAR-0196,BAR-16,2026-03-03,2026-03-07,4.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,26595,565.56,no,NOL-BAR-01177,chiuso
+INT-BAR-0197,BAR-16,2026-04-21,2026-04-22,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,26850,75.92,no,,chiuso
+INT-BAR-0198,BAR-16,2026-09-15,2026-09-16,1.0,tagliando,tagliando periodico,Officina Alta Valle,26481,268.57,no,,chiuso
+INT-BAR-0199,BAR-16,2026-10-26,2026-10-30,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,39355,591.02,si,NOL-BAR-01216,chiuso
+INT-BAR-0200,BAR-17,2025-11-04,2025-11-08,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,12060,542.53,no,NOL-BAR-01218,chiuso
+INT-BAR-0201,BAR-17,2025-11-08,2025-11-09,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,14489,63.2,no,,chiuso
+INT-BAR-0202,BAR-17,2026-02-01,2026-02-02,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,16610,25.22,si,NOL-BAR-01230,chiuso
+INT-BAR-0203,BAR-17,2026-04-13,2026-04-14,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,16247,89.2,no,,chiuso
+INT-BAR-0204,BAR-17,2026-04-24,2026-04-27,3.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,19508,448.15,no,NOL-BAR-01241,chiuso
+INT-BAR-0205,BAR-17,2026-06-05,2026-06-12,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,21375,797.52,si,NOL-BAR-01246,chiuso
+INT-BAR-0206,BAR-17,2026-06-27,2026-06-29,2.0,tagliando,tagliando periodico,Officina Alta Valle,19666,280.08,no,,chiuso
+INT-BAR-0207,BAR-17,2026-07-28,2026-07-31,3.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,23372,745.11,no,NOL-BAR-01259,chiuso
+INT-BAR-0208,EB-BAR-004,2025-11-02,2025-11-07,5.0,meccanica,regolazione cambio/freni,Ciclofficina Valsusa,1135,325.06,no,NOL-BAR-01281,chiuso
+INT-BAR-0209,EB-BAR-004,2025-11-15,2025-11-17,2.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,1237,164.43,no,NOL-BAR-01286,chiuso
+INT-BAR-0210,EB-BAR-004,2026-02-05,2026-02-09,4.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,1809,86.6,no,NOL-BAR-01311,chiuso
+INT-BAR-0211,EB-BAR-004,2026-02-27,2026-03-01,2.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2029,314.48,si,NOL-BAR-01319,chiuso
+INT-BAR-0212,EB-BAR-004,2026-04-02,2026-04-04,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2795,67.5,no,,chiuso
+INT-BAR-0213,EB-BAR-004,2026-04-15,2026-04-19,4.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,2161,156.34,no,NOL-BAR-01327,chiuso
+INT-BAR-0214,EB-BAR-004,2026-04-20,2026-04-21,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2212,103.79,si,NOL-BAR-01329,chiuso
+INT-BAR-0215,EB-BAR-004,2026-04-25,2026-04-26,1.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,2302,192.66,no,NOL-BAR-01333,chiuso
+INT-BAR-0216,EB-BAR-004,2026-05-13,2026-05-14,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2982,92.36,no,,chiuso
+INT-BAR-0217,EB-BAR-004,2026-05-16,2026-05-20,4.0,meccanica,regolazione cambio/freni,Ciclofficina Valsusa,2382,263.68,no,NOL-BAR-01336,chiuso
+INT-BAR-0218,EB-BAR-004,2026-05-21,2026-05-23,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1819,47.09,no,,chiuso
+INT-BAR-0219,EB-BAR-004,2026-05-25,2026-05-26,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1691,68.47,no,,chiuso
+INT-BAR-0220,EB-BAR-004,2026-07-01,2026-07-06,5.0,meccanica,regolazione cambio/freni,Ciclofficina Valsusa,2752,252.18,no,NOL-BAR-01352,chiuso
+INT-BAR-0221,EB-BAR-004,2026-07-06,2026-07-08,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,3125,102.43,no,,chiuso
+INT-BAR-0222,EB-BAR-004,2026-07-29,2026-07-30,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2887,324.23,no,NOL-BAR-01360,chiuso
+INT-BAR-0223,EB-BAR-004,2026-08-12,2026-08-13,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,3024,86.45,no,NOL-BAR-01367,chiuso
+INT-BAR-0224,EB-BAR-004,2026-08-24,2026-08-26,2.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,3155,258.64,,NOL-BAR-01375,chiuso
+INT-BAR-0225,EB-BAR-004,2026-09-28,2026-09-29,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,3312,83.63,no,,chiuso
+INT-BAR-0226,EB-BAR-005,2025-12-24,2025-12-28,4.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,895,92.95,si,NOL-BAR-01407,chiuso
+INT-BAR-0227,EB-BAR-005,2026-01-05,2026-01-06,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1767,81.91,no,,chiuso
+INT-BAR-0228,EB-BAR-005,2026-01-17,2026-01-20,3.0,gomme,sostituzione copertone,Ciclofficina Valsusa,1037,81.2,no,NOL-BAR-01411,chiuso
+INT-BAR-0229,EB-BAR-005,2026-02-14,2026-02-15,1.0,elettrico/batteria,diagnosi motore e batteria,Bike Workshop Bardonecchia,1295,277.33,no,NOL-BAR-01421,chiuso
+INT-BAR-0230,EB-BAR-005,2026-03-27,2026-03-29,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,2051,62.08,no,,chiuso
+INT-BAR-0231,EB-BAR-005,2026-04-05,2026-04-07,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,2195,93.04,no,,chiuso
+INT-BAR-0232,EB-BAR-005,2026-05-01,2026-05-03,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1646,52.87,no,,chiuso
+INT-BAR-0233,EB-BAR-005,2026-08-04,2026-08-06,2.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2612,338.92,si,NOL-BAR-01467,chiuso
+INT-BAR-0234,EB-BAR-005,2026-09-16,2026-09-21,5.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,2985,196.13,no,NOL-BAR-01480,chiuso
+INT-BAR-0235,EB-BAR-005,2026-10-12,2026-10-13,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,2932,65.03,no,,chiuso
+INT-BAR-0236,EB-BAR-005,2026-10-17,2026-10-18,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,3166,76.33,no,,chiuso
+INT-BAR-0237,EB-BAR-005,2026-10-31,2026-11-01,1.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,3284,103.54,no,NOL-BAR-01493,chiuso
+INT-BAR-0238,EB-BAR-006,2025-11-19,2025-11-23,4.0,elettrico/batteria,diagnosi motore e batteria,Bike Workshop Bardonecchia,410,258.94,no,NOL-BAR-01497,chiuso
+INT-BAR-0239,EB-BAR-006,2025-11-24,2025-11-25,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,435,269.55,no,NOL-BAR-01499,chiuso
+INT-BAR-0240,EB-BAR-006,2025-12-20,2025-12-21,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1855,59.84,no,,chiuso
+INT-BAR-0241,EB-BAR-006,2026-01-11,2026-01-13,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1131,46.14,,,chiuso
+INT-BAR-0242,EB-BAR-006,2026-03-09,2026-03-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2190,78.23,no,,chiuso
+INT-BAR-0243,EB-BAR-006,2026-06-02,2026-06-03,1.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,1983,217.91,no,NOL-BAR-01547,chiuso
+INT-BAR-0244,EB-BAR-006,2026-06-12,2026-06-13,1.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Valsusa,2059,84.79,no,NOL-BAR-01552,chiuso
+INT-BAR-0245,EB-BAR-006,2026-06-20,2026-06-24,4.0,assistenza,recupero e-bike,Bike Workshop Bardonecchia,2118,129.13,no,NOL-BAR-01557,chiuso
+INT-BAR-0246,EB-BAR-006,2026-08-05,2026-08-10,5.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2378,227.82,si,NOL-BAR-01568,chiuso
+INT-BAR-0247,EB-BAR-006,2026-08-08,2026-08-10,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1343,51.39,,,chiuso
+INT-BAR-0248,EB-BAR-006,2026-08-30,2026-09-04,5.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2586,268.41,si,NOL-BAR-01574,chiuso
+INT-BAR-0249,EB-BAR-006,2026-09-17,2026-09-21,4.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,2740,164.18,no,NOL-BAR-01578,chiuso
+INT-BAR-0250,EB-BAR-006,2026-09-20,2026-09-25,5.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,2752,246.31,no,NOL-BAR-01579,chiuso
+INT-BAR-0251,EB-BAR-006,2026-10-19,2026-10-21,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1734,84.74,no,,chiuso
+INT-BAR-0252,EB-BAR-006,2026-10-23,2026-10-28,5.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,2908,282.4,si,NOL-BAR-01586,chiuso
+INT-BAR-0253,EB-BAR-007,2025-11-09,2025-11-12,3.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,277,48.62,si,NOL-BAR-01591,chiuso
+INT-BAR-0254,EB-BAR-007,2025-12-19,2025-12-22,3.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,488,320.19,si,NOL-BAR-01598,chiuso
+INT-BAR-0255,EB-BAR-007,2025-12-23,2025-12-25,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1116,58.88,no,,chiuso
+INT-BAR-0256,EB-BAR-007,2026-01-11,2026-01-15,4.0,gomme,sostituzione copertone,Ciclofficina Valsusa,673,313.93,no,NOL-BAR-01607,chiuso
+INT-BAR-0257,EB-BAR-007,2026-02-18,2026-02-22,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Valsusa,936,66.78,no,NOL-BAR-01618,chiuso
+INT-BAR-0258,EB-BAR-007,2026-03-07,2026-03-10,3.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,1097,54.64,no,NOL-BAR-01623,chiuso
+INT-BAR-0259,EB-BAR-007,2026-03-13,2026-03-16,3.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,1146,209.31,no,NOL-BAR-01626,chiuso
+INT-BAR-0260,EB-BAR-007,2026-03-27,2026-03-29,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,961,102.95,no,,chiuso
+INT-BAR-0261,EB-BAR-007,2026-04-20,2026-04-22,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2577,98.69,,,chiuso
+INT-BAR-0262,EB-BAR-007,2026-04-27,2026-04-28,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,676,54.71,no,,chiuso
+INT-BAR-0263,EB-BAR-007,2026-05-14,2026-05-16,2.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,1329,85.66,no,NOL-BAR-01638,chiuso
+INT-BAR-0264,EB-BAR-007,2026-05-19,2026-05-20,1.0,gomme,sostituzione copertone,Ciclofficina Valsusa,1404,145.92,no,NOL-BAR-01640,chiuso
+INT-BAR-0265,EB-BAR-007,2026-05-29,2026-05-30,1.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,1581,289.57,no,NOL-BAR-01643,chiuso
+INT-BAR-0266,EB-BAR-007,2026-06-18,2026-06-23,5.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,1702,301.91,no,NOL-BAR-01646,chiuso
+INT-BAR-0267,EB-BAR-007,2026-06-21,2026-06-26,5.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,1765,315.61,no,NOL-BAR-01648,chiuso
+INT-BAR-0268,EB-BAR-007,2026-07-29,2026-07-31,2.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,2102,159.26,no,NOL-BAR-01664,chiuso
+INT-BAR-0269,EB-BAR-007,2026-08-09,2026-08-11,2.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2256,40.87,si,NOL-BAR-01669,chiuso
+INT-BAR-0270,EB-BAR-007,2026-08-12,2026-08-13,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2410,71.65,no,,chiuso
+INT-BAR-0271,EB-BAR-007,2026-08-15,2026-08-17,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1222,70.99,no,,chiuso
+INT-BAR-0272,EB-BAR-007,2026-09-30,2026-10-05,5.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2535,326.13,si,NOL-BAR-01689,chiuso
+INT-BAR-0273,EB-BAR-007,2026-10-04,2026-10-06,2.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,2604,196.03,no,NOL-BAR-01691,chiuso
+INT-BAR-0274,EB-BAR-007,2026-10-10,2026-10-11,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,530,57.87,no,,chiuso
+INT-BAR-0275,EB-BAR-007,2026-10-28,2026-11-02,5.0,pulizia profonda,lavaggio straordinario,Bike Workshop Bardonecchia,2684,295.75,si,NOL-BAR-01697,chiuso
+INT-BAR-0276,EB-BAR-007,2026-11-02,2026-11-04,2.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2738,94.28,no,NOL-BAR-01700,chiuso
+INT-BAR-0277,EB-BAR-007,2026-11-03,2026-11-07,4.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2764,325.85,si,NOL-BAR-01701,chiuso
 INT-CAS-0001,CAS-05,2025-11-06,2025-11-07,1.0,cambio gomme invernali,cambin stagionale,,24486,86.0,no,,chiuso
 INT-CAS-0002,CAS-01,2025-11-07,2025-11-13,6.0,carrozzeria,danno da urto 20-30 cm,Autofficina Monferrato,52336,632.0,si,NOL-CAS-00038,chiuso
 INT-CAS-0003,CAS-02,2025-11-10,2025-11-15,5.0,gomme,sostituzione pneumatico,Autofficina Monferrato,104751,618.0,,NOL-CAS-00014,chiuso
@@ -398,7 +746,7 @@ INT-CAS-0126,CAS-03,2026-10-10,2026-10-12,2.0,carrozzeria,segni di sfregamento,A
 INT-CAS-0127,EB-CAS-001,2026-10-14,2026-10-15,1.0,tagliando,tagliando programmato,Bici Service Monferrato,4211,75.0,,,chiuso
 INT-CAS-0128,CAS-06,2026-10-17,2026-10-20,3.0,carrozzeria,leggera ammaccatura,Carrozzeria Po,57028,130.0,no,NOL-CAS-00738,chiuso
 INT-CAS-0129,CAS-07,2026-10-18,2026-10-22,4.0,elettrico/batteria,guasto elettrico/batteria,Carrozzeria Po,135549,563.0,,NOL-CAS-00770,chiuso
-INT-CAS-0130,CAS-04,2026-10-21,2026-11-08,18.0,carrozzeria,danni da sinistro stradale,Autofficina Monferrato,48014,3947.0,no,NOL-CAS-00723,chiuso
+INT-CAS-0130,CAS-04,2026-10-21,2026-11-08,18.0,carrozzeria,danni da sinistro stradale,Autofficina Monferrato,48014,394.7,no,NOL-CAS-00723,chiuso
 INT-CAS-0131,EB-CAS-002,2026-10-23,2026-10-24,1.0,meccanica,guasto meccanico in noleggio,Bici Service Monferrato,3416,188.0,no,NOL-CAS-00769,chiuso
 INT-CAS-0132,EB-CAS-003,2026-10-23,2026-10-24,1.0,tagliando,tagliando programmato,Bici Service Monferrato,4555,69.0,no,,chiuso
 INT-CAS-0133,EB-CAS-002,2026-10-23,2026-10-24,1.0,tagliando,tagliando programmato,Bici Service Monferrato,3416,93.0,no,,chiuso
@@ -407,6 +755,151 @@ INT-CAS-0135,CAS-01,2026-11-06,2026-11-08,2.0,meccanica,guasto meccanico in nole
 INT-CAS-0136,CAS-03,2026-11-06,2026-11-09,3.0,tagliando,tagliando programmato,Autofficina Monferrato,56573,313.0,no,,chiuso
 INT-CAS-0137,CAS-07,2026-11-07,,,carrozzeria,deformazione importante,Carrozzeria,136966,606.6,no,NOL-CAS-00800,in corso
 INT-CAS-0138,CAS-05,2026-11-10,,,carrozzeria,rottura con perdita di liquidi,Carrozzeria Po,50810,3265.0,no,NOL-CAS-00805,in corso
+INT-CAS-0139,CAS-08,2025-11-13,2025-11-15,2.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,8851,182.78,no,NOL-CAS-00813,chiuso
+INT-CAS-0140,CAS-08,2025-11-19,2025-11-21,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,9643,685.86,no,NOL-CAS-00815,chiuso
+INT-CAS-0141,CAS-08,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,13832,82.4,no,,chiuso
+INT-CAS-0142,CAS-08,2025-12-10,2025-12-16,6.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,10543,672.59,no,NOL-CAS-00819,chiuso
+INT-CAS-0143,CAS-08,2026-03-14,2026-03-20,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,16625,721.56,si,NOL-CAS-00830,chiuso
+INT-CAS-0144,CAS-08,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,23837,89.22,no,,chiuso
+INT-CAS-0145,CAS-08,2026-05-27,2026-05-29,2.0,assistenza,recupero stradale e ripristino,Autofficina Monferrato,21393,555.39,no,NOL-CAS-00843,chiuso
+INT-CAS-0146,CAS-08,2026-05-28,2026-05-29,1.0,tagliando,tagliando periodico,Autofficina Monferrato,11225,300.5,no,,chiuso
+INT-CAS-0147,CAS-08,2026-08-27,2026-08-30,3.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,27026,715.74,no,NOL-CAS-00859,chiuso
+INT-CAS-0148,CAS-08,2026-09-22,2026-09-24,2.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,27818,472.82,no,NOL-CAS-00864,chiuso
+INT-CAS-0149,CAS-08,2026-10-21,2026-10-24,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,29507,851.33,no,NOL-CAS-00870,chiuso
+INT-CAS-0150,CAS-09,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,28943,61.43,,,chiuso
+INT-CAS-0151,CAS-09,2025-11-17,2025-11-18,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,23192,36.3,si,NOL-CAS-00876,chiuso
+INT-CAS-0152,CAS-09,2025-12-02,2025-12-06,4.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,24874,289.46,no,NOL-CAS-00879,chiuso
+INT-CAS-0153,CAS-09,2026-02-03,2026-02-11,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,29658,485.57,no,NOL-CAS-00891,chiuso
+INT-CAS-0154,CAS-09,2026-02-12,2026-02-14,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,29955,690.48,no,NOL-CAS-00893,chiuso
+INT-CAS-0155,CAS-09,2026-02-15,2026-02-16,1.0,tagliando,tagliando periodico,Autofficina Monferrato,44668,270.03,no,,chiuso
+INT-CAS-0156,CAS-09,2026-02-21,2026-02-23,2.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,30031,641.39,no,NOL-CAS-00894,chiuso
+INT-CAS-0157,CAS-09,2026-04-21,2026-04-22,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,23496,72.87,,,chiuso
+INT-CAS-0158,CAS-09,2026-10-12,2026-10-16,4.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,44102,402.18,no,NOL-CAS-00940,chiuso
+INT-CAS-0159,CAS-10,2025-11-18,2025-11-19,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,11022,78.86,,,chiuso
+INT-CAS-0160,CAS-10,2025-12-27,2025-12-29,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,9281,241.55,no,NOL-CAS-00950,chiuso
+INT-CAS-0161,CAS-10,2025-12-30,2026-01-07,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,9582,430.29,no,NOL-CAS-00951,chiuso
+INT-CAS-0162,CAS-10,2026-01-14,2026-01-17,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,10037,558.75,no,NOL-CAS-00953,chiuso
+INT-CAS-0163,CAS-10,2026-03-02,2026-03-05,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,11113,521.8,no,NOL-CAS-00956,chiuso
+INT-CAS-0164,CAS-10,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,12971,76.9,no,,chiuso
+INT-CAS-0165,CAS-10,2026-04-14,2026-04-20,6.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,14071,423.65,no,NOL-CAS-00964,chiuso
+INT-CAS-0166,CAS-10,2026-06-21,2026-06-29,8.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,20234,318.23,no,NOL-CAS-00979,chiuso
+INT-CAS-0167,CAS-10,2026-06-26,2026-06-28,2.0,tagliando,tagliando periodico,Autofficina Monferrato,14646,231.1,no,,chiuso
+INT-CAS-0168,CAS-10,2026-08-05,2026-08-10,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,21880,867.82,no,NOL-CAS-00986,chiuso
+INT-CAS-0169,CAS-10,2026-08-17,2026-08-21,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,21970,150.27,si,NOL-CAS-00987,chiuso
+INT-CAS-0170,CAS-10,2026-09-13,2026-09-14,1.0,tagliando,tagliando periodico,Autofficina Monferrato,13377,336.26,no,,chiuso
+INT-CAS-0171,CAS-10,2026-10-27,2026-10-31,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,26267,454.25,no,NOL-CAS-01003,chiuso
+INT-CAS-0172,CAS-11,2025-11-12,2025-11-13,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,9976,64.13,no,,chiuso
+INT-CAS-0173,CAS-11,2026-01-02,2026-01-06,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,10115,839.86,si,NOL-CAS-01015,chiuso
+INT-CAS-0174,CAS-11,2026-02-14,2026-02-16,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,11205,673.69,no,NOL-CAS-01019,chiuso
+INT-CAS-0175,CAS-11,2026-04-07,2026-04-14,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,12699,597.98,si,NOL-CAS-01026,chiuso
+INT-CAS-0176,CAS-11,2026-04-19,2026-04-20,1.0,tagliando,tagliando periodico,Autofficina Monferrato,20580,204.52,no,,chiuso
+INT-CAS-0177,CAS-11,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,20762,86.79,no,,chiuso
+INT-CAS-0178,CAS-11,2026-04-23,2026-04-28,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,12858,505.44,si,NOL-CAS-01027,chiuso
+INT-CAS-0179,CAS-11,2026-06-23,2026-06-26,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,16688,787.25,si,NOL-CAS-01041,chiuso
+INT-CAS-0180,CAS-11,2026-06-24,2026-06-25,1.0,tagliando,tagliando periodico,Autofficina Monferrato,12260,387.72,no,,chiuso
+INT-CAS-0181,CAS-11,2026-07-11,2026-07-14,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,17150,273.92,no,NOL-CAS-01045,chiuso
+INT-CAS-0182,CAS-11,2026-07-17,2026-07-22,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,17317,120.48,no,NOL-CAS-01046,chiuso
+INT-CAS-0183,CAS-11,2026-08-18,2026-08-26,8.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,19800,360.15,,NOL-CAS-01052,chiuso
+INT-CAS-0184,CAS-11,2026-09-08,2026-09-14,6.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,20703,709.54,no,NOL-CAS-01055,chiuso
+INT-CAS-0185,CAS-12,2025-11-25,2025-11-26,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,28463,59.21,no,,chiuso
+INT-CAS-0186,CAS-12,2025-12-03,2025-12-08,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,28180,550.4,no,NOL-CAS-01076,chiuso
+INT-CAS-0187,CAS-12,2026-01-01,2026-01-03,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,30197,317.79,no,NOL-CAS-01081,chiuso
+INT-CAS-0188,CAS-12,2026-04-16,2026-04-18,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,36891,649.57,no,NOL-CAS-01093,chiuso
+INT-CAS-0189,CAS-12,2026-04-23,2026-04-24,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,39388,75.2,no,,chiuso
+INT-CAS-0190,CAS-12,2026-05-27,2026-06-01,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,38567,210.93,no,NOL-CAS-01100,chiuso
+INT-CAS-0191,CAS-12,2026-08-04,2026-08-05,1.0,tagliando,tagliando periodico,Autofficina Monferrato,46016,284.92,,,chiuso
+INT-CAS-0192,CAS-12,2026-08-22,2026-08-24,2.0,tagliando,tagliando periodico,Autofficina Monferrato,31035,187.44,no,,chiuso
+INT-CAS-0193,CAS-12,2026-11-01,2026-11-03,2.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,47233,561.14,no,NOL-CAS-01130,chiuso
+INT-CAS-0194,CAS-13,2025-11-16,2025-11-24,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,9104,436.52,si,NOL-CAS-01134,chiuso
+INT-CAS-0195,CAS-13,2025-11-18,2025-11-19,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,23886,62.86,no,,chiuso
+INT-CAS-0196,CAS-13,2026-02-10,2026-02-17,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,13288,208.9,no,NOL-CAS-01148,chiuso
+INT-CAS-0197,CAS-13,2026-03-13,2026-03-14,1.0,tagliando,tagliando periodico,Autofficina Monferrato,9649,175.82,no,,chiuso
+INT-CAS-0198,CAS-13,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,21871,87.12,no,,chiuso
+INT-CAS-0199,CAS-13,2026-05-17,2026-05-25,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Monferrato,17899,220.83,no,NOL-CAS-01162,chiuso
+INT-CAS-0200,CAS-13,2026-06-21,2026-06-23,2.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,20786,813.95,,NOL-CAS-01169,chiuso
+INT-CAS-0201,CAS-13,2026-08-13,2026-08-19,6.0,assistenza,recupero stradale e ripristino,Autofficina Monferrato,23217,720.14,no,NOL-CAS-01180,chiuso
+INT-CAS-0202,CAS-13,2026-08-30,2026-09-01,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,24154,781.46,no,NOL-CAS-01182,chiuso
+INT-CAS-0203,CAS-13,2026-10-14,2026-10-15,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,26164,38.54,si,NOL-CAS-01190,chiuso
+INT-CAS-0204,CAS-14,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,59739,77.31,no,,chiuso
+INT-CAS-0205,CAS-14,2025-11-29,2025-12-02,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,45210,174.68,no,NOL-CAS-01205,chiuso
+INT-CAS-0206,CAS-14,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,59947,68.3,no,,chiuso
+INT-CAS-0207,CAS-14,2026-04-11,2026-04-16,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,51157,332.54,si,NOL-CAS-01224,chiuso
+INT-CAS-0208,CAS-14,2026-05-08,2026-05-15,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,53117,758.03,no,NOL-CAS-01228,chiuso
+INT-CAS-0209,CAS-14,2026-05-27,2026-06-03,7.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,54120,522.18,no,NOL-CAS-01232,chiuso
+INT-CAS-0210,CAS-14,2026-06-18,2026-06-20,2.0,tagliando,tagliando periodico,Autofficina Monferrato,47666,388.94,no,,chiuso
+INT-CAS-0211,CAS-15,2025-11-12,2025-11-15,3.0,assistenza,recupero stradale e ripristino,Autofficina Monferrato,11416,776.45,no,NOL-CAS-01267,chiuso
+INT-CAS-0212,CAS-15,2025-11-21,2025-11-22,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,14228,62.75,no,,chiuso
+INT-CAS-0213,CAS-15,2026-04-28,2026-04-29,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,17090,86.43,no,,chiuso
+INT-CAS-0214,CAS-15,2026-05-13,2026-05-21,8.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,16496,743.22,no,NOL-CAS-01292,chiuso
+INT-CAS-0215,CAS-15,2026-07-13,2026-07-21,8.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,18655,193.33,no,NOL-CAS-01303,chiuso
+INT-CAS-0216,CAS-15,2026-07-17,2026-07-19,2.0,tagliando,tagliando periodico,Autofficina Monferrato,17568,244.82,no,,chiuso
+INT-CAS-0217,CAS-15,2026-09-11,2026-09-18,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,21538,138.44,no,NOL-CAS-01315,chiuso
+INT-CAS-0218,CAS-15,2026-09-25,2026-10-01,6.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Po,21814,223.54,si,NOL-CAS-01316,chiuso
+INT-CAS-0219,CAS-16,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Monferrato,52301,85.88,no,,chiuso
+INT-CAS-0220,CAS-16,2025-12-24,2025-12-26,2.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,36453,657.89,no,NOL-CAS-01336,chiuso
+INT-CAS-0221,CAS-16,2026-02-08,2026-02-12,4.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,38339,178.09,no,NOL-CAS-01343,chiuso
+INT-CAS-0222,CAS-16,2026-03-29,2026-04-03,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,41380,476.13,no,NOL-CAS-01352,chiuso
+INT-CAS-0223,CAS-16,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Monferrato,53032,61.07,no,,chiuso
+INT-CAS-0224,CAS-16,2026-04-17,2026-04-18,1.0,tagliando,tagliando periodico,Autofficina Monferrato,46542,254.44,no,,chiuso
+INT-CAS-0225,CAS-16,2026-04-20,2026-04-21,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,42547,26.37,si,NOL-CAS-01356,chiuso
+INT-CAS-0226,CAS-16,2026-05-06,2026-05-09,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Po,43469,662.42,no,NOL-CAS-01360,chiuso
+INT-CAS-0227,CAS-16,2026-06-18,2026-06-25,7.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Monferrato,44992,368.31,no,NOL-CAS-01368,chiuso
+INT-CAS-0228,CAS-16,2026-09-03,2026-09-04,1.0,tagliando,tagliando periodico,Autofficina Monferrato,47888,374.48,no,,chiuso
+INT-CAS-0229,CAS-16,2026-09-24,2026-09-25,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Monferrato,49924,25.71,si,NOL-CAS-01384,chiuso
+INT-CAS-0230,CAS-16,2026-10-29,2026-11-01,3.0,meccanica,intervento meccanico straordinario,Autofficina Monferrato,52813,414.51,no,NOL-CAS-01395,chiuso
+INT-CAS-0231,EB-CAS-004,2025-11-07,2025-11-12,5.0,meccanica,regolazione cambio/freni,Bici Service Monferrato,741,284.29,no,NOL-CAS-01400,chiuso
+INT-CAS-0232,EB-CAS-004,2025-12-21,2025-12-26,5.0,meccanica,regolazione cambio/freni,Bici Service Monferrato,1046,228.09,no,NOL-CAS-01416,chiuso
+INT-CAS-0233,EB-CAS-004,2026-01-07,2026-01-09,2.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Monferrato,1212,252.17,no,NOL-CAS-01421,chiuso
+INT-CAS-0234,EB-CAS-004,2026-01-23,2026-01-25,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,1431,60.5,no,,chiuso
+INT-CAS-0235,EB-CAS-004,2026-02-03,2026-02-04,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1225,83.57,no,,chiuso
+INT-CAS-0236,EB-CAS-004,2026-04-03,2026-04-04,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1601,101.24,no,,chiuso
+INT-CAS-0237,EB-CAS-004,2026-04-16,2026-04-18,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,3532,71.92,no,,chiuso
+INT-CAS-0238,EB-CAS-004,2026-06-09,2026-06-10,1.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Monferrato,2335,248.26,,NOL-CAS-01462,chiuso
+INT-CAS-0239,EB-CAS-004,2026-07-16,2026-07-20,4.0,pulizia profonda,lavaggio straordinario,Bici Service Monferrato,2739,67.21,si,NOL-CAS-01470,chiuso
+INT-CAS-0240,EB-CAS-004,2026-08-07,2026-08-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,2462,48.78,no,,chiuso
+INT-CAS-0241,EB-CAS-004,2026-08-12,2026-08-13,1.0,bici,riparazione componenti e-bike,Ciclofficina Casale,2936,324.92,,NOL-CAS-01479,chiuso
+INT-CAS-0242,EB-CAS-004,2026-09-03,2026-09-05,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1036,85.83,no,,chiuso
+INT-CAS-0243,EB-CAS-004,2026-09-29,2026-10-01,2.0,gomme,sostituzione copertone,Bici Service Monferrato,3351,218.77,no,NOL-CAS-01490,chiuso
+INT-CAS-0244,EB-CAS-004,2026-10-02,2026-10-05,3.0,bici,riparazione componenti e-bike,Bici Service Monferrato,3395,260.82,no,NOL-CAS-01493,chiuso
+INT-CAS-0245,EB-CAS-004,2026-10-09,2026-10-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,2459,96.69,no,,chiuso
+INT-CAS-0246,EB-CAS-005,2025-11-28,2025-11-30,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,691,58.67,no,,chiuso
+INT-CAS-0247,EB-CAS-005,2025-12-30,2026-01-02,3.0,meccanica,regolazione cambio/freni,Bici Service Monferrato,685,148.25,no,NOL-CAS-01517,chiuso
+INT-CAS-0248,EB-CAS-005,2026-01-16,2026-01-20,4.0,pulizia profonda,lavaggio straordinario,Bici Service Monferrato,772,147.74,si,NOL-CAS-01521,chiuso
+INT-CAS-0249,EB-CAS-005,2026-02-06,2026-02-08,2.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,818,35.29,no,NOL-CAS-01524,chiuso
+INT-CAS-0250,EB-CAS-005,2026-02-09,2026-02-11,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,541,103.34,no,,chiuso
+INT-CAS-0251,EB-CAS-005,2026-02-15,2026-02-19,4.0,bici,riparazione componenti e-bike,Bici Service Monferrato,859,327.17,si,NOL-CAS-01526,chiuso
+INT-CAS-0252,EB-CAS-005,2026-03-20,2026-03-23,3.0,gomme,sostituzione copertone,Ciclofficina Casale,1016,190.86,no,NOL-CAS-01535,chiuso
+INT-CAS-0253,EB-CAS-005,2026-03-31,2026-04-01,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,3160,61.95,no,,chiuso
+INT-CAS-0254,EB-CAS-005,2026-04-19,2026-04-20,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,588,98.95,no,,chiuso
+INT-CAS-0255,EB-CAS-005,2026-04-21,2026-04-23,2.0,bici,riparazione componenti e-bike,Bici Service Monferrato,1223,207.28,no,NOL-CAS-01543,chiuso
+INT-CAS-0256,EB-CAS-005,2026-05-06,2026-05-11,5.0,bici,riparazione componenti e-bike,Ciclofficina Casale,1322,245.01,si,NOL-CAS-01547,chiuso
+INT-CAS-0257,EB-CAS-005,2026-05-23,2026-05-25,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,1086,99.65,no,,chiuso
+INT-CAS-0258,EB-CAS-005,2026-06-04,2026-06-05,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,2016,73.81,no,,chiuso
+INT-CAS-0259,EB-CAS-005,2026-06-23,2026-06-24,1.0,gomme,sostituzione copertone,Ciclofficina Casale,1722,221.58,no,NOL-CAS-01564,chiuso
+INT-CAS-0260,EB-CAS-005,2026-07-25,2026-07-27,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,1711,84.78,no,,chiuso
+INT-CAS-0261,EB-CAS-005,2026-07-30,2026-07-31,1.0,assistenza,recupero e-bike,Bici Service Monferrato,2104,338.31,no,NOL-CAS-01579,chiuso
+INT-CAS-0262,EB-CAS-005,2026-09-05,2026-09-08,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Casale,2370,253.31,si,NOL-CAS-01592,chiuso
+INT-CAS-0263,EB-CAS-005,2026-09-27,2026-09-29,2.0,bici,riparazione componenti e-bike,Bici Service Monferrato,2578,320.1,no,NOL-CAS-01602,chiuso
+INT-CAS-0264,EB-CAS-005,2026-10-05,2026-10-08,3.0,bici,riparazione componenti e-bike,Bici Service Monferrato,2610,183.46,no,NOL-CAS-01605,chiuso
+INT-CAS-0265,EB-CAS-005,2026-11-03,2026-11-04,1.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,3151,262.07,no,NOL-CAS-01616,chiuso
+INT-CAS-0266,EB-CAS-006,2025-12-09,2025-12-13,4.0,bici,riparazione componenti e-bike,Ciclofficina Casale,364,48.66,no,NOL-CAS-01626,chiuso
+INT-CAS-0267,EB-CAS-006,2025-12-30,2026-01-02,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Casale,391,169.08,si,NOL-CAS-01628,chiuso
+INT-CAS-0268,EB-CAS-006,2026-01-07,2026-01-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1875,95.83,no,,chiuso
+INT-CAS-0269,EB-CAS-006,2026-01-22,2026-01-23,1.0,bici,riparazione componenti e-bike,Bici Service Monferrato,477,144.28,si,NOL-CAS-01633,chiuso
+INT-CAS-0270,EB-CAS-006,2026-02-01,2026-02-02,1.0,bici,riparazione componenti e-bike,Bici Service Monferrato,544,122.78,no,NOL-CAS-01635,chiuso
+INT-CAS-0271,EB-CAS-006,2026-02-05,2026-02-09,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Casale,570,138.7,no,NOL-CAS-01636,chiuso
+INT-CAS-0272,EB-CAS-006,2026-03-04,2026-03-05,1.0,gomme,sostituzione copertone,Ciclofficina Casale,703,310.67,,NOL-CAS-01644,chiuso
+INT-CAS-0273,EB-CAS-006,2026-04-10,2026-04-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,1083,102.65,no,,chiuso
+INT-CAS-0274,EB-CAS-006,2026-05-10,2026-05-11,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,2676,95.15,no,,chiuso
+INT-CAS-0275,EB-CAS-006,2026-05-18,2026-05-23,5.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,1275,310.16,no,NOL-CAS-01666,chiuso
+INT-CAS-0276,EB-CAS-006,2026-06-08,2026-06-10,2.0,bici,riparazione componenti e-bike,Ciclofficina Casale,1347,53.77,no,NOL-CAS-01671,chiuso
+INT-CAS-0277,EB-CAS-006,2026-06-27,2026-06-30,3.0,bici,riparazione componenti e-bike,Ciclofficina Casale,1591,122.15,si,NOL-CAS-01681,chiuso
+INT-CAS-0278,EB-CAS-006,2026-07-31,2026-08-01,1.0,meccanica,regolazione cambio/freni,Ciclofficina Casale,2257,218.49,no,NOL-CAS-01693,chiuso
+INT-CAS-0279,EB-CAS-006,2026-08-20,2026-08-22,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Casale,3190,70.75,no,,chiuso
+INT-CAS-0280,EB-CAS-006,2026-10-11,2026-10-13,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Monferrato,3076,92.16,no,,chiuso
+INT-CAS-0281,EB-CAS-006,2026-10-15,2026-10-18,3.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Monferrato,2919,314.95,no,NOL-CAS-01717,chiuso
+INT-CAS-0282,EB-CAS-006,2026-10-26,2026-10-30,4.0,bici,riparazione componenti e-bike,Bici Service Monferrato,2992,117.6,no,NOL-CAS-01720,chiuso
+INT-CAS-0283,EB-CAS-006,2026-10-27,2026-10-28,1.0,bici,riparazione componenti e-bike,Ciclofficina Casale,3041,221.24,no,NOL-CAS-01721,chiuso
 INT-STR-0001,EB-STR-003,2025-11-03,2025-11-10,7.0,bici,forcella e ruota da sostituire,Bike Service Lago,2593,576.0,si,NOL-STR-00001,chiuso
 INT-STR-0002,EB-STR-002,2025-11-05,2025-11-08,3.0,bici,cambio posteriore rotto,Ciclofficina Stresa,989,236.0,no,NOL-STR-00013,chiuso
 INT-STR-0003,STR-06,2025-11-06,2025-11-07,1.0,cambio gomme invernali,cambio stagionale,Carrozzeria Verbano,31222,91.0,,,chiuso
@@ -480,7 +973,7 @@ INT-STR-0070,EB-STR-003,2026-05-15,2026-05-17,2.0,tagliando,tagliando programmat
 INT-STR-0071,EB-STR-004,2026-05-17,2026-05-19,2.0,tagliando,tagliando programato,Ciclofficina Stresa,2076,,,,chiuso
 INT-STR-0072,STR-07,2026-05-18,2026-05-30,12.0,elettrico/batteria,guasto elettrico/batteria,Carrozzeria Verbano,130259,598.0,,NOL-STR-00298,chiuso
 INT-STR-0073,STR-06,2026-05-21,2026-05-26,5.0,gomme,sostituzione pneumatico,Autofficina Lago Maggiore,51498,386.0,no,NOL-STR-00403,chiuso
-INT-STR-0074,EB-STR-004,2026-05-26,2026-06-15,20.0,bici,telaio incrinato,Bike Service Lago,2207,107.3,si,NOL-STR-00410,chiuso
+INT-STR-0074,EB-STR-004,2026-05-26,2026-06-15,20.0,bici,telaio incrinato,Bike Service Lago,2207,1073.0,si,NOL-STR-00410,chiuso
 INT-STR-0075,STR-06,2026-05-27,2026-06-04,8.0,carrozzeria,danno da urto 20-30 cm,Autofficina,51576,964.0,no,NOL-STR-00432,chiuso
 INT-STR-0076,EB-STR-001,2026-05-28,2026-05-30,2.0,tagliando,tagliando programmato,Ciclofficina Stresa,3750,103.0,no,,chiuso
 INT-STR-0077,EB-STR-003,2026-05-31,2026-06-02,2.0,bici,cerchio storto,Bike Service Lago,4389,244.0,si,,chiuso
@@ -494,7 +987,7 @@ INT-STR-0084,EB-STR-003,2026-06-17,2026-06-18,1.0,tagliando,tagliando programmat
 INT-STR-0085,EB-STR-002,2026-06-18,2026-06-19,1.0,meccanica,guasto meccanico in noleggio,Bike Service Lago,2723,614.0,,NOL-STR-00512,chiuso
 INT-STR-0086,EB-STR-001,2026-06-25,2026-06-27,2.0,tagliando,tagliando programmato,Ciclofficina Stresa,4376,100.0,no,,chiuso
 INT-STR-0087,STR-07,2026-06-26,2026-06-27,1.0,pulizia profonda,pulizia straordinaria,Carrozzeria Verbano,,38.0,si,NOL-STR-00530,chiuso
-INT-STR-0088,STR-01,2026-06-28,2026-07-10,12.0,carrozzeria,danni da sinistro stradale,Carrozzeria Verbano,68555,4161.0,,NOL-STR-00499,chiuso
+INT-STR-0088,STR-01,2026-06-28,2026-07-10,12.0,carrozzeria,danni da sinistro stradale,Carrozzeria Verbano,68555,416.1,,NOL-STR-00499,chiuso
 INT-STR-0089,STR-03,2026-07-01,2026-07-03,2.0,carrozzeria,leggera ammaccatura,Carrozzeria Verbano,,192.0,no,NOL-STR-00427,chiuso
 INT-STR-0090,EB-STR-002,2026-07-02,2026-07-04,2.0,assistenza,intervento dopo assistenza stradale,Ciclofficina Stresa,3036,602.0,,,chiuso
 INT-STR-0091,EB-STR-002,2026-07-03,2026-07-05,2.0,tagliando,tagliando programmato,Ciclofficina Stresa,3036,80.0,,,chiuso
@@ -505,7 +998,7 @@ INT-STR-0095,EB-STR-004,2026-07-11,2026-07-16,5.0,bici,display rotto,Ciclofficin
 INT-STR-0096,EB-STR-003,2026-07-14,2026-07-15,1.0,tagliando,tagliando programmato,,5055,70.0,no,,chiuso
 INT-STR-0097,EB-STR-004,2026-07-17,2026-07-23,6.0,bici,cerchio storto,Bike Service Lago,2736,188.0,si,NOL-STR-00582,chiuso
 INT-STR-0098,EB-STR-002,2026-07-17,2026-07-18,1.0,pulizia profonda,pulizia straordinaria,Ciclofficina Stresa,3172,27.0,si,NOL-STR-00604,chiuso
-INT-STR-0099,STR-07,2026-07-20,2026-08-11,22.0,carrozzeria,deformazione importante,Autofficina Lago Maggiore,134824,3950.0,si,NOL-STR-00551,chiuso
+INT-STR-0099,STR-07,2026-07-20,2026-08-11,22.0,carrozzeria,deformazione importante,Autofficina Lago Maggiore,134824,395.0,si,NOL-STR-00551,chiuso
 INT-STR-0100,EB-STR-002,2026-07-21,2026-07-23,2.0,bici,manubrio leggermnte fuori asse,Bike Service Lago,3191,67.0,si,NOL-STR-00617,chiuso
 INT-STR-0101,EB-STR-002,2026-07-24,2026-07-25,1.0,assistenza,intervento dopo assistenza stradale,Ciclofficina Stresa,3218,452.0,no,NOL-STR-00487,chiuso
 INT-STR-0102,STR-04,2026-07-27,2026-08-04,8.0,vetri,graffio profondo fino alla lamiera,Carrozzeria Verbano,48816,445.0,si,NOL-STR-00612,chiuso
@@ -563,6 +1056,179 @@ INT-STR-0153,STR-06,2026-11-05,2026-11-09,4.0,meccanica,guasto meccanico in nole
 INT-STR-0154,STR-04,2026-11-07,,,carrozzeria,,Autofficina Lago Maggiore,58649,2715.0,si,NOL-STR-00919,in corso
 INT-STR-0155,STR-01,2026-11-10,,,tagliando,tagliando programmato,Carrozzeria Verbano,80808,284.0,no,,in corso
 INT-STR-0156,EB-STR-001,2026-11-10,2026-11-12,2.0,meccanica,guasto meccanico in noleggio,Bike Service Lago,6482,251.0,no,NOL-STR-00921,chiuso
+INT-STR-0157,STR-08,2025-11-25,2025-11-26,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,20224,62.21,no,,chiuso
+INT-STR-0158,STR-08,2026-01-06,2026-01-09,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,9005,760.04,no,NOL-STR-00927,chiuso
+INT-STR-0159,STR-08,2026-01-08,2026-01-10,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,9447,296.9,no,,chiuso
+INT-STR-0160,STR-08,2026-01-24,2026-01-27,3.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,9302,143.39,no,NOL-STR-00928,chiuso
+INT-STR-0161,STR-08,2026-02-25,2026-03-02,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,10988,214.7,no,NOL-STR-00931,chiuso
+INT-STR-0162,STR-08,2026-04-06,2026-04-08,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,12477,429.67,no,NOL-STR-00939,chiuso
+INT-STR-0163,STR-08,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,14925,61.12,no,,chiuso
+INT-STR-0164,STR-08,2026-06-21,2026-06-22,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,16559,223.14,no,,chiuso
+INT-STR-0165,STR-08,2026-07-24,2026-07-25,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,19332,36.28,si,NOL-STR-00958,chiuso
+INT-STR-0166,STR-08,2026-10-29,2026-11-01,3.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,24073,839.91,no,NOL-STR-00979,chiuso
+INT-STR-0167,STR-09,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,22171,87.68,no,,chiuso
+INT-STR-0168,STR-09,2026-02-01,2026-02-05,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,10266,294.92,si,NOL-STR-00995,chiuso
+INT-STR-0169,STR-09,2026-03-03,2026-03-05,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,13362,323.57,si,NOL-STR-00999,chiuso
+INT-STR-0170,STR-09,2026-03-15,2026-03-16,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,14114,339.96,no,,chiuso
+INT-STR-0171,STR-09,2026-03-29,2026-04-01,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,15017,385.37,no,NOL-STR-01003,chiuso
+INT-STR-0172,STR-09,2026-04-07,2026-04-08,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,21296,61.72,no,,chiuso
+INT-STR-0173,STR-09,2026-06-22,2026-06-24,2.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Verbano,20346,737.79,no,NOL-STR-01021,chiuso
+INT-STR-0174,STR-09,2026-07-21,2026-07-29,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,22446,664.58,no,NOL-STR-01027,chiuso
+INT-STR-0175,STR-09,2026-09-01,2026-09-03,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,25230,481.88,si,NOL-STR-01037,chiuso
+INT-STR-0176,STR-09,2026-09-04,2026-09-08,4.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,25479,248.96,no,NOL-STR-01039,chiuso
+INT-STR-0177,STR-10,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,27539,79.8,no,,chiuso
+INT-STR-0178,STR-10,2025-12-03,2025-12-09,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,16807,390.14,si,NOL-STR-01054,chiuso
+INT-STR-0179,STR-10,2026-01-22,2026-01-24,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,23324,224.38,no,,chiuso
+INT-STR-0180,STR-10,2026-03-20,2026-03-21,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,29501,363.27,no,,chiuso
+INT-STR-0181,STR-10,2026-04-13,2026-04-14,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,33405,81.54,no,,chiuso
+INT-STR-0182,STR-10,2026-06-29,2026-07-07,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,27542,667.46,si,NOL-STR-01081,chiuso
+INT-STR-0183,STR-10,2026-07-10,2026-07-15,5.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,28418,786.74,no,NOL-STR-01083,chiuso
+INT-STR-0184,STR-10,2026-08-29,2026-08-31,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,31581,671.39,si,NOL-STR-01097,chiuso
+INT-STR-0185,STR-10,2026-09-05,2026-09-08,3.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Lago Maggiore,32125,301.21,,NOL-STR-01098,chiuso
+INT-STR-0186,STR-11,2025-11-07,2025-11-08,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,27723,71.0,no,,chiuso
+INT-STR-0187,STR-11,2025-12-26,2026-01-01,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,10941,786.83,si,NOL-STR-01120,chiuso
+INT-STR-0188,STR-11,2026-01-22,2026-01-24,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,14301,342.79,,,chiuso
+INT-STR-0189,STR-11,2026-02-07,2026-02-08,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,12559,58.15,si,NOL-STR-01124,chiuso
+INT-STR-0190,STR-11,2026-03-13,2026-03-21,8.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,14994,872.25,no,NOL-STR-01130,chiuso
+INT-STR-0191,STR-11,2026-03-16,2026-03-21,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,15221,479.81,si,NOL-STR-01133,chiuso
+INT-STR-0192,STR-11,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,15120,73.89,no,,chiuso
+INT-STR-0193,STR-11,2026-05-17,2026-05-19,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,19257,596.2,si,NOL-STR-01146,chiuso
+INT-STR-0194,STR-11,2026-05-23,2026-05-24,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,19961,31.94,si,NOL-STR-01149,chiuso
+INT-STR-0195,STR-11,2026-07-02,2026-07-03,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,22781,25.31,si,NOL-STR-01159,chiuso
+INT-STR-0196,STR-11,2026-08-14,2026-08-16,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,23126,280.12,no,,chiuso
+INT-STR-0197,STR-11,2026-09-23,2026-09-24,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,28325,50.32,si,NOL-STR-01175,chiuso
+INT-STR-0198,STR-11,2026-09-29,2026-10-06,7.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Verbano,28862,848.83,no,NOL-STR-01176,chiuso
+INT-STR-0199,STR-11,2026-10-12,2026-10-14,2.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,29740,679.96,no,NOL-STR-01180,chiuso
+INT-STR-0200,STR-12,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,25665,58.3,no,,chiuso
+INT-STR-0201,STR-12,2026-03-08,2026-03-10,2.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,12461,512.92,no,NOL-STR-01199,chiuso
+INT-STR-0202,STR-12,2026-03-30,2026-04-04,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,14512,680.08,si,NOL-STR-01202,chiuso
+INT-STR-0203,STR-12,2026-04-07,2026-04-08,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,30106,61.26,no,,chiuso
+INT-STR-0204,STR-12,2026-05-17,2026-05-22,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,18743,873.93,no,NOL-STR-01212,chiuso
+INT-STR-0205,STR-12,2026-06-04,2026-06-08,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,19942,337.63,no,NOL-STR-01213,chiuso
+INT-STR-0206,STR-12,2026-07-22,2026-07-27,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Verbano,23228,654.74,si,NOL-STR-01223,chiuso
+INT-STR-0207,STR-12,2026-08-06,2026-08-07,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,22671,178.64,,,chiuso
+INT-STR-0208,STR-12,2026-10-08,2026-10-10,2.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,28407,854.38,no,NOL-STR-01237,chiuso
+INT-STR-0209,STR-12,2026-10-09,2026-10-10,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,26381,378.36,no,,chiuso
+INT-STR-0210,STR-13,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,40085,75.71,no,,chiuso
+INT-STR-0211,STR-13,2026-02-11,2026-02-12,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,26894,267.0,no,,chiuso
+INT-STR-0212,STR-13,2026-03-17,2026-03-25,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,25619,603.67,si,NOL-STR-01257,chiuso
+INT-STR-0213,STR-13,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,38416,73.57,,,chiuso
+INT-STR-0214,STR-13,2026-04-09,2026-04-17,8.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,26751,865.16,no,NOL-STR-01261,chiuso
+INT-STR-0215,STR-13,2026-05-04,2026-05-11,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,28190,662.18,no,NOL-STR-01265,chiuso
+INT-STR-0216,STR-13,2026-06-09,2026-06-14,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,29732,162.33,si,NOL-STR-01274,chiuso
+INT-STR-0217,STR-13,2026-06-23,2026-06-25,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,31138,879.41,si,NOL-STR-01276,chiuso
+INT-STR-0218,STR-13,2026-07-19,2026-07-21,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,25095,298.76,no,,chiuso
+INT-STR-0219,STR-13,2026-10-23,2026-10-26,3.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,39069,484.36,no,NOL-STR-01297,chiuso
+INT-STR-0220,STR-14,2025-11-08,2025-11-09,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,27060,63.64,no,,chiuso
+INT-STR-0221,STR-14,2026-01-07,2026-01-14,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,12077,308.35,no,NOL-STR-01310,chiuso
+INT-STR-0222,STR-14,2026-02-01,2026-02-05,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,12593,798.64,no,NOL-STR-01314,chiuso
+INT-STR-0223,STR-14,2026-04-10,2026-04-11,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,21412,77.85,no,,chiuso
+INT-STR-0224,STR-14,2026-07-01,2026-07-03,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,29082,183.63,no,,chiuso
+INT-STR-0225,STR-14,2026-09-02,2026-09-03,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,25847,57.9,si,NOL-STR-01347,chiuso
+INT-STR-0226,STR-14,2026-09-22,2026-09-24,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,26654,176.52,si,NOL-STR-01352,chiuso
+INT-STR-0227,STR-15,2025-11-11,2025-11-12,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,10767,67.18,no,,chiuso
+INT-STR-0228,STR-15,2025-12-20,2025-12-21,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,8394,184.16,no,,chiuso
+INT-STR-0229,STR-15,2026-01-06,2026-01-09,3.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,9165,440.29,no,NOL-STR-01368,chiuso
+INT-STR-0230,STR-15,2026-03-17,2026-03-23,6.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,12799,594.87,no,NOL-STR-01379,chiuso
+INT-STR-0231,STR-15,2026-04-02,2026-04-08,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,13932,650.41,no,NOL-STR-01381,chiuso
+INT-STR-0232,STR-15,2026-04-23,2026-04-24,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,19236,66.04,,,chiuso
+INT-STR-0233,STR-15,2026-05-19,2026-05-23,4.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,16738,631.92,no,NOL-STR-01387,chiuso
+INT-STR-0234,STR-15,2026-06-27,2026-07-04,7.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Lago Maggiore,19174,876.52,no,NOL-STR-01394,chiuso
+INT-STR-0235,STR-15,2026-10-04,2026-10-12,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,26158,207.88,no,NOL-STR-01421,chiuso
+INT-STR-0236,STR-16,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,28364,64.76,no,,chiuso
+INT-STR-0237,STR-16,2025-12-03,2025-12-05,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,24329,203.62,no,,chiuso
+INT-STR-0238,STR-16,2026-03-12,2026-03-16,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,24267,772.84,no,NOL-STR-01446,chiuso
+INT-STR-0239,STR-16,2026-04-22,2026-04-23,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,25600,61.24,no,,chiuso
+INT-STR-0240,STR-16,2026-06-02,2026-06-04,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,27795,500.67,no,NOL-STR-01464,chiuso
+INT-STR-0241,STR-16,2026-06-07,2026-06-08,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,21620,287.57,no,,chiuso
+INT-STR-0242,STR-16,2026-11-07,,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,36371,187.97,no,NOL-STR-01490,in corso
+INT-STR-0243,STR-17,2025-11-21,2025-11-26,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Lago Maggiore,10549,567.74,no,NOL-STR-01493,chiuso
+INT-STR-0244,STR-17,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,13655,80.12,no,,chiuso
+INT-STR-0245,STR-17,2026-04-06,2026-04-07,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,10403,65.95,no,,chiuso
+INT-STR-0246,STR-17,2026-04-17,2026-04-21,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,15068,164.39,no,NOL-STR-01505,chiuso
+INT-STR-0247,STR-17,2026-07-18,2026-07-21,3.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,21479,171.48,no,NOL-STR-01525,chiuso
+INT-STR-0248,STR-17,2026-08-05,2026-08-07,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,24935,315.75,no,,chiuso
+INT-STR-0249,STR-17,2026-09-03,2026-09-09,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,25040,611.63,no,NOL-STR-01538,chiuso
+INT-STR-0250,STR-17,2026-10-01,2026-10-08,7.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,26894,114.13,no,NOL-STR-01543,chiuso
+INT-STR-0251,STR-17,2026-10-25,2026-11-02,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,28469,611.14,no,NOL-STR-01548,chiuso
+INT-STR-0252,STR-18,2025-11-06,2025-11-07,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,56464,67.51,no,,chiuso
+INT-STR-0253,STR-18,2026-01-05,2026-01-07,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,48894,261.76,no,,chiuso
+INT-STR-0254,STR-18,2026-03-25,2026-03-31,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,47946,273.19,si,NOL-STR-01575,chiuso
+INT-STR-0255,STR-18,2026-04-19,2026-04-20,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,55354,63.74,no,,chiuso
+INT-STR-0256,STR-18,2026-06-03,2026-06-04,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,49004,384.94,no,,chiuso
+INT-STR-0257,STR-18,2026-09-12,2026-09-17,5.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,59542,127.19,no,NOL-STR-01611,chiuso
+INT-STR-0258,STR-18,2026-10-16,2026-10-23,7.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,62130,279.59,no,NOL-STR-01618,chiuso
+INT-STR-0259,EB-STR-005,2025-11-05,2025-11-09,4.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,770,38.5,si,NOL-STR-01625,chiuso
+INT-STR-0260,EB-STR-005,2025-12-31,2026-01-04,4.0,bici,riparazione componenti e-bike,Bike Service Lago,993,247.77,no,NOL-STR-01637,chiuso
+INT-STR-0261,EB-STR-005,2026-01-09,2026-01-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,2135,51.95,no,,chiuso
+INT-STR-0262,EB-STR-005,2026-02-18,2026-02-22,4.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1212,243.82,si,NOL-STR-01646,chiuso
+INT-STR-0263,EB-STR-005,2026-02-19,2026-02-24,5.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,1232,260.03,no,NOL-STR-01647,chiuso
+INT-STR-0264,EB-STR-005,2026-03-01,2026-03-03,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1596,87.57,no,,chiuso
+INT-STR-0265,EB-STR-005,2026-03-04,2026-03-09,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1335,230.01,,NOL-STR-01652,chiuso
+INT-STR-0266,EB-STR-005,2026-03-09,2026-03-12,3.0,assistenza,recupero e-bike,Bike Service Lago,1368,155.42,no,NOL-STR-01653,chiuso
+INT-STR-0267,EB-STR-005,2026-03-12,2026-03-15,3.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1403,237.45,si,NOL-STR-01655,chiuso
+INT-STR-0268,EB-STR-005,2026-03-29,2026-04-03,5.0,bici,riparazione componenti e-bike,Bike Service Lago,1559,79.11,no,NOL-STR-01659,chiuso
+INT-STR-0269,EB-STR-005,2026-03-30,2026-04-01,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1502,81.55,no,,chiuso
+INT-STR-0270,EB-STR-005,2026-04-11,2026-04-12,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1781,59.37,no,,chiuso
+INT-STR-0271,EB-STR-005,2026-05-08,2026-05-10,2.0,bici,riparazione componenti e-bike,Bike Service Lago,1937,198.72,si,NOL-STR-01671,chiuso
+INT-STR-0272,EB-STR-005,2026-06-01,2026-06-04,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,2106,334.82,si,NOL-STR-01681,chiuso
+INT-STR-0273,EB-STR-005,2026-06-05,2026-06-06,1.0,assistenza,recupero e-bike,Bike Service Lago,2159,89.58,no,NOL-STR-01684,chiuso
+INT-STR-0274,EB-STR-005,2026-07-16,2026-07-18,2.0,bici,riparazione componenti e-bike,Bike Service Lago,2562,292.47,no,NOL-STR-01700,chiuso
+INT-STR-0275,EB-STR-005,2026-08-22,2026-08-26,4.0,bici,riparazione componenti e-bike,Bike Service Lago,3201,44.38,no,NOL-STR-01714,chiuso
+INT-STR-0276,EB-STR-005,2026-09-07,2026-09-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,3832,103.99,no,,chiuso
+INT-STR-0277,EB-STR-005,2026-09-30,2026-10-02,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1940,53.23,no,,chiuso
+INT-STR-0278,EB-STR-005,2026-10-22,2026-10-23,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,2595,93.88,no,,chiuso
+INT-STR-0279,EB-STR-006,2025-11-22,2025-11-23,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,496,80.53,no,,chiuso
+INT-STR-0280,EB-STR-006,2026-01-27,2026-01-28,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1464,53.92,,,chiuso
+INT-STR-0281,EB-STR-006,2026-02-25,2026-02-26,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1706,88.99,no,,chiuso
+INT-STR-0282,EB-STR-006,2026-03-02,2026-03-03,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1220,86.87,no,,chiuso
+INT-STR-0283,EB-STR-006,2026-04-19,2026-04-20,1.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,1152,74.46,si,NOL-STR-01777,chiuso
+INT-STR-0284,EB-STR-006,2026-05-03,2026-05-05,2.0,gomme,sostituzione copertone,Ciclofficina Stresa,1346,249.55,no,NOL-STR-01780,chiuso
+INT-STR-0285,EB-STR-006,2026-05-04,2026-05-06,2.0,bici,riparazione componenti e-bike,Bike Service Lago,1367,240.83,no,NOL-STR-01781,chiuso
+INT-STR-0286,EB-STR-006,2026-05-16,2026-05-17,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,913,83.7,no,,chiuso
+INT-STR-0287,EB-STR-006,2026-05-18,2026-05-19,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1749,62.9,no,,chiuso
+INT-STR-0288,EB-STR-006,2026-06-30,2026-07-02,2.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1711,209.71,si,NOL-STR-01796,chiuso
+INT-STR-0289,EB-STR-006,2026-08-10,2026-08-12,2.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,2015,107.79,no,NOL-STR-01812,chiuso
+INT-STR-0290,EB-STR-007,2025-12-16,2025-12-20,4.0,assistenza,recupero e-bike,Bike Service Lago,393,137.22,no,NOL-STR-01844,chiuso
+INT-STR-0291,EB-STR-007,2025-12-23,2025-12-24,1.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,452,148.09,si,NOL-STR-01846,chiuso
+INT-STR-0292,EB-STR-007,2026-01-14,2026-01-15,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1764,81.23,no,,chiuso
+INT-STR-0293,EB-STR-007,2026-03-01,2026-03-05,4.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,777,252.12,si,NOL-STR-01863,chiuso
+INT-STR-0294,EB-STR-007,2026-03-22,2026-03-23,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1154,45.4,no,,chiuso
+INT-STR-0295,EB-STR-007,2026-04-05,2026-04-07,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,834,97.54,no,,chiuso
+INT-STR-0296,EB-STR-007,2026-05-11,2026-05-12,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,657,56.81,no,,chiuso
+INT-STR-0297,EB-STR-007,2026-06-07,2026-06-11,4.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1153,249.64,si,NOL-STR-01885,chiuso
+INT-STR-0298,EB-STR-007,2026-06-30,2026-07-01,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,663,50.7,no,,chiuso
+INT-STR-0299,EB-STR-007,2026-07-14,2026-07-15,1.0,gomme,sostituzione copertone,Ciclofficina Stresa,1380,118.97,no,NOL-STR-01895,chiuso
+INT-STR-0300,EB-STR-007,2026-07-17,2026-07-19,2.0,assistenza,recupero e-bike,Bike Service Lago,1390,92.48,no,NOL-STR-01896,chiuso
+INT-STR-0301,EB-STR-007,2026-08-01,2026-08-03,2.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1533,58.67,no,NOL-STR-01900,chiuso
+INT-STR-0302,EB-STR-007,2026-08-29,2026-09-03,5.0,gomme,sostituzione copertone,Bike Service Lago,1921,41.39,,NOL-STR-01913,chiuso
+INT-STR-0303,EB-STR-007,2026-09-06,2026-09-09,3.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1976,212.48,no,NOL-STR-01916,chiuso
+INT-STR-0304,EB-STR-007,2026-09-23,2026-09-24,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1159,82.29,no,,chiuso
+INT-STR-0305,EB-STR-007,2026-10-03,2026-10-06,3.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Stresa,2176,208.16,no,NOL-STR-01927,chiuso
+INT-STR-0306,EB-STR-007,2026-10-06,2026-10-08,2.0,meccanica,regolazione cambio/freni,Bike Service Lago,2256,97.13,no,NOL-STR-01930,chiuso
+INT-STR-0307,EB-STR-007,2026-10-08,2026-10-09,1.0,meccanica,regolazione cambio/freni,Ciclofficina Stresa,2291,260.69,,NOL-STR-01931,chiuso
+INT-STR-0308,EB-STR-007,2026-10-13,2026-10-16,3.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,2324,258.59,no,NOL-STR-01934,chiuso
+INT-STR-0309,EB-STR-007,2026-10-31,2026-11-01,1.0,assistenza,recupero e-bike,Bike Service Lago,2442,118.17,no,NOL-STR-01938,chiuso
+INT-STR-0310,EB-STR-007,2026-11-04,2026-11-07,3.0,bici,riparazione componenti e-bike,Bike Service Lago,2466,114.09,si,NOL-STR-01939,chiuso
+INT-STR-0311,EB-STR-007,2026-11-08,2026-11-10,2.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,2479,287.12,si,NOL-STR-01940,chiuso
+INT-STR-0312,EB-STR-008,2025-12-17,2025-12-21,4.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,621,213.31,no,NOL-STR-01951,chiuso
+INT-STR-0313,EB-STR-008,2025-12-24,2025-12-27,3.0,meccanica,regolazione cambio/freni,Bike Service Lago,654,118.98,no,NOL-STR-01953,chiuso
+INT-STR-0314,EB-STR-008,2025-12-24,2025-12-29,5.0,meccanica,regolazione cambio/freni,Ciclofficina Stresa,678,236.34,no,NOL-STR-01954,chiuso
+INT-STR-0315,EB-STR-008,2026-01-14,2026-01-15,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1571,102.21,no,,chiuso
+INT-STR-0316,EB-STR-008,2026-01-18,2026-01-20,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,2286,47.6,no,,chiuso
+INT-STR-0317,EB-STR-008,2026-02-04,2026-02-09,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,791,195.35,si,NOL-STR-01957,chiuso
+INT-STR-0318,EB-STR-008,2026-02-20,2026-02-23,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,884,143.72,si,NOL-STR-01963,chiuso
+INT-STR-0319,EB-STR-008,2026-03-03,2026-03-04,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1097,78.67,no,,chiuso
+INT-STR-0320,EB-STR-008,2026-03-20,2026-03-25,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,984,209.37,no,NOL-STR-01968,chiuso
+INT-STR-0321,EB-STR-008,2026-05-10,2026-05-14,4.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1397,86.81,si,NOL-STR-01987,chiuso
+INT-STR-0322,EB-STR-008,2026-07-25,2026-07-30,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,2218,239.87,no,NOL-STR-02016,chiuso
+INT-STR-0323,EB-STR-008,2026-08-11,2026-08-13,2.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Stresa,2401,146.24,no,NOL-STR-02027,chiuso
+INT-STR-0324,EB-STR-008,2026-08-14,2026-08-15,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,2292,75.0,no,,chiuso
+INT-STR-0325,EB-STR-008,2026-08-18,2026-08-21,3.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,2440,112.2,no,NOL-STR-02029,chiuso
+INT-STR-0326,EB-STR-008,2026-09-16,2026-09-17,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1629,64.49,no,,chiuso
+INT-STR-0327,EB-STR-008,2026-09-22,2026-09-24,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,982,64.62,no,,chiuso
+INT-STR-0328,EB-STR-008,2026-09-29,2026-09-30,1.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,2824,49.01,si,NOL-STR-02048,chiuso
+INT-STR-0329,EB-STR-008,2026-10-07,2026-10-12,5.0,gomme,sostituzione copertone,Bike Service Lago,2876,171.24,no,NOL-STR-02050,chiuso
 INT-TOR-0001,TOR-17,2025-11-04,2025-11-06,2.0,carrozzeria,striscio di vernice,Carrozzeria Bruno,34666,90.0,si,NOL-TOR-00057,chiuso
 INT-TOR-0002,TOR-10,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Carrozzeria Bruno,19747,79.0,no,,chiuso
 INT-TOR-0003,TOR-12,2025-11-06,2025-11-07,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,70769,80.0,no,,chiuso
@@ -602,9 +1268,9 @@ INT-TOR-0036,TOR-05,2025-12-01,2025-12-03,2.0,carrozzeria,segni di snregamento,C
 INT-TOR-0037,TOR-03,2025-12-02,2025-12-05,3.0,carrozzeria,graffio superficiale,Carrozzeria Bruno,43902,84.0,si,NOL-TOR-00125,chiuso
 INT-TOR-0038,TOR-10,2025-12-03,2025-12-08,5.0,carrozzeria,crepa estesa,Autofficina Piemonte Service,22570,453.0,,NOL-TOR-00181,chiuso
 INT-TOR-0039,TOR-16,2025-12-04,2025-12-05,1.0,pulizia profonda,pulizia straordinaria,Carrozzeria Bruno,,46.0,si,NOL-TOR-00173,chiuso
-INT-TOR-0040,TOR-04,2025-12-04,2025-12-24,20.0,carrozzeria,deformazione importante,Autofficina Piemonte Service,25194,3754.0,si,NOL-TOR-00105,chiuso
+INT-TOR-0040,TOR-04,2025-12-04,2025-12-24,20.0,carrozzeria,deformazione importante,Autofficina Piemonte Service,25194,375.4,si,NOL-TOR-00105,chiuso
 INT-TOR-0041,TOR-03,2025-07-12,2025-08-12,31.0,carrozzeria,striscio di vernice,Carrozzeria Bruno,44312,,si,,chiuso
-INT-TOR-0042,TOR-16,2025-12-18,2026-01-03,16.0,carrozzeria,deformazione importante,Autofficina Piemonte Service,75412,4068.0,si,,chiuso
+INT-TOR-0042,TOR-16,2025-12-18,2026-01-03,16.0,carrozzeria,deformazione importante,Autofficina Piemonte Service,75412,406.8,si,,chiuso
 INT-TOR-0043,TOR-14,2025-12-21,2025-12-26,5.0,meccanica,guasto meccanico in noleggio,Autofficina Piemonte Service,87286,181.0,,,chiuso
 INT-TOR-0044,TOR-03,2025-12-22,2025-12-23,1.0,pulizia profonda,pulizia straordinaria,Autofficina Piemonte Service,44997,42.0,si,NOL-TOR-00238,chiuso
 INT-TOR-0045,TOR-06,2025-12-22,2025-12-23,1.0,gomme,segni di sfregamento,Autofficina Piemonte Service,35594,112.0,,,chiuso
@@ -634,7 +1300,7 @@ INT-TOR-0068,TOR-02,2026-02-25,2026-02-27,2.0,vetri,segni di sfregamento,Autoffi
 INT-TOR-0069,EB-TOR-004,2026-02-25,2026-02-26,1.0,tagliando,tagliando programmato,Bici Service Torino,1241,54.0,no,,chiuso
 INT-TOR-0070,TOR-15,2026-02-28,2026-03-07,7.0,carrozzeria,cerchio scheggiato e ovalizzato,Autofficina Piemonte Service,48534,501.0,si,,chiuso
 INT-TOR-0071,EB-TOR-005,2026-02-28,2026-03-06,6.0,bici,forcella piegata,Bici Service Torino,2577,,no,NOL-TOR-00497,chiuso
-INT-TOR-0072,TOR-13,2026-03-01,2026-03-27,26.0,carrozzeria,danni da sinistro stradale,Carrozzeria Bruno,42635,3988.0,no,NOL-TOR-00436,chiuso
+INT-TOR-0072,TOR-13,2026-03-01,2026-03-27,26.0,carrozzeria,danni da sinistro stradale,Carrozzeria Bruno,42635,398.8,no,NOL-TOR-00436,chiuso
 INT-TOR-0073,TOR-05,2026-03-02,2026-03-05,3.0,tagliando,tagliando programmato,Carrozzeria Bruno,42305,268.0,,,chiuso
 INT-TOR-0074,TOR-08,2026-03-03,2026-03-07,4.0,carrozzeria,crepa estesa,Autofficina,73692,,si,NOL-TOR-00398,chiuso
 INT-TOR-0075,TOR-08,2026-03-03,2026-03-09,6.0,assistenza,intervento dopo assistenza stradale,Autofficina Piemonte Service,73692,666.0,no,NOL-TOR-00398,chiuso
@@ -698,7 +1364,7 @@ INT-TOR-0132,TOR-02,2026-04-26,2026-04-27,1.0,cambio gomme estive,cambio stagion
 INT-TOR-0133,TOR-01,2026-04-27,2026-04-28,1.0,cambio gomme estive,cambio stagionale,Carrozzeria Bruno,89272,,no,,chiuso
 INT-TOR-0134,TOR-09,2026-04-30,2026-05-05,5.0,meccanica,guasto meccanico in noleggio,Autofficina Piemonte Service,54422,562.0,no,NOL-TOR-00722,chiuso
 INT-TOR-0135,TOR-14,2026-04-30,2026-05-05,5.0,meccanica,guasto meccanico in noleggio,Carrozzeria Bruno,96734,150.0,no,NOL-TOR-00762,chiuso
-INT-TOR-0136,,2026-05-01,2026-05-14,13.0,carrozzeria,danni da sinistro stradale,,128605,696.1,,,chiuso
+INT-TOR-0136,TOR-23,2026-05-01,2026-05-14,13.0,carrozzeria,danni da sinistro stradale,,128605,696.1,,,chiuso
 INT-TOR-0137,TOR-06,2026-02-05,2026-03-05,28.0,cambio gomme estive,cambio stagionale,Carrozzeria Bruno,45397,,no,,chiuso
 INT-TOR-0138,TOR-04,2026-05-02,2026-05-04,2.0,elettrico/batteria,guasto elettrico/batteria,Carrozzeria Bruno,34226,531.0,no,NOL-TOR-00766,chiuso
 INT-TOR-0139,EB-TOR-004,2026-05-03,2026-05-06,3.0,gomme,sostituzione pneumatico,Bici Service Torino,1992,392.0,no,NOL-TOR-00778,chiuso
@@ -726,7 +1392,7 @@ INT-TOR-0160,EB-TOR-003,2026-05-22,2026-05-25,3.0,meccanica,guasto meccanico in 
 INT-TOR-0161,TOR-14,2026-05-23,2026-06-03,11.0,carrozzeria,danni da sinistro stradale,Carrozzeria Bruno,98910,705.4,no,NOL-TOR-00933,chiuso
 INT-TOR-0162,TOR-08,2026-05-29,2026-06-01,3.0,tagliando,tagliando programmato,Autofficina Piemonte Service,76623,,,,chiuso
 INT-TOR-0163,EB-TOR-004,2026-05-29,2026-06-01,3.0,gomme,eostituzione pneumarico,Bici Service Torino,2319,435.0,,NOL-TOR-00853,chiuso
-INT-TOR-0164,TOR-12,2026-05-30,2026-06-17,18.0,gomme,"elemento distrutto, da sostituire",Carrozzeria Bruno,82670,154.4,no,NOL-TOR-00811,chiuso
+INT-TOR-0164,TOR-12,2026-05-30,2026-06-17,18.0,gomme,"elemento distrutto, da sostituire",Carrozzeria Bruno,82670,1544.0,no,NOL-TOR-00811,chiuso
 INT-TOR-0165,EB-TOR-001,2026-05-30,2026-06-04,5.0,bici,forcella piegata,Ciclofficina Lingotto,2724,258.0,si,,chiuso
 INT-TOR-0166,TOR-04,2026-06-01,2026-06-03,2.0,meccanica,guasto meccanico in noleggio,Carrozzeria Bruno,36540,147.0,no,NOL-TOR-00973,chiuso
 INT-TOR-0167,TOR-06,2026-06-02,2026-06-15,13.0,carrozzeria,deformazione importante,Autofficina Piemonte Service,47174,674.9,si,NOL-TOR-00975,chiuso
@@ -853,10 +1519,348 @@ INT-TOR-0287,TOR-07,2026-10-30,2026-11-03,4.0,elettrico/batteria,guasto elettric
 INT-TOR-0288,TOR-17,2026-10-31,2026-11-01,1.0,carrozzeria,leggera ammaccitura,Autofficina Piemonte Service,55220,114.0,no,NOL-TOR-01709,chiuso
 INT-TOR-0289,TOR-14,2026-10-31,2026-11-02,2.0,pulizia profonda,pulizia straordinaria,Carrozzeria Bruno,108343,26.0,si,NOL-TOR-01669,chiuso
 INT-TOR-0290,TOR-05,2026-11-04,,,elettrico/batteria,guasto elettrico/batteria,Autofficina Piemonte Service,60614,207.0,,NOL-TOR-01461,in corso
-INT-TOR-0291,EB-TOR-001,2026-11-04,2026-11-11,7.0,bici,"urto forte, bici non utilizzabile",Bici Service Torino,4339,100.1,si,NOL-TOR-01720,chiuso
+INT-TOR-0291,EB-TOR-001,2026-11-04,2026-11-11,7.0,bici,"urto forte, bici non utilizzabile",Bici Service Torino,4339,1001.0,si,NOL-TOR-01720,chiuso
 INT-TOR-0292,TOR-12,2026-11-04,2026-11-10,6.0,meccanica,,Autofficina Piemonte Service,88049,127.0,no,NOL-TOR-01723,chiuso
 INT-TOR-0293,TOR-07,2026-11-06,,,carrozzeria,urto forte con piu' elementi coinvolti,Autofficina Piemonte Service,139809,527.3,no,NOL-TOR-01724,in corso
 INT-TOR-0294,TOR-11,2026-11-08,2026-11-12,4.0,tagliando,tagliando programmato,Carrozzeria Bruno,47761,308.0,no,,chiuso
 INT-TOR-0295,TOR-03,2026-11-09,2026-11-11,2.0,tagliando,tagliando programmato,Carrozzeria Bruno,66750,276.0,no,,chiuso
 INT-TOR-0296,TOR-02,2026-11-11,,,vetri,danno da urto 20-30 cm,Autofficina Piemonte Service,70229,1003.0,si,,in corso
 INT-TOR-0297,TOR-16,2026-11-11,,,meccanica,guasto meccanico in noleggio,Autofficina Piemonte Service,92778,,no,NOL-TOR-01712,in corso
+INT-TOR-0298,TOR-18,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,26326,73.92,no,,chiuso
+INT-TOR-0299,TOR-18,2025-12-06,2025-12-13,7.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,20875,208.22,no,NOL-TOR-01737,chiuso
+INT-TOR-0300,TOR-18,2026-01-06,2026-01-08,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,23600,781.09,no,NOL-TOR-01742,chiuso
+INT-TOR-0301,TOR-18,2026-03-22,2026-03-25,3.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,27550,181.1,si,NOL-TOR-01753,chiuso
+INT-TOR-0302,TOR-18,2026-04-02,2026-04-06,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,28144,187.07,no,NOL-TOR-01755,chiuso
+INT-TOR-0303,TOR-18,2026-04-26,2026-04-27,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,40399,81.19,no,,chiuso
+INT-TOR-0304,TOR-18,2026-05-01,2026-05-09,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29265,150.62,no,NOL-TOR-01757,chiuso
+INT-TOR-0305,TOR-18,2026-05-11,2026-05-17,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29476,869.97,no,NOL-TOR-01759,chiuso
+INT-TOR-0306,TOR-18,2026-06-07,2026-06-11,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,31369,160.12,no,NOL-TOR-01762,chiuso
+INT-TOR-0307,TOR-18,2026-06-26,2026-07-01,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,32604,571.06,no,NOL-TOR-01766,chiuso
+INT-TOR-0308,TOR-18,2026-08-31,2026-09-05,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,36950,508.56,no,NOL-TOR-01779,chiuso
+INT-TOR-0309,TOR-18,2026-09-07,2026-09-08,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,32086,175.46,no,,chiuso
+INT-TOR-0310,TOR-19,2025-11-07,2025-11-08,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,19182,63.68,no,,chiuso
+INT-TOR-0311,TOR-19,2026-01-25,2026-02-01,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,11007,480.59,no,NOL-TOR-01804,chiuso
+INT-TOR-0312,TOR-19,2026-01-27,2026-02-03,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,11214,585.95,si,NOL-TOR-01805,chiuso
+INT-TOR-0313,TOR-19,2026-03-09,2026-03-10,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,18391,232.77,no,,chiuso
+INT-TOR-0314,TOR-19,2026-04-16,2026-04-17,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,11626,86.21,no,,chiuso
+INT-TOR-0315,TOR-19,2026-04-28,2026-05-01,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,15919,803.58,no,NOL-TOR-01818,chiuso
+INT-TOR-0316,TOR-19,2026-07-11,2026-07-15,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,19207,256.34,,NOL-TOR-01830,chiuso
+INT-TOR-0317,TOR-20,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,37159,74.04,no,,chiuso
+INT-TOR-0318,TOR-20,2025-11-14,2025-11-21,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,35616,369.82,no,NOL-TOR-01851,chiuso
+INT-TOR-0319,TOR-20,2025-11-27,2025-12-01,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,36511,334.85,si,NOL-TOR-01857,chiuso
+INT-TOR-0320,TOR-20,2026-02-01,2026-02-07,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,40138,311.34,si,NOL-TOR-01864,chiuso
+INT-TOR-0321,TOR-20,2026-02-11,2026-02-17,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,40484,777.98,no,NOL-TOR-01866,chiuso
+INT-TOR-0322,TOR-20,2026-03-06,2026-03-12,6.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,41023,661.08,no,NOL-TOR-01870,chiuso
+INT-TOR-0323,TOR-20,2026-04-03,2026-04-10,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,42224,459.0,no,NOL-TOR-01873,chiuso
+INT-TOR-0324,TOR-20,2026-04-12,2026-04-13,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,47198,72.96,no,,chiuso
+INT-TOR-0325,TOR-20,2026-04-23,2026-04-25,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,43440,227.42,no,NOL-TOR-01877,chiuso
+INT-TOR-0326,TOR-20,2026-05-14,2026-05-19,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,44900,823.98,si,NOL-TOR-01882,chiuso
+INT-TOR-0327,TOR-20,2026-08-30,2026-09-07,8.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,51844,484.11,no,NOL-TOR-01905,chiuso
+INT-TOR-0328,TOR-20,2026-09-06,2026-09-07,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,45923,181.98,no,,chiuso
+INT-TOR-0329,TOR-20,2026-10-14,2026-10-22,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,54064,189.72,si,NOL-TOR-01912,chiuso
+INT-TOR-0330,TOR-20,2026-10-29,2026-11-01,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,55217,189.59,si,NOL-TOR-01917,chiuso
+INT-TOR-0331,TOR-21,2025-11-11,2025-11-12,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,15952,78.46,no,,chiuso
+INT-TOR-0332,TOR-21,2026-02-19,2026-02-26,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,12150,678.47,no,NOL-TOR-01939,chiuso
+INT-TOR-0333,TOR-21,2026-04-17,2026-04-18,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,16107,75.91,,,chiuso
+INT-TOR-0334,TOR-21,2026-05-13,2026-05-18,5.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,16864,284.56,no,NOL-TOR-01956,chiuso
+INT-TOR-0335,TOR-21,2026-07-05,2026-07-10,5.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,20966,374.07,no,NOL-TOR-01964,chiuso
+INT-TOR-0336,TOR-21,2026-07-31,2026-08-04,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,23504,660.7,no,NOL-TOR-01969,chiuso
+INT-TOR-0337,TOR-21,2026-08-16,2026-08-20,4.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,24383,831.33,,NOL-TOR-01972,chiuso
+INT-TOR-0338,TOR-21,2026-09-30,2026-10-01,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,27576,38.41,si,NOL-TOR-01978,chiuso
+INT-TOR-0339,TOR-21,2026-10-01,2026-10-03,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,16180,287.86,no,,chiuso
+INT-TOR-0340,TOR-21,2026-10-17,2026-10-23,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,27935,717.65,no,NOL-TOR-01980,chiuso
+INT-TOR-0341,TOR-22,2025-11-08,2025-11-09,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,31756,72.32,no,,chiuso
+INT-TOR-0342,TOR-22,2025-12-05,2025-12-10,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24113,602.51,no,NOL-TOR-01990,chiuso
+INT-TOR-0343,TOR-22,2025-12-27,2026-01-04,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,25601,656.02,no,NOL-TOR-01995,chiuso
+INT-TOR-0344,TOR-22,2026-03-01,2026-03-06,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29568,776.81,si,NOL-TOR-02005,chiuso
+INT-TOR-0345,TOR-22,2026-04-05,2026-04-06,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,42394,73.88,no,,chiuso
+INT-TOR-0346,TOR-22,2026-05-03,2026-05-08,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,32562,475.24,si,NOL-TOR-02017,chiuso
+INT-TOR-0347,TOR-22,2026-05-21,2026-05-27,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,33056,381.34,,NOL-TOR-02023,chiuso
+INT-TOR-0348,TOR-22,2026-06-07,2026-06-13,6.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,34705,318.84,no,NOL-TOR-02028,chiuso
+INT-TOR-0349,TOR-22,2026-08-08,2026-08-09,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,23945,347.89,no,,chiuso
+INT-TOR-0350,TOR-22,2026-10-11,2026-10-13,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,37386,264.15,no,,chiuso
+INT-TOR-0351,TOR-23,2025-11-18,2025-11-19,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,31624,65.9,,,chiuso
+INT-TOR-0352,TOR-23,2025-12-04,2025-12-12,8.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,9905,753.86,no,NOL-TOR-02066,chiuso
+INT-TOR-0353,TOR-23,2026-04-13,2026-04-14,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,7998,61.72,no,,chiuso
+INT-TOR-0354,TOR-23,2026-04-26,2026-04-28,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,8075,203.49,no,,chiuso
+INT-TOR-0355,TOR-23,2026-05-21,2026-05-29,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,20146,459.11,no,NOL-TOR-02090,chiuso
+INT-TOR-0356,TOR-23,2026-06-23,2026-06-26,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,22161,862.84,no,NOL-TOR-02097,chiuso
+INT-TOR-0357,TOR-23,2026-07-02,2026-07-08,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,22864,164.21,si,NOL-TOR-02098,chiuso
+INT-TOR-0358,TOR-23,2026-07-14,2026-07-16,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,8422,202.01,no,,chiuso
+INT-TOR-0359,TOR-23,2026-07-14,2026-07-15,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,24054,49.52,si,NOL-TOR-02100,chiuso
+INT-TOR-0360,TOR-23,2026-07-27,2026-07-31,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24904,367.84,no,NOL-TOR-02103,chiuso
+INT-TOR-0361,TOR-23,2026-09-08,2026-09-15,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,27982,546.57,si,NOL-TOR-02113,chiuso
+INT-TOR-0362,TOR-23,2026-09-29,2026-10-03,4.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,29833,784.86,no,NOL-TOR-02118,chiuso
+INT-TOR-0363,TOR-24,2025-11-14,2025-11-15,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,33276,72.92,no,,chiuso
+INT-TOR-0364,TOR-24,2026-02-04,2026-02-08,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,32202,178.78,no,NOL-TOR-02144,chiuso
+INT-TOR-0365,TOR-24,2026-03-11,2026-03-16,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,33956,522.47,no,NOL-TOR-02149,chiuso
+INT-TOR-0366,TOR-24,2026-04-04,2026-04-11,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,35565,217.14,no,NOL-TOR-02154,chiuso
+INT-TOR-0367,TOR-24,2026-04-05,2026-04-06,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,39575,232.58,no,,chiuso
+INT-TOR-0368,TOR-24,2026-04-19,2026-04-20,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,32558,58.74,no,,chiuso
+INT-TOR-0369,TOR-24,2026-04-19,2026-04-26,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,36296,569.8,no,NOL-TOR-02156,chiuso
+INT-TOR-0370,TOR-24,2026-05-15,2026-05-21,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,37954,184.29,si,NOL-TOR-02159,chiuso
+INT-TOR-0371,TOR-24,2026-05-31,2026-06-02,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,31687,318.78,no,,chiuso
+INT-TOR-0372,TOR-24,2026-06-20,2026-06-27,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,38833,150.25,no,NOL-TOR-02162,chiuso
+INT-TOR-0373,TOR-24,2026-07-14,2026-07-17,3.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,40042,851.84,no,NOL-TOR-02167,chiuso
+INT-TOR-0374,TOR-24,2026-07-17,2026-07-25,8.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,40244,288.38,no,NOL-TOR-02169,chiuso
+INT-TOR-0375,TOR-24,2026-08-08,2026-08-15,7.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,41207,677.29,no,NOL-TOR-02172,chiuso
+INT-TOR-0376,TOR-24,2026-10-22,2026-10-27,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,45499,310.66,si,NOL-TOR-02184,chiuso
+INT-TOR-0377,TOR-24,2026-10-27,2026-10-30,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,45808,199.83,no,NOL-TOR-02185,chiuso
+INT-TOR-0378,TOR-25,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,7560,84.01,no,,chiuso
+INT-TOR-0379,TOR-25,2026-02-06,2026-02-09,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,8495,546.1,no,NOL-TOR-02202,chiuso
+INT-TOR-0380,TOR-25,2026-02-11,2026-02-15,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,8650,224.91,no,NOL-TOR-02203,chiuso
+INT-TOR-0381,TOR-25,2026-04-06,2026-04-07,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,9154,77.7,no,,chiuso
+INT-TOR-0382,TOR-25,2026-04-27,2026-05-02,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,12437,407.19,si,NOL-TOR-02216,chiuso
+INT-TOR-0383,TOR-25,2026-04-28,2026-04-29,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,18441,350.66,no,,chiuso
+INT-TOR-0384,TOR-25,2026-07-05,2026-07-06,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,18574,365.39,no,,chiuso
+INT-TOR-0385,TOR-26,2025-11-22,2025-11-23,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,8482,87.42,no,,chiuso
+INT-TOR-0386,TOR-26,2025-12-31,2026-01-02,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,6061,282.71,no,,chiuso
+INT-TOR-0387,TOR-26,2026-03-06,2026-03-08,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,5323,235.01,no,,chiuso
+INT-TOR-0388,TOR-26,2026-03-21,2026-03-27,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,9985,360.13,si,NOL-TOR-02265,chiuso
+INT-TOR-0389,TOR-26,2026-04-16,2026-04-17,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,6881,88.03,no,,chiuso
+INT-TOR-0390,TOR-26,2026-05-24,2026-05-25,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,14488,59.25,si,NOL-TOR-02277,chiuso
+INT-TOR-0391,TOR-26,2026-09-04,2026-09-06,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,20773,197.02,no,NOL-TOR-02296,chiuso
+INT-TOR-0392,TOR-27,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,25609,91.93,no,,chiuso
+INT-TOR-0393,TOR-27,2026-01-30,2026-02-05,6.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,22354,358.19,no,NOL-TOR-02324,chiuso
+INT-TOR-0394,TOR-27,2026-04-15,2026-04-18,3.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,27110,715.13,no,NOL-TOR-02333,chiuso
+INT-TOR-0395,TOR-27,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,34157,61.03,no,,chiuso
+INT-TOR-0396,TOR-27,2026-04-29,2026-05-01,2.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,27789,534.1,,NOL-TOR-02336,chiuso
+INT-TOR-0397,TOR-27,2026-06-29,2026-07-06,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,31866,328.68,si,NOL-TOR-02349,chiuso
+INT-TOR-0398,TOR-27,2026-07-21,2026-07-22,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,19116,377.45,no,,chiuso
+INT-TOR-0399,TOR-27,2026-09-07,2026-09-08,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,29005,234.2,no,,chiuso
+INT-TOR-0400,TOR-28,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,24433,65.17,no,,chiuso
+INT-TOR-0401,TOR-28,2025-12-24,2025-12-27,3.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,10122,388.16,,NOL-TOR-02384,chiuso
+INT-TOR-0402,TOR-28,2026-01-24,2026-01-27,3.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,12193,190.39,no,NOL-TOR-02388,chiuso
+INT-TOR-0403,TOR-28,2026-04-07,2026-04-08,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,14313,191.07,no,,chiuso
+INT-TOR-0404,TOR-28,2026-04-09,2026-04-10,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,21192,67.92,no,,chiuso
+INT-TOR-0405,TOR-28,2026-07-09,2026-07-14,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,21776,190.66,si,NOL-TOR-02416,chiuso
+INT-TOR-0406,TOR-28,2026-08-16,2026-08-18,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,27793,180.28,no,,chiuso
+INT-TOR-0407,TOR-28,2026-09-15,2026-09-23,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24926,133.18,no,NOL-TOR-02428,chiuso
+INT-TOR-0408,TOR-28,2026-10-25,2026-10-28,3.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,27249,433.51,no,NOL-TOR-02437,chiuso
+INT-TOR-0409,TOR-29,2025-11-04,2025-11-12,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,4499,444.11,si,NOL-TOR-02443,chiuso
+INT-TOR-0410,TOR-29,2025-11-17,2025-11-18,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,15065,65.44,no,,chiuso
+INT-TOR-0411,TOR-29,2025-12-05,2025-12-06,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,12185,196.99,no,,chiuso
+INT-TOR-0412,TOR-29,2026-04-02,2026-04-09,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,11365,814.34,no,NOL-TOR-02465,chiuso
+INT-TOR-0413,TOR-29,2026-04-28,2026-04-29,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,13040,65.52,no,,chiuso
+INT-TOR-0414,TOR-29,2026-06-22,2026-06-24,2.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,14773,565.13,no,NOL-TOR-02477,chiuso
+INT-TOR-0415,TOR-29,2026-06-26,2026-06-30,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,15262,344.26,si,NOL-TOR-02478,chiuso
+INT-TOR-0416,TOR-29,2026-09-18,2026-09-22,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,21645,603.26,no,NOL-TOR-02492,chiuso
+INT-TOR-0417,TOR-29,2026-09-23,2026-09-30,7.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,22405,526.46,no,NOL-TOR-02493,chiuso
+INT-TOR-0418,TOR-29,2026-10-02,2026-10-03,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,9952,377.71,no,,chiuso
+INT-TOR-0419,TOR-29,2026-11-07,2026-11-11,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,24204,759.38,no,NOL-TOR-02502,chiuso
+INT-TOR-0420,TOR-30,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,24400,63.33,,,chiuso
+INT-TOR-0421,TOR-30,2026-01-08,2026-01-10,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,11786,305.52,no,NOL-TOR-02515,chiuso
+INT-TOR-0422,TOR-30,2026-01-12,2026-01-17,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,12160,446.57,no,NOL-TOR-02516,chiuso
+INT-TOR-0423,TOR-30,2026-01-27,2026-02-03,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,13590,790.58,,NOL-TOR-02518,chiuso
+INT-TOR-0424,TOR-30,2026-02-04,2026-02-05,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,9686,296.23,no,,chiuso
+INT-TOR-0425,TOR-30,2026-03-18,2026-03-19,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,16449,36.33,si,NOL-TOR-02527,chiuso
+INT-TOR-0426,TOR-30,2026-04-18,2026-04-23,5.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,18270,453.54,no,NOL-TOR-02534,chiuso
+INT-TOR-0427,TOR-30,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,21333,63.7,no,,chiuso
+INT-TOR-0428,TOR-30,2026-04-20,2026-04-25,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,18469,468.6,si,NOL-TOR-02535,chiuso
+INT-TOR-0429,TOR-30,2026-05-06,2026-05-07,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,21900,254.76,no,,chiuso
+INT-TOR-0430,TOR-30,2026-05-12,2026-05-20,8.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,19816,309.43,,NOL-TOR-02540,chiuso
+INT-TOR-0431,TOR-30,2026-07-13,2026-07-15,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,23741,205.22,no,NOL-TOR-02549,chiuso
+INT-TOR-0432,TOR-30,2026-07-22,2026-07-27,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24397,674.64,no,NOL-TOR-02551,chiuso
+INT-TOR-0433,TOR-30,2026-07-25,2026-07-28,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24621,671.85,no,NOL-TOR-02552,chiuso
+INT-TOR-0434,TOR-31,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,9036,62.79,no,,chiuso
+INT-TOR-0435,TOR-31,2025-12-03,2025-12-04,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,6262,53.46,si,NOL-TOR-02578,chiuso
+INT-TOR-0436,TOR-31,2025-12-07,2025-12-14,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,6403,566.85,no,NOL-TOR-02579,chiuso
+INT-TOR-0437,TOR-31,2026-01-04,2026-01-09,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,8878,588.47,no,NOL-TOR-02583,chiuso
+INT-TOR-0438,TOR-31,2026-03-27,2026-03-29,2.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,14698,794.64,no,NOL-TOR-02597,chiuso
+INT-TOR-0439,TOR-31,2026-04-05,2026-04-06,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,25032,76.97,no,,chiuso
+INT-TOR-0440,TOR-31,2026-04-28,2026-04-29,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,19656,179.3,no,,chiuso
+INT-TOR-0441,TOR-31,2026-05-15,2026-05-23,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,17041,865.56,no,NOL-TOR-02607,chiuso
+INT-TOR-0442,TOR-31,2026-08-25,2026-08-27,2.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,22806,514.14,no,NOL-TOR-02625,chiuso
+INT-TOR-0443,TOR-31,2026-09-08,2026-09-15,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,23529,610.45,si,NOL-TOR-02628,chiuso
+INT-TOR-0444,TOR-31,2026-09-19,2026-09-25,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24129,263.43,si,NOL-TOR-02630,chiuso
+INT-TOR-0445,TOR-31,2026-10-11,2026-10-16,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,25388,141.4,si,NOL-TOR-02634,chiuso
+INT-TOR-0446,TOR-31,2026-10-26,2026-10-28,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,26538,796.53,no,NOL-TOR-02638,chiuso
+INT-TOR-0447,TOR-32,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,41507,71.31,no,,chiuso
+INT-TOR-0448,TOR-32,2025-11-24,2025-11-26,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,30124,322.95,si,NOL-TOR-02646,chiuso
+INT-TOR-0449,TOR-32,2026-01-02,2026-01-07,5.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,33460,393.02,no,NOL-TOR-02652,chiuso
+INT-TOR-0450,TOR-32,2026-02-22,2026-02-23,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,45441,345.54,no,,chiuso
+INT-TOR-0451,TOR-32,2026-03-19,2026-03-24,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,38818,639.6,no,NOL-TOR-02663,chiuso
+INT-TOR-0452,TOR-32,2026-04-13,2026-04-14,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,44653,73.39,no,,chiuso
+INT-TOR-0453,TOR-32,2026-04-18,2026-04-26,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,40324,482.09,no,NOL-TOR-02668,chiuso
+INT-TOR-0454,TOR-32,2026-07-11,2026-07-13,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,45438,416.76,no,NOL-TOR-02681,chiuso
+INT-TOR-0455,TOR-32,2026-07-16,2026-07-18,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,39780,235.91,no,,chiuso
+INT-TOR-0456,TOR-32,2026-07-30,2026-08-05,6.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,46278,237.53,,NOL-TOR-02686,chiuso
+INT-TOR-0457,TOR-32,2026-09-22,2026-09-24,2.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,48749,389.98,,NOL-TOR-02696,chiuso
+INT-TOR-0458,TOR-32,2026-10-09,2026-10-11,2.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,49522,241.79,no,NOL-TOR-02698,chiuso
+INT-TOR-0459,TOR-33,2025-11-19,2025-11-20,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,9713,84.78,no,,chiuso
+INT-TOR-0460,TOR-33,2026-02-25,2026-03-02,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,15449,479.42,no,NOL-TOR-02720,chiuso
+INT-TOR-0461,TOR-33,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,24508,82.72,,,chiuso
+INT-TOR-0462,TOR-33,2026-04-16,2026-04-19,3.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,17898,873.81,no,NOL-TOR-02726,chiuso
+INT-TOR-0463,TOR-33,2026-07-26,2026-07-28,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,20895,230.5,no,,chiuso
+INT-TOR-0464,TOR-33,2026-09-02,2026-09-03,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,27146,295.84,no,,chiuso
+INT-TOR-0465,TOR-33,2026-09-30,2026-10-05,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,26611,580.04,no,NOL-TOR-02755,chiuso
+INT-TOR-0466,TOR-34,2025-11-19,2025-11-20,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,29509,74.5,no,,chiuso
+INT-TOR-0467,TOR-34,2026-01-21,2026-01-26,5.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,25646,379.33,no,NOL-TOR-02777,chiuso
+INT-TOR-0468,TOR-34,2026-04-25,2026-04-26,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,34389,78.98,,,chiuso
+INT-TOR-0469,TOR-34,2026-06-04,2026-06-05,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,34479,38.55,si,NOL-TOR-02803,chiuso
+INT-TOR-0470,TOR-34,2026-07-20,2026-07-25,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,37322,794.96,no,NOL-TOR-02808,chiuso
+INT-TOR-0471,TOR-34,2026-08-30,2026-09-01,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,31969,344.61,no,,chiuso
+INT-TOR-0472,TOR-34,2026-10-26,2026-10-31,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,45237,822.76,si,NOL-TOR-02830,chiuso
+INT-TOR-0473,TOR-35,2025-11-09,2025-11-10,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,21806,79.29,no,,chiuso
+INT-TOR-0474,TOR-35,2025-12-26,2026-01-01,6.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,10564,655.64,no,NOL-TOR-02843,chiuso
+INT-TOR-0475,TOR-35,2026-01-17,2026-01-25,8.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,12274,624.19,no,NOL-TOR-02847,chiuso
+INT-TOR-0476,TOR-35,2026-03-04,2026-03-07,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,13943,238.56,si,NOL-TOR-02853,chiuso
+INT-TOR-0477,TOR-35,2026-04-07,2026-04-08,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,16047,27.32,si,NOL-TOR-02861,chiuso
+INT-TOR-0478,TOR-35,2026-04-12,2026-04-13,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,29221,73.59,no,,chiuso
+INT-TOR-0479,TOR-35,2026-06-08,2026-06-13,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,20633,759.65,si,NOL-TOR-02874,chiuso
+INT-TOR-0480,TOR-35,2026-06-18,2026-06-19,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,21757,56.56,si,NOL-TOR-02876,chiuso
+INT-TOR-0481,TOR-35,2026-07-06,2026-07-11,5.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,23504,255.14,no,NOL-TOR-02879,chiuso
+INT-TOR-0482,TOR-35,2026-07-10,2026-07-12,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,32143,221.18,no,,chiuso
+INT-TOR-0483,TOR-35,2026-07-11,2026-07-16,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,24223,525.13,no,NOL-TOR-02880,chiuso
+INT-TOR-0484,TOR-35,2026-09-03,2026-09-04,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,32143,186.38,no,,chiuso
+INT-TOR-0485,TOR-35,2026-09-09,2026-09-14,5.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,28568,614.6,no,NOL-TOR-02892,chiuso
+INT-TOR-0486,TOR-35,2026-09-16,2026-09-22,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,29028,200.6,,NOL-TOR-02893,chiuso
+INT-TOR-0487,TOR-35,2026-09-30,2026-10-04,4.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,29807,458.99,no,NOL-TOR-02895,chiuso
+INT-TOR-0488,TOR-35,2026-10-22,2026-10-26,4.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,31809,429.58,no,NOL-TOR-02899,chiuso
+INT-TOR-0489,TOR-36,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,19229,65.86,no,,chiuso
+INT-TOR-0490,TOR-36,2025-12-19,2025-12-26,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,10280,685.43,no,NOL-TOR-02911,chiuso
+INT-TOR-0491,TOR-36,2026-02-01,2026-02-03,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,10756,202.02,no,,chiuso
+INT-TOR-0492,TOR-36,2026-03-10,2026-03-11,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,24338,302.35,no,,chiuso
+INT-TOR-0493,TOR-36,2026-03-25,2026-03-30,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,14643,877.76,si,NOL-TOR-02924,chiuso
+INT-TOR-0494,TOR-36,2026-04-24,2026-04-25,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,21172,76.55,no,,chiuso
+INT-TOR-0495,TOR-36,2026-06-20,2026-06-26,6.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,19250,230.16,no,NOL-TOR-02940,chiuso
+INT-TOR-0496,TOR-36,2026-08-07,2026-08-11,4.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,22266,710.26,,NOL-TOR-02954,chiuso
+INT-TOR-0497,TOR-36,2026-08-15,2026-08-19,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,22730,736.47,no,NOL-TOR-02956,chiuso
+INT-TOR-0498,TOR-36,2026-09-26,2026-09-30,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,24655,289.73,no,NOL-TOR-02961,chiuso
+INT-TOR-0499,TOR-37,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,24557,77.33,no,,chiuso
+INT-TOR-0500,TOR-37,2025-11-23,2025-11-30,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,15805,822.36,si,NOL-TOR-02978,chiuso
+INT-TOR-0501,TOR-37,2025-12-07,2025-12-14,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,16646,795.52,si,NOL-TOR-02982,chiuso
+INT-TOR-0502,TOR-37,2025-12-31,2026-01-06,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,19193,523.17,no,NOL-TOR-02985,chiuso
+INT-TOR-0503,TOR-37,2026-01-17,2026-01-22,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,20165,318.69,no,NOL-TOR-02986,chiuso
+INT-TOR-0504,TOR-37,2026-02-07,2026-02-14,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,21010,606.32,si,NOL-TOR-02989,chiuso
+INT-TOR-0505,TOR-37,2026-02-17,2026-02-22,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,21678,569.64,no,NOL-TOR-02990,chiuso
+INT-TOR-0506,TOR-37,2026-02-27,2026-03-05,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,21856,330.62,si,NOL-TOR-02992,chiuso
+INT-TOR-0507,TOR-37,2026-03-23,2026-03-28,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,24036,467.39,no,NOL-TOR-02995,chiuso
+INT-TOR-0508,TOR-37,2026-04-20,2026-04-22,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,26053,472.33,si,NOL-TOR-03001,chiuso
+INT-TOR-0509,TOR-37,2026-04-23,2026-04-24,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,35598,87.87,no,,chiuso
+INT-TOR-0510,TOR-37,2026-06-09,2026-06-11,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,29024,268.53,no,,chiuso
+INT-TOR-0511,TOR-37,2026-07-17,2026-07-21,4.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,31881,502.2,,NOL-TOR-03019,chiuso
+INT-TOR-0512,TOR-37,2026-07-29,2026-08-03,5.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,32965,617.89,no,NOL-TOR-03020,chiuso
+INT-TOR-0513,TOR-37,2026-08-30,2026-08-31,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,22701,339.88,no,,chiuso
+INT-TOR-0514,TOR-37,2026-10-30,2026-11-04,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,39368,121.82,no,NOL-TOR-03041,chiuso
+INT-TOR-0515,TOR-38,2025-11-16,2025-11-22,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,42273,451.54,si,NOL-TOR-03050,chiuso
+INT-TOR-0516,TOR-38,2025-11-17,2025-11-18,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,42183,63.85,no,,chiuso
+INT-TOR-0517,TOR-38,2025-11-30,2025-12-06,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,42861,715.15,si,NOL-TOR-03054,chiuso
+INT-TOR-0518,TOR-38,2025-12-19,2025-12-22,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,43386,819.89,no,NOL-TOR-03056,chiuso
+INT-TOR-0519,TOR-38,2026-01-07,2026-01-12,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,44697,353.0,si,NOL-TOR-03060,chiuso
+INT-TOR-0520,TOR-38,2026-03-21,2026-03-22,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,43974,180.41,no,,chiuso
+INT-TOR-0521,TOR-38,2026-04-05,2026-04-06,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,48321,72.17,no,,chiuso
+INT-TOR-0522,TOR-38,2026-07-09,2026-07-10,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,52976,64.61,si,NOL-TOR-03090,chiuso
+INT-TOR-0523,TOR-38,2026-08-11,2026-08-18,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,54870,634.06,no,NOL-TOR-03097,chiuso
+INT-TOR-0524,TOR-38,2026-10-25,2026-10-26,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,58174,45.65,si,NOL-TOR-03110,chiuso
+INT-TOR-0525,TOR-39,2025-11-09,2025-11-12,3.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,10407,497.41,no,NOL-TOR-03118,chiuso
+INT-TOR-0526,TOR-39,2025-11-12,2025-11-13,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,24901,75.2,no,,chiuso
+INT-TOR-0527,TOR-39,2025-11-23,2025-11-30,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,11279,182.83,no,NOL-TOR-03121,chiuso
+INT-TOR-0528,TOR-39,2025-12-13,2025-12-16,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,12428,840.39,si,NOL-TOR-03124,chiuso
+INT-TOR-0529,TOR-39,2026-02-25,2026-03-05,8.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,17290,846.59,no,NOL-TOR-03135,chiuso
+INT-TOR-0530,TOR-39,2026-03-03,2026-03-10,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,17926,319.26,si,NOL-TOR-03136,chiuso
+INT-TOR-0531,TOR-39,2026-03-12,2026-03-17,5.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,18230,465.99,no,NOL-TOR-03138,chiuso
+INT-TOR-0532,TOR-39,2026-03-25,2026-03-26,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,23361,273.18,no,,chiuso
+INT-TOR-0533,TOR-39,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,17392,64.91,no,,chiuso
+INT-TOR-0534,TOR-39,2026-05-10,2026-05-13,3.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,20146,211.71,no,NOL-TOR-03149,chiuso
+INT-TOR-0535,TOR-39,2026-05-21,2026-05-24,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,20984,758.47,si,NOL-TOR-03152,chiuso
+INT-TOR-0536,TOR-39,2026-09-22,2026-09-26,4.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,28823,389.01,no,NOL-TOR-03174,chiuso
+INT-TOR-0537,TOR-39,2026-10-31,2026-11-01,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,31252,59.2,si,NOL-TOR-03181,chiuso
+INT-TOR-0538,TOR-40,2025-11-08,2025-11-09,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,36734,84.27,no,,chiuso
+INT-TOR-0539,TOR-40,2026-01-09,2026-01-17,8.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,34929,296.72,no,NOL-TOR-03192,chiuso
+INT-TOR-0540,TOR-40,2026-02-23,2026-03-02,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,36388,807.84,no,NOL-TOR-03198,chiuso
+INT-TOR-0541,TOR-40,2026-04-10,2026-04-11,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,44399,91.1,no,,chiuso
+INT-TOR-0542,TOR-40,2026-04-24,2026-04-25,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Piemonte Service,38970,47.13,si,NOL-TOR-03207,chiuso
+INT-TOR-0543,TOR-40,2026-06-17,2026-06-19,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,40767,351.69,no,,chiuso
+INT-TOR-0544,TOR-40,2026-08-27,2026-09-04,8.0,assistenza,recupero stradale e ripristino,Autofficina Piemonte Service,44593,133.61,no,NOL-TOR-03228,chiuso
+INT-TOR-0545,TOR-41,2025-11-12,2025-11-13,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,18092,58.04,no,,chiuso
+INT-TOR-0546,TOR-41,2026-03-08,2026-03-13,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,12138,666.28,no,NOL-TOR-03262,chiuso
+INT-TOR-0547,TOR-41,2026-04-12,2026-04-18,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,13897,194.7,no,NOL-TOR-03271,chiuso
+INT-TOR-0548,TOR-41,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,23044,83.01,no,,chiuso
+INT-TOR-0549,TOR-41,2026-05-02,2026-05-05,3.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,16082,247.86,no,NOL-TOR-03275,chiuso
+INT-TOR-0550,TOR-41,2026-05-30,2026-06-02,3.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,17358,231.63,no,NOL-TOR-03279,chiuso
+INT-TOR-0551,TOR-41,2026-08-16,2026-08-21,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Piemonte Service,20803,290.44,,NOL-TOR-03292,chiuso
+INT-TOR-0552,TOR-41,2026-09-13,2026-09-21,8.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Bruno,23193,293.21,no,NOL-TOR-03298,chiuso
+INT-TOR-0553,TOR-41,2026-10-06,2026-10-08,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,18912,314.02,no,,chiuso
+INT-TOR-0554,TOR-41,2026-10-07,2026-10-13,6.0,meccanica,intervento meccanico straordinario,Autofficina Piemonte Service,24842,749.14,no,NOL-TOR-03304,chiuso
+INT-TOR-0555,TOR-41,2026-10-30,2026-11-06,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,25904,719.77,si,NOL-TOR-03309,chiuso
+INT-TOR-0556,TOR-42,2025-11-25,2025-11-26,1.0,cambio gomme invernali,cambio stagionale,Autofficina Piemonte Service,12629,89.56,no,,chiuso
+INT-TOR-0557,TOR-42,2025-12-30,2026-01-01,2.0,tagliando,tagliando periodico,Autofficina Piemonte Service,19016,249.04,no,,chiuso
+INT-TOR-0558,TOR-42,2026-04-13,2026-04-14,1.0,tagliando,tagliando periodico,Autofficina Piemonte Service,4949,339.83,no,,chiuso
+INT-TOR-0559,TOR-42,2026-04-18,2026-04-19,1.0,cambio gomme estive,cambio stagionale,Autofficina Piemonte Service,5046,58.35,no,,chiuso
+INT-TOR-0560,TOR-42,2026-08-27,2026-08-29,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Bruno,18153,854.27,no,NOL-TOR-03362,chiuso
+INT-TOR-0561,TOR-42,2026-10-07,2026-10-13,6.0,gomme,sostituzione pneumatico danneggiato,Autofficina Piemonte Service,21530,384.79,no,NOL-TOR-03367,chiuso
+INT-TOR-0562,EB-TOR-006,2025-11-05,2025-11-08,3.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,670,170.62,,NOL-TOR-03377,chiuso
+INT-TOR-0563,EB-TOR-006,2025-11-28,2025-12-02,4.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,791,119.44,,NOL-TOR-03383,chiuso
+INT-TOR-0564,EB-TOR-006,2025-12-11,2025-12-13,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2298,54.17,no,,chiuso
+INT-TOR-0565,EB-TOR-006,2025-12-30,2026-01-01,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1785,85.04,no,,chiuso
+INT-TOR-0566,EB-TOR-006,2026-03-23,2026-03-24,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1738,65.5,no,,chiuso
+INT-TOR-0567,EB-TOR-006,2026-05-13,2026-05-15,2.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2415,161.12,,NOL-TOR-03429,chiuso
+INT-TOR-0568,EB-TOR-006,2026-05-14,2026-05-16,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2313,50.44,no,,chiuso
+INT-TOR-0569,EB-TOR-006,2026-06-05,2026-06-09,4.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2659,183.27,no,NOL-TOR-03438,chiuso
+INT-TOR-0570,EB-TOR-006,2026-06-15,2026-06-19,4.0,bici,riparazione componenti e-bike,Bici Service Torino,2693,315.63,no,NOL-TOR-03440,chiuso
+INT-TOR-0571,EB-TOR-006,2026-07-02,2026-07-07,5.0,bici,riparazione componenti e-bike,Bici Service Torino,2788,97.05,no,NOL-TOR-03446,chiuso
+INT-TOR-0572,EB-TOR-006,2026-07-22,2026-07-24,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1387,98.47,,,chiuso
+INT-TOR-0573,EB-TOR-006,2026-09-21,2026-09-22,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1310,56.54,no,,chiuso
+INT-TOR-0574,EB-TOR-006,2026-10-20,2026-10-22,2.0,bici,riparazione componenti e-bike,Bici Service Torino,3517,48.53,no,NOL-TOR-03471,chiuso
+INT-TOR-0575,EB-TOR-006,2026-10-25,2026-10-29,4.0,pulizia profonda,lavaggio straordinario,Bici Service Torino,3576,112.89,si,NOL-TOR-03473,chiuso
+INT-TOR-0576,EB-TOR-007,2025-11-02,2025-11-05,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Lingotto,291,143.1,si,NOL-TOR-03478,chiuso
+INT-TOR-0577,EB-TOR-007,2025-11-27,2025-11-30,3.0,bici,riparazione componenti e-bike,Bici Service Torino,616,306.61,,NOL-TOR-03486,chiuso
+INT-TOR-0578,EB-TOR-007,2026-01-05,2026-01-09,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Lingotto,869,332.82,no,NOL-TOR-03499,chiuso
+INT-TOR-0579,EB-TOR-007,2026-01-14,2026-01-16,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2665,84.76,no,,chiuso
+INT-TOR-0580,EB-TOR-007,2026-01-18,2026-01-20,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1358,58.03,no,,chiuso
+INT-TOR-0581,EB-TOR-007,2026-02-10,2026-02-15,5.0,meccanica,regolazione cambio/freni,Bici Service Torino,986,52.21,no,NOL-TOR-03504,chiuso
+INT-TOR-0582,EB-TOR-007,2026-03-29,2026-03-31,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2313,95.37,no,,chiuso
+INT-TOR-0583,EB-TOR-007,2026-04-03,2026-04-05,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1485,66.69,no,,chiuso
+INT-TOR-0584,EB-TOR-007,2026-05-23,2026-05-25,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2272,78.08,no,,chiuso
+INT-TOR-0585,EB-TOR-007,2026-07-17,2026-07-18,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1709,54.83,no,,chiuso
+INT-TOR-0586,EB-TOR-007,2026-08-06,2026-08-11,5.0,gomme,sostituzione copertone,Bici Service Torino,2247,36.32,,NOL-TOR-03558,chiuso
+INT-TOR-0587,EB-TOR-007,2026-08-11,2026-08-16,5.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2279,86.97,no,NOL-TOR-03560,chiuso
+INT-TOR-0588,EB-TOR-007,2026-09-12,2026-09-13,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2633,79.53,no,,chiuso
+INT-TOR-0589,EB-TOR-007,2026-09-19,2026-09-23,4.0,meccanica,regolazione cambio/freni,Bici Service Torino,2573,167.08,no,NOL-TOR-03574,chiuso
+INT-TOR-0590,EB-TOR-007,2026-10-18,2026-10-19,1.0,gomme,sostituzione copertone,Bici Service Torino,2927,266.29,no,NOL-TOR-03582,chiuso
+INT-TOR-0591,EB-TOR-008,2025-11-02,2025-11-05,3.0,assistenza,recupero e-bike,Bici Service Torino,799,116.89,no,NOL-TOR-03589,chiuso
+INT-TOR-0592,EB-TOR-008,2025-11-19,2025-11-20,1.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,1004,47.64,,NOL-TOR-03599,chiuso
+INT-TOR-0593,EB-TOR-008,2026-01-19,2026-01-23,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Lingotto,1554,289.44,no,NOL-TOR-03612,chiuso
+INT-TOR-0594,EB-TOR-008,2026-02-10,2026-02-13,3.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,1696,267.11,no,NOL-TOR-03619,chiuso
+INT-TOR-0595,EB-TOR-008,2026-03-01,2026-03-05,4.0,gomme,sostituzione copertone,Ciclofficina Lingotto,1901,270.79,no,NOL-TOR-03626,chiuso
+INT-TOR-0596,EB-TOR-008,2026-04-21,2026-04-22,1.0,bici,riparazione componenti e-bike,Bici Service Torino,2337,66.63,no,NOL-TOR-03644,chiuso
+INT-TOR-0597,EB-TOR-008,2026-06-06,2026-06-10,4.0,pulizia profonda,lavaggio straordinario,Ciclofficina Lingotto,2659,195.22,si,NOL-TOR-03660,chiuso
+INT-TOR-0598,EB-TOR-008,2026-06-12,2026-06-13,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1878,99.23,no,,chiuso
+INT-TOR-0599,EB-TOR-008,2026-06-23,2026-06-25,2.0,pulizia profonda,lavaggio straordinario,Bici Service Torino,2777,237.75,si,NOL-TOR-03668,chiuso
+INT-TOR-0600,EB-TOR-008,2026-07-05,2026-07-07,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1931,94.58,no,,chiuso
+INT-TOR-0601,EB-TOR-008,2026-07-23,2026-07-24,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1220,89.31,no,,chiuso
+INT-TOR-0602,EB-TOR-008,2026-07-26,2026-07-27,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2914,66.41,no,,chiuso
+INT-TOR-0603,EB-TOR-008,2026-08-16,2026-08-21,5.0,meccanica,regolazione cambio/freni,Ciclofficina Lingotto,3087,318.11,no,NOL-TOR-03677,chiuso
+INT-TOR-0604,EB-TOR-008,2026-08-29,2026-08-30,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,3387,47.56,no,,chiuso
+INT-TOR-0605,EB-TOR-008,2026-09-18,2026-09-19,1.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Torino,3272,95.53,no,NOL-TOR-03687,chiuso
+INT-TOR-0606,EB-TOR-008,2026-09-28,2026-10-02,4.0,bici,riparazione componenti e-bike,Bici Service Torino,3340,271.68,no,NOL-TOR-03690,chiuso
+INT-TOR-0607,EB-TOR-008,2026-10-01,2026-10-03,2.0,bici,riparazione componenti e-bike,Bici Service Torino,3360,156.81,si,NOL-TOR-03691,chiuso
+INT-TOR-0608,EB-TOR-008,2026-10-05,2026-10-07,2.0,bici,riparazione componenti e-bike,Bici Service Torino,3386,233.89,no,NOL-TOR-03693,chiuso
+INT-TOR-0609,EB-TOR-008,2026-10-18,2026-10-21,3.0,pulizia profonda,lavaggio straordinario,Bici Service Torino,3434,143.45,si,NOL-TOR-03695,chiuso
+INT-TOR-0610,EB-TOR-008,2026-10-22,2026-10-25,3.0,gomme,sostituzione copertone,Ciclofficina Lingotto,3448,338.37,no,NOL-TOR-03696,chiuso
+INT-TOR-0611,EB-TOR-009,2025-11-28,2025-11-29,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,2980,82.05,no,,chiuso
+INT-TOR-0612,EB-TOR-009,2025-12-26,2025-12-31,5.0,meccanica,regolazione cambio/freni,Ciclofficina Lingotto,837,38.81,no,NOL-TOR-03722,chiuso
+INT-TOR-0613,EB-TOR-009,2025-12-28,2025-12-30,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2496,96.12,no,,chiuso
+INT-TOR-0614,EB-TOR-009,2025-12-31,2026-01-01,1.0,gomme,sostituzione copertone,Ciclofficina Lingotto,878,47.23,no,NOL-TOR-03724,chiuso
+INT-TOR-0615,EB-TOR-009,2026-01-26,2026-01-31,5.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,1096,37.58,no,NOL-TOR-03729,chiuso
+INT-TOR-0616,EB-TOR-009,2026-04-02,2026-04-07,5.0,bici,riparazione componenti e-bike,Bici Service Torino,1554,158.17,si,NOL-TOR-03747,chiuso
+INT-TOR-0617,EB-TOR-009,2026-05-10,2026-05-11,1.0,gomme,sostituzione copertone,Ciclofficina Lingotto,1794,82.71,no,NOL-TOR-03759,chiuso
+INT-TOR-0618,EB-TOR-009,2026-06-07,2026-06-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2277,86.8,no,,chiuso
+INT-TOR-0619,EB-TOR-009,2026-06-12,2026-06-16,4.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2290,269.19,si,NOL-TOR-03774,chiuso
+INT-TOR-0620,EB-TOR-009,2026-08-09,2026-08-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,667,53.19,,,chiuso
+INT-TOR-0621,EB-TOR-009,2026-08-26,2026-08-27,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2122,48.31,no,,chiuso
+INT-TOR-0622,EB-TOR-009,2026-09-25,2026-09-26,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,666,94.56,no,,chiuso
+INT-TOR-0623,EB-TOR-010,2025-11-24,2025-11-29,5.0,gomme,sostituzione copertone,Bici Service Torino,330,202.03,no,NOL-TOR-03814,chiuso
+INT-TOR-0624,EB-TOR-010,2026-01-29,2026-01-30,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Lingotto,1563,80.07,no,,chiuso
+INT-TOR-0625,EB-TOR-010,2026-03-26,2026-03-27,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1266,61.1,no,,chiuso
+INT-TOR-0626,EB-TOR-010,2026-03-30,2026-04-04,5.0,bici,riparazione componenti e-bike,Bici Service Torino,1065,333.21,no,NOL-TOR-03840,chiuso
+INT-TOR-0627,EB-TOR-010,2026-04-02,2026-04-06,4.0,meccanica,regolazione cambio/freni,Ciclofficina Lingotto,1084,296.15,no,NOL-TOR-03841,chiuso
+INT-TOR-0628,EB-TOR-010,2026-04-20,2026-04-25,5.0,pulizia profonda,lavaggio straordinario,Bici Service Torino,1161,111.57,si,NOL-TOR-03845,chiuso
+INT-TOR-0629,EB-TOR-010,2026-05-17,2026-05-19,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,1575,97.95,no,,chiuso
+INT-TOR-0630,EB-TOR-010,2026-06-06,2026-06-08,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,2576,88.46,no,,chiuso
+INT-TOR-0631,EB-TOR-010,2026-07-12,2026-07-16,4.0,pulizia profonda,lavaggio straordinario,Bici Service Torino,1747,83.19,si,NOL-TOR-03870,chiuso
+INT-TOR-0632,EB-TOR-010,2026-08-20,2026-08-22,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Torino,882,49.37,no,,chiuso
+INT-TOR-0633,EB-TOR-010,2026-08-24,2026-08-29,5.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Lingotto,2166,200.42,no,NOL-TOR-03883,chiuso
+INT-TOR-0634,EB-TOR-010,2026-09-22,2026-09-24,2.0,bici,riparazione componenti e-bike,Ciclofficina Lingotto,2280,213.34,si,NOL-TOR-03887,chiuso
+INT-TOR-0635,EB-TOR-010,2026-10-28,2026-10-30,2.0,gomme,sostituzione copertone,Bici Service Torino,2472,316.38,no,NOL-TOR-03893,chiuso

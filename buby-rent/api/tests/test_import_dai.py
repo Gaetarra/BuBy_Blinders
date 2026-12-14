@@ -171,3 +171,42 @@ def test_importa_veicoli_preferisce_tariffa_attiva_e_specifica_per_sede(db, tmp_
     assert tariffa_ebike.attiva is True
     assert tariffa_ebike.sede == "Alba"
     assert float(tariffa_ebike.tariffa_giorno_eur) == 45.0
+
+
+def test_importa_veicoli_arricchisce_metadati_da_flotta_e_aggiorna_esistenti(db, tmp_path):
+    export_app = tmp_path / "export_app"
+    export_app.mkdir()
+    _scrivi_cartella(export_app)
+
+    # Primo import senza flotta_con_tariffe: i metadati restano vuoti
+    importa_cartella(db, tmp_path)
+    auto = db.scalar(select(Veicolo).where(Veicolo.targa == "TEST001"))
+    assert auto.marca is None
+
+    # Secondo import con flotta_con_tariffe: completa i metadati senza duplicare
+    cartella_flotte = tmp_path / "files"
+    cartella_flotte.mkdir()
+    (cartella_flotte / "flotta_con_tariffe.csv").write_text(
+        "id_veicolo,tipo_mezzo,tipologia,marca,modello,alimentazione,targa,codice_asset,"
+        "anno_immatricolazione,km_iniziali,posti,id_sede,codice_tariffa,stato\n"
+        "TOR-01,auto,Utilitaria,Fiat,Panda 1.0 Hybrid,Ibrido,TEST001,,2025,800,5,TOR,UTI,disponibile\n"
+        "EB-ALB-001,e-bike,E-bike MTB,Thok,E-K2,Elettrico (pedalata assistita),,EB001,2025,10,1,ALB,BMT,disponibile\n",
+        encoding="utf-8",
+    )
+    esiti = importa_cartella(db, tmp_path)
+    assert esiti[0].importate == 0
+
+    db.refresh(auto)
+    ebike = db.scalar(select(Veicolo).where(Veicolo.targa == "EB001"))
+    assert auto.codice_veicolo == "TOR-01"
+    assert auto.marca == "Fiat"
+    assert auto.modello == "Panda 1.0 Hybrid"
+    assert auto.tipologia == "Utilitaria"
+    assert auto.alimentazione == "Ibrido"
+    assert auto.posti == 5
+    assert auto.anno_immatricolazione == 2025
+    assert auto.km_iniziali == 800
+    assert ebike.codice_asset == "EB001"
+    assert ebike.marca == "Thok"
+    assert ebike.modello == "E-K2"
+    assert ebike.posti == 1

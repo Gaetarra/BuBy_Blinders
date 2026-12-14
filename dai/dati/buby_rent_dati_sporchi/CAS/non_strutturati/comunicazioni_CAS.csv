@@ -628,3 +628,803 @@ COM-CAS-00144,,2026-04-19 09:50,email,cliente,mondinofe2@example.net,disponibili
 Per un'azienda con partita IVA c'e' una tariffa agevolata per noleggi ripetuti?
 Federico"
 COM-CAS-00147,NOL-CAS-00231,04/23/2026 22:08,whatsapp,cliente,3593059050,,"sono uscito di strada a Ozzano x colpa del ghiaccio, il mezzo (GN872LP) e' danneggiato ma io sto bene"
+COM-CAS-00349,NOL-CAS-00838,2026-04-14 15:20,email,cliente,elena.barbieri.462@example.net,Modifica prenotazione,"Gentile Buby Rent,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Grazie e saluti
+Elena Barbieri"
+COM-CAS-00350,NOL-CAS-00859,2026-08-29 08:24,sms,cliente,3202750923,,"Esperienza eccellente nei dintorni di Asti, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00351,NOL-CAS-00819,2025-12-05 21:57,nota_tecnico,tecnico,L.G.,,"CAS-08: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Marco"
+COM-CAS-00352,,13/04/2026 16:00,nota_tecnico,tecnico,M.R.,,"RIT CAS-08: interno sporco (fango), lavaggio straordinario, addebito pulizia 30 euro. L.G."
+COM-CAS-00353,NOL-CAS-00870,2026-10-20 12:59,whatsapp,cliente,3363972416,,Posso consegnare il mezzo (CAS-08) con 4 ore di ritardo? Il treno da Valenza e' in ritardo.
+COM-CAS-00354,NOL-CAS-00874,2026-11-08 12:48,sms,cliente,3421883384,,"Il&nbsp;display&nbsp;del mezzo Fiat Panda 1.0 Hybrid non si ricarica e segnala errore vicino a Valenza, potete darci indicazioni?"
+COM-CAS-00355,NOL-CAS-00865,2026-09-21 17:58,sms,cliente,3625017552,,"Il mezzo (Fiat Panda 1.0 Hybrid) non parte piu' vicino a Asti, serve urgentemente assistenza stradale / carro attrezzi."
+COM-CAS-00356,NOL-CAS-00839,16/04/2026 13:49,telefonata_trascritta,cliente,3242421642,,"Trascr. chiamata ore 14:07 (op. Giulia) - cliente Ferrero Tech Srl: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00357,,2025-11-14 21:45,nota_tecnico,tecnico,Marco,,"CAS-08: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. M.R."
+COM-CAS-00358,NOL-CAS-00815,2025-11-17 12:44,nota_tecnico,tecnico,L.G.,,"CAS-08: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. L.G."
+COM-CAS-00359,NOL-CAS-00852,2026-07-08 20:07,whatsapp,cliente,3336603449,,"Ho bucto una gomma con GV614ZA vicino a Casale Monferrato, c'e' il kit riparazione o mandate un gommista?"
+COM-CAS-00360,NOL-CAS-00873,12/11/2026 08:16,telefonata_trascritta,cliente,3625017552,,"Trascr. chiamata ore 12:55 (op. Paola) - cliente Gabriele Ferrero: Al ritiro il mezzo (CAS-08) presentava sporco all'interno (sedili macchiati), segnalo per correttezza."
+COM-CAS-00361,NOL-CAS-00836,15/04/2026 09:15,modulo_web,cliente,cristina.martini.388@example.com,Ottimo servizio,"Nome: Cristina Martini | Email: cristina.martini.388@example.com | Tel: 3865177920 | Messaggio: Grazie mille, tutto perfetto con CAS-08: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-CAS-00362,NOL-CAS-00870,2026-10-19 19:13,whatsapp,cliente,3363972416,,"Non riesco ad arrivare in orrio per il rientro di CAS-08, traffico intenso vicino a Trino, arrivo tra 4 ore."
+COM-CAS-00363,NOL-CAS-00870,20/10/2026 11:14,sms,cliente,3363972416,,Posso consegnare il mezzo (Fiat Panda 1.0 Hybrid) con 1 ore di ritardo? Il treno da Asti e' in ritardo.
+COM-CAS-00364,NOL-CAS-00825,2026-02-01 15:53,nota_tecnico,tecnico,M.R.,,"CAS-08 - recupero con carro attrezzi da Moncalvo, mezzo rientrato in officina. fermo 6gg. Davide"
+COM-CAS-00365,NOL-CAS-00856,2026-07-29 14:36,whatsapp,cliente,3509642430,,"Vorrei polungare il noleggio di Fiat Panda 1.0 Hybrid di altri 2 giorni, il mezzo e' libero?"
+COM-CAS-00366,NOL-CAS-00813,2025-11-06 13:46,nota_tecnico,tecnico,L.G.,,"CAS-08: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. M.R."
+COM-CAS-00366,NOL-CAS-00813,2025-11-06 13:46,nota_tecnico,tecnico,L.G.,,"CAS-08: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. M.R."
+COM-CAS-00367,,2026-06-17 20:25,telefonata_trascritta,cliente,3436381468,,"Trascr. chiamata ore 13:05 (op. Paola) - cliente Chiara Olivero: Ritardo di 1h per coda sulla strada da Moncalvo, scusate. Mezzo Fiat Panda 1.0 Hybrid"
+COM-CAS-00368,,10/09/2026 15:05,modulo_web,cliente,martina.mariani.350@example.org,Re: Cauzione,Nome: Martina Mariani | Email: martina.mariani.350@example.org | Tel: 3648551460 | Messaggio: Contesto l'addebito di 35 euro sul noleggio di GV614ZA: i chilometri extra non tornano con il contachilometri.
+COM-CAS-00368,,10/09/2026 15:05,modulo_web,cliente,martina.mariani.350@example.org,Re: Cauzione,Nome: Martina Mariani | Email: martina.mariani.350@example.org | Tel: 3648551460 | Messaggio: Contesto l'addebito di 35 euro sul noleggio di GV614ZA: i chilometri extra non tornano con il contachilometri.
+COM-CAS-00369,NOL-CAS-00854,2026-07-31 12:35,email,cliente,silvia.olivero.460@example.com,Re: Cauzione,"Salve,
+La&nbsp;cauzione&nbsp;non e' ancora stata sbloccata e vedo un addebito di 60 euro per un danno gia' presente al ritiro (CAS-08).
+Cordiali saluti
+Silvia Olivero
+Inviato da iPhone"
+COM-CAS-00370,NOL-CAS-00838,21/04/2026 16:42,nota_tecnico,tecnico,Marco,,"CAS-08 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 6gg. Davide"
+COM-CAS-00371,,28/10/2026 21:53,whatsapp,cliente,3973900205,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-CAS-00372,NOL-CAS-00819,09/12/2025 16:13,telefonata_trascritta,cliente,3213496138,,"Trascr. chiamata ore 17:07 (op. Giulia) - cliente Nicola Martinelli: Segnalo un'ammaccatura su portiera lato guida rilevata su Fiat Panda 1.0 Hybrid a Alessandria, il veicolo comunque marcia regolarmente."
+COM-CAS-00373,NOL-CAS-00870,2026-10-19 13:27,email,cliente,camilla.ferrari.400@example.net,Ritardo riconsegna,"Egregi signori,
+Ritardo di 1h per coda sulla strada da Novara, scusate. Mezzo Fiat Panda 1.0 Hybrid
+Cordiali saluti
+Camilla Ferrari"
+COM-CAS-00374,NOL-CAS-00859,23/08/2026 20:33,email,cliente,giorgio.martinelli.489@example.org,Modifica prenotazione,"Gentile Buby Rent,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Distinti saluti
+Giorgio Martinelli"
+COM-CAS-00375,NOL-CAS-00865,27/09/2026 14:33,nota_operatore,operatore,Chiara,,"verbale GV614ZA - Valenza - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-CAS-00376,NOL-CAS-00818,2025-12-01 11:46,whatsapp,cliente,3616552381,,"Bonjour, est-il possible de restituer le vehicule dans une autre agence avec un siege enfant?"
+COM-CAS-00377,NOL-CAS-00835,12/04/2026 11:14,nota_tecnico,tecnico,Davide,,"RIT CAS-08: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 60 euro. Stefano"
+COM-CAS-00378,NOL-CAS-00824,2026-01-12 18:28,email,cliente,alessandro.ferrari.354@example.org,Annullo noleggio,"Gentile Buby Rent,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Distinti saluti
+Alessandro Ferrari
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00379,NOL-CAS-00854,2026-07-30 12:11,nota_operatore,operatore,Giulia,,"verbale GV614ZA - Novara - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-CAS-00380,,14/05/2026 12:59,email,cliente,info@caruso76.example.net,Contestazione addebito,"Salve,
+Chiedo&nbsp;verifica&nbsp;della fattura per GV614ZA, l'importo addebitato e' superiore di 85 euro rispetto al preventivo.
+Distinti saluti
+Caruso Meccanica Spa
+Inviato da iPhone"
+COM-CAS-00381,NOL-CAS-00878,29/11/2025 12:57,whatsapp,cliente,3616552381,,Contesto l'addebito di 35 euro sul noleggio di GT906AB: i chilometri extra non tonano con il contachilometri.
+COM-CAS-00382,,19/09/2026 08:18,email,cliente,info@pellegrino79.example.com,Disponibilita',"Gentile Buby Rent,
+Per&nbsp;un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Distinti saluti
+Pellegrino Cantine Srl"
+COM-CAS-00383,NOL-CAS-00879,2025-11-29 17:39,modulo_web,cliente,elena.pellegrino.367@example.net,Danno GT906AB,"Nome: Elena Pellegrino | Email: elena.pellegrino.367@example.net | Tel: 3524798828 | Messaggio: Buongiorno, durante il parcheggio vicino a Asti ho graffiato il specchietto destro del mezzo (CAS-09). Alego foto appena possibile."
+COM-CAS-00384,NOL-CAS-00943,02/11/2026 21:53,whatsapp,cliente,3968053118,,"Esperienza eccellente nei dintorni di Asti, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00385,NOL-CAS-00928,2026-08-26 08:46,email,cliente,elena.ferrari.393@example.it,Disdetta,"Gentile Buby Rent,
+Devo&nbsp;disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Grazie e saluti
+Elena Ferrari"
+COM-CAS-00386,,25/11/2025 12:42,whatsapp,cliente,3748911810,,"Hallo, ist es moeglich das Fahrzeug am Abend abzuholen und Winterreifen zu bekommen?"
+COM-CAS-00387,NOL-CAS-00920,13/07/2026 16:49,email,cliente,info@gerbino117.example.org,Grazie!,"Gentile Buby Rent,
+Esperienza ecellente nei dintorni di Casale Monferrato, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Distinti saluti
+Gerbino Edilizia Srl"
+COM-CAS-00388,,2025-12-01 14:47,sms,cliente,3524798828,,"Purtroppo&nbsp;un sasso/urto in manovra a Trino ha danneggiato il paraurti posteriore (CAS-09), come procediamo?"
+COM-CAS-00389,NOL-CAS-00879,01/12/2025 10:13,nota_tecnico,tecnico,Marco,,"CAS-09: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Marco"
+COM-CAS-00390,NOL-CAS-00900,2026-04-15 20:34,sms,cliente,3352482589,,Credo&nbsp;di aver dimenticato zaino nel bagagliaio di Citroën C3 PureTech alla riconsegna. Si puo' recuperare?
+COM-CAS-00391,NOL-CAS-00911,05/06/2026 13:53,nota_tecnico,tecnico,Stefano,,"CAS-09 - guasto climatizzatore riscontrato al rientro, ricambio ordinato in officina. fermo 1gg. M.R."
+COM-CAS-00392,NOL-CAS-00911,05/06/2026 13:25,whatsapp,cliente,3601152875,,"Ritardo di 1h per coda sulla strada da Moncalvo, scusate. Mezzo CAS-09"
+COM-CAS-00393,NOL-CAS-00876,2025-11-16 10:02,email,cliente,info@perotti120.example.net,Contestazione addebito,"Salve,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 60 euro per un danno gia' presente al ritiro (GT906AB).
+Un saluto
+Perotti Logistica Srl
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00394,NOL-CAS-00879,2025-11-30 18:24,nota_tecnico,tecnico,Elena,,"CAS-09: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. Elena"
+COM-CAS-00395,,07/04/2026 16:43,email,cliente,beatrice.leone.415@example.it,Estensione noleggio,"Egregi signori,
+Vorrei prolungare il noleggio di Citroën C3 PureTech di altri 2 giorni, il mezzo e' libero?
+Un saluto
+Beatrice Leone"
+COM-CAS-00396,NOL-CAS-00934,2026-09-29 21:59,modulo_web,cliente,info@romano74.example.it,Contestazione addebito,"Nome: Romano Tech Srl | Email: info@romano74.example.it | Tel: 3669495617 | Messaggio: Chiedo verifica della fattura per CAS-09, l'importo addebitato e' superiore di 50 euro rispetto al preventivo."
+COM-CAS-00397,NOL-CAS-00894,2026-02-19 21:20,nota_tecnico,tecnico,Stefano,,"CAS-09: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Stefano"
+COM-CAS-00398,NOL-CAS-00942,24/10/2026 09:21,email,cliente,info@costa121.example.it,Ritardo riconsegna,"Buongiorno,
+Posso consegnare il mezzo (CAS-09) con 1 ore di ritardo? Il treno da Valenza e' in ritardo.
+Distinti saluti
+Costa Tech Srl
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00399,NOL-CAS-00886,2025-12-16 20:54,sms,cliente,3595911573,,Posso&nbsp;cambiare&nbsp;il veicolo prenotato con un modello piu' spazioso per 5 persone?
+COM-CAS-00400,NOL-CAS-00925,08/08/2026 15:24,nota_tecnico,tecnico,Davide,,"CAS-09 - guasto climatizzatore riscontrato al rientro, ricambio ordinato in officina. fermo 6gg. M.R."
+COM-CAS-00401,NOL-CAS-00925,10/08/2026 17:43,telefonata_trascritta,cliente,3508300621,,Trascr. chiamata ore 11:03 (op. Paola) - cliente Gentile Edilizia Srl: Contesto l'addebito di 85 euro sul noleggio di CAS-09: i chiloetri extra non tornano con il contachilometri.
+COM-CAS-00402,NOL-CAS-00885,2025-12-19 19:52,email,cliente,beatrice.dangelo.398@example.org,Cancellazione prenotazione,"Gentile Buby Rent,
+Devo&nbsp;disdire&nbsp;la prenotazione per imprevisto familiare, confermate l'annullamento?
+Grazie e saluti
+Beatrice D'Angelo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00403,NOL-CAS-00942,01/11/2026 10:53,modulo_web,cliente,info@costa121.example.it,Ottimo servizio,"Nome: Costa Tech Srl | Email: info@costa121.example.it | Tel: 3998681102 | Messaggio: Ottimo servizio alla sede, il veicolo (Citroën C3 PureTech) era in perfetto stato e il ritiro rapidissimo."
+COM-CAS-00404,NOL-CAS-00911,2026-05-31 21:18,sms,cliente,3601152875,,Posso&nbsp;consegnare il mezzo (Citroën C3 PureTech) con 3 ore di ritardo? Il treno da Moncalvo e' in ritardo.
+COM-CAS-00405,,09/09/2026 09:03,whatsapp,cliente,3669495617,,"Buongiorno, possiamo ritirare il mezzo fuori orario a Asti? Arriviamo in treno la sera."
+COM-CAS-00406,,11/07/2026 10:31,email,cliente,info@gerbino117.example.org,Feedback noleggio,"Gentile Buby Rent,
+Grazie&nbsp;mille, tutto perfetto con Citroën C3 PureTech: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Distinti saluti
+Gerbino Edilizia Srl
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00407,NOL-CAS-00889,2026-01-21 14:34,email,cliente,info@mancini89.example.org,Avviso ritardo,"Gentile Buby Rent,
+Non riesco ad arrivare in orario per il rientro di Citroën C3 PureTech, traffico intenso vicino a Casale Monferrato, arrivo tra 1 ore.
+Distinti saluti
+Mancini Logistica Srl"
+COM-CAS-00408,NOL-CAS-00880,01/12/2025 16:50,modulo_web,cliente,federica.bianchi.463@example.net,Richiesta carro attrezzi,"Nome: Federica Bianchi | Email: federica.bianchi.463@example.net | Tel: 3748911810 | Messaggio: Il mezzo (CAS-09) non parte piu' vicino a Trino, serve urgentemente assistenza stradale / carro attrezzi."
+COM-CAS-00409,,05/06/2026 19:14,email,cliente,daniele.marino.352@example.com,Ottimo servizio,"Salve,
+Esperienza eccellente nei dintorni di Valenza, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Distinti saluti
+Daniele Marino
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00410,NOL-CAS-00911,30/05/2026 17:11,email,cliente,elisa.longo.355@example.net,Sinistro GT906AB,"Buongiorno,
+Incidente stradale vicino a Vercelli con il mezzo (Citroën C3 PureTech): tamponamento a bassa velocita', nessuno ferito, compilato CID.
+Cordiali saluti
+Elisa Longo"
+COM-CAS-00410,NOL-CAS-00911,30/05/2026 17:11,email,cliente,elisa.longo.355@example.net,Sinistro GT906AB,"Buongiorno,
+Incidente stradale vicino a Vercelli con il mezzo (Citroën C3 PureTech): tamponamento a bassa velocita', nessuno ferito, compilato CID.
+Cordiali saluti
+Elisa Longo"
+COM-CAS-00411,NOL-CAS-00910,05/06/2026 20:43,telefonata_trascritta,cliente,3667096694,,"Trascr. chiamata ore 10:37 (op. Giulia) - cliente Daniele Marino: Chiedo verifica della fattura per GT906AB, l'importo addebiato e' superiore di 35 euro rispetto al preventivo."
+COM-CAS-00412,NOL-CAS-00889,2026-01-21 11:07,nota_tecnico,tecnico,L.G.,,"CAS-09 - recupero con carro attrezzi da Asti, mezzo rientrato in officina. fermo 7gg. Marco"
+COM-CAS-00413,NOL-CAS-00889,21/01/2026 17:49,telefonata_trascritta,cliente,3449164784,,"Trascr. chiamata ore 15:17 (op. Chiara) - cliente Mancini Logistica Srl: Ritrdo di 3h per coda sulla strada da Moncalvo, scusate. Mezzo CAS-09"
+COM-CAS-00414,NOL-CAS-00939,2026-10-09 16:56,nota_tecnico,tecnico,Stefano,,"CAS-09 - guasto meccanica riscontrato al rientro, ricambio ordinato in officina. fermo 6gg. Davide"
+COM-CAS-00415,NOL-CAS-00876,2025-11-13 13:52,nota_tecnico,tecnico,Elena,,"CAS-09: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 16gg. Davide"
+COM-CAS-00416,NOL-CAS-00879,01/12/2025 20:56,nota_tecnico,tecnico,L.G.,,"CAS-09: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. L.G."
+COM-CAS-00417,NOL-CAS-00961,06/04/2026 14:14,nota_tecnico,tecnico,M.R.,,"RIT CAS-10: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 30 euro. M.R."
+COM-CAS-00418,NOL-CAS-00968,30/04/2026 15:00,whatsapp,cliente,3814305400,,"Ritardo di 2h per coda sulla strada da Novara, scusate. Mezzo GW628BC"
+COM-CAS-00419,,2026-11-04 13:38,nota_tecnico,tecnico,Elena,,"CAS-10 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 7gg. L.G."
+COM-CAS-00420,,29/04/2026 08:17,whatsapp,cliente,3814305400,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-CAS-00421,NOL-CAS-00979,2026-06-16 17:33,email,cliente,emanuele.colombo.389@example.net,Problema meccanico,"Egregi signori,
+Si e' accesa una spia motore e sento un rumore anomalo su frizione guidando vicino a Novara (CAS-10).
+Un saluto
+Emanuele Colombo
+Inviato da iPhone"
+COM-CAS-00422,NOL-CAS-00975,2026-06-02 21:23,email,cliente,francesca.bosio.510@example.org,Ottimo servizio,"Buongiorno,
+Grazie mille, tutto perfetto con GW628BC: personale gentie e mezzo pulitissimo. Torneremo sicuramente!
+Distinti saluti
+Francesca Bosio"
+COM-CAS-00423,NOL-CAS-00952,2026-01-02 12:54,whatsapp,cliente,3938821368,,"Ottimo servizio alla sede, il veicolo (Dacia Sandero Stepway GPL) era in perfetto stato e il ritiro rapidissimo."
+COM-CAS-00424,,10/12/2025 17:10,telefonata_trascritta,cliente,3928476417,,Trascr. chiamata ore 17:46 (op. Paola) - cliente Matteo Lombardo: Posso consegnare il mezzo (CAS-10) con 4 ore di ritardo? Il treno da Alessandria e' in ritardo.
+COM-CAS-00425,NOL-CAS-01008,2026-11-11 16:31,telefonata_trascritta,cliente,3709589450,,"Trascr. chiamata ore 15:15 (op. Luca) - cliente Filippo Ferraro: Chiedo verifica della fattura per CAS-10, l'importo addebitato e' superiore di 35 euro rispetto al preventivo."
+COM-CAS-00426,,2026-11-07 08:03,nota_tecnico,tecnico,Davide,,"CAS-10 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 3gg. Elena"
+COM-CAS-00427,NOL-CAS-00995,2026-09-26 10:24,email,cliente,info@rinaldi84.example.org,Contestazione addebito,"Salve,
+Contesto l'addebito di 35 euro sul noleggio di CAS-10: i chilometri extra non tornano con il contachilometri.
+Cordiali saluti
+Rinaldi Vini & Sapori Srl"
+COM-CAS-00428,NOL-CAS-00968,01/05/2026 17:26,email,cliente,alessandro.gentile.493@example.it,Riconsegna GW628BC,"Egregi signori,
+Posso&nbsp;consegnare il mezzo (Dacia Sandero Stepway GPL) con 1 ore di ritardo? Il treno da Casale Monferrato e' in ritardo.
+Grazie e saluti
+Alessandro Gentile
+Inviato da iPhone"
+COM-CAS-00429,,2026-05-13 15:45,email,cliente,francesca.bosio.510@example.org,Disponibilita',"Egregi signori,
+Bonjour, est-il possble de restituer le vehicule dans une autre agence avec un siege enfant?
+Distinti saluti
+Francesca Bosio
+Get Outlook for Android"
+COM-CAS-00430,,27/02/2026 12:43,email,cliente,serena.gamba.474@example.org,Re: Cauzione,"Buongiorno,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (GW628BC).
+Un saluto
+Serena Gamba
+Get Outlook for Android"
+COM-CAS-00431,NOL-CAS-00959,27/03/2026 21:14,whatsapp,cliente,3263050021,,Contesto l'addebito di 35 euro sul noleggio di GW628BC: i chilometri extra non tornano con il contachilometri.
+COM-CAS-00432,NOL-CAS-00962,2026-04-10 11:27,modulo_web,cliente,info@gallo106.example.net,Pulizia veicolo,"Nome: Gallo Cantine Srl | Email: info@gallo106.example.net | Tel: 3444431634 | Messaggio: Al&nbsp;ritiro il mezzo (Dacia Sandero Stepway GPL) presentava sporco all'interno (odore fumo), segnalo per correttezza."
+COM-CAS-00433,NOL-CAS-00953,2026-01-13 16:06,nota_tecnico,tecnico,Marco,,"CAS-10: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Elena"
+COM-CAS-00434,NOL-CAS-00953,18/01/2026 21:24,whatsapp,cliente,3216268258,,"Chiedo&nbsp;verifica&nbsp;della fattura per GW628BC, l'importo addebitato e' superiore di 35 euro rispetto al preventivo."
+COM-CAS-00435,NOL-CAS-00972,2026-05-10 13:58,sms,cliente,3209903586,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noeggio prenotato. Qual e' la penale?"
+COM-CAS-00436,NOL-CAS-00979,16/06/2026 21:23,sms,cliente,3595911573,,"Segnalo un'ammaccatura su fanale posteriore rilevata su Dacia Sandero Stepway GPL a Moncalvo, il veicolo comunque marcia regolarmente."
+COM-CAS-00437,,2026-04-28 19:17,email,cliente,alessandro.gentile.493@example.it,Ritardo riconsegna,"Buongiorno,
+Non riesco ad arrivare in orario per il rientro di GW628BC, traffico intenso vicino a Casale Monferrato, arrio tra 1 ore.
+Grazie e saluti
+Alessandro Gentile
+Get Outlook for Android"
+COM-CAS-00438,,2026-08-18 20:29,nota_tecnico,tecnico,Elena,,"RIT CAS-10: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 20 euro. Marco"
+COM-CAS-00439,NOL-CAS-00948,10/12/2025 10:40,email,cliente,matteo.lombardo.385@example.com,Ritardo riconsegna,"Gentile Buby Rent,
+Posso consegnare il mezzo (Dacia Sandero Stepway GPL) con 4 ore di ritardo? Il treno da Alessandria e' in ritardo.
+Distinti saluti
+Matteo Lombardo
+Get Outlook for Android"
+COM-CAS-00440,NOL-CAS-00982,04/07/2026 08:55,nota_operatore,operatore,Giulia,,"verbale GW628BC - Alessandria - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-CAS-00441,NOL-CAS-00957,04/03/2026 08:39,email,cliente,info@mariani81.example.it,Richiesta informazioni,"Buongiorno,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Grazie e saluti
+Mariani Trasporti Spa
+Inviato da iPhone"
+COM-CAS-00442,NOL-CAS-00948,2025-12-05 10:32,whatsapp,cliente,3928476417,,"Ritardo&nbsp;di&nbsp;4h per coda sulla strada da Alessandria, scusate. Mezzo GW628BC"
+COM-CAS-00443,NOL-CAS-00948,2025-12-09 09:05,telefonata_trascritta,cliente,3928476417,,"Trascr. chiamata ore 17:05 (op. Luca) - cliente Matteo Lombardo: Ritardo&nbsp;di&nbsp;4h per coda sulla strada da Trino, scusate. Mezzo Dacia Sandero Stepway GPL"
+COM-CAS-00444,NOL-CAS-00999,01/10/2026 08:26,email,cliente,federica.coppola.508@example.net,Guasto GW628BC,"Egregi signori,
+Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Novara (GW628BC).
+Cordiali saluti
+Federica Coppola
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00445,NOL-CAS-00979,2026-06-15 08:38,nota_tecnico,tecnico,L.G.,,"CAS-10: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Stefano"
+COM-CAS-00446,,02/06/2026 09:19,email,cliente,francesca.bosio.510@example.org,Oggetto smarrito in auto,"Gentile Buby Rent,
+Credo di aver dimenticato ombrello nel bagagliaio di CAS-10 alla riconsegna. Si puo' recuperare?
+Un saluto
+Francesca Bosio
+Get Outlook for Android"
+COM-CAS-00447,NOL-CAS-01045,2026-07-10 17:35,nota_tecnico,tecnico,L.G.,,"CAS-11: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 14gg. L.G."
+COM-CAS-00448,NOL-CAS-01046,2026-07-14 16:12,nota_tecnico,tecnico,Stefano,,"CAS-11 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 3gg. L.G."
+COM-CAS-00449,NOL-CAS-01023,2026-03-14 13:19,modulo_web,cliente,cristina.esposito.494@example.net,Modifica prenotazione,"Nome: Cristina Esposito | Email: cristina.esposito.494@example.net | Tel: 3576151627 | Messaggio: Vorrei prolungare il noleggio di Renault Clio TCe GPL di altri 2 giorni, il mezzo e' libero?"
+COM-CAS-00450,NOL-CAS-01031,23/05/2026 17:22,email,cliente,serena.rossi.411@example.org,Feedback noleggio,"Egregi signori,
+Ottimo&nbsp;servizio&nbsp;alla sede, il veicolo (Renault Clio TCe GPL) era in perfetto stato e il ritiro rapidissimo.
+Grazie e saluti
+Serena Rossi
+Get Outlook for Android"
+COM-CAS-00451,NOL-CAS-01050,04/08/2026 17:01,nota_tecnico,tecnico,Davide,,"CAS-11 - guasto meccanica riscontrato al rientro, ricambio ordinato in officina. fermo 2gg. M.R."
+COM-CAS-00452,NOL-CAS-01010,2025-11-03 14:04,telefonata_trascritta,cliente,3408095642,,"Trascr. chiamata ore 14:05 (op. Chiara) - cliente Andrea Rinaldi: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggo prenotato. Qual e' la penale?"
+COM-CAS-00453,NOL-CAS-01042,20/06/2026 16:17,modulo_web,cliente,cristina.esposito.494@example.net,Disdetta,"Nome: Cristina Esposito | Email: cristina.esposito.494@example.net | Tel: 3576151627 | Messaggio: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-CAS-00454,NOL-CAS-01061,2026-10-09 20:20,email,cliente,info@pellegrino97.example.com,Guasto GV639CD,"Egregi signori,
+Si e' accesa una spia motore e sento un rumore anomalo su frizione guidando vicino a Valenza (Renault Clio TCe GPL).
+Grazie e saluti
+Pellegrino Architettura Studio
+Get Outlook for Android"
+COM-CAS-00455,,2026-08-15 08:20,email,cliente,emanuele.marchetti.338@example.net,Avviso ritardo,"Egregi signori,
+Non&nbsp;riesco ad arrivare in orario per il rientro di CAS-11, traffico intenso vicino a Moncalvo, arrivo tra 3 ore.
+Grazie e saluti
+Emanuele Marchetti"
+COM-CAS-00456,NOL-CAS-01052,2026-08-15 08:34,email,cliente,emanuele.marchetti.338@example.net,Segnalazione danno,"Egregi signori,
+Purtroppo un sasso/urto in manovra a Valena ha danneggiato il paraurti posteriore (CAS-11), come procediamo?
+Un saluto
+Emanuele Marchetti"
+COM-CAS-00457,NOL-CAS-01026,06/04/2026 19:25,email,cliente,federica.amato.331@example.net,Preventivo,"Egregi signori,
+Hi,&nbsp;can I pick up the vehicle late in the evening? We arrive by train and have luggage.
+Grazie e saluti
+Federica Amato
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00458,NOL-CAS-01039,2026-06-20 12:10,modulo_web,cliente,filippo.moretti.373@example.it,Re: Cauzione,Nome: Filippo Moretti | Email: filippo.moretti.373@example.it | Tel: 3875718307 | Messaggio: Contesto l'addebito di 60 euro sul noleggio di CAS-11: i chiometri extra non tornano con il contachilometri.
+COM-CAS-00459,,2026-02-27 14:20,modulo_web,cliente,info@gallo96.example.net,Ritardo riconsegna,"Nome: Gallo Vini & Sapori Srl | Email: info@gallo96.example.net | Tel: 3285533065 | Messaggio: Non riesco ad arrivare in orario per il rientro di GV639CD, traffico intenso vicino a Casale Monferrato, arrivo tra 4 ore."
+COM-CAS-00460,,28/02/2026 17:42,whatsapp,cliente,3285533065,,"Non riesco ad arrivare in orario per il rientro di GV639CD, traffico intenso vicino a Casale Monferrato, arrivo tra 1 ore."
+COM-CAS-00461,NOL-CAS-01051,2026-08-14 21:59,email,cliente,chiara.martini.332@example.com,Ritardo riconsegna,"Buongiorno,
+Ritardo di 4h per coda sulla strada da Valenza, scusate. Mezzo GV639CD
+Un saluto
+Chiara Martini
+Inviato da iPhone"
+COM-CAS-00462,NOL-CAS-01027,2026-04-22 20:42,email,cliente,stefano.marchetti.397@example.org,Contestazione addebito,"Salve,
+Chieo verifica della fattura per Renault Clio TCe GPL, l'importo addebitato e' superiore di 120 euro rispetto al preventivo.
+Distinti saluti
+Stefano Marchetti"
+COM-CAS-00463,NOL-CAS-01062,2026-10-19 21:21,email,cliente,andrea.martinelli.396@example.it,Chiarimento fattura,"Gentile Buby Rent,
+Cotesto l'addebito di 60 euro sul noleggio di Renault Clio TCe GPL: i chilometri extra non tornano con il contachilometri.
+Un saluto
+Andrea Martinelli"
+COM-CAS-00464,NOL-CAS-01053,2026-08-26 15:37,whatsapp,cliente,3237128607,,"Chiedo verifica della fattura per CAS-11, l'importo addebitato e' superiore di 50 euro rispetto al preventivo."
+COM-CAS-00465,NOL-CAS-01035,2026-05-28 21:17,modulo_web,cliente,info@gentile129.example.net,Estensione noleggio,Nome: Gentile Edilizia Srl | Email: info@gentile129.example.net | Tel: 3508300621 | Messaggio: Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-CAS-00466,NOL-CAS-01030,2026-05-12 16:11,whatsapp,cliente,3973900205,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-CAS-00467,,15/08/2026 19:48,telefonata_trascritta,cliente,3861794188,,"Trascr. chiamata ore 18:28 (op. Giulia) - cliente Emanuele Marchetti: Ritardo&nbsp;di 4h per coda sulla strada da Trino, scusate. Mezzo GV639CD"
+COM-CAS-00468,NOL-CAS-01034,23/05/2026 09:38,email,cliente,daniele.fontana.485@example.it,Estensione noleggio,"Buongiorno,
+Vorrei prolungare il noleggio di CAS-11 di altri 2 giorni, il mezzo e' libero?
+Un saluto
+Daniele Fontana
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00469,NOL-CAS-01045,2026-07-10 20:00,email,cliente,stefano.coppola.375@example.org,Danno GV639CD,"Egregi signori,
+Purtroppo un sasso/urto in manovra a Alessandria ha danneggiato il portiera lato guida (Renault Clio TCe GPL), come procediamo?
+Distinti saluti
+Stefano Coppola
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00470,NOL-CAS-01052,16/08/2026 20:13,whatsapp,cliente,3861794188,,Posso&nbsp;consegnare&nbsp;il mezzo (GV639CD) con 1 ore di ritardo? Il treno da Valenza e' in ritardo.
+COM-CAS-00471,NOL-CAS-01045,2026-07-08 12:54,email,cliente,stefano.coppola.375@example.org,Segnalazione danno,"Salve,
+Buongiorno, durante il parcheggio vicino a Moncalvo ho graffiato il paraurti posteriore del mezzo (Renault Clio TCe GPL). Allego foto appena possibile.
+Grazie e saluti
+Stefano Coppola"
+COM-CAS-00472,NOL-CAS-01052,17/08/2026 13:13,email,cliente,emanuele.marchetti.338@example.net,Graffio al veicolo,"Buongiorno,
+Purtroppo un sasso/urto in manovra a Trino ha danneggiato il specchietto destro (CAS-11), come procediamo?
+Cordiali saluti
+Emanuele Marchetti"
+COM-CAS-00473,NOL-CAS-01011,2025-11-19 20:56,email,cliente,filippo.rizzo.408@example.org,Preventivo,"Buongiorno,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Un saluto
+Filippo Rizzo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00474,,2025-11-25 17:51,nota_tecnico,tecnico,Stefano,,"RIT CAS-11: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 45 euro. M.R."
+COM-CAS-00475,NOL-CAS-01051,12/08/2026 12:08,modulo_web,cliente,chiara.martini.332@example.com,Avviso ritardo,Nome: Chiara Martini | Email: chiara.martini.332@example.com | Tel: 3566378723 | Messaggio: Posso consegnare il mezzo (Renault Clio TCe GPL) con 3 ore di ritardo? Il treno da Moncalvo e' in ritardo.
+COM-CAS-00476,NOL-CAS-01052,2026-08-15 13:49,whatsapp,cliente,3861794188,,"Buongiorno, durante il parcheggio vicino a Alessandria ho graffiato il parafango anteriore del mezzo (GV639CD). Allego foto apena possibile."
+COM-CAS-00477,,2026-08-07 19:39,whatsapp,cliente,3237128607,,I&nbsp;chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-CAS-00478,NOL-CAS-01020,22/02/2026 08:06,nota_tecnico,tecnico,Marco,,"CAS-11: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 11gg. L.G."
+COM-CAS-00479,NOL-CAS-01063,2026-10-19 18:55,email,cliente,federico.longo.364@example.it,Modifica prenotazione,"Gentile Buby Rent,
+Vorrei prolungare il noleggio di CAS-11 di altri 2 giorni, il mezzo e' libero?
+Cordiali saluti
+Federico Longo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00480,NOL-CAS-01047,2026-07-23 14:35,modulo_web,cliente,marco.caruso.391@example.com,Avviso ritardo,"Nome: Marco Caruso | Email: marco.caruso.391@example.com | Tel: 3338087891 | Messaggio: Ritardo di 2h per coda sulla strada da Alessandria, scusate. Mezzo Renault Clio TCe GPL"
+COM-CAS-00481,NOL-CAS-01022,27/02/2026 16:41,modulo_web,cliente,info@gallo96.example.net,Avviso ritardo,"Nome: Gallo Vini & Sapori Srl | Email: info@gallo96.example.net | Tel: 3285533065 | Messaggio: Ritardo&nbsp;di 4h per coda sulla strada da Valenza, scusate. Mezzo Renault Clio TCe GPL"
+COM-CAS-00482,NOL-CAS-01016,2026-01-11 08:12,telefonata_trascritta,cliente,3892524546,,"Trascr. chiamata ore 15:25 (op. Luca) - cliente Martini Meccanica Spa: Esperienza eccellente nei dintorni di Novara, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00483,NOL-CAS-01130,27/10/2026 14:59,nota_tecnico,tecnico,Davide,,"CAS-12: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. Davide"
+COM-CAS-00484,NOL-CAS-01098,14/05/2026 11:19,email,cliente,stefano.martini.363@example.org,Grazie!,"Gentile Buby Rent,
+Esperienza&nbsp;eccellente nei dintorni di Vercelli, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Un saluto
+Stefano Martini
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00485,NOL-CAS-01094,25/04/2026 17:47,modulo_web,cliente,info@vitale78.example.it,Avviso ritardo,"Nome: Vitale Logistica Srl | Email: info@vitale78.example.it | Tel: 3936690014 | Messaggio: Ritardo di 3h per coda sulla strada da Novara, scusate. Mezzo CAS-12"
+COM-CAS-00486,NOL-CAS-01088,2026-03-22 21:59,email,cliente,andrea.martinelli.396@example.it,Riconsegna GP812DE,"Gentile Buby Rent,
+Posso consegnare il mezzo (Fiat Tipo SW) con 2 ore di ritardo? Il treno da Moncalvo e' in ritardo.
+Un saluto
+Andrea Martinelli"
+COM-CAS-00487,NOL-CAS-01127,15/10/2026 12:37,whatsapp,cliente,3723422278,,Contesto l'addebito di 60 euro sul noleggio di Fiat Tipo SW: i chilometri extra non tornano con il contachilometri.
+COM-CAS-00488,,2025-11-29 12:27,email,cliente,federica.vitale.507@example.org,Richiesta informazioni,"Gentile Buby Rent,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Cordiali saluti
+Federica Vitale
+Inviato da iPhone"
+COM-CAS-00489,NOL-CAS-01091,04/04/2026 10:19,nota_tecnico,tecnico,M.R.,,"CAS-12: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 11gg. M.R."
+COM-CAS-00490,NOL-CAS-01110,2026-07-21 09:04,modulo_web,cliente,laura.ferrero.461@example.org,Disdetta,"Nome: Laura Ferrero | Email: laura.ferrero.461@example.org | Tel: 3365319020 | Messaggio: Purtroppo&nbsp;non&nbsp;posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-CAS-00491,NOL-CAS-01075,06/12/2025 20:29,modulo_web,cliente,federica.vitale.507@example.org,Grazie!,"Nome: Federica Vitale | Email: federica.vitale.507@example.org | Tel: 3402087630 | Messaggio: Grazie mille, tutto perfetto con CAS-12: personale gentie e mezzo pulitissimo. Torneremo sicuramente!"
+COM-CAS-00492,,12/11/2025 14:54,email,cliente,ilaria.gallo.431@example.it,Feedback noleggio,"Egregi signori,
+Gazie mille, tutto perfetto con CAS-12: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Grazie e saluti
+Ilaria Gallo
+Inviato da iPhone"
+COM-CAS-00493,NOL-CAS-01081,01/01/2026 19:56,telefonata_trascritta,cliente,3862805390,,"Trascr. chiamata ore 17:59 (op. Franco) - cliente Matteo D'Angelo: Esperienza eccelente nei dintorni di Novara, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00494,NOL-CAS-01123,24/09/2026 16:43,email,cliente,ilaria.mancini.450@example.com,Segnalazione igiene,"Egregi signori,
+Al ritiro il mezzo (CAS-12) presentava sporco all'interno (sedili macchiati), segnalo per correttezza.
+Grazie e saluti
+Ilaria Mancini
+Inviato da iPhone"
+COM-CAS-00495,NOL-CAS-01088,24/03/2026 16:56,whatsapp,cliente,3963044111,,La cauzione non e' ancora stata sbloccata e vedo un addebito di 120 euro per un danno gia' presente al ritiro (GP812DE).
+COM-CAS-00496,NOL-CAS-01114,2026-08-06 10:00,sms,cliente,3655067285,,Posso consegnare il mezzo (Fiat Tipo SW) con 4 ore di ritardo? Il treno da Vercelli e' in ritardo.
+COM-CAS-00497,NOL-CAS-01074,24/11/2025 19:34,nota_tecnico,tecnico,Stefano,,"CAS-12 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 2gg. Marco"
+COM-CAS-00498,NOL-CAS-01114,2026-08-07 19:57,whatsapp,cliente,3655067285,,"Ritardo di 3h per coda sulla straa da Valenza, scusate. Mezzo CAS-12"
+COM-CAS-00499,,29/08/2026 10:16,whatsapp,cliente,3862805390,,"Ho bucato una gomma con Fiat Tipo SW vicino a Casae Monferrato, c'e' il kit riparazione o mandate un gommista?"
+COM-CAS-00500,,2025-12-28 18:37,nota_tecnico,tecnico,M.R.,,"CAS-12: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. Davide"
+COM-CAS-00501,NOL-CAS-01083,2026-02-05 19:40,email,cliente,sara.rizzo.380@example.org,Chiarimento fattura,"Salve,
+Cotesto l'addebito di 35 euro sul noleggio di GP812DE: i chilometri extra non tornano con il contachilometri.
+Un saluto
+Sara Rizzo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00502,NOL-CAS-01080,2026-01-07 13:19,nota_tecnico,tecnico,Elena,,"RIT CAS-12: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 45 euro. Davide"
+COM-CAS-00503,,2025-12-24 20:12,modulo_web,cliente,matteo.dangelo.405@example.org,Danno GP812DE,"Nome: Matteo D'Angelo | Email: matteo.dangelo.405@example.org | Tel: 3862805390 | Messaggio: Purtroppo un sasso/urto in manovra a Vercelli ha danneggiato il portiera lato guida (Fiat Tipo SW), come procediamo?"
+COM-CAS-00504,,16/05/2026 21:32,telefonata_trascritta,cliente,3273305369,,Trascr. chiamata ore 09:38 (op. Chiara) - cliente Filippo Marino: Per&nbsp;un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-CAS-00505,NOL-CAS-01073,2025-11-26 08:00,modulo_web,cliente,alessandro.tosco.437@example.net,Oggetto dimenticato,Nome: Alessandro Tosco | Email: alessandro.tosco.437@example.net | Tel: 3873130254 | Messaggio: Credo&nbsp;di aver dimenticato giacca nel bagagliaio di Fiat Tipo SW alla riconsegna. Si puo' recuperare?
+COM-CAS-00506,NOL-CAS-01115,2026-08-24 15:47,nota_tecnico,tecnico,Davide,,"RIT CAS-12: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 30 euro. Elena"
+COM-CAS-00507,NOL-CAS-01081,2025-12-26 19:39,telefonata_trascritta,cliente,3862805390,,"Trascr. chiamata ore 11:08 (op. Luca) - cliente Matteo D'Angelo: Buongiorno, durante il parcheggio vicino a Novara ho graffiato il parafango anteriore del mezzo (CAS-12). Allego foto appena possibile."
+COM-CAS-00508,NOL-CAS-01095,2026-04-27 15:22,whatsapp,cliente,3544361283,,"Il&nbsp;mezzo (CAS-12) non parte piu' vicino a Alessandria, serve urgentemente assistenza stradale / carro attrezzi."
+COM-CAS-00509,NOL-CAS-01076,02/12/2025 13:20,sms,cliente,3462185766,,"Purtroppo un sasso/urto in manovra a Moncalvo ha danneggiato il specchietto destro (CAS-12), come procediamo?"
+COM-CAS-00510,NOL-CAS-01081,2025-12-30 11:27,nota_tecnico,tecnico,L.G.,,"CAS-12: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. L.G."
+COM-CAS-00511,,2025-11-26 13:45,whatsapp,cliente,3873130254,,Credo di aver dimenticato caricaatterie nel bagagliaio di Fiat Tipo SW alla riconsegna. Si puo' recuperare?
+COM-CAS-00512,,29/09/2026 15:05,whatsapp,cliente,3925462791,,"Non&nbsp;riesco ad arrivare in orario per il rientro di Fiat Tipo SW, traffico intenso vicino a Alessandria, arrivo tra 4 ore."
+COM-CAS-00513,NOL-CAS-01076,02/12/2025 17:09,sms,cliente,3462185766,,"Segnalo un'ammaccatura su fanale posteriore rilevta su Fiat Tipo SW a Casale Monferrato, il veicolo comunque marcia regolarmente."
+COM-CAS-00514,,06/08/2026 11:39,email,cliente,info@esposito112.example.org,Avviso ritardo,"Salve,
+Ritaro di 3h per coda sulla strada da Asti, scusate. Mezzo CAS-12
+Distinti saluti
+Esposito Impianti Snc
+Inviato da iPhone"
+COM-CAS-00515,NOL-CAS-01067,2025-11-01 13:04,email,cliente,info@rinaldi84.example.org,Cancellazione prenotazione,"Salve,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Grazie e saluti
+Rinaldi Vini & Sapori Srl
+Inviato da iPhone"
+COM-CAS-00516,NOL-CAS-01076,02/12/2025 14:06,email,cliente,ilaria.gentile.348@example.org,Graffio al veicolo,"Buongiorno,
+Buongiorno, durante il parcheggio vicino a Novara ho graffiato il specchietto destro del mezzo (Fiat Tipo SW). Allego foto appena possibile.
+Grazie e saluti
+Ilaria Gentile
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00517,NOL-CAS-01067,01/11/2025 15:15,whatsapp,cliente,3336603449,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-CAS-00518,NOL-CAS-01170,2026-06-25 09:04,whatsapp,cliente,3309564987,,Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Valenza (Dacia Duster GPL).
+COM-CAS-00519,,01/02/2026 14:49,whatsapp,cliente,3253873568,,I chilometri illimitati si possono aggiunere anche al momento del ritiro in sede?
+COM-CAS-00520,NOL-CAS-01185,2026-09-16 14:52,email,cliente,francesca.bianchi.522@example.org,Ritardo riconsegna,"Gentile Buby Rent,
+Rtardo di 3h per coda sulla strada da Vercelli, scusate. Mezzo Dacia Duster GPL
+Grazie e saluti
+Francesca Bianchi"
+COM-CAS-00521,NOL-CAS-01135,2025-11-20 18:24,nota_tecnico,tecnico,Davide,,"RIT CAS-13: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 45 euro. M.R."
+COM-CAS-00522,NOL-CAS-01186,2026-10-02 18:06,email,cliente,francesca.marchetti.421@example.it,Grazie!,"Salve,
+Ottimo servizio alla sede, il veicolo (Dacia Duster GPL) era in perfetto stato e il ritiro rapidissimo.
+Cordiali saluti
+Francesca Marchetti
+Inviato da iPhone"
+COM-CAS-00522,NOL-CAS-01186,2026-10-02 18:06,email,cliente,francesca.marchetti.421@example.it,Grazie!,"Salve,
+Ottimo servizio alla sede, il veicolo (Dacia Duster GPL) era in perfetto stato e il ritiro rapidissimo.
+Cordiali saluti
+Francesca Marchetti
+Inviato da iPhone"
+COM-CAS-00523,NOL-CAS-01188,2026-09-26 08:02,email,cliente,info@gerbino95.example.org,Modifica prenotazione,"Salve,
+Vorrei prolungare il noleggio di GW645EF di altri 2 giorni, il mezzo e' libero?
+Cordiali saluti
+Gerbino Trasporti Spa
+Inviato da iPhone"
+COM-CAS-00524,NOL-CAS-01161,2026-05-11 18:41,whatsapp,cliente,3816107061,,Si e' accesa una spia motore e sento un rumore anomalo su climatizzatore guidando vicino a Moncalvo (Dacia Duster GPL).
+COM-CAS-00525,NOL-CAS-01164,2026-06-07 08:45,nota_operatore,operatore,Giulia,,"verbale GW645EF - Vercelli - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 85 euro"
+COM-CAS-00526,NOL-CAS-01139,2025-12-21 21:00,email,cliente,info@olivero99.example.it,Oggetto smarrito in auto,"Buongiorno,
+Credo di aver dimenticato giacca nel bagagliaio di GW645EF alla riconsegna. Si puo' recuperare?
+Grazie e saluti
+Olivero Trasporti Spa"
+COM-CAS-00527,,2025-11-09 15:15,modulo_web,cliente,info@pellegrino97.example.com,Annullo noleggio,"Nome: Pellegrino Architettura Studio | Email: info@pellegrino97.example.com | Tel: 3226882084 | Messaggio: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-CAS-00528,NOL-CAS-01134,2025-11-14 16:04,nota_tecnico,tecnico,M.R.,,"CAS-13: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Marco"
+COM-CAS-00529,NOL-CAS-01133,2025-11-01 12:54,whatsapp,cliente,3514450312,,Possiamo spostare l'orario di ritiro al pomeriggio e aggiunere un guidatore aggiuntivo?
+COM-CAS-00530,NOL-CAS-01185,2026-09-13 15:25,email,cliente,francesca.bianchi.522@example.org,Avviso ritardo,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di Dacia Duster GPL, traffico intenso vicino a Trino, arrivo tra 3 ore.
+Cordiali saluti
+Francesca Bianchi
+Get Outlook for Android"
+COM-CAS-00531,,02/11/2026 16:47,whatsapp,cliente,3567999782,,La cauzione non e' ancora stata sbloccata e vedo un addebito di 85 euro per un danno gia' presente al ritiro (Dacia Duster GPL).
+COM-CAS-00532,NOL-CAS-01171,2026-06-19 17:17,whatsapp,cliente,3861794188,,"Devo&nbsp;disdire&nbsp;la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-CAS-00533,NOL-CAS-01169,19/06/2026 21:29,nota_tecnico,tecnico,M.R.,,"CAS-13: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. Davide"
+COM-CAS-00534,NOL-CAS-01146,26/01/2026 21:29,email,cliente,elena.vitale.357@example.com,Estensione noleggio,"Gentile Buby Rent,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Cordiali saluti
+Elena Vitale
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00535,NOL-CAS-01148,08/02/2026 20:10,nota_tecnico,tecnico,L.G.,,"CAS-13: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. Elena"
+COM-CAS-00536,,29/12/2025 09:44,telefonata_trascritta,cliente,3629391151,,Trascr. chiamata ore 11:27 (op. Giulia) - cliente Fabio Caruso: Contesto l'addebito di 85 euro sul noleggio di CAS-13: i chilometri extra non tornano con il contachilometri.
+COM-CAS-00537,NOL-CAS-01193,29/10/2026 09:18,email,cliente,simone.barbieri.394@example.org,Grazie!,"Buongiorno,
+Esperienza eccellente nei dintorni di Casale Monferrato, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Grazie e saluti
+Simone Barbieri"
+COM-CAS-00538,NOL-CAS-01145,2026-01-26 17:49,nota_tecnico,tecnico,L.G.,,"CAS-13 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 4gg. Elena"
+COM-CAS-00539,NOL-CAS-01189,2026-10-11 21:26,whatsapp,cliente,3451685683,,"Chiedo verifica della fattura per CAS-13, l'importo addebitato e' superiore di 120 euro rispetto al preventivo."
+COM-CAS-00540,,07/10/2026 18:00,email,cliente,paola.ferrero.506@example.com,Annullo noleggio,"Egregi signori,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Cordiali saluti
+Paola Ferrero"
+COM-CAS-00541,NOL-CAS-01146,2026-01-23 21:11,telefonata_trascritta,cliente,3299921034,,"Trascr. chiamata ore 11:57 (op. Giulia) - cliente Elena Vitale: Il&nbsp;viaggio&nbsp;e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00542,NOL-CAS-01169,2026-06-20 18:31,modulo_web,cliente,cristina.desantis.492@example.net,Gomma forata,"Nome: Cristina De Santis | Email: cristina.desantis.492@example.net | Tel: 3363337031 | Messaggio: Ho bucato una gomma con CAS-13 vicino a Valenza, c'e' il kit riparazione o mandate un gommista?"
+COM-CAS-00543,NOL-CAS-01169,2026-06-19 21:26,nota_tecnico,tecnico,Elena,,"CAS-13: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Davide"
+COM-CAS-00544,NOL-CAS-01190,12/10/2026 16:06,email,cliente,ilaria.gallo.431@example.it,Segnalazione danno,"Gentile Buby Rent,
+Segnalo&nbsp;un'ammaccatura su specchietto destro rilevata su Dacia Duster GPL a Casale Monferrato, il veicolo comunque marcia regolarmente.
+Grazie e saluti
+Ilaria Gallo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00545,NOL-CAS-01186,28/09/2026 20:17,email,cliente,francesca.marchetti.421@example.it,Ottimo servizio,"Buongiorno,
+Grazie mille, tutto perfetto con Dacia Duster GPL: personale getile e mezzo pulitissimo. Torneremo sicuramente!
+Cordiali saluti
+Francesca Marchetti
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00546,,2026-07-03 21:29,nota_tecnico,tecnico,L.G.,,"RIT CAS-13: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 30 euro. M.R."
+COM-CAS-00547,NOL-CAS-01163,2026-05-12 15:43,telefonata_trascritta,cliente,3799342110,,Trascr. chiamata ore 18:04 (op. Paola) - cliente Davide Rinaldi: Posso&nbsp;cambiare&nbsp;il veicolo prenotato con un modello piu' spazioso per 5 persone?
+COM-CAS-00548,NOL-CAS-01180,11/08/2026 20:37,nota_tecnico,tecnico,Elena,,"CAS-13: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. Stefano"
+COM-CAS-00549,,23/11/2025 19:35,nota_tecnico,tecnico,Stefano,,"CAS-13 - recupero con carro attrezzi da Novara, mezzo rientrato in officina. fermo 1gg. M.R."
+COM-CAS-00549,,23/11/2025 19:35,nota_tecnico,tecnico,Stefano,,"CAS-13 - recupero con carro attrezzi da Novara, mezzo rientrato in officina. fermo 1gg. M.R."
+COM-CAS-00550,,18/11/2025 13:52,sms,cliente,3961461082,,"Ho la ptente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-CAS-00551,,11/10/2026 08:59,nota_tecnico,tecnico,Davide,,"CAS-13: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. M.R."
+COM-CAS-00552,NOL-CAS-01158,2026-04-05 13:31,email,cliente,paolo.caruso.513@example.com,Annullo noleggio,"Egregi signori,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Un saluto
+Paolo Caruso
+Inviato da iPhone"
+COM-CAS-00553,NOL-CAS-01201,2025-11-12 21:34,modulo_web,cliente,matteo.conti.473@example.com,Avviso ritardo,Nome: Matteo Conti | Email: matteo.conti.473@example.com | Tel: 3239323408 | Messaggio: Posso consegnare il mezzo (Fiat Doblò Cargo) con 2 ore di ritardo? Il treno da Asti e' in ritardo.
+COM-CAS-00554,NOL-CAS-01198,2025-11-01 19:38,sms,cliente,3343417949,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-CAS-00555,NOL-CAS-01205,2025-11-26 09:57,whatsapp,cliente,3338087891,,"Purtroppo un sasso/urto in manovra a Trino ha danneggiato il fanale posteriore (CAS-14), come procediamo?"
+COM-CAS-00556,NOL-CAS-01244,22/07/2026 20:30,sms,cliente,3828956921,,"Devo disdire la prenotazione per impreviso familiare, confermate l'annullamento?"
+COM-CAS-00557,,2026-07-24 19:13,telefonata_trascritta,cliente,3571690735,,"Trascr. chiamata ore 16:01 (op. Franco) - cliente Federica Bruno: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00558,NOL-CAS-01205,2025-11-28 14:32,nota_tecnico,tecnico,M.R.,,"CAS-14: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. L.G."
+COM-CAS-00559,NOL-CAS-01231,2026-05-20 08:22,nota_tecnico,tecnico,Marco,,"CAS-14 - anomalia display, diagnosi centralina e sostituzione batteria. fermo 7gg. Marco"
+COM-CAS-00560,,2025-11-27 09:47,nota_tecnico,tecnico,Davide,,"CAS-14: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Elena"
+COM-CAS-00561,NOL-CAS-01250,2026-08-22 12:18,whatsapp,cliente,3394463597,,"Esperienza eccellente nei dintorni di Vercelli, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00562,,2026-05-14 21:45,nota_tecnico,tecnico,L.G.,,"RIT CAS-14: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 30 euro. Stefano"
+COM-CAS-00563,NOL-CAS-01205,2025-11-27 11:04,modulo_web,cliente,marco.caruso.391@example.com,Danno GN618FG,"Nome: Marco Caruso | Email: marco.caruso.391@example.com | Tel: 3338087891 | Messaggio: Buongiorno, durante il parcheggio vicino a Novara ho graffiato il cerchio anteriore del mezzo (GN618FG). Allego foto appena possibile."
+COM-CAS-00564,NOL-CAS-01224,2026-04-14 15:58,whatsapp,cliente,3966286247,,"Esperienza eccellente nei dintorni di Asti, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00565,NOL-CAS-01245,31/07/2026 08:38,whatsapp,cliente,3726237285,,Credo di aver dimenticato caricabatterie nel bagagliaio di Fiat Doblo' Cargo alla riconsegna. Si puo' recuperare?
+COM-CAS-00566,NOL-CAS-01242,2026-07-14 08:51,whatsapp,cliente,3953906751,,La&nbsp;cauzione&nbsp;non e' ancora stata sbloccata e vedo un addebito di 50 euro per un danno gia' presente al ritiro (CAS-14).
+COM-CAS-00567,,23/03/2026 19:39,whatsapp,cliente,3966286247,,"Hi, can I pick up the vehicle late in the evening? We arrive by train and have luggage."
+COM-CAS-00568,NOL-CAS-01200,2025-11-07 20:49,whatsapp,cliente,3207640608,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-CAS-00569,NOL-CAS-01249,2026-08-17 13:14,modulo_web,cliente,nicola.rinaldi.456@example.org,Ritardo riconsegna,"Nome: Nicola Rinaldi | Email: nicola.rinaldi.456@example.org | Tel: 3815072629 | Messaggio: Ritardo di 2h per coda sulla strada da Casale Monferrato, scusate. Mezzo CAS-14"
+COM-CAS-00570,,2026-11-10 17:49,modulo_web,cliente,federica.amato.331@example.net,Contestazione addebito,Nome: Federica Amato | Email: federica.amato.331@example.net | Tel: 3744820386 | Messaggio: La&nbsp;cauzione&nbsp;non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (Fiat Doblò Cargo).
+COM-CAS-00571,,2025-11-14 19:39,email,cliente,matteo.lombardo.385@example.com,Cancellazione prenotazione,"Buongiorno,
+Devo&nbsp;disdire&nbsp;la prenotazione per imprevisto familiare, confermate l'annullamento?
+Distinti saluti
+Matteo Lombardo
+Get Outlook for Android"
+COM-CAS-00572,,2026-05-07 15:29,email,cliente,lorenzo.conti.478@example.it,Chiarimento fattura,"Salve,
+Contesto l'addebito di 35 euro sul noleggio di GN618FG: i chilometri extra non tornano con il contachilometri.
+Cordiali saluti
+Lorenzo Conti"
+COM-CAS-00573,NOL-CAS-01217,2026-03-01 13:11,nota_operatore,operatore,Paola,,"verbale GN618FG - Casale Monferrato - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-CAS-00574,NOL-CAS-01205,2025-11-28 15:44,nota_tecnico,tecnico,M.R.,,"CAS-14: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 12gg. Elena"
+COM-CAS-00575,NOL-CAS-01243,24/07/2026 19:48,nota_operatore,operatore,Giulia,,"verbale GN618FG - Trino - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-CAS-00576,NOL-CAS-01228,2026-05-06 13:35,modulo_web,cliente,lorenzo.conti.478@example.it,Segnalazione danno,"Nome: Lorenzo Conti | Email: lorenzo.conti.478@example.it | Tel: 3582811417 | Messaggio: Segnalo&nbsp;un'ammaccatura&nbsp;su parafango anteriore rilevata su GN618FG a Asti, il veicolo comunque marcia regolarmente."
+COM-CAS-00577,,05/05/2026 14:40,nota_tecnico,tecnico,Stefano,,"CAS-14: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Elena"
+COM-CAS-00578,NOL-CAS-01244,2026-07-18 20:42,sms,cliente,3828956921,,"Purtroppo&nbsp;non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-CAS-00579,NOL-CAS-01218,01/03/2026 13:22,whatsapp,cliente,3394463597,,"Il&nbsp;batteria&nbsp;del mezzo CAS-14 non si ricarica e segnala errore vicino a Asti, potete darci indicazioni?"
+COM-CAS-00580,NOL-CAS-01201,2025-11-15 12:36,email,cliente,matteo.conti.473@example.com,Ritardo riconsegna,"Gentile Buby Rent,
+Non&nbsp;riesco&nbsp;ad arrivare in orario per il rientro di CAS-14, traffico intenso vicino a Alessandria, arrivo tra 1 ore.
+Distinti saluti
+Matteo Conti
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00581,NOL-CAS-01249,2026-08-16 20:55,email,cliente,nicola.rinaldi.456@example.org,Ritardo riconsegna,"Salve,
+Posso consegnare il mezzo (Fiat Doblò Cargo) con 2 ore di ritardo? Il treno da Novara e' in ritardo.
+Cordiali saluti
+Nicola Rinaldi
+Inviato da iPhone"
+COM-CAS-00582,,14/10/2026 19:19,telefonata_trascritta,cliente,3202750923,,Trascr. chiamata ore 18:27 (op. Chiara) - cliente Giorgio Martinelli: Per un'azienda con partita IVA c'e' una tariffa agevolata sui nleggi settimanali?
+COM-CAS-00583,NOL-CAS-01243,25/07/2026 13:06,whatsapp,cliente,3461090440,,"Al ritiro il mezzo (Fiat Doblò Cargo) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-CAS-00584,NOL-CAS-01290,28/04/2026 21:14,whatsapp,cliente,3209903586,,Credo&nbsp;di&nbsp;aver dimenticato giacca nel bagagliaio di CAS-15 alla riconsegna. Si puo' recuperare?
+COM-CAS-00585,NOL-CAS-01316,2026-09-24 09:17,nota_tecnico,tecnico,M.R.,,"CAS-15: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Davide"
+COM-CAS-00586,NOL-CAS-01324,2026-11-09 10:13,telefonata_trascritta,cliente,3567999782,,"Trascr. chiamata ore 13:38 (op. Giulia) - cliente Santoro Trasporti Spa: Al ritiro il mezzo (CAS-15) presentava sporco all'interno (sedili macchiati), segnalo per correttezza."
+COM-CAS-00587,,02/09/2026 09:35,sms,cliente,3236763775,,"Buongiorno, possiamo ritrare il mezzo fuori orario a Vercelli? Arriviamo in treno la sera."
+COM-CAS-00588,,09/11/2025 16:50,nota_tecnico,tecnico,Elena,,"CAS-15: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. M.R."
+COM-CAS-00589,NOL-CAS-01306,29/07/2026 10:09,whatsapp,cliente,3554833999,,"Incidente&nbsp;stradale&nbsp;vicino a Novara con il mezzo (GV657GH): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-CAS-00590,NOL-CAS-01267,11/11/2025 17:32,whatsapp,cliente,3539216428,,"Purtroppo un sasso/urto in manovra a Trino ha danneggiato il parafango anteriore (GV657GH), come procediamo?"
+COM-CAS-00591,NOL-CAS-01268,2025-11-18 17:02,telefonata_trascritta,cliente,3827609986,,Trascr. chiamata ore 12:19 (op. Paola) - cliente Laura Rizzo: Posso consegnare il mezzo (GV657GH) con 4 ore di ritardo? Il treno da Alessandria e' in ritardo.
+COM-CAS-00592,NOL-CAS-01316,22/09/2026 11:32,whatsapp,cliente,3973900205,,"Purtroppo un sasso/urto in manovra a Trino ha danneggiato il parafango anteriore (CAS-15), come procediamo?"
+COM-CAS-00593,,2025-11-20 09:21,whatsapp,cliente,3827609986,,Posso consgnare il mezzo (CAS-15) con 4 ore di ritardo? Il treno da Asti e' in ritardo.
+COM-CAS-00594,NOL-CAS-01315,2026-09-07 21:02,nota_tecnico,tecnico,M.R.,,"CAS-15: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Davide"
+COM-CAS-00595,NOL-CAS-01287,2026-04-13 21:50,email,cliente,sara.moretti.503@example.net,Feedback noleggio,"Gentile Buby Rent,
+Esperienza eccellente nei dintorni di Asti, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Grazie e saluti
+Sara Moretti
+Inviato da iPhone"
+COM-CAS-00596,,2026-01-12 17:07,nota_operatore,operatore,Franco,,"verbale GV657GH - Vercelli - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-CAS-00597,NOL-CAS-01312,24/08/2026 17:10,email,cliente,emanuele.dangelo.481@example.net,Annullo noleggio,"Salve,
+Il&nbsp;viaggio&nbsp;e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Un saluto
+Emanuele D'Angelo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00598,NOL-CAS-01272,2025-12-04 20:48,telefonata_trascritta,cliente,3209903586,,"Trascr. chiamata ore 18:27 (op. Luca) - cliente Andrea Bruno: Vorrei prolungare il noleggio di Fiat Scudo di altri 2 giorni, il mezzo e' libero?"
+COM-CAS-00599,NOL-CAS-01291,2026-04-28 16:07,nota_tecnico,tecnico,Stefano,,"CAS-15 - guasto frizione riscontrato al rientro, ricambio ordinato in officina. fermo 1gg. L.G."
+COM-CAS-00600,,2026-08-20 15:04,email,cliente,emanuele.dangelo.481@example.net,Disdetta,"Salve,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Distinti saluti
+Emanuele D'Angelo
+Inviato da iPhone"
+COM-CAS-00601,NOL-CAS-01294,21/05/2026 16:16,email,cliente,elena.barbieri.462@example.net,Guasto elettrico GV657GH,"Gentile Buby Rent,
+Il batteria del mezzo CAS-15 non si ricarica e segnala errore vicino a Vercelli, potete darci indicazioni?
+Cordiali saluti
+Elena Barbieri
+Get Outlook for Android"
+COM-CAS-00602,NOL-CAS-01299,22/06/2026 15:38,email,cliente,elena.gamba.479@example.org,Assistenza stradale urgente,"Gentile Buby Rent,
+Il&nbsp;mezzo (GV657GH) non parte piu' vicino a Asti, serve urgentemente assistenza stradale / carro attrezzi.
+Distinti saluti
+Elena Gamba"
+COM-CAS-00603,,2025-11-18 21:21,email,cliente,laura.rizzo.467@example.org,Riconsegna GV657GH,"Buongiorno,
+Non riesco ad arrivare in orario per il rientro di GV657GH, traffico intenso vicino a Asti, arrivo tra 1 ore.
+Grazie e saluti
+Laura Rizzo"
+COM-CAS-00604,NOL-CAS-01268,19/11/2025 12:04,email,cliente,laura.rizzo.467@example.org,Ritardo riconsegna,"Salve,
+Ritardo di 1h per coda sulla strada da Moncalvo, scusate. Mezzo Fiat Scudo
+Un saluto
+Laura Rizzo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00605,NOL-CAS-01269,2025-11-27 10:34,nota_tecnico,tecnico,M.R.,,"RIT CAS-15: interno sporco (fango), lavaggio straordinario, addebito pulizia 20 euro. Stefano"
+COM-CAS-00606,,2025-11-09 16:15,email,cliente,ilaria.rizzo.424@example.net,Disponibilita',"Buongiorno,
+Buongiorno, possiamo ritirare il mezzo fuori orario a Valenza? Arriviamo in treno la sera.
+Distinti saluti
+Ilaria Rizzo"
+COM-CAS-00607,NOL-CAS-01312,2026-08-21 15:08,sms,cliente,3723422278,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00608,NOL-CAS-01316,2026-09-24 18:58,nota_tecnico,tecnico,Marco,,"CAS-15: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. Stefano"
+COM-CAS-00609,NOL-CAS-01268,2025-11-20 12:21,whatsapp,cliente,3827609986,,"Non riesco ad arrivare in orario per il rientro di Fiat Scudo, traffico intenso vicino a Vercelli, arrivo tra 4 ore."
+COM-CAS-00610,NOL-CAS-01315,2026-09-07 14:46,nota_tecnico,tecnico,Marco,,"CAS-15: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. L.G."
+COM-CAS-00611,NOL-CAS-01267,2025-11-10 09:44,email,cliente,ilaria.rizzo.424@example.net,Graffio al veicolo,"Egregi signori,
+Segnalo un'ammaccatura su cerchio anteriore rilevaa su Fiat Scudo a Valenza, il veicolo comunque marcia regolarmente.
+Un saluto
+Ilaria Rizzo
+Inviato da iPhone"
+COM-CAS-00612,NOL-CAS-01273,2025-12-07 10:37,email,cliente,info@caruso127.example.org,Disdetta,"Egregi signori,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Cordiali saluti
+Caruso Impianti Snc
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00613,NOL-CAS-01315,08/09/2026 19:58,whatsapp,cliente,3236763775,,"Segnalo&nbsp;un'ammaccatura su fanale posteriore rilevata su Fiat Scudo a Casale Monferrato, il veicolo comunque marcia regolarmente."
+COM-CAS-00614,NOL-CAS-01272,10/12/2025 11:39,nota_tecnico,tecnico,M.R.,,"CAS-15 - recupero con carro attrezzi da Moncalvo, mezzo rientrato in officina. fermo 7gg. M.R."
+COM-CAS-00615,NOL-CAS-01366,2026-06-10 16:13,whatsapp,cliente,3422634771,,Credo di aver dimenticato caricabatterie nel bagagliaio di CAS-16 alla riconsegna. Si puo' recuperare?
+COM-CAS-00616,NOL-CAS-01345,2026-03-01 09:23,telefonata_trascritta,cliente,3814090622,,Trascr. chiamata ore 14:28 (op. Franco) - cliente Ilaria Bruno: Contesto l'addebito di 85 euro sul noleggio di CAS-16: i chilometri extra non tornano con il contachilometri.
+COM-CAS-00617,NOL-CAS-01329,21/11/2025 11:41,nota_tecnico,tecnico,Marco,,"RIT CAS-16: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 30 euro. Davide"
+COM-CAS-00618,NOL-CAS-01366,07/06/2026 14:31,email,cliente,emanuele.bianchi.358@example.com,Avviso ritardo,"Egregi signori,
+Posso consegnare il mezzo (Renault Master L3H2) con 2 ore di ritardo? Il treno da Valenza e' in ritardo.
+Cordiali saluti
+Emanuele Bianchi"
+COM-CAS-00619,NOL-CAS-01386,2026-09-22 19:50,whatsapp,cliente,3601152875,,"Vorrei prolungare il noleggio di Renault Master L3H2 di altri 2 giorni, il mezzo e' libero?"
+COM-CAS-00620,,2025-12-22 14:35,whatsapp,cliente,3445957842,,"Ottimo servizio alla sede, il veicolo (Renault Master L3H2) era in perfetto stato e il ritiro rapidissimo."
+COM-CAS-00621,,28/10/2026 17:47,modulo_web,cliente,ilaria.gentile.348@example.org,Avviso ritardo,"Nome: Ilaria Gentile | Email: ilaria.gentile.348@example.org | Tel: 3462185766 | Messaggio: Non riesco ad arrivare in orario per il rentro di GT924HJ, traffico intenso vicino a Novara, arrivo tra 4 ore."
+COM-CAS-00622,,19/03/2026 21:20,telefonata_trascritta,cliente,3658484792,,Trascr. chiamata ore 10:31 (op. Chiara) - cliente Claudio Perotti: Si&nbsp;e' accesa una spia motore e sento un rumore anomalo su climatizzatore guidando vicino a Novara (CAS-16).
+COM-CAS-00623,NOL-CAS-01387,2026-10-02 16:05,whatsapp,cliente,3476136302,,"Ho&nbsp;la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-CAS-00624,NOL-CAS-01340,2026-01-19 12:26,whatsapp,cliente,3352482589,,Credo di aver dimenticato occhiali da sole nel bagagliaio di GT924HJ alla riconsegna. Si puo' recuperare?
+COM-CAS-00625,NOL-CAS-01395,27/10/2026 19:04,nota_tecnico,tecnico,M.R.,,"CAS-16: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Marco"
+COM-CAS-00626,NOL-CAS-01395,28/10/2026 17:13,telefonata_trascritta,cliente,3462185766,,"Trascr. chiamata ore 19:04 (op. Chiara) - cliente Ilaria Gentile: Buongiorno, durante il parcheggio vicino a Trino ho graffiato il parafango anteriore del mezzo (GT924HJ). Allego foto appena possibile."
+COM-CAS-00627,NOL-CAS-01354,2026-03-31 10:53,whatsapp,cliente,3373920378,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-CAS-00628,NOL-CAS-01381,2026-09-01 19:52,nota_tecnico,tecnico,L.G.,,"CAS-16 - guasto frizione riscontrato al rientro, ricambio ordinato in officina. fermo 4gg. Stefano"
+COM-CAS-00629,NOL-CAS-01355,21/04/2026 10:21,modulo_web,cliente,info@gallo106.example.net,Ottimo servizio,"Nome: Gallo Cantine Srl | Email: info@gallo106.example.net | Tel: 3444431634 | Messaggio: Ottimo servizio alla sede, il veicolo (Renault Master L3H2) era in perfetto stato e il riiro rapidissimo."
+COM-CAS-00630,NOL-CAS-01367,17/06/2026 21:55,nota_tecnico,tecnico,Stefano,,"RIT CAS-16: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 30 euro. L.G."
+COM-CAS-00631,NOL-CAS-01331,28/11/2025 11:54,whatsapp,cliente,3342105746,,Posso cnsegnare il mezzo (CAS-16) con 2 ore di ritardo? Il treno da Novara e' in ritardo.
+COM-CAS-00632,NOL-CAS-01392,18/10/2026 10:15,whatsapp,cliente,3981171920,,"Ritardo di 4h per coda sulla strada da Moncalvo, scusate. Mezzo CAS-16"
+COM-CAS-00633,,2026-10-27 11:13,email,cliente,ilaria.gentile.348@example.org,Avviso ritardo,"Buongiorno,
+Posso consegnare il mezzo (CAS-16) con 1 ore di ritardo? Il treno da Moncalvo e' in ritardo.
+Cordiali saluti
+Ilaria Gentile"
+COM-CAS-00634,NOL-CAS-01395,2026-10-28 14:28,modulo_web,cliente,ilaria.gentile.348@example.org,Riconsegna GT924HJ,"Nome: Ilaria Gentile | Email: ilaria.gentile.348@example.org | Tel: 3462185766 | Messaggio: Ritardo di 3h per coda sulla strada da Moncalvo, scusate. Mezzo GT924HJ"
+COM-CAS-00635,NOL-CAS-01337,2025-12-30 15:32,email,cliente,info@giordano93.example.it,Re: Cauzione,"Salve,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 50 euro per un danno gia' presente al ritiro (Renault Master L3H2).
+Cordiali saluti
+Giordano Tech Srl"
+COM-CAS-00636,NOL-CAS-01384,23/09/2026 15:00,nota_tecnico,tecnico,M.R.,,"CAS-16: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. Davide"
+COM-CAS-00637,NOL-CAS-01364,2026-06-04 21:50,modulo_web,cliente,martina.gerbino.545@example.org,Avviso ritardo,"Nome: Martina Gerbino | Email: martina.gerbino.545@example.org | Tel: 3975289409 | Messaggio: Ritado di 2h per coda sulla strada da Vercelli, scusate. Mezzo GT924HJ"
+COM-CAS-00638,,2026-06-14 12:35,email,cliente,giulia.gentile.368@example.org,Graffio al veicolo,"Salve,
+Buongiorno, durante il parcheggio vicino a Moncalvo ho graffiato il paraurti posteriore del mezzo (Renault Master L3H2). Alego foto appena possibile.
+Un saluto
+Giulia Gentile
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00639,NOL-CAS-01368,2026-06-16 18:15,email,cliente,giulia.gentile.368@example.org,Segnalazione danno,"Egregi signori,
+Buongiorno, durante il parcheggio vicino a Moncalvo ho graffiato il portiera lato guida del mezzo (CAS-16). Allego foto appena possibile.
+Cordiali saluti
+Giulia Gentile
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00640,NOL-CAS-01340,16/01/2026 16:52,nota_tecnico,tecnico,Davide,,"CAS-16 - anomalia display, diagnosi centralina e sostituzione batteria. fermo 2gg. M.R."
+COM-CAS-00641,NOL-CAS-01384,23/09/2026 14:40,nota_tecnico,tecnico,Marco,,"CAS-16: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. L.G."
+COM-CAS-00642,NOL-CAS-01350,2026-03-17 12:32,whatsapp,cliente,3257472113,,"Incidente&nbsp;stradale&nbsp;vicino a Valenza con il mezzo (Renault Master L3H2): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-CAS-00643,NOL-CAS-01379,24/08/2026 16:05,sms,cliente,3339333266,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-CAS-00644,,2026-06-17 15:00,nota_tecnico,tecnico,Stefano,,"CAS-16: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Stefano"
+COM-CAS-00645,NOL-CAS-01349,2026-03-05 10:32,email,cliente,nicola.conti.422@example.org,Annullo noleggio,"Buongiorno,
+Il viaggio e' stato rimandato, chieo la cancellazione del noleggio prenotato. Qual e' la penale?
+Un saluto
+Nicola Conti
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00646,,2026-05-09 18:34,sms,cliente,3242421642,,"Esperienza&nbsp;eccellente nei dintorni di Asti, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00647,,17/06/2026 17:45,nota_tecnico,tecnico,Elena,,"CAS-16: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Stefano"
+COM-CAS-00648,NOL-CAS-01349,2026-03-07 14:52,email,cliente,nicola.conti.422@example.org,Cancellazione prenotazione,"Gentile Buby Rent,
+Devo&nbsp;disdire&nbsp;la prenotazione per imprevisto familiare, confermate l'annullamento?
+Cordiali saluti
+Nicola Conti
+Get Outlook for Android"
+COM-CAS-00649,NOL-CAS-01358,2026-05-07 17:25,nota_tecnico,tecnico,Davide,,"RIT CAS-16: interno sporco (fango), lavaggio straordinario, addebito pulizia 20 euro. Elena"
+COM-CAS-00650,,2026-01-21 21:47,email,cliente,info@caruso101.example.org,Annullo noleggio,"Buongiorno,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Grazie e saluti
+Caruso Vini & Sapori Srl
+Get Outlook for Android"
+COM-CAS-00651,NOL-CAS-01418,2025-12-29 14:36,nota_tecnico,tecnico,Davide,,"EB-CAS-004 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 2gg. Davide"
+COM-CAS-00652,NOL-CAS-01480,2026-08-13 18:05,nota_tecnico,tecnico,Marco,,"EB-CAS-004 - guasto freni riscontrato al rientro, ricambio ordinato in officina. fermo 7gg. M.R."
+COM-CAS-00653,NOL-CAS-01493,01/10/2026 09:59,modulo_web,cliente,elena.gamba.479@example.org,Graffio al veicolo,"Nome: Elena Gamba | Email: elena.gamba.479@example.org | Tel: 3956658196 | Messaggio: Buongiorno, durante il parcheggio vicino a Alessandria ho graffiato il specchietto destro del mezzo (EB-CAS-004). Allego foto appena possibile."
+COM-CAS-00654,,2026-10-01 17:07,telefonata_trascritta,cliente,3956658196,,"Trascr. chiamata ore 18:38 (op. Franco) - cliente Elena Gamba: Purtroppo un sasso/urto in manovra a Vercelli ha danneggiato il cerchio anteriore (EB-CAS-004), come procediamo?"
+COM-CAS-00655,NOL-CAS-01418,2026-01-01 12:54,email,cliente,ilaria.mancini.450@example.com,Ottimo servizio,"Gentile Buby Rent,
+Ottimo servizio alla sede, il veicolo (Cube Kathmandu Hybrid) era in perfetto stato e il ritiro rapidissimo.
+Un saluto
+Ilaria Mancini
+Inviato da iPhone"
+COM-CAS-00656,NOL-CAS-01485,2026-09-13 17:31,sms,cliente,3394463597,,Contesto l'addebito di 50 euro sul nolegio di EB-CAS-004: i chilometri extra non tornano con il contachilometri.
+COM-CAS-00657,,2025-12-20 20:50,telefonata_trascritta,cliente,3201520898,,"Trascr. chiamata ore 14:47 (op. Paola) - cliente Federica Coppola: Buongiorno, durante il parcheggio vicino a Moncalvo ho graffiato il cerchio anteriore del mezzo (Cube Kathandu Hybrid). Allego foto appena possibile."
+COM-CAS-00658,NOL-CAS-01457,22/05/2026 18:43,nota_tecnico,tecnico,Davide,,"RIT EB-CAS-004: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 60 euro. Stefano"
+COM-CAS-00659,NOL-CAS-01493,01/10/2026 18:39,nota_tecnico,tecnico,M.R.,,"EB-CAS-004: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. L.G."
+COM-CAS-00660,NOL-CAS-01493,01/10/2026 15:28,nota_tecnico,tecnico,Stefano,,"EB-CAS-004: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. Stefano"
+COM-CAS-00661,NOL-CAS-01406,16/11/2025 14:40,modulo_web,cliente,paolo.olivero.453@example.it,Cancellazione prenotazione,"Nome: Paolo Olivero | Email: paolo.olivero.453@example.it | Tel: 3533265046 | Messaggio: Devo&nbsp;disdire&nbsp;la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-CAS-00662,NOL-CAS-01416,20/12/2025 21:27,nota_tecnico,tecnico,Stefano,,"EB-CAS-004: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Marco"
+COM-CAS-00663,NOL-CAS-01419,2026-01-01 09:14,telefonata_trascritta,cliente,3892524546,,"Trascr. chiamata ore 09:52 (op. Paola) - cliente Martini Meccanica Spa: Ritardo di 2h per coda sulla strada da Moncalvo, scusate. Mezzo Cube Kathmandu Hybrid"
+COM-CAS-00664,,25/09/2026 15:39,whatsapp,cliente,3683537227,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-CAS-00665,,04/03/2026 09:36,whatsapp,cliente,3455100294,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-CAS-00666,NOL-CAS-01491,2026-09-28 08:20,nota_tecnico,tecnico,Stefano,,"EB-CAS-004 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 2gg. Marco"
+COM-CAS-00667,NOL-CAS-01475,2026-08-03 19:51,email,cliente,monica.colombo.434@example.com,Pulizia veicolo,"Salve,
+Al ritiro il mezzo (EB-CAS-004) presentava sporco all'interno (peli animale), segnalo per correttezza.
+Grazie e saluti
+Monica Colombo
+Inviato da iPhone"
+COM-CAS-00668,NOL-CAS-01479,14/08/2026 12:57,whatsapp,cliente,3509642430,,"Ottimo servizio alla sede, il veicolo (Cube Kathmandu Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-CAS-00669,NOL-CAS-01414,2025-12-05 10:55,nota_tecnico,tecnico,Elena,,"EB-CAS-004: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 18gg. Elena"
+COM-CAS-00670,NOL-CAS-01462,2026-06-08 14:20,modulo_web,cliente,laura.rizzo.467@example.org,Segnalazione danno,"Nome: Laura Rizzo | Email: laura.rizzo.467@example.org | Tel: 3827609986 | Messaggio: Purtroppo&nbsp;un&nbsp;sasso/urto in manovra a Alessandria ha danneggiato il cerchio anteriore (EB-CAS-004), come procediamo?"
+COM-CAS-00671,NOL-CAS-01410,21/11/2025 09:08,sms,cliente,3514450312,,"Purtroppo non posso piu' partire per moivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-CAS-00672,NOL-CAS-01408,2025-11-22 15:19,email,cliente,info@giordano77.example.org,Guasto elettrico EB-CAS-004,"Egregi signori,
+Il&nbsp;batteria del mezzo EB-CAS-004 non si ricarica e segnala errore vicino a Asti, potete darci indicazioni?
+Un saluto
+Giordano Distribuzione Srl"
+COM-CAS-00673,NOL-CAS-01497,20/10/2026 12:59,nota_operatore,operatore,Giulia,,"verbale EB-CAS-004 - Vercelli - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-CAS-00674,NOL-CAS-01493,01/10/2026 08:16,email,cliente,elena.gamba.479@example.org,Segnalazione danno,"Gentile Buby Rent,
+Segnalo un'ammaccatura su cerchio anteriore rilevata su EB-CAS-004 a Moncalvo, il veicolo comunque marcia regolarmente.
+Cordiali saluti
+Elena Gamba
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00675,,10/02/2026 10:43,email,cliente,info@marchetti126.example.it,Richiesta informazioni,"Salve,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Cordiali saluti
+Marchetti Vini & Sapori Srl
+Get Outlook for Android"
+COM-CAS-00676,NOL-CAS-01492,2026-10-02 13:45,nota_tecnico,tecnico,Elena,,"RIT EB-CAS-004: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 20 euro. M.R."
+COM-CAS-00677,,2026-04-06 21:22,nota_tecnico,tecnico,Stefano,,"EB-CAS-004 - guasto climatizzatore riscontrato al rientro, ricambio ordinato in officina. fermo 3gg. Marco"
+COM-CAS-00678,NOL-CAS-01445,11/04/2026 09:24,nota_tecnico,tecnico,Marco,,"RIT EB-CAS-004: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 45 euro. Davide"
+COM-CAS-00679,NOL-CAS-01416,22/12/2025 18:02,telefonata_trascritta,cliente,3201520898,,"Trascr. chiamata ore 19:38 (op. Luca) - cliente Federica Coppola: Ottimo&nbsp;servizio&nbsp;alla sede, il veicolo (Cube Kathmandu Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-CAS-00680,,2026-06-08 10:48,nota_tecnico,tecnico,Davide,,"EB-CAS-004: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. M.R."
+COM-CAS-00681,,2026-03-10 08:24,nota_tecnico,tecnico,M.R.,,"RIT EB-CAS-004: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 60 euro. Marco"
+COM-CAS-00682,NOL-CAS-01400,2025-11-06 19:25,email,cliente,serena.rossi.411@example.org,Grazie!,"Salve,
+Ottimo servizio alla sede, il veicolo (Cube Kathmandu Hybrid) era in perfetto stato e il ritiro rapidissimo.
+Grazie e saluti
+Serena Rossi
+Inviato da iPhone"
+COM-CAS-00683,,2026-10-24 14:42,email,cliente,giorgio.perotti.425@example.org,Feedback noleggio,"Buongiorno,
+Esperienza eccellente nei dintorni di Valenza, mezzo coodissimo e zero intoppi. Consigliatissimo.
+Cordiali saluti
+Giorgio Perotti
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00683,,2026-10-24 14:42,email,cliente,giorgio.perotti.425@example.org,Feedback noleggio,"Buongiorno,
+Esperienza eccellente nei dintorni di Valenza, mezzo coodissimo e zero intoppi. Consigliatissimo.
+Cordiali saluti
+Giorgio Perotti
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00684,NOL-CAS-01524,2026-02-05 11:58,nota_tecnico,tecnico,Davide,,"EB-CAS-005: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Marco"
+COM-CAS-00685,NOL-CAS-01566,21/06/2026 13:36,sms,cliente,3775121608,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-CAS-00686,NOL-CAS-01567,29/06/2026 11:39,nota_operatore,operatore,Chiara,,"verbale EB-CAS-005 - Novara - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-CAS-00687,NOL-CAS-01542,2026-04-11 21:24,whatsapp,cliente,3651246163,,"Vorrei prolungare il nolggio di EB-CAS-005 di altri 2 giorni, il mezzo e' libero?"
+COM-CAS-00688,NOL-CAS-01535,19/03/2026 15:35,email,cliente,riccardo.ferraro.339@example.org,Segnalazione danno,"Gentile Buby Rent,
+Purtroppo un sasso/urto in manovra a Alessandria ha danneggiato il cerchio anteriore (Bianchi E-Omnia C-Type), come procediamo?
+Grazie e saluti
+Riccardo Ferraro"
+COM-CAS-00689,NOL-CAS-01522,24/01/2026 12:20,email,cliente,chiara.ferrari.470@example.org,Feedback noleggio,"Egregi signori,
+Ottimo&nbsp;servizio&nbsp;alla sede, il veicolo (Bianchi E-Omnia C-Type) era in perfetto stato e il ritiro rapidissimo.
+Un saluto
+Chiara Ferrari
+Get Outlook for Android"
+COM-CAS-00689,NOL-CAS-01522,24/01/2026 12:20,email,cliente,chiara.ferrari.470@example.org,Feedback noleggio,"Egregi signori,
+Ottimo&nbsp;servizio&nbsp;alla sede, il veicolo (Bianchi E-Omnia C-Type) era in perfetto stato e il ritiro rapidissimo.
+Un saluto
+Chiara Ferrari
+Get Outlook for Android"
+COM-CAS-00690,NOL-CAS-01527,14/02/2026 19:44,email,cliente,info@romano74.example.it,Disdetta,"Gentile Buby Rent,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Distinti saluti
+Romano Tech Srl
+Get Outlook for Android"
+COM-CAS-00691,NOL-CAS-01616,2026-11-02 17:06,nota_tecnico,tecnico,Stefano,,"EB-CAS-005: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. Marco"
+COM-CAS-00692,,20/06/2026 10:11,email,cliente,martina.gerbino.545@example.org,Guasto elettrico EB-CAS-005,"Egregi signori,
+Il impianto elettrico del mezzo EB-CAS-005 non si ricarica e segnala errore vicino a Casale Monferrato, potete darci indicazioni?
+Un saluto
+Martina Gerbino
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00693,NOL-CAS-01614,2026-10-29 20:28,sms,cliente,3661396402,,Si&nbsp;e'&nbsp;accesa una spia motore e sento un rumore anomalo su frizione guidando vicino a Casale Monferrato (Bianchi E-Omnia C-Type).
+COM-CAS-00694,NOL-CAS-01510,2025-11-25 15:39,whatsapp,cliente,3208081523,,"Al ritiro il mezzo (EB-CAS-005) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-CAS-00695,NOL-CAS-01524,05/02/2026 16:56,nota_tecnico,tecnico,L.G.,,"EB-CAS-005: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. M.R."
+COM-CAS-00696,,02/06/2026 16:09,whatsapp,cliente,3286630761,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-CAS-00697,NOL-CAS-01599,2026-09-19 11:50,nota_tecnico,tecnico,Marco,,"EB-CAS-005 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 5gg. Davide"
+COM-CAS-00698,,05/08/2026 20:56,modulo_web,cliente,camilla.giordano.442@example.com,Disponibilita',"Nome: Camilla Giordano | Email: camilla.giordano.442@example.com | Tel: 3824253219 | Messaggio: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-CAS-00699,NOL-CAS-01567,2026-06-25 08:48,email,cliente,paola.ferrero.506@example.com,Preventivo,"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Distinti saluti
+Paola Ferrero
+Get Outlook for Android"
+COM-CAS-00700,NOL-CAS-01603,26/09/2026 16:58,email,cliente,info@gerbino98.example.com,Disdetta,"Gentile Buby Rent,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Grazie e saluti
+Gerbino Consulting Srl
+Inviato da iPhone"
+COM-CAS-00701,NOL-CAS-01562,18/06/2026 10:47,nota_tecnico,tecnico,Elena,,"EB-CAS-005 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 2gg. Stefano"
+COM-CAS-00702,,2025-11-19 19:47,nota_tecnico,tecnico,Stefano,,"RIT EB-CAS-005: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 30 euro. Davide"
+COM-CAS-00703,,2026-06-05 10:16,email,cliente,info@gerbino98.example.com,Richiesta informazioni,"Egregi signori,
+I&nbsp;chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Distinti saluti
+Gerbino Consulting Srl
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00704,NOL-CAS-01616,01/11/2026 12:49,telefonata_trascritta,cliente,3821786336,,"Trascr. chiamata ore 17:32 (op. Luca) - cliente Elena Ferrari: Buongiorno, durante il parcheggio vicino a Casale Monferrato ho graffiato il fanale posteriore del mezzo (EB-CAS-005). Allego foto appena possibile."
+COM-CAS-00705,NOL-CAS-01512,2025-11-29 18:55,telefonata_trascritta,cliente,3352482589,,"Trascr. chiamata ore 16:13 (op. Chiara) - cliente Fabio Martini: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00706,NOL-CAS-01517,2025-12-29 11:17,whatsapp,cliente,3593242420,,"Buongiorno,&nbsp;durante il parcheggio vicino a Trino ho graffiato il fanale posteriore del mezzo (Bianchi E-Omnia C-Type). Allego foto appena possibile."
+COM-CAS-00707,NOL-CAS-01618,2026-11-05 20:27,whatsapp,cliente,3422634771,,Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Casale Monferrato (Bianchi E-Omnia C-Type).
+COM-CAS-00708,,16/09/2026 21:38,email,cliente,gabriele.pellegrino.342@example.net,Riconsegna EB-CAS-005,"Egregi signori,
+Ritardo di 2h per coda sulla strada da Alessandria, scusate. Mezzo Bianci E-Omnia C-Type
+Cordiali saluti
+Gabriele Pellegrino
+Inviato da iPhone"
+COM-CAS-00709,NOL-CAS-01535,2026-03-19 18:34,nota_tecnico,tecnico,Stefano,,"EB-CAS-005: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 14gg. Davide"
+COM-CAS-00710,NOL-CAS-01581,2026-07-28 16:02,whatsapp,cliente,3539216428,,"Il viaggio e' stato rimandato, chiedo la cancellazine del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00711,NOL-CAS-01524,05/02/2026 13:54,sms,cliente,3211350450,,"Sgnalo un'ammaccatura su paraurti posteriore rilevata su Bianchi E-Omnia C-Type a Asti, il veicolo comunque marcia regolarmente."
+COM-CAS-00712,NOL-CAS-01598,16/09/2026 11:44,modulo_web,cliente,gabriele.pellegrino.342@example.net,Avviso ritardo,"Nome: Gabriele Pellegrino | Email: gabriele.pellegrino.342@example.net | Tel: 3982545422 | Messaggio: Non riesco ad arrivare in orario per il rientro di Bianchi E-Omnia C-Type, traffico intenso vicino a Alessandria, arrivo tra 3 ore."
+COM-CAS-00713,,2026-09-19 14:13,nota_operatore,operatore,Luca,,"verbale EB-CAS-006 - Novara - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-CAS-00714,NOL-CAS-01671,07/06/2026 11:19,email,cliente,daniele.marino.352@example.com,Problema meccanico,"Buongiorno,
+Si&nbsp;e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Asti (EB-CAS-006).
+Grazie e saluti
+Daniele Marino
+Get Outlook for Android"
+COM-CAS-00715,NOL-CAS-01698,12/08/2026 13:20,whatsapp,cliente,3239323408,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00716,NOL-CAS-01670,2026-06-05 08:07,telefonata_trascritta,cliente,3981171920,,"Trascr. chiamata ore 13:56 (op. Giulia) - cliente Roberta Marchetti: Il&nbsp;viaggio&nbsp;e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00717,NOL-CAS-01674,2026-06-16 17:14,email,cliente,cristina.colombo.423@example.com,Richiesta informazioni,"Buongiorno,
+Ho&nbsp;la&nbsp;patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Un saluto
+Cristina Colombo
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00718,NOL-CAS-01626,08/12/2025 15:11,nota_tecnico,tecnico,Davide,,"EB-CAS-006: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 14gg. Elena"
+COM-CAS-00719,NOL-CAS-01663,08/05/2026 19:48,email,cliente,info@santoro91.example.org,Disdetta,"Egregi signori,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Grazie e saluti
+Santoro Trasporti Spa
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00720,NOL-CAS-01685,2026-07-05 15:20,modulo_web,cliente,daniele.fontana.485@example.it,Avviso ritardo,"Nome: Daniele Fontana | Email: daniele.fontana.485@example.it | Tel: 3236830726 | Messaggio: Non riesco ad arrivare in orario per il rientro di EB-CAS-006, traffico intenso vicino a Moncalvo, arrivo tra 1 ore."
+COM-CAS-00721,NOL-CAS-01641,21/02/2026 11:32,modulo_web,cliente,alessandro.olivero.446@example.it,Riconsegna EB-CAS-006,Nome: Alessandro Olivero | Email: alessandro.olivero.446@example.it | Tel: 3309564987 | Messaggio: Posso consegnare il mezzo (Cube Kathmandu Hybrid) con 4 ore di ritardo? Il treno da Valena e' in ritardo.
+COM-CAS-00722,NOL-CAS-01694,03/08/2026 13:32,nota_operatore,operatore,Chiara,,"verbale EB-CAS-006 - Alessandria - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-CAS-00723,NOL-CAS-01656,2026-04-21 13:23,email,cliente,giulia.galli.451@example.org,Problema batteria,"Egregi signori,
+Il display del mezzo EB-CAS-006 non si ricarica e segnala errore vicino a Alessandria, potete darci indicazioni?
+Cordiali saluti
+Giulia Galli"
+COM-CAS-00724,,2026-08-24 16:39,nota_operatore,operatore,Paola,,"verbale EB-CAS-006 - Casale Monferrato - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-CAS-00725,NOL-CAS-01685,03/07/2026 11:40,whatsapp,cliente,3236830726,,"Non riesco ad arrivare in orario per il rientro di Cube Kathmandu Hybrid, traffico intenso vicino a Trino, arrivo tra 2 ore."
+COM-CAS-00726,NOL-CAS-01719,23/10/2026 08:20,nota_tecnico,tecnico,L.G.,,"EB-CAS-006 - anomalia display, diagnosi centralina e sostituzione batteria. fermo 7gg. L.G."
+COM-CAS-00727,NOL-CAS-01641,21/02/2026 17:04,whatsapp,cliente,3309564987,,"Non riesco ad arrivare in orario per il rientro di EB-CAS-006, traffico intenso vicino a Casale Monferrato, arrivo tra 2 ore."
+COM-CAS-00728,NOL-CAS-01694,31/07/2026 11:51,whatsapp,cliente,3915230601,,Possiamo&nbsp;spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-CAS-00729,,15/02/2026 09:39,whatsapp,cliente,3539216428,,"Ottimo servizio alla sede, il veicolo (Cube Kathmandu Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-CAS-00730,NOL-CAS-01635,2026-01-30 12:33,whatsapp,cliente,3339333266,,"Segnalo&nbsp;un'ammaccatura su fanale posteriore rilevata su EB-CAS-006 a Vercelli, il veicolo comunque marcia regolarmente."
+COM-CAS-00731,,30/06/2026 10:02,nota_tecnico,tecnico,L.G.,,"EB-CAS-006 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 5gg. Davide"
+COM-CAS-00732,NOL-CAS-01635,30/01/2026 14:17,nota_tecnico,tecnico,Marco,,"EB-CAS-006: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. L.G."
+COM-CAS-00733,NOL-CAS-01656,24/04/2026 21:20,modulo_web,cliente,giulia.galli.451@example.org,Feedback noleggio,"Nome: Giulia Galli | Email: giulia.galli.451@example.org | Tel: 3218671810 | Messaggio: Esperienza&nbsp;eccellente&nbsp;nei dintorni di Vercelli, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-CAS-00734,NOL-CAS-01676,13/06/2026 14:35,whatsapp,cliente,3407074943,,Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-CAS-00735,NOL-CAS-01628,29/12/2025 11:36,nota_tecnico,tecnico,Marco,,"EB-CAS-006: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. L.G."
+COM-CAS-00736,NOL-CAS-01633,2026-01-21 18:46,email,cliente,giorgio.martinelli.404@example.it,Danno EB-CAS-006,"Gentile Buby Rent,
+Buongiorno, durante il parcheggio vicino a Trino ho graffiato il fanale posteriore del mezzo (Cube Kathmandu Hybrid). Allego foto appena possibile.
+Un saluto
+Giorgio Martinelli
+Inviato dal mio Samsung Galaxy"
+COM-CAS-00737,NOL-CAS-01670,2026-06-04 16:53,modulo_web,cliente,roberta.marchetti.369@example.net,Disdetta,"Nome: Roberta Marchetti | Email: roberta.marchetti.369@example.net | Tel: 3981171920 | Messaggio: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-CAS-00738,NOL-CAS-01633,2026-01-20 15:34,whatsapp,cliente,3787539020,,"Segnalo un'ammaccatura su fanale posteriore rilevata su EB-CAS-006 a Valenza, il veicolo comunque marcia regolarmente."
+COM-CAS-00739,NOL-CAS-01717,14/10/2026 09:19,whatsapp,cliente,3399020415,,"Buongiorno, durante il parcheggio vicino a Alessandria ho graffiato il portiera lato guida del mezzo (EB-CAS-006). Allego foto appena possibile."
+COM-CAS-00740,,2025-12-29 12:58,nota_tecnico,tecnico,Elena,,"EB-CAS-006: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Marco"
+COM-CAS-00741,NOL-CAS-01721,26/10/2026 19:42,nota_tecnico,tecnico,Elena,,"EB-CAS-006: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. L.G."
+COM-CAS-00742,NOL-CAS-01690,18/07/2026 17:33,sms,cliente,3702855592,,"Vorrei&nbsp;prolungare&nbsp;il noleggio di EB-CAS-006 di altri 2 giorni, il mezzo e' libero?"

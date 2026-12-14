@@ -114,3 +114,165 @@ INT-BAR-0112,BAR-05,2026-10-18,2026-10-21,3.0,tagliando,tagliando programmato,Of
 INT-BAR-0113,EB-BAR-002,2026-10-23,2026-10-24,1.0,bici,graffi sul telaio,Ciclofficina,4451,79.0,,,chiuso
 INT-BAR-0114,EB-BAR-002,2026-10-31,2026-11-01,1.0,tagliando,tagliando programmato,Ciclofficina Valsusa,4869,44.0,no,,chiuso
 INT-BAR-0115,EB-BAR-003,2026-10-31,2026-11-03,3.0,bici,graffi sul telaio,Ciclofficina Valsusa,3215,45.0,no,NOL-BAR-00648,chiuso
+INT-BAR-0116,BAR-08,2025-11-20,2025-11-21,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,21586,70.26,no,,chiuso
+INT-BAR-0117,BAR-08,2026-01-09,2026-01-13,4.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,13349,425.42,no,NOL-BAR-00689,chiuso
+INT-BAR-0118,BAR-08,2026-02-02,2026-02-10,8.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,15037,864.11,no,NOL-BAR-00695,chiuso
+INT-BAR-0119,BAR-08,2026-03-27,2026-04-01,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,18332,548.93,si,NOL-BAR-00706,chiuso
+INT-BAR-0120,BAR-08,2026-04-12,2026-04-20,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,19536,533.73,no,NOL-BAR-00707,chiuso
+INT-BAR-0121,BAR-08,2026-04-20,2026-04-21,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,25922,73.07,no,,chiuso
+INT-BAR-0122,BAR-08,2026-05-16,2026-05-18,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,21557,233.29,si,NOL-BAR-00712,chiuso
+INT-BAR-0123,BAR-08,2026-10-10,2026-10-11,1.0,tagliando,tagliando periodico,Officina Alta Valle,16492,236.94,no,,chiuso
+INT-BAR-0124,BAR-09,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,11275,90.44,no,,chiuso
+INT-BAR-0125,BAR-09,2025-12-24,2025-12-26,2.0,tagliando,tagliando periodico,Officina Alta Valle,22091,285.07,no,,chiuso
+INT-BAR-0126,BAR-09,2026-01-13,2026-01-21,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,7492,717.41,no,NOL-BAR-00746,chiuso
+INT-BAR-0127,BAR-09,2026-04-25,2026-04-26,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,10904,89.94,no,,chiuso
+INT-BAR-0128,BAR-09,2026-05-31,2026-06-08,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,13662,540.63,,NOL-BAR-00763,chiuso
+INT-BAR-0129,BAR-09,2026-06-29,2026-07-04,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,15927,329.26,,NOL-BAR-00771,chiuso
+INT-BAR-0130,BAR-09,2026-09-03,2026-09-08,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,21334,385.53,no,NOL-BAR-00786,chiuso
+INT-BAR-0131,BAR-10,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,35586,83.93,no,,chiuso
+INT-BAR-0132,BAR-10,2025-12-29,2026-01-05,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,28072,282.47,no,NOL-BAR-00805,chiuso
+INT-BAR-0133,BAR-10,2026-03-10,2026-03-12,2.0,tagliando,tagliando periodico,Officina Alta Valle,27770,170.1,no,,chiuso
+INT-BAR-0134,BAR-10,2026-03-30,2026-04-04,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,31997,177.91,no,NOL-BAR-00815,chiuso
+INT-BAR-0135,BAR-10,2026-04-22,2026-04-23,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,32561,77.89,no,,chiuso
+INT-BAR-0136,BAR-10,2026-07-03,2026-07-04,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,35538,55.3,si,NOL-BAR-00830,chiuso
+INT-BAR-0137,BAR-10,2026-08-03,2026-08-11,8.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,36973,561.39,no,NOL-BAR-00834,chiuso
+INT-BAR-0138,BAR-10,2026-08-12,2026-08-13,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,37260,50.1,si,NOL-BAR-00836,chiuso
+INT-BAR-0139,BAR-10,2026-10-04,2026-10-06,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,40872,870.39,si,NOL-BAR-00851,chiuso
+INT-BAR-0140,BAR-11,2025-11-13,2025-11-14,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,21166,78.86,no,,chiuso
+INT-BAR-0141,BAR-11,2026-01-26,2026-01-30,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,10581,120.21,si,NOL-BAR-00865,chiuso
+INT-BAR-0142,BAR-11,2026-02-04,2026-02-05,1.0,tagliando,tagliando periodico,Officina Alta Valle,23592,384.99,no,,chiuso
+INT-BAR-0143,BAR-11,2026-02-19,2026-02-26,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,12146,326.4,si,NOL-BAR-00868,chiuso
+INT-BAR-0144,BAR-11,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,8609,70.64,,,chiuso
+INT-BAR-0145,BAR-11,2026-04-22,2026-04-29,7.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,15781,768.49,no,NOL-BAR-00876,chiuso
+INT-BAR-0146,BAR-11,2026-07-05,2026-07-11,6.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,19315,382.11,no,NOL-BAR-00893,chiuso
+INT-BAR-0147,BAR-11,2026-08-25,2026-08-30,5.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,22785,135.63,no,NOL-BAR-00903,chiuso
+INT-BAR-0148,BAR-11,2026-08-29,2026-08-30,1.0,tagliando,tagliando periodico,Officina Alta Valle,16845,185.14,no,,chiuso
+INT-BAR-0149,BAR-11,2026-09-23,2026-09-24,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,23483,50.35,si,NOL-BAR-00905,chiuso
+INT-BAR-0150,BAR-11,2026-10-03,2026-10-08,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Frejus,24497,150.99,si,NOL-BAR-00908,chiuso
+INT-BAR-0151,BAR-12,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,15254,91.87,,,chiuso
+INT-BAR-0152,BAR-12,2025-12-20,2025-12-23,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,7699,361.91,si,NOL-BAR-00923,chiuso
+INT-BAR-0153,BAR-12,2026-01-17,2026-01-23,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,9808,639.04,no,NOL-BAR-00929,chiuso
+INT-BAR-0154,BAR-12,2026-01-20,2026-01-21,1.0,tagliando,tagliando periodico,Officina Alta Valle,18069,346.91,no,,chiuso
+INT-BAR-0155,BAR-12,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,24137,63.19,no,,chiuso
+INT-BAR-0156,BAR-12,2026-04-08,2026-04-11,3.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,12301,375.84,no,NOL-BAR-00938,chiuso
+INT-BAR-0157,BAR-12,2026-04-17,2026-04-24,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,12637,856.02,si,NOL-BAR-00940,chiuso
+INT-BAR-0158,BAR-12,2026-06-25,2026-07-01,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,15942,321.39,no,NOL-BAR-00950,chiuso
+INT-BAR-0159,BAR-12,2026-09-29,2026-10-02,3.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,22802,412.77,no,NOL-BAR-00971,chiuso
+INT-BAR-0160,BAR-12,2026-10-01,2026-10-02,1.0,tagliando,tagliando periodico,Officina Alta Valle,9537,286.79,no,,chiuso
+INT-BAR-0161,BAR-13,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,48183,83.15,no,,chiuso
+INT-BAR-0162,BAR-13,2025-11-30,2025-12-07,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,30933,553.07,no,NOL-BAR-00980,chiuso
+INT-BAR-0163,BAR-13,2026-01-07,2026-01-10,3.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Frejus,32938,648.91,no,NOL-BAR-00984,chiuso
+INT-BAR-0164,BAR-13,2026-01-20,2026-01-28,8.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,33750,776.81,no,NOL-BAR-00987,chiuso
+INT-BAR-0165,BAR-13,2026-01-25,2026-02-02,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,34403,305.73,no,NOL-BAR-00988,chiuso
+INT-BAR-0166,BAR-13,2026-02-15,2026-02-21,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,35172,263.14,no,NOL-BAR-00991,chiuso
+INT-BAR-0167,BAR-13,2026-02-22,2026-02-26,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,35728,316.58,si,NOL-BAR-00992,chiuso
+INT-BAR-0168,BAR-13,2026-04-09,2026-04-10,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,36089,65.19,no,,chiuso
+INT-BAR-0169,BAR-13,2026-05-30,2026-06-07,8.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,41095,699.26,no,NOL-BAR-01006,chiuso
+INT-BAR-0170,BAR-13,2026-08-08,2026-08-16,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,47473,630.58,no,NOL-BAR-01023,chiuso
+INT-BAR-0171,BAR-13,2026-08-24,2026-08-29,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,48805,363.28,no,NOL-BAR-01027,chiuso
+INT-BAR-0172,BAR-13,2026-10-06,2026-10-08,2.0,tagliando,tagliando periodico,Officina Alta Valle,38959,388.77,no,,chiuso
+INT-BAR-0173,BAR-13,2026-10-12,2026-10-15,3.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,51961,425.46,no,NOL-BAR-01037,chiuso
+INT-BAR-0174,BAR-14,2025-11-25,2025-11-26,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,11695,69.23,no,,chiuso
+INT-BAR-0175,BAR-14,2026-01-17,2026-01-24,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,13162,607.86,si,NOL-BAR-01053,chiuso
+INT-BAR-0176,BAR-14,2026-02-05,2026-02-06,1.0,tagliando,tagliando periodico,Officina Alta Valle,12498,299.98,no,,chiuso
+INT-BAR-0177,BAR-14,2026-03-17,2026-03-20,3.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,17799,623.83,no,NOL-BAR-01062,chiuso
+INT-BAR-0178,BAR-14,2026-04-12,2026-04-13,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,16518,73.89,no,,chiuso
+INT-BAR-0179,BAR-14,2026-06-21,2026-06-22,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,23118,27.04,si,NOL-BAR-01074,chiuso
+INT-BAR-0180,BAR-14,2026-07-03,2026-07-08,5.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,24345,245.47,no,NOL-BAR-01079,chiuso
+INT-BAR-0181,BAR-14,2026-08-11,2026-08-13,2.0,tagliando,tagliando periodico,Officina Alta Valle,24302,263.04,no,,chiuso
+INT-BAR-0182,BAR-15,2025-11-19,2025-11-20,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,18942,72.52,no,,chiuso
+INT-BAR-0183,BAR-15,2025-12-28,2026-01-01,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,9097,832.14,si,NOL-BAR-01106,chiuso
+INT-BAR-0184,BAR-15,2026-01-05,2026-01-09,4.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,9719,307.16,no,NOL-BAR-01108,chiuso
+INT-BAR-0185,BAR-15,2026-02-13,2026-02-15,2.0,tagliando,tagliando periodico,Officina Alta Valle,20671,332.59,no,,chiuso
+INT-BAR-0186,BAR-15,2026-03-28,2026-03-30,2.0,tagliando,tagliando periodico,Officina Alta Valle,21381,302.16,no,,chiuso
+INT-BAR-0187,BAR-15,2026-04-07,2026-04-08,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,13034,77.4,no,,chiuso
+INT-BAR-0188,BAR-15,2026-05-05,2026-05-08,3.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,15101,400.23,no,NOL-BAR-01124,chiuso
+INT-BAR-0189,BAR-15,2026-07-30,2026-08-07,8.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,19394,847.51,no,NOL-BAR-01136,chiuso
+INT-BAR-0190,BAR-15,2026-08-16,2026-08-23,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,20488,508.63,si,NOL-BAR-01141,chiuso
+INT-BAR-0191,BAR-15,2026-09-13,2026-09-18,5.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,22104,196.08,no,NOL-BAR-01148,chiuso
+INT-BAR-0192,BAR-16,2025-11-07,2025-11-08,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,23231,65.0,no,,chiuso
+INT-BAR-0193,BAR-16,2026-01-02,2026-01-10,8.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,22891,571.83,no,NOL-BAR-01168,chiuso
+INT-BAR-0194,BAR-16,2026-01-08,2026-01-10,2.0,tagliando,tagliando periodico,Officina Alta Valle,24846,210.47,no,,chiuso
+INT-BAR-0195,BAR-16,2026-01-14,2026-01-18,4.0,assistenza,recupero stradale e ripristino,Officina Alta Valle,23393,788.48,no,NOL-BAR-01170,chiuso
+INT-BAR-0196,BAR-16,2026-03-03,2026-03-07,4.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Officina Alta Valle,26595,565.56,no,NOL-BAR-01177,chiuso
+INT-BAR-0197,BAR-16,2026-04-21,2026-04-22,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,26850,75.92,no,,chiuso
+INT-BAR-0198,BAR-16,2026-09-15,2026-09-16,1.0,tagliando,tagliando periodico,Officina Alta Valle,26481,268.57,no,,chiuso
+INT-BAR-0199,BAR-16,2026-10-26,2026-10-30,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,39355,591.02,si,NOL-BAR-01216,chiuso
+INT-BAR-0200,BAR-17,2025-11-04,2025-11-08,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,12060,542.53,no,NOL-BAR-01218,chiuso
+INT-BAR-0201,BAR-17,2025-11-08,2025-11-09,1.0,cambio gomme invernali,cambio stagionale,Officina Alta Valle,14489,63.2,no,,chiuso
+INT-BAR-0202,BAR-17,2026-02-01,2026-02-02,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Officina Alta Valle,16610,25.22,si,NOL-BAR-01230,chiuso
+INT-BAR-0203,BAR-17,2026-04-13,2026-04-14,1.0,cambio gomme estive,cambio stagionale,Officina Alta Valle,16247,89.2,no,,chiuso
+INT-BAR-0204,BAR-17,2026-04-24,2026-04-27,3.0,meccanica,intervento meccanico straordinario,Officina Alta Valle,19508,448.15,no,NOL-BAR-01241,chiuso
+INT-BAR-0205,BAR-17,2026-06-05,2026-06-12,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Frejus,21375,797.52,si,NOL-BAR-01246,chiuso
+INT-BAR-0206,BAR-17,2026-06-27,2026-06-29,2.0,tagliando,tagliando periodico,Officina Alta Valle,19666,280.08,no,,chiuso
+INT-BAR-0207,BAR-17,2026-07-28,2026-07-31,3.0,gomme,sostituzione pneumatico danneggiato,Officina Alta Valle,23372,745.11,no,NOL-BAR-01259,chiuso
+INT-BAR-0208,EB-BAR-004,2025-11-02,2025-11-07,5.0,meccanica,regolazione cambio/freni,Ciclofficina Valsusa,1135,325.06,no,NOL-BAR-01281,chiuso
+INT-BAR-0209,EB-BAR-004,2025-11-15,2025-11-17,2.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,1237,164.43,no,NOL-BAR-01286,chiuso
+INT-BAR-0210,EB-BAR-004,2026-02-05,2026-02-09,4.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,1809,86.6,no,NOL-BAR-01311,chiuso
+INT-BAR-0211,EB-BAR-004,2026-02-27,2026-03-01,2.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2029,314.48,si,NOL-BAR-01319,chiuso
+INT-BAR-0212,EB-BAR-004,2026-04-02,2026-04-04,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2795,67.5,no,,chiuso
+INT-BAR-0213,EB-BAR-004,2026-04-15,2026-04-19,4.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,2161,156.34,no,NOL-BAR-01327,chiuso
+INT-BAR-0214,EB-BAR-004,2026-04-20,2026-04-21,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2212,103.79,si,NOL-BAR-01329,chiuso
+INT-BAR-0215,EB-BAR-004,2026-04-25,2026-04-26,1.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,2302,192.66,no,NOL-BAR-01333,chiuso
+INT-BAR-0216,EB-BAR-004,2026-05-13,2026-05-14,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2982,92.36,no,,chiuso
+INT-BAR-0217,EB-BAR-004,2026-05-16,2026-05-20,4.0,meccanica,regolazione cambio/freni,Ciclofficina Valsusa,2382,263.68,no,NOL-BAR-01336,chiuso
+INT-BAR-0218,EB-BAR-004,2026-05-21,2026-05-23,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1819,47.09,no,,chiuso
+INT-BAR-0219,EB-BAR-004,2026-05-25,2026-05-26,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1691,68.47,no,,chiuso
+INT-BAR-0220,EB-BAR-004,2026-07-01,2026-07-06,5.0,meccanica,regolazione cambio/freni,Ciclofficina Valsusa,2752,252.18,no,NOL-BAR-01352,chiuso
+INT-BAR-0221,EB-BAR-004,2026-07-06,2026-07-08,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,3125,102.43,no,,chiuso
+INT-BAR-0222,EB-BAR-004,2026-07-29,2026-07-30,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2887,324.23,no,NOL-BAR-01360,chiuso
+INT-BAR-0223,EB-BAR-004,2026-08-12,2026-08-13,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,3024,86.45,no,NOL-BAR-01367,chiuso
+INT-BAR-0224,EB-BAR-004,2026-08-24,2026-08-26,2.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,3155,258.64,,NOL-BAR-01375,chiuso
+INT-BAR-0225,EB-BAR-004,2026-09-28,2026-09-29,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,3312,83.63,no,,chiuso
+INT-BAR-0226,EB-BAR-005,2025-12-24,2025-12-28,4.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,895,92.95,si,NOL-BAR-01407,chiuso
+INT-BAR-0227,EB-BAR-005,2026-01-05,2026-01-06,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1767,81.91,no,,chiuso
+INT-BAR-0228,EB-BAR-005,2026-01-17,2026-01-20,3.0,gomme,sostituzione copertone,Ciclofficina Valsusa,1037,81.2,no,NOL-BAR-01411,chiuso
+INT-BAR-0229,EB-BAR-005,2026-02-14,2026-02-15,1.0,elettrico/batteria,diagnosi motore e batteria,Bike Workshop Bardonecchia,1295,277.33,no,NOL-BAR-01421,chiuso
+INT-BAR-0230,EB-BAR-005,2026-03-27,2026-03-29,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,2051,62.08,no,,chiuso
+INT-BAR-0231,EB-BAR-005,2026-04-05,2026-04-07,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,2195,93.04,no,,chiuso
+INT-BAR-0232,EB-BAR-005,2026-05-01,2026-05-03,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1646,52.87,no,,chiuso
+INT-BAR-0233,EB-BAR-005,2026-08-04,2026-08-06,2.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2612,338.92,si,NOL-BAR-01467,chiuso
+INT-BAR-0234,EB-BAR-005,2026-09-16,2026-09-21,5.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,2985,196.13,no,NOL-BAR-01480,chiuso
+INT-BAR-0235,EB-BAR-005,2026-10-12,2026-10-13,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,2932,65.03,no,,chiuso
+INT-BAR-0236,EB-BAR-005,2026-10-17,2026-10-18,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,3166,76.33,no,,chiuso
+INT-BAR-0237,EB-BAR-005,2026-10-31,2026-11-01,1.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,3284,103.54,no,NOL-BAR-01493,chiuso
+INT-BAR-0238,EB-BAR-006,2025-11-19,2025-11-23,4.0,elettrico/batteria,diagnosi motore e batteria,Bike Workshop Bardonecchia,410,258.94,no,NOL-BAR-01497,chiuso
+INT-BAR-0239,EB-BAR-006,2025-11-24,2025-11-25,1.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,435,269.55,no,NOL-BAR-01499,chiuso
+INT-BAR-0240,EB-BAR-006,2025-12-20,2025-12-21,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1855,59.84,no,,chiuso
+INT-BAR-0241,EB-BAR-006,2026-01-11,2026-01-13,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1131,46.14,,,chiuso
+INT-BAR-0242,EB-BAR-006,2026-03-09,2026-03-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2190,78.23,no,,chiuso
+INT-BAR-0243,EB-BAR-006,2026-06-02,2026-06-03,1.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,1983,217.91,no,NOL-BAR-01547,chiuso
+INT-BAR-0244,EB-BAR-006,2026-06-12,2026-06-13,1.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Valsusa,2059,84.79,no,NOL-BAR-01552,chiuso
+INT-BAR-0245,EB-BAR-006,2026-06-20,2026-06-24,4.0,assistenza,recupero e-bike,Bike Workshop Bardonecchia,2118,129.13,no,NOL-BAR-01557,chiuso
+INT-BAR-0246,EB-BAR-006,2026-08-05,2026-08-10,5.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2378,227.82,si,NOL-BAR-01568,chiuso
+INT-BAR-0247,EB-BAR-006,2026-08-08,2026-08-10,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,1343,51.39,,,chiuso
+INT-BAR-0248,EB-BAR-006,2026-08-30,2026-09-04,5.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2586,268.41,si,NOL-BAR-01574,chiuso
+INT-BAR-0249,EB-BAR-006,2026-09-17,2026-09-21,4.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,2740,164.18,no,NOL-BAR-01578,chiuso
+INT-BAR-0250,EB-BAR-006,2026-09-20,2026-09-25,5.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,2752,246.31,no,NOL-BAR-01579,chiuso
+INT-BAR-0251,EB-BAR-006,2026-10-19,2026-10-21,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1734,84.74,no,,chiuso
+INT-BAR-0252,EB-BAR-006,2026-10-23,2026-10-28,5.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,2908,282.4,si,NOL-BAR-01586,chiuso
+INT-BAR-0253,EB-BAR-007,2025-11-09,2025-11-12,3.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,277,48.62,si,NOL-BAR-01591,chiuso
+INT-BAR-0254,EB-BAR-007,2025-12-19,2025-12-22,3.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,488,320.19,si,NOL-BAR-01598,chiuso
+INT-BAR-0255,EB-BAR-007,2025-12-23,2025-12-25,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1116,58.88,no,,chiuso
+INT-BAR-0256,EB-BAR-007,2026-01-11,2026-01-15,4.0,gomme,sostituzione copertone,Ciclofficina Valsusa,673,313.93,no,NOL-BAR-01607,chiuso
+INT-BAR-0257,EB-BAR-007,2026-02-18,2026-02-22,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Valsusa,936,66.78,no,NOL-BAR-01618,chiuso
+INT-BAR-0258,EB-BAR-007,2026-03-07,2026-03-10,3.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,1097,54.64,no,NOL-BAR-01623,chiuso
+INT-BAR-0259,EB-BAR-007,2026-03-13,2026-03-16,3.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,1146,209.31,no,NOL-BAR-01626,chiuso
+INT-BAR-0260,EB-BAR-007,2026-03-27,2026-03-29,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,961,102.95,no,,chiuso
+INT-BAR-0261,EB-BAR-007,2026-04-20,2026-04-22,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2577,98.69,,,chiuso
+INT-BAR-0262,EB-BAR-007,2026-04-27,2026-04-28,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,676,54.71,no,,chiuso
+INT-BAR-0263,EB-BAR-007,2026-05-14,2026-05-16,2.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,1329,85.66,no,NOL-BAR-01638,chiuso
+INT-BAR-0264,EB-BAR-007,2026-05-19,2026-05-20,1.0,gomme,sostituzione copertone,Ciclofficina Valsusa,1404,145.92,no,NOL-BAR-01640,chiuso
+INT-BAR-0265,EB-BAR-007,2026-05-29,2026-05-30,1.0,bici,riparazione componenti e-bike,Bike Workshop Bardonecchia,1581,289.57,no,NOL-BAR-01643,chiuso
+INT-BAR-0266,EB-BAR-007,2026-06-18,2026-06-23,5.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,1702,301.91,no,NOL-BAR-01646,chiuso
+INT-BAR-0267,EB-BAR-007,2026-06-21,2026-06-26,5.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,1765,315.61,no,NOL-BAR-01648,chiuso
+INT-BAR-0268,EB-BAR-007,2026-07-29,2026-07-31,2.0,meccanica,regolazione cambio/freni,Bike Workshop Bardonecchia,2102,159.26,no,NOL-BAR-01664,chiuso
+INT-BAR-0269,EB-BAR-007,2026-08-09,2026-08-11,2.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2256,40.87,si,NOL-BAR-01669,chiuso
+INT-BAR-0270,EB-BAR-007,2026-08-12,2026-08-13,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Workshop Bardonecchia,2410,71.65,no,,chiuso
+INT-BAR-0271,EB-BAR-007,2026-08-15,2026-08-17,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,1222,70.99,no,,chiuso
+INT-BAR-0272,EB-BAR-007,2026-09-30,2026-10-05,5.0,pulizia profonda,lavaggio straordinario,Ciclofficina Valsusa,2535,326.13,si,NOL-BAR-01689,chiuso
+INT-BAR-0273,EB-BAR-007,2026-10-04,2026-10-06,2.0,gomme,sostituzione copertone,Bike Workshop Bardonecchia,2604,196.03,no,NOL-BAR-01691,chiuso
+INT-BAR-0274,EB-BAR-007,2026-10-10,2026-10-11,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Valsusa,530,57.87,no,,chiuso
+INT-BAR-0275,EB-BAR-007,2026-10-28,2026-11-02,5.0,pulizia profonda,lavaggio straordinario,Bike Workshop Bardonecchia,2684,295.75,si,NOL-BAR-01697,chiuso
+INT-BAR-0276,EB-BAR-007,2026-11-02,2026-11-04,2.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2738,94.28,no,NOL-BAR-01700,chiuso
+INT-BAR-0277,EB-BAR-007,2026-11-03,2026-11-07,4.0,bici,riparazione componenti e-bike,Ciclofficina Valsusa,2764,325.85,si,NOL-BAR-01701,chiuso

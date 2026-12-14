@@ -381,3 +381,510 @@ COM-ALB-00379,NOL-ALB-00844,guasto_elettrico_batteria,,bassa,neutro,si,4,it
 COM-ALB-00380,NOL-ALB-00834,danno_carrozzeria,passaruota anteriore,bassa,neutro,no,0,en
 COM-ALB-00381,NOL-ALB-00836,oggetto_dimenticato,,bassa,neutro,no,,it
 COM-ALB-00382,NOL-ALB-00846,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00383,NOL-ALB-00907,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00384,NOL-ALB-00861,danno_carrozzeria,paraurti posteriore,media,negativo,si,9,it
+COM-ALB-00385,NOL-ALB-00886,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00386,NOL-ALB-00893,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00387,NOL-ALB-00886,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00388,NOL-ALB-00911,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00389,NOL-ALB-00925,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00390,NOL-ALB-00881,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00391,NOL-ALB-00899,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00392,NOL-ALB-00903,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00393,NOL-ALB-00859,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-ALB-00394,NOL-ALB-00862,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00395,NOL-ALB-00929,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-ALB-00396,NOL-ALB-00928,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-ALB-00397,NOL-ALB-00861,danno_carrozzeria,fanale posteriore,bassa,negativo,si,4,it
+COM-ALB-00398,NOL-ALB-00893,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00399,NOL-ALB-00861,danno_carrozzeria,cerchio anteriore,alta,negativo,si,9,it
+COM-ALB-00400,NOL-ALB-00927,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00401,NOL-ALB-00923,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00402,NOL-ALB-00924,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-ALB-00403,NOL-ALB-00876,guasto_meccanico,cambio,alta,negativo,si,2,it
+COM-ALB-00404,NOL-ALB-00903,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00405,NOL-ALB-00893,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00406,NOL-ALB-00910,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00407,NOL-ALB-00902,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00408,NOL-ALB-00883,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,4,it
+COM-ALB-00409,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00410,NOL-ALB-00892,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00411,NOL-ALB-00894,foratura,pneumatico,alta,negativo,si,3,it
+COM-ALB-00412,NOL-ALB-00897,danno_carrozzeria,portiera lato guida,bassa,neutro,si,9,it
+COM-ALB-00413,NOL-ALB-00886,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00414,NOL-ALB-00919,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00415,NOL-ALB-00870,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00416,NOL-ALB-00990,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00417,NOL-ALB-00946,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00418,NOL-ALB-00966,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-ALB-00419,NOL-ALB-00942,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00420,NOL-ALB-00963,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00421,NOL-ALB-00972,danno_carrozzeria,fanale posteriore,bassa,negativo,no,,it
+COM-ALB-00422,NOL-ALB-00953,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00423,NOL-ALB-00978,foratura,pneumatico,media,negativo,si,7,it
+COM-ALB-00424,NOL-ALB-00976,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00425,NOL-ALB-00972,danno_carrozzeria,portiera lato guida,bassa,neutro,si,9,it
+COM-ALB-00426,NOL-ALB-00935,danno_carrozzeria,portiera lato guida,bassa,negativo,si,8,it
+COM-ALB-00427,NOL-ALB-00960,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00428,NOL-ALB-00972,danno_carrozzeria,parafango anteriore,bassa,neutro,si,2,it
+COM-ALB-00429,NOL-ALB-00948,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00430,NOL-ALB-00976,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00431,NOL-ALB-00995,foratura,pneumatico,bassa,negativo,si,7,it
+COM-ALB-00432,NOL-ALB-00958,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00433,NOL-ALB-00935,danno_carrozzeria,specchietto destro,bassa,negativo,si,8,it
+COM-ALB-00434,NOL-ALB-00961,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00435,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00436,NOL-ALB-00972,danno_carrozzeria,portiera lato guida,bassa,negativo,si,13,it
+COM-ALB-00437,NOL-ALB-00990,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00438,NOL-ALB-00940,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00439,NOL-ALB-00976,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00440,NOL-ALB-00941,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00441,NOL-ALB-00972,danno_carrozzeria,cerchio anteriore,bassa,neutro,no,,it
+COM-ALB-00442,NOL-ALB-00965,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00443,NOL-ALB-00935,danno_carrozzeria,specchietto destro,bassa,neutro,si,5,it
+COM-ALB-00444,NOL-ALB-00946,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00445,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00446,NOL-ALB-00999,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00447,NOL-ALB-00933,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00448,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00449,NOL-ALB-00972,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,9,it
+COM-ALB-00450,NOL-ALB-00965,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00451,NOL-ALB-00963,guasto_elettrico_batteria,display,bassa,negativo,si,3,it
+COM-ALB-00452,NOL-ALB-00967,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00453,NOL-ALB-00995,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00454,NOL-ALB-01013,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00455,NOL-ALB-01056,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00456,NOL-ALB-01035,guasto_elettrico_batteria,batteria,media,negativo,si,6,it
+COM-ALB-00457,NOL-ALB-01012,danno_carrozzeria,parafango anteriore,bassa,negativo,si,14,it
+COM-ALB-00458,NOL-ALB-01009,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00459,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00460,NOL-ALB-01005,danno_carrozzeria,cerchio anteriore,bassa,negativo,no,,it
+COM-ALB-00461,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00462,NOL-ALB-01026,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00463,NOL-ALB-01017,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00464,NOL-ALB-01005,danno_carrozzeria,parafango anteriore,alta,negativo,si,11,it
+COM-ALB-00465,NOL-ALB-01027,danno_carrozzeria,paraurti posteriore,media,negativo,si,8,it
+COM-ALB-00466,NOL-ALB-01050,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00467,NOL-ALB-01015,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00468,NOL-ALB-01039,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00469,NOL-ALB-01005,danno_carrozzeria,fanale posteriore,bassa,neutro,si,1,it
+COM-ALB-00470,NOL-ALB-01010,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00471,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00472,NOL-ALB-01019,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00473,NOL-ALB-01046,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00474,NOL-ALB-01028,danno_carrozzeria,fanale posteriore,bassa,negativo,si,11,it
+COM-ALB-00475,NOL-ALB-01035,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00476,NOL-ALB-01005,danno_carrozzeria,specchietto destro,bassa,negativo,si,4,it
+COM-ALB-00477,NOL-ALB-01037,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00478,NOL-ALB-01027,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-ALB-00479,NOL-ALB-01047,guasto_elettrico_batteria,batteria,bassa,negativo,si,4,it
+COM-ALB-00480,NOL-ALB-01056,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00481,NOL-ALB-01002,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00482,NOL-ALB-01038,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00483,NOL-ALB-01027,danno_carrozzeria,fanale posteriore,alta,negativo,si,5,it
+COM-ALB-00484,NOL-ALB-01042,danno_carrozzeria,parafango anteriore,bassa,negativo,no,,it
+COM-ALB-00485,NOL-ALB-01027,danno_carrozzeria,specchietto destro,bassa,neutro,si,2,it
+COM-ALB-00486,NOL-ALB-01013,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00487,NOL-ALB-01055,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00488,NOL-ALB-01007,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00489,NOL-ALB-01112,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00490,NOL-ALB-01082,danno_carrozzeria,paraurti posteriore,media,negativo,si,13,it
+COM-ALB-00491,NOL-ALB-01082,danno_carrozzeria,cerchio anteriore,media,neutro,si,6,it
+COM-ALB-00492,NOL-ALB-01106,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00493,NOL-ALB-01130,danno_carrozzeria,parafango anteriore,media,negativo,si,12,it
+COM-ALB-00494,NOL-ALB-01121,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00495,NOL-ALB-01104,assistenza_stradale,assistenza,bassa,negativo,si,6,it
+COM-ALB-00496,NOL-ALB-01079,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00497,NOL-ALB-01106,incidente_sinistro,,media,negativo,si,23,it
+COM-ALB-00498,NOL-ALB-01120,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00499,NOL-ALB-01100,danno_carrozzeria,fanale posteriore,bassa,neutro,si,7,it
+COM-ALB-00500,NOL-ALB-01120,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00501,NOL-ALB-01130,danno_carrozzeria,paraurti posteriore,alta,neutro,si,5,it
+COM-ALB-00502,NOL-ALB-01130,danno_carrozzeria,portiera lato guida,bassa,negativo,si,14,it
+COM-ALB-00503,NOL-ALB-01130,foratura,pneumatico,bassa,negativo,si,1,it
+COM-ALB-00504,NOL-ALB-01100,assistenza_stradale,assistenza,media,negativo,si,1,it
+COM-ALB-00505,NOL-ALB-01113,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-ALB-00506,NOL-ALB-01082,danno_carrozzeria,portiera lato guida,bassa,neutro,si,12,it
+COM-ALB-00507,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00508,NOL-ALB-01082,danno_carrozzeria,parafango anteriore,media,neutro,si,14,it
+COM-ALB-00509,NOL-ALB-01128,richiesta_info,,bassa,neutro,no,,en
+COM-ALB-00510,NOL-ALB-01130,danno_carrozzeria,specchietto destro,media,neutro,si,6,it
+COM-ALB-00511,NOL-ALB-01082,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00512,NOL-ALB-01100,danno_carrozzeria,specchietto destro,bassa,neutro,si,1,it
+COM-ALB-00513,NOL-ALB-01122,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00514,NOL-ALB-01061,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00515,NOL-ALB-01112,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00516,NOL-ALB-01130,danno_carrozzeria,fanale posteriore,bassa,neutro,si,2,it
+COM-ALB-00517,NOL-ALB-01083,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00518,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00519,NOL-ALB-01130,danno_carrozzeria,fanale posteriore,bassa,neutro,no,,it
+COM-ALB-00520,NOL-ALB-01082,danno_carrozzeria,parafango anteriore,media,neutro,si,7,it
+COM-ALB-00521,NOL-ALB-01174,danno_carrozzeria,paraurti posteriore,media,neutro,si,1,it
+COM-ALB-00522,NOL-ALB-01177,danno_carrozzeria,paraurti posteriore,media,neutro,si,7,it
+COM-ALB-00523,NOL-ALB-01185,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00524,NOL-ALB-01174,danno_carrozzeria,parafango anteriore,bassa,neutro,si,13,it
+COM-ALB-00525,NOL-ALB-01179,guasto_meccanico,freni,media,negativo,si,2,it
+COM-ALB-00526,NOL-ALB-01193,furto_smarrimento,,alta,negativo,no,,it
+COM-ALB-00527,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00528,NOL-ALB-01153,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00529,NOL-ALB-01133,guasto_elettrico_batteria,display,media,negativo,si,7,it
+COM-ALB-00530,NOL-ALB-01174,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,8,it
+COM-ALB-00531,NOL-ALB-01157,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00532,NOL-ALB-01195,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00533,NOL-ALB-01201,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00534,NOL-ALB-01196,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00535,NOL-ALB-01159,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00536,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00537,NOL-ALB-01199,assistenza_stradale,assistenza,bassa,negativo,si,3,it
+COM-ALB-00538,NOL-ALB-01196,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00539,NOL-ALB-01186,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00540,NOL-ALB-01135,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00541,NOL-ALB-01145,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00542,NOL-ALB-01200,incidente_sinistro,,media,negativo,si,15,it
+COM-ALB-00543,NOL-ALB-01133,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00544,NOL-ALB-01175,danno_carrozzeria,fanale posteriore,media,neutro,si,8,it
+COM-ALB-00545,NOL-ALB-01189,assistenza_stradale,assistenza,bassa,negativo,si,6,it
+COM-ALB-00546,NOL-ALB-01185,incidente_sinistro,,alta,negativo,si,10,it
+COM-ALB-00547,NOL-ALB-01176,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00548,NOL-ALB-01170,incidente_sinistro,,alta,negativo,si,25,it
+COM-ALB-00549,NOL-ALB-01171,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00550,NOL-ALB-01169,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00551,NOL-ALB-01180,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00552,NOL-ALB-01174,danno_carrozzeria,portiera lato guida,media,negativo,no,,it
+COM-ALB-00553,NOL-ALB-01229,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00554,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00555,NOL-ALB-01253,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00556,NOL-ALB-01221,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00557,NOL-ALB-01232,danno_carrozzeria,fanale posteriore,bassa,negativo,si,10,it
+COM-ALB-00558,NOL-ALB-01217,danno_carrozzeria,portiera lato guida,bassa,negativo,si,12,it
+COM-ALB-00559,NOL-ALB-01241,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00560,NOL-ALB-01248,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-ALB-00561,NOL-ALB-01236,danno_carrozzeria,fanale posteriore,media,neutro,si,10,it
+COM-ALB-00562,NOL-ALB-01214,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00563,NOL-ALB-01238,assistenza_stradale,assistenza,bassa,negativo,si,5,it
+COM-ALB-00564,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00565,NOL-ALB-01248,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00566,NOL-ALB-01213,danno_carrozzeria,specchietto destro,alta,negativo,si,7,it
+COM-ALB-00567,NOL-ALB-01224,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00568,NOL-ALB-01228,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00569,NOL-ALB-01236,danno_carrozzeria,fanale posteriore,bassa,negativo,no,,it
+COM-ALB-00570,NOL-ALB-01241,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00571,NOL-ALB-01213,danno_carrozzeria,cerchio anteriore,alta,negativo,si,5,it
+COM-ALB-00572,NOL-ALB-01217,danno_carrozzeria,parafango anteriore,bassa,negativo,no,,it
+COM-ALB-00573,NOL-ALB-01236,danno_carrozzeria,paraurti posteriore,alta,negativo,no,,it
+COM-ALB-00574,NOL-ALB-01242,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00575,NOL-ALB-01216,danno_carrozzeria,paraurti posteriore,bassa,neutro,no,,it
+COM-ALB-00576,NOL-ALB-01232,danno_carrozzeria,parafango anteriore,media,neutro,si,6,it
+COM-ALB-00577,NOL-ALB-01217,danno_carrozzeria,fanale posteriore,alta,neutro,no,,it
+COM-ALB-00578,NOL-ALB-01268,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-ALB-00579,NOL-ALB-01222,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00580,NOL-ALB-01263,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00581,NOL-ALB-01246,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00582,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00583,NOL-ALB-01229,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00584,NOL-ALB-01217,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-ALB-00585,NOL-ALB-01236,danno_carrozzeria,fanale posteriore,media,negativo,no,,it
+COM-ALB-00586,NOL-ALB-01287,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,10,it
+COM-ALB-00587,NOL-ALB-01287,danno_carrozzeria,paraurti posteriore,media,neutro,si,9,it
+COM-ALB-00588,NOL-ALB-01325,danno_carrozzeria,portiera lato guida,bassa,negativo,si,11,it
+COM-ALB-00589,NOL-ALB-01325,danno_carrozzeria,specchietto destro,bassa,neutro,no,,it
+COM-ALB-00590,NOL-ALB-01325,danno_carrozzeria,parafango anteriore,bassa,negativo,no,,it
+COM-ALB-00591,NOL-ALB-01283,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00592,NOL-ALB-01325,danno_carrozzeria,portiera lato guida,bassa,negativo,si,9,it
+COM-ALB-00593,NOL-ALB-01310,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00594,NOL-ALB-01287,danno_carrozzeria,parafango anteriore,bassa,negativo,si,3,it
+COM-ALB-00595,NOL-ALB-01287,danno_carrozzeria,parafango anteriore,bassa,negativo,si,4,it
+COM-ALB-00596,NOL-ALB-01287,danno_carrozzeria,specchietto destro,media,neutro,no,,it
+COM-ALB-00597,NOL-ALB-01321,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00598,NOL-ALB-01275,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00599,NOL-ALB-01287,danno_carrozzeria,parafango anteriore,bassa,negativo,si,9,it
+COM-ALB-00600,NOL-ALB-01303,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00601,NOL-ALB-01271,richiesta_info,,bassa,neutro,no,,de
+COM-ALB-00602,NOL-ALB-01308,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00603,NOL-ALB-01286,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00604,NOL-ALB-01287,danno_carrozzeria,specchietto destro,media,negativo,si,7,it
+COM-ALB-00605,NOL-ALB-01313,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00606,NOL-ALB-01288,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00607,NOL-ALB-01282,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00608,NOL-ALB-01271,incidente_sinistro,,alta,negativo,si,21,it
+COM-ALB-00609,NOL-ALB-01287,danno_carrozzeria,specchietto destro,media,neutro,si,5,it
+COM-ALB-00610,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00611,NOL-ALB-01291,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-ALB-00612,NOL-ALB-01287,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00613,NOL-ALB-01287,danno_carrozzeria,portiera lato guida,media,neutro,si,7,it
+COM-ALB-00614,NOL-ALB-01270,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00615,NOL-ALB-01287,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00616,NOL-ALB-01287,danno_carrozzeria,portiera lato guida,bassa,negativo,si,11,it
+COM-ALB-00617,NOL-ALB-01328,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-ALB-00618,NOL-ALB-01370,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00619,NOL-ALB-01350,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00620,NOL-ALB-01338,assistenza_stradale,assistenza,bassa,negativo,si,4,it
+COM-ALB-00621,NOL-ALB-01363,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00622,NOL-ALB-01342,danno_carrozzeria,portiera lato guida,bassa,neutro,si,11,it
+COM-ALB-00623,NOL-ALB-01392,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00624,NOL-ALB-01344,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,7,it
+COM-ALB-00625,NOL-ALB-01342,danno_carrozzeria,portiera lato guida,alta,neutro,si,13,it
+COM-ALB-00626,NOL-ALB-01371,assistenza_stradale,assistenza,alta,negativo,si,2,it
+COM-ALB-00627,NOL-ALB-01348,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00628,NOL-ALB-01361,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00629,NOL-ALB-01391,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00630,NOL-ALB-01377,danno_carrozzeria,parafango anteriore,bassa,neutro,si,9,it
+COM-ALB-00631,NOL-ALB-01381,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00632,NOL-ALB-01391,incidente_sinistro,,alta,negativo,si,7,it
+COM-ALB-00633,NOL-ALB-01338,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00634,NOL-ALB-01363,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,6,it
+COM-ALB-00635,NOL-ALB-01341,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-ALB-00636,NOL-ALB-01363,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00637,NOL-ALB-01348,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00638,NOL-ALB-01348,danno_carrozzeria,specchietto destro,media,neutro,si,13,it
+COM-ALB-00639,NOL-ALB-01375,guasto_meccanico,meccanica,bassa,negativo,si,2,it
+COM-ALB-00640,NOL-ALB-01344,guasto_meccanico,frizione,bassa,negativo,si,7,it
+COM-ALB-00641,NOL-ALB-01361,danno_carrozzeria,portiera lato guida,media,negativo,si,9,it
+COM-ALB-00642,NOL-ALB-01361,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,13,it
+COM-ALB-00643,NOL-ALB-01375,incidente_sinistro,,alta,negativo,si,13,it
+COM-ALB-00644,NOL-ALB-01338,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00645,NOL-ALB-01353,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00646,NOL-ALB-01388,guasto_elettrico_batteria,display,bassa,negativo,si,1,it
+COM-ALB-00647,NOL-ALB-01361,danno_carrozzeria,specchietto destro,bassa,neutro,si,9,it
+COM-ALB-00648,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00649,NOL-ALB-01350,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00650,NOL-ALB-01351,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00651,NOL-ALB-01348,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00652,NOL-ALB-01446,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00653,NOL-ALB-01416,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00654,NOL-ALB-01442,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00655,NOL-ALB-01405,guasto_elettrico_batteria,display,bassa,negativo,si,5,it
+COM-ALB-00656,NOL-ALB-01420,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00657,NOL-ALB-01444,incidente_sinistro,,media,negativo,si,22,it
+COM-ALB-00658,NOL-ALB-01445,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-ALB-00659,NOL-ALB-01399,incidente_sinistro,,media,negativo,si,23,it
+COM-ALB-00660,NOL-ALB-01453,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00661,NOL-ALB-01404,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00662,NOL-ALB-01456,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00663,NOL-ALB-01452,danno_carrozzeria,fanale posteriore,bassa,negativo,si,13,it
+COM-ALB-00664,NOL-ALB-01399,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00665,NOL-ALB-01428,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00666,NOL-ALB-01425,danno_carrozzeria,parafango anteriore,media,negativo,si,14,it
+COM-ALB-00667,NOL-ALB-01421,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00668,NOL-ALB-01401,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00669,NOL-ALB-01442,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00670,NOL-ALB-01448,danno_carrozzeria,parafango anteriore,bassa,negativo,si,11,it
+COM-ALB-00671,NOL-ALB-01425,danno_carrozzeria,portiera lato guida,media,negativo,si,8,it
+COM-ALB-00672,NOL-ALB-01399,foratura,pneumatico,media,negativo,si,1,it
+COM-ALB-00673,NOL-ALB-01440,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00674,NOL-ALB-01410,guasto_meccanico,climatizzatore,media,negativo,si,7,it
+COM-ALB-00675,NOL-ALB-01452,danno_carrozzeria,fanale posteriore,media,neutro,si,5,it
+COM-ALB-00676,NOL-ALB-01443,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00677,NOL-ALB-01414,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00678,NOL-ALB-01443,guasto_meccanico,frizione,media,negativo,si,5,it
+COM-ALB-00679,NOL-ALB-01448,danno_carrozzeria,portiera lato guida,bassa,neutro,si,10,it
+COM-ALB-00680,NOL-ALB-01404,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-ALB-00681,NOL-ALB-01412,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,7,it
+COM-ALB-00682,NOL-ALB-01425,danno_carrozzeria,specchietto destro,media,neutro,si,13,it
+COM-ALB-00683,NOL-ALB-01411,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00684,NOL-ALB-01425,danno_carrozzeria,cerchio anteriore,media,neutro,si,2,it
+COM-ALB-00685,NOL-ALB-01412,danno_carrozzeria,fanale posteriore,bassa,neutro,si,13,it
+COM-ALB-00686,NOL-ALB-01439,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00687,NOL-ALB-01415,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00688,NOL-ALB-01410,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00689,NOL-ALB-01460,incidente_sinistro,,alta,negativo,si,14,it
+COM-ALB-00690,NOL-ALB-01473,incidente_sinistro,,alta,negativo,si,11,it
+COM-ALB-00691,NOL-ALB-01509,danno_carrozzeria,specchietto destro,bassa,neutro,si,9,it
+COM-ALB-00692,NOL-ALB-01476,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00693,NOL-ALB-01510,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00694,NOL-ALB-01499,danno_carrozzeria,cerchio anteriore,alta,negativo,no,,it
+COM-ALB-00695,NOL-ALB-01509,danno_carrozzeria,portiera lato guida,media,negativo,si,2,it
+COM-ALB-00696,NOL-ALB-01507,guasto_meccanico,climatizzatore,bassa,negativo,si,2,it
+COM-ALB-00697,NOL-ALB-01479,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00698,NOL-ALB-01506,guasto_elettrico_batteria,display,media,negativo,si,4,it
+COM-ALB-00699,NOL-ALB-01501,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00700,NOL-ALB-01463,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00701,NOL-ALB-01504,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-ALB-00702,NOL-ALB-01509,danno_carrozzeria,paraurti posteriore,media,neutro,si,12,it
+COM-ALB-00703,NOL-ALB-01509,danno_carrozzeria,cerchio anteriore,media,negativo,si,1,it
+COM-ALB-00704,NOL-ALB-01465,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00705,NOL-ALB-01464,danno_carrozzeria,paraurti posteriore,media,negativo,si,11,it
+COM-ALB-00706,NOL-ALB-01509,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,4,it
+COM-ALB-00707,NOL-ALB-01462,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00708,NOL-ALB-01459,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00709,NOL-ALB-01468,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00710,NOL-ALB-01464,danno_carrozzeria,paraurti posteriore,media,neutro,si,3,it
+COM-ALB-00711,NOL-ALB-01499,danno_carrozzeria,cerchio anteriore,bassa,neutro,no,,it
+COM-ALB-00712,NOL-ALB-01506,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00713,NOL-ALB-01504,guasto_elettrico_batteria,batteria,bassa,negativo,si,6,it
+COM-ALB-00714,NOL-ALB-01476,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00715,NOL-ALB-01481,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00716,NOL-ALB-01462,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00717,NOL-ALB-01465,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00718,NOL-ALB-01469,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00719,NOL-ALB-01473,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00720,NOL-ALB-01512,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,8,it
+COM-ALB-00721,NOL-ALB-01469,guasto_elettrico_batteria,display,bassa,negativo,si,4,it
+COM-ALB-00722,NOL-ALB-01467,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00723,NOL-ALB-01567,danno_carrozzeria,specchietto destro,bassa,neutro,si,11,it
+COM-ALB-00724,NOL-ALB-01550,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00725,NOL-ALB-01549,danno_carrozzeria,paraurti posteriore,alta,neutro,no,,it
+COM-ALB-00726,NOL-ALB-01543,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00727,NOL-ALB-01566,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00728,NOL-ALB-01541,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00729,NOL-ALB-01540,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,2,it
+COM-ALB-00730,NOL-ALB-01522,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00731,NOL-ALB-01529,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-ALB-00732,NOL-ALB-01554,danno_carrozzeria,portiera lato guida,media,negativo,si,4,it
+COM-ALB-00733,NOL-ALB-01541,guasto_elettrico_batteria,batteria,bassa,negativo,si,5,it
+COM-ALB-00734,NOL-ALB-01554,danno_carrozzeria,fanale posteriore,bassa,neutro,si,12,it
+COM-ALB-00735,NOL-ALB-01571,incidente_sinistro,,media,negativo,si,6,it
+COM-ALB-00736,NOL-ALB-01559,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00737,NOL-ALB-01556,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,14,it
+COM-ALB-00738,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00739,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00740,NOL-ALB-01567,danno_carrozzeria,paraurti posteriore,media,neutro,si,3,it
+COM-ALB-00741,NOL-ALB-01541,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00742,NOL-ALB-01567,danno_carrozzeria,portiera lato guida,media,neutro,no,,it
+COM-ALB-00743,NOL-ALB-01563,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00744,NOL-ALB-01535,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-ALB-00745,NOL-ALB-01567,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,3,it
+COM-ALB-00746,NOL-ALB-01543,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00747,NOL-ALB-01523,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,12,it
+COM-ALB-00748,NOL-ALB-01554,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00749,NOL-ALB-01547,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00750,NOL-ALB-01559,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00751,NOL-ALB-01567,danno_carrozzeria,parafango anteriore,bassa,negativo,si,10,it
+COM-ALB-00752,NOL-ALB-01554,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00753,NOL-ALB-01563,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00754,NOL-ALB-01571,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-ALB-00755,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00756,NOL-ALB-01613,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00757,NOL-ALB-01635,assistenza_stradale,assistenza,bassa,negativo,si,3,it
+COM-ALB-00758,NOL-ALB-01653,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00759,NOL-ALB-01632,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00760,NOL-ALB-01597,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00761,NOL-ALB-01665,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00762,NOL-ALB-01646,guasto_meccanico,cambio,bassa,negativo,si,1,it
+COM-ALB-00763,NOL-ALB-01654,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00764,NOL-ALB-01643,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00765,NOL-ALB-01619,danno_carrozzeria,portiera lato guida,media,neutro,si,4,it
+COM-ALB-00766,NOL-ALB-01620,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00767,NOL-ALB-01647,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00768,NOL-ALB-01603,incidente_sinistro,,alta,negativo,si,24,it
+COM-ALB-00769,NOL-ALB-01650,danno_carrozzeria,portiera lato guida,alta,neutro,si,13,it
+COM-ALB-00770,NOL-ALB-01587,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00771,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00772,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00773,NOL-ALB-01631,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00774,NOL-ALB-01647,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00775,NOL-ALB-01650,danno_carrozzeria,parafango anteriore,alta,negativo,si,9,it
+COM-ALB-00776,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00777,NOL-ALB-01655,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,13,it
+COM-ALB-00778,NOL-ALB-01603,danno_carrozzeria,paraurti posteriore,media,negativo,si,7,it
+COM-ALB-00779,NOL-ALB-01592,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00780,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00781,NOL-ALB-01599,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00782,NOL-ALB-01632,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00783,NOL-ALB-01638,guasto_elettrico_batteria,display,bassa,negativo,si,1,it
+COM-ALB-00784,NOL-ALB-01654,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00785,NOL-ALB-01575,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00786,NOL-ALB-01687,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00787,NOL-ALB-01714,danno_carrozzeria,fanale posteriore,bassa,neutro,si,3,it
+COM-ALB-00788,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00789,NOL-ALB-01754,danno_carrozzeria,fanale posteriore,bassa,neutro,si,2,it
+COM-ALB-00790,NOL-ALB-01746,guasto_meccanico,meccanica,bassa,negativo,si,3,it
+COM-ALB-00791,NOL-ALB-01700,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-ALB-00792,NOL-ALB-01674,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00793,NOL-ALB-01675,guasto_meccanico,cambio,alta,negativo,si,3,it
+COM-ALB-00794,NOL-ALB-01700,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-ALB-00795,NOL-ALB-01730,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00796,NOL-ALB-01696,danno_carrozzeria,specchietto destro,alta,neutro,si,2,it
+COM-ALB-00797,NOL-ALB-01677,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00798,NOL-ALB-01705,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00799,NOL-ALB-01706,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00800,NOL-ALB-01712,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-ALB-00801,NOL-ALB-01683,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00802,NOL-ALB-01766,danno_carrozzeria,parafango anteriore,media,neutro,no,,it
+COM-ALB-00803,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00804,NOL-ALB-01720,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00805,NOL-ALB-01728,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00806,NOL-ALB-01732,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00807,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00808,NOL-ALB-01681,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00809,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00810,NOL-ALB-01754,danno_carrozzeria,portiera lato guida,media,neutro,si,8,it
+COM-ALB-00811,NOL-ALB-01774,danno_carrozzeria,paraurti posteriore,alta,negativo,si,13,it
+COM-ALB-00812,NOL-ALB-01720,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00813,NOL-ALB-01754,guasto_elettrico_batteria,display,media,negativo,si,6,it
+COM-ALB-00814,NOL-ALB-01714,danno_carrozzeria,specchietto destro,bassa,neutro,si,6,it
+COM-ALB-00815,NOL-ALB-01672,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00816,NOL-ALB-01676,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00817,NOL-ALB-01722,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00818,NOL-ALB-01681,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00819,NOL-ALB-01702,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00820,NOL-ALB-01763,danno_carrozzeria,portiera lato guida,bassa,negativo,no,,it
+COM-ALB-00821,NOL-ALB-01682,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-ALB-00822,NOL-ALB-01892,danno_carrozzeria,specchietto destro,alta,negativo,no,,it
+COM-ALB-00823,NOL-ALB-01859,guasto_meccanico,climatizzatore,bassa,negativo,si,7,it
+COM-ALB-00824,NOL-ALB-01812,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00825,NOL-ALB-01847,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00826,NOL-ALB-01858,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-ALB-00827,NOL-ALB-01855,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00828,NOL-ALB-01853,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00829,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00830,NOL-ALB-01833,danno_carrozzeria,portiera lato guida,alta,negativo,si,3,it
+COM-ALB-00831,NOL-ALB-01875,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00832,NOL-ALB-01806,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00833,NOL-ALB-01895,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00834,NOL-ALB-01870,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00835,NOL-ALB-01800,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00836,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00837,NOL-ALB-01833,danno_carrozzeria,fanale posteriore,media,neutro,si,12,it
+COM-ALB-00838,NOL-ALB-01815,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00839,NOL-ALB-01833,danno_carrozzeria,parafango anteriore,bassa,neutro,si,11,it
+COM-ALB-00840,NOL-ALB-01892,danno_carrozzeria,portiera lato guida,alta,neutro,si,8,it
+COM-ALB-00841,NOL-ALB-01853,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00842,NOL-ALB-01833,danno_carrozzeria,cerchio anteriore,alta,negativo,si,3,it
+COM-ALB-00843,NOL-ALB-01888,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00844,NOL-ALB-01881,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00845,NOL-ALB-01853,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00846,NOL-ALB-01892,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,1,it
+COM-ALB-00847,NOL-ALB-01889,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00848,NOL-ALB-01838,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00849,NOL-ALB-01833,danno_carrozzeria,fanale posteriore,media,negativo,si,7,it
+COM-ALB-00850,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00851,NOL-ALB-01820,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00852,NOL-ALB-01810,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00853,NOL-ALB-01833,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00854,NOL-ALB-01802,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00855,NOL-ALB-01826,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00856,NOL-ALB-01910,guasto_meccanico,frizione,bassa,negativo,si,1,it
+COM-ALB-00857,NOL-ALB-01973,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00858,NOL-ALB-01918,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00859,NOL-ALB-01925,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00860,NOL-ALB-01900,danno_carrozzeria,specchietto destro,media,negativo,si,10,it
+COM-ALB-00861,NOL-ALB-01964,danno_carrozzeria,portiera lato guida,bassa,neutro,si,1,it
+COM-ALB-00862,NOL-ALB-01961,incidente_sinistro,,media,negativo,si,12,it
+COM-ALB-00863,NOL-ALB-01996,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00864,NOL-ALB-02000,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00865,NOL-ALB-01950,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00866,,richiesta_info,,bassa,neutro,no,,it
+COM-ALB-00867,NOL-ALB-01905,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00868,NOL-ALB-01937,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00869,NOL-ALB-02004,incidente_sinistro,,alta,negativo,si,22,it
+COM-ALB-00870,NOL-ALB-01950,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00871,NOL-ALB-01906,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,6,it
+COM-ALB-00872,NOL-ALB-01958,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-ALB-00873,NOL-ALB-01983,assistenza_stradale,assistenza,bassa,negativo,si,4,it
+COM-ALB-00874,NOL-ALB-01993,modifica_prenotazione,,bassa,neutro,no,,it
+COM-ALB-00875,NOL-ALB-01936,danno_carrozzeria,specchietto destro,bassa,negativo,si,8,it
+COM-ALB-00876,NOL-ALB-01985,danno_carrozzeria,portiera lato guida,media,neutro,si,1,it
+COM-ALB-00877,NOL-ALB-01993,reclamo_addebito,,media,negativo,no,,it
+COM-ALB-00878,NOL-ALB-01905,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00879,NOL-ALB-01964,danno_carrozzeria,fanale posteriore,bassa,negativo,si,11,it
+COM-ALB-00880,NOL-ALB-01995,danno_carrozzeria,cerchio anteriore,media,negativo,si,14,it
+COM-ALB-00881,NOL-ALB-01918,danno_carrozzeria,fanale posteriore,bassa,negativo,si,2,it
+COM-ALB-00882,NOL-ALB-01985,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00883,NOL-ALB-01927,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-ALB-00884,NOL-ALB-01911,cancellazione,,bassa,neutro,no,,it
+COM-ALB-00885,NOL-ALB-01918,danno_carrozzeria,parafango anteriore,bassa,negativo,no,,it
+COM-ALB-00886,NOL-ALB-01958,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00887,NOL-ALB-01959,feedback_positivo,,bassa,positivo,no,,it
+COM-ALB-00888,NOL-ALB-01982,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-ALB-00889,NOL-ALB-01907,cancellazione,,bassa,neutro,no,,it

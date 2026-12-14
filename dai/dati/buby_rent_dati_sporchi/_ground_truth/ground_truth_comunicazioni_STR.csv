@@ -383,3 +383,498 @@ COM-STR-00381,NOL-STR-00919,danno_carrozzeria,paraurti posteriore,alta,neutro,si
 COM-STR-00382,NOL-STR-00738,multa_ztl_pedaggio,,bassa,neutro,no,,it
 COM-STR-00383,NOL-STR-00921,guasto_meccanico,,bassa,neutro,si,1,it
 COM-STR-00384,NOL-STR-00889,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00385,NOL-STR-00979,danno_carrozzeria,cerchio anteriore,media,negativo,no,,it
+COM-STR-00386,NOL-STR-00931,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,7,it
+COM-STR-00387,NOL-STR-00922,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00388,NOL-STR-00971,cancellazione,,bassa,neutro,no,,it
+COM-STR-00389,NOL-STR-00922,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00390,NOL-STR-00946,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00391,NOL-STR-00931,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00392,NOL-STR-00948,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-STR-00393,NOL-STR-00978,cancellazione,,bassa,neutro,no,,it
+COM-STR-00394,NOL-STR-00922,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00395,NOL-STR-00947,cancellazione,,bassa,neutro,no,,it
+COM-STR-00396,NOL-STR-00931,danno_carrozzeria,portiera lato guida,bassa,negativo,no,,it
+COM-STR-00397,NOL-STR-00924,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00398,NOL-STR-00974,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00399,NOL-STR-00944,cancellazione,,bassa,neutro,no,,it
+COM-STR-00400,NOL-STR-00954,foratura,pneumatico,media,negativo,si,4,it
+COM-STR-00401,NOL-STR-00946,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00402,NOL-STR-00928,danno_carrozzeria,paraurti posteriore,bassa,neutro,no,,it
+COM-STR-00403,NOL-STR-00934,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00404,NOL-STR-00948,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00405,NOL-STR-00944,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-STR-00406,NOL-STR-00965,cancellazione,,bassa,neutro,no,,it
+COM-STR-00407,NOL-STR-00978,cancellazione,,bassa,neutro,no,,it
+COM-STR-00408,NOL-STR-00941,guasto_elettrico_batteria,batteria,media,negativo,si,5,it
+COM-STR-00409,NOL-STR-00931,danno_carrozzeria,paraurti posteriore,media,neutro,no,,it
+COM-STR-00410,NOL-STR-00955,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,5,it
+COM-STR-00411,NOL-STR-00956,cancellazione,,bassa,neutro,no,,it
+COM-STR-00412,NOL-STR-00928,danno_carrozzeria,cerchio anteriore,media,neutro,si,3,it
+COM-STR-00413,NOL-STR-00924,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00414,NOL-STR-00964,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00415,NOL-STR-00980,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00416,NOL-STR-00979,danno_carrozzeria,paraurti posteriore,alta,negativo,si,8,it
+COM-STR-00417,NOL-STR-00934,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00418,NOL-STR-00937,foratura,pneumatico,bassa,negativo,si,3,it
+COM-STR-00419,NOL-STR-00967,cancellazione,,bassa,neutro,no,,it
+COM-STR-00420,NOL-STR-00971,cancellazione,,bassa,neutro,no,,it
+COM-STR-00421,NOL-STR-00979,danno_carrozzeria,paraurti posteriore,media,neutro,si,14,it
+COM-STR-00422,NOL-STR-00991,incidente_sinistro,,alta,negativo,si,25,it
+COM-STR-00423,NOL-STR-00985,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00424,NOL-STR-01025,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00425,NOL-STR-01004,incidente_sinistro,,media,negativo,si,11,it
+COM-STR-00426,NOL-STR-00991,incidente_sinistro,,media,negativo,si,8,it
+COM-STR-00427,NOL-STR-01036,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00428,NOL-STR-01010,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00429,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00430,NOL-STR-01027,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-STR-00431,NOL-STR-01039,danno_carrozzeria,specchietto destro,media,negativo,si,9,it
+COM-STR-00432,NOL-STR-01007,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00433,NOL-STR-00999,guasto_elettrico_batteria,batteria,bassa,negativo,si,1,it
+COM-STR-00434,NOL-STR-00986,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,1,it
+COM-STR-00435,NOL-STR-01035,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00436,NOL-STR-01015,cancellazione,,bassa,neutro,no,,it
+COM-STR-00437,NOL-STR-01047,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00438,NOL-STR-01003,danno_carrozzeria,specchietto destro,alta,negativo,si,5,it
+COM-STR-00439,NOL-STR-01033,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00440,NOL-STR-01037,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00441,NOL-STR-01035,assistenza_stradale,assistenza,bassa,negativo,si,5,it
+COM-STR-00442,NOL-STR-00995,foratura,pneumatico,bassa,negativo,si,2,it
+COM-STR-00443,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00444,NOL-STR-01021,danno_carrozzeria,portiera lato guida,bassa,negativo,si,8,it
+COM-STR-00445,NOL-STR-01015,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00446,NOL-STR-01010,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00447,NOL-STR-01021,danno_carrozzeria,specchietto destro,alta,neutro,si,7,it
+COM-STR-00448,NOL-STR-01009,incidente_sinistro,,alta,negativo,si,15,it
+COM-STR-00449,NOL-STR-01039,danno_carrozzeria,portiera lato guida,bassa,negativo,si,9,it
+COM-STR-00450,NOL-STR-01037,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00451,NOL-STR-01037,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00452,NOL-STR-01081,danno_carrozzeria,portiera lato guida,bassa,neutro,si,4,it
+COM-STR-00453,NOL-STR-01072,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00454,NOL-STR-01051,cancellazione,,bassa,neutro,no,,it
+COM-STR-00455,NOL-STR-01063,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00456,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00457,NOL-STR-01097,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,4,it
+COM-STR-00458,NOL-STR-01067,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00459,NOL-STR-01050,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00460,NOL-STR-01066,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00461,NOL-STR-01099,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-STR-00462,NOL-STR-01063,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00463,NOL-STR-01092,cancellazione,,bassa,neutro,no,,it
+COM-STR-00464,NOL-STR-01065,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00465,NOL-STR-01083,assistenza_stradale,assistenza,bassa,negativo,si,5,it
+COM-STR-00466,NOL-STR-01091,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00467,NOL-STR-01054,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,1,it
+COM-STR-00468,NOL-STR-01054,danno_carrozzeria,portiera lato guida,alta,negativo,si,10,it
+COM-STR-00469,NOL-STR-01083,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00470,NOL-STR-01075,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00471,NOL-STR-01051,cancellazione,,bassa,neutro,no,,it
+COM-STR-00472,NOL-STR-01099,foratura,pneumatico,alta,negativo,si,6,it
+COM-STR-00473,NOL-STR-01081,danno_carrozzeria,parafango anteriore,media,neutro,si,1,it
+COM-STR-00474,NOL-STR-01098,danno_carrozzeria,specchietto destro,bassa,negativo,si,9,it
+COM-STR-00475,NOL-STR-01055,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00476,NOL-STR-01054,danno_carrozzeria,paraurti posteriore,media,negativo,si,2,it
+COM-STR-00477,NOL-STR-01104,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00478,NOL-STR-01074,incidente_sinistro,,media,negativo,si,9,it
+COM-STR-00479,NOL-STR-01110,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00480,NOL-STR-01081,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,4,it
+COM-STR-00481,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00482,NOL-STR-01101,guasto_meccanico,meccanica,bassa,negativo,si,6,it
+COM-STR-00483,NOL-STR-01098,danno_carrozzeria,portiera lato guida,bassa,neutro,no,,it
+COM-STR-00484,NOL-STR-01081,danno_carrozzeria,portiera lato guida,alta,neutro,si,3,it
+COM-STR-00485,NOL-STR-01089,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-STR-00486,NOL-STR-01054,danno_carrozzeria,paraurti posteriore,media,neutro,si,5,it
+COM-STR-00487,NOL-STR-01163,assistenza_stradale,assistenza,media,negativo,si,5,it
+COM-STR-00488,NOL-STR-01130,danno_carrozzeria,portiera lato guida,media,neutro,si,11,it
+COM-STR-00489,NOL-STR-01168,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00490,NOL-STR-01159,danno_carrozzeria,parafango anteriore,alta,neutro,si,10,it
+COM-STR-00491,NOL-STR-01130,danno_carrozzeria,specchietto destro,media,neutro,si,11,it
+COM-STR-00492,NOL-STR-01113,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00493,NOL-STR-01120,danno_carrozzeria,fanale posteriore,media,neutro,si,4,it
+COM-STR-00494,NOL-STR-01112,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00495,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00496,NOL-STR-01149,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,10,it
+COM-STR-00497,NOL-STR-01161,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00498,NOL-STR-01140,cancellazione,,bassa,neutro,no,,it
+COM-STR-00499,NOL-STR-01120,danno_carrozzeria,parafango anteriore,media,neutro,si,4,it
+COM-STR-00500,NOL-STR-01159,danno_carrozzeria,portiera lato guida,media,negativo,si,10,it
+COM-STR-00501,NOL-STR-01168,cancellazione,,bassa,neutro,no,,it
+COM-STR-00502,NOL-STR-01129,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00503,NOL-STR-01144,cancellazione,,bassa,neutro,no,,it
+COM-STR-00504,NOL-STR-01120,danno_carrozzeria,parafango anteriore,bassa,negativo,si,1,it
+COM-STR-00505,NOL-STR-01180,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00506,NOL-STR-01180,danno_carrozzeria,cerchio anteriore,bassa,negativo,no,,it
+COM-STR-00507,NOL-STR-01146,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00508,NOL-STR-01134,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00509,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00510,NOL-STR-01174,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00511,NOL-STR-01155,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00512,NOL-STR-01180,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00513,NOL-STR-01112,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00514,NOL-STR-01130,danno_carrozzeria,portiera lato guida,bassa,negativo,si,13,it
+COM-STR-00515,NOL-STR-01180,danno_carrozzeria,portiera lato guida,bassa,negativo,si,1,it
+COM-STR-00516,NOL-STR-01169,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00517,NOL-STR-01129,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-STR-00518,NOL-STR-01170,guasto_elettrico_batteria,batteria,media,negativo,si,7,it
+COM-STR-00519,NOL-STR-01171,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00520,NOL-STR-01159,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00521,NOL-STR-01112,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00522,NOL-STR-01165,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00523,NOL-STR-01154,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00524,NOL-STR-01187,cancellazione,,bassa,neutro,no,,it
+COM-STR-00525,NOL-STR-01213,danno_carrozzeria,fanale posteriore,media,neutro,si,8,it
+COM-STR-00526,NOL-STR-01210,incidente_sinistro,,media,negativo,si,13,it
+COM-STR-00527,NOL-STR-01220,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00528,NOL-STR-01232,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00529,NOL-STR-01223,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-STR-00530,NOL-STR-01208,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-STR-00531,NOL-STR-01239,cancellazione,,bassa,neutro,no,,it
+COM-STR-00532,NOL-STR-01238,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-STR-00533,NOL-STR-01201,incidente_sinistro,,media,negativo,si,5,it
+COM-STR-00534,NOL-STR-01226,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00535,NOL-STR-01204,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-STR-00536,NOL-STR-01219,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-STR-00537,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00538,NOL-STR-01236,cancellazione,,bassa,neutro,no,,it
+COM-STR-00539,NOL-STR-01234,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00540,NOL-STR-01206,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00541,NOL-STR-01188,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-STR-00542,NOL-STR-01237,danno_carrozzeria,specchietto destro,bassa,neutro,si,2,it
+COM-STR-00543,NOL-STR-01206,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00544,NOL-STR-01209,foratura,pneumatico,bassa,negativo,si,2,it
+COM-STR-00545,NOL-STR-01228,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00546,NOL-STR-01204,foratura,pneumatico,bassa,negativo,si,5,it
+COM-STR-00547,NOL-STR-01213,danno_carrozzeria,specchietto destro,bassa,neutro,si,9,it
+COM-STR-00548,NOL-STR-01237,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,2,it
+COM-STR-00549,NOL-STR-01187,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00550,NOL-STR-01239,cancellazione,,bassa,neutro,no,,it
+COM-STR-00551,NOL-STR-01232,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00552,NOL-STR-01212,danno_carrozzeria,paraurti posteriore,alta,negativo,no,,it
+COM-STR-00553,NOL-STR-01213,danno_carrozzeria,portiera lato guida,media,neutro,si,8,it
+COM-STR-00554,NOL-STR-01274,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,11,it
+COM-STR-00555,NOL-STR-01293,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00556,NOL-STR-01292,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00557,NOL-STR-01291,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00558,NOL-STR-01297,danno_carrozzeria,paraurti posteriore,alta,neutro,si,1,it
+COM-STR-00559,NOL-STR-01267,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00560,NOL-STR-01245,assistenza_stradale,assistenza,bassa,negativo,si,3,it
+COM-STR-00561,NOL-STR-01265,danno_carrozzeria,fanale posteriore,bassa,neutro,si,2,it
+COM-STR-00562,NOL-STR-01293,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00563,NOL-STR-01261,danno_carrozzeria,paraurti posteriore,alta,neutro,si,10,it
+COM-STR-00564,NOL-STR-01300,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00565,NOL-STR-01266,cancellazione,,bassa,neutro,no,,it
+COM-STR-00566,NOL-STR-01252,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00567,NOL-STR-01293,foratura,pneumatico,alta,negativo,si,7,it
+COM-STR-00568,NOL-STR-01295,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00569,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00570,NOL-STR-01265,danno_carrozzeria,parafango anteriore,bassa,neutro,si,13,it
+COM-STR-00571,NOL-STR-01285,cancellazione,,bassa,neutro,no,,it
+COM-STR-00572,NOL-STR-01283,assistenza_stradale,assistenza,bassa,negativo,si,4,it
+COM-STR-00573,NOL-STR-01279,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00574,NOL-STR-01249,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00575,NOL-STR-01265,danno_carrozzeria,parafango anteriore,bassa,negativo,si,12,it
+COM-STR-00576,NOL-STR-01261,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,3,it
+COM-STR-00577,NOL-STR-01297,danno_carrozzeria,parafango anteriore,bassa,neutro,si,9,it
+COM-STR-00578,NOL-STR-01270,cancellazione,,bassa,neutro,no,,it
+COM-STR-00579,NOL-STR-01281,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00580,NOL-STR-01265,danno_carrozzeria,paraurti posteriore,media,negativo,si,7,it
+COM-STR-00581,NOL-STR-01280,cancellazione,,bassa,neutro,no,,it
+COM-STR-00582,NOL-STR-01257,danno_carrozzeria,portiera lato guida,media,negativo,si,13,it
+COM-STR-00583,,richiesta_info,,bassa,neutro,no,,de
+COM-STR-00584,NOL-STR-01256,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00585,NOL-STR-01266,furto_smarrimento,,alta,negativo,no,,it
+COM-STR-00586,NOL-STR-01261,danno_carrozzeria,cerchio anteriore,media,negativo,no,,it
+COM-STR-00587,NOL-STR-01248,foratura,pneumatico,bassa,negativo,si,1,it
+COM-STR-00588,NOL-STR-01261,danno_carrozzeria,paraurti posteriore,media,negativo,si,1,it
+COM-STR-00589,NOL-STR-01284,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,3,it
+COM-STR-00590,NOL-STR-01318,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00591,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00592,NOL-STR-01343,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00593,NOL-STR-01350,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-STR-00594,NOL-STR-01309,cancellazione,,bassa,neutro,no,,it
+COM-STR-00595,NOL-STR-01338,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00596,NOL-STR-01306,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-STR-00597,NOL-STR-01320,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00598,NOL-STR-01346,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00599,NOL-STR-01335,assistenza_stradale,assistenza,bassa,negativo,si,3,en
+COM-STR-00600,NOL-STR-01310,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,6,it
+COM-STR-00601,NOL-STR-01333,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00602,NOL-STR-01321,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00603,NOL-STR-01347,danno_carrozzeria,cerchio anteriore,media,neutro,no,,it
+COM-STR-00604,NOL-STR-01355,guasto_elettrico_batteria,display,bassa,negativo,si,6,it
+COM-STR-00605,NOL-STR-01307,guasto_meccanico,freni,bassa,negativo,si,1,it
+COM-STR-00606,NOL-STR-01347,danno_carrozzeria,portiera lato guida,media,neutro,si,12,it
+COM-STR-00607,NOL-STR-01325,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-STR-00608,NOL-STR-01330,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00609,NOL-STR-01329,cancellazione,,bassa,neutro,no,,it
+COM-STR-00610,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00611,NOL-STR-01316,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00612,NOL-STR-01320,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00613,NOL-STR-01328,foratura,pneumatico,bassa,negativo,si,1,it
+COM-STR-00614,NOL-STR-01318,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00615,NOL-STR-01317,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00616,NOL-STR-01311,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00617,NOL-STR-01347,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00618,NOL-STR-01337,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00619,NOL-STR-01319,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00620,NOL-STR-01309,cancellazione,,bassa,neutro,no,,it
+COM-STR-00621,NOL-STR-01347,assistenza_stradale,assistenza,bassa,negativo,si,5,it
+COM-STR-00622,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00623,NOL-STR-01412,cancellazione,,bassa,neutro,no,,it
+COM-STR-00624,NOL-STR-01406,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-STR-00625,NOL-STR-01423,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00626,NOL-STR-01398,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00627,NOL-STR-01387,danno_carrozzeria,paraurti posteriore,media,neutro,si,3,it
+COM-STR-00628,NOL-STR-01428,incidente_sinistro,,media,negativo,si,17,it
+COM-STR-00629,NOL-STR-01368,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00630,NOL-STR-01368,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00631,NOL-STR-01382,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00632,NOL-STR-01413,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00633,NOL-STR-01389,guasto_meccanico,cambio,bassa,negativo,si,6,it
+COM-STR-00634,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00635,NOL-STR-01399,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00636,NOL-STR-01398,cancellazione,,bassa,neutro,no,,it
+COM-STR-00637,NOL-STR-01426,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-STR-00638,NOL-STR-01399,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00639,NOL-STR-01368,danno_carrozzeria,portiera lato guida,bassa,neutro,si,3,it
+COM-STR-00640,NOL-STR-01399,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00641,NOL-STR-01402,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00642,NOL-STR-01406,guasto_meccanico,meccanica,media,negativo,si,1,it
+COM-STR-00643,NOL-STR-01410,richiesta_info,,bassa,neutro,no,,en
+COM-STR-00644,NOL-STR-01399,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00645,NOL-STR-01394,danno_carrozzeria,cerchio anteriore,media,neutro,no,,it
+COM-STR-00646,NOL-STR-01368,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00647,NOL-STR-01429,foratura,pneumatico,bassa,negativo,si,1,it
+COM-STR-00648,NOL-STR-01399,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00649,NOL-STR-01369,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00650,NOL-STR-01387,danno_carrozzeria,parafango anteriore,alta,negativo,si,6,it
+COM-STR-00651,NOL-STR-01382,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00652,NOL-STR-01464,danno_carrozzeria,portiera lato guida,bassa,neutro,si,10,it
+COM-STR-00653,NOL-STR-01446,danno_carrozzeria,parafango anteriore,bassa,neutro,si,13,it
+COM-STR-00654,NOL-STR-01475,cancellazione,,bassa,neutro,no,,it
+COM-STR-00655,NOL-STR-01445,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00656,NOL-STR-01469,cancellazione,,bassa,neutro,no,,it
+COM-STR-00657,NOL-STR-01466,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00658,NOL-STR-01466,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00659,NOL-STR-01464,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00660,NOL-STR-01483,incidente_sinistro,,media,negativo,si,23,it
+COM-STR-00661,NOL-STR-01464,danno_carrozzeria,parafango anteriore,bassa,negativo,si,10,it
+COM-STR-00662,NOL-STR-01478,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00663,NOL-STR-01469,cancellazione,,bassa,neutro,no,,it
+COM-STR-00664,NOL-STR-01434,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-STR-00665,NOL-STR-01490,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00666,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00667,NOL-STR-01444,incidente_sinistro,,media,negativo,si,14,it
+COM-STR-00668,NOL-STR-01431,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00669,NOL-STR-01446,danno_carrozzeria,portiera lato guida,alta,neutro,si,11,it
+COM-STR-00670,NOL-STR-01478,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00671,NOL-STR-01456,guasto_meccanico,freni,bassa,negativo,si,2,it
+COM-STR-00672,NOL-STR-01446,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,7,it
+COM-STR-00673,NOL-STR-01464,danno_carrozzeria,specchietto destro,bassa,negativo,si,2,it
+COM-STR-00674,NOL-STR-01434,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00675,NOL-STR-01449,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-STR-00676,NOL-STR-01453,guasto_meccanico,frizione,bassa,negativo,si,3,it
+COM-STR-00677,NOL-STR-01460,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-STR-00678,NOL-STR-01461,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00679,NOL-STR-01468,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00680,NOL-STR-01457,cancellazione,,bassa,neutro,no,,it
+COM-STR-00681,NOL-STR-01474,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00682,NOL-STR-01434,guasto_meccanico,climatizzatore,bassa,negativo,si,5,it
+COM-STR-00683,NOL-STR-01434,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00684,NOL-STR-01519,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00685,NOL-STR-01541,cancellazione,,bassa,neutro,no,,it
+COM-STR-00686,NOL-STR-01540,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-STR-00687,NOL-STR-01548,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-STR-00688,NOL-STR-01551,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00689,NOL-STR-01522,foratura,pneumatico,alta,negativo,si,6,it
+COM-STR-00690,NOL-STR-01533,incidente_sinistro,,media,negativo,si,16,it
+COM-STR-00691,NOL-STR-01524,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00692,NOL-STR-01534,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00693,NOL-STR-01518,cancellazione,,bassa,neutro,no,,it
+COM-STR-00694,NOL-STR-01525,danno_carrozzeria,portiera lato guida,media,neutro,si,6,it
+COM-STR-00695,NOL-STR-01536,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-STR-00696,NOL-STR-01540,guasto_meccanico,freni,bassa,negativo,si,5,it
+COM-STR-00697,NOL-STR-01548,danno_carrozzeria,portiera lato guida,media,neutro,no,,it
+COM-STR-00698,NOL-STR-01503,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00699,NOL-STR-01538,danno_carrozzeria,specchietto destro,bassa,neutro,no,,it
+COM-STR-00700,NOL-STR-01548,danno_carrozzeria,paraurti posteriore,alta,neutro,si,7,it
+COM-STR-00701,NOL-STR-01495,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00702,NOL-STR-01548,danno_carrozzeria,specchietto destro,media,negativo,si,1,it
+COM-STR-00703,NOL-STR-01536,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00704,NOL-STR-01538,danno_carrozzeria,paraurti posteriore,media,negativo,si,13,it
+COM-STR-00705,NOL-STR-01511,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00706,NOL-STR-01543,danno_carrozzeria,portiera lato guida,media,neutro,si,2,it
+COM-STR-00707,NOL-STR-01529,guasto_meccanico,climatizzatore,media,negativo,si,6,it
+COM-STR-00708,NOL-STR-01538,danno_carrozzeria,parafango anteriore,bassa,negativo,si,10,it
+COM-STR-00709,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00710,NOL-STR-01505,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00711,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00712,NOL-STR-01545,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00713,NOL-STR-01548,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00714,NOL-STR-01542,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00715,NOL-STR-01503,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00716,NOL-STR-01551,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00717,NOL-STR-01503,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00718,NOL-STR-01514,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00719,NOL-STR-01506,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00720,NOL-STR-01566,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-STR-00721,NOL-STR-01606,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00722,NOL-STR-01624,danno_carrozzeria,paraurti posteriore,alta,neutro,si,8,it
+COM-STR-00723,NOL-STR-01606,cancellazione,,bassa,neutro,no,,it
+COM-STR-00724,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00725,NOL-STR-01570,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00726,NOL-STR-01572,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00727,NOL-STR-01600,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-STR-00728,NOL-STR-01557,guasto_meccanico,climatizzatore,media,negativo,si,7,it
+COM-STR-00729,NOL-STR-01570,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00730,NOL-STR-01582,assistenza_stradale,assistenza,bassa,negativo,si,2,it
+COM-STR-00731,NOL-STR-01591,cancellazione,,bassa,neutro,no,,it
+COM-STR-00732,NOL-STR-01611,danno_carrozzeria,cerchio anteriore,media,negativo,si,6,it
+COM-STR-00733,NOL-STR-01618,danno_carrozzeria,portiera lato guida,media,negativo,si,6,it
+COM-STR-00734,NOL-STR-01587,cancellazione,,bassa,neutro,no,,it
+COM-STR-00735,NOL-STR-01570,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00736,NOL-STR-01618,danno_carrozzeria,parafango anteriore,media,negativo,si,3,it
+COM-STR-00737,NOL-STR-01603,cancellazione,,bassa,neutro,no,,it
+COM-STR-00738,NOL-STR-01611,danno_carrozzeria,specchietto destro,media,negativo,no,,it
+COM-STR-00739,NOL-STR-01595,cancellazione,,bassa,neutro,no,,it
+COM-STR-00740,NOL-STR-01583,guasto_meccanico,cambio,bassa,negativo,si,4,it
+COM-STR-00741,NOL-STR-01568,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00742,NOL-STR-01603,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00743,NOL-STR-01609,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00744,NOL-STR-01610,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00745,NOL-STR-01608,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00746,NOL-STR-01612,incidente_sinistro,,alta,negativo,si,19,it
+COM-STR-00747,NOL-STR-01614,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00748,NOL-STR-01590,assistenza_stradale,assistenza,media,negativo,si,6,it
+COM-STR-00749,NOL-STR-01616,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,3,it
+COM-STR-00750,NOL-STR-01655,danno_carrozzeria,parafango anteriore,media,negativo,si,6,it
+COM-STR-00751,NOL-STR-01659,danno_carrozzeria,fanale posteriore,media,negativo,si,6,it
+COM-STR-00752,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00753,NOL-STR-01652,danno_carrozzeria,portiera lato guida,alta,neutro,si,2,it
+COM-STR-00754,NOL-STR-01701,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00755,NOL-STR-01733,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00756,NOL-STR-01740,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00757,NOL-STR-01640,incidente_sinistro,,alta,negativo,si,21,it
+COM-STR-00758,NOL-STR-01679,guasto_meccanico,freni,bassa,negativo,si,3,it
+COM-STR-00759,NOL-STR-01728,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,2,it
+COM-STR-00760,NOL-STR-01653,danno_carrozzeria,fanale posteriore,media,neutro,si,3,it
+COM-STR-00761,NOL-STR-01702,guasto_meccanico,climatizzatore,bassa,negativo,si,3,it
+COM-STR-00762,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00763,NOL-STR-01662,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-STR-00764,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00765,NOL-STR-01709,cancellazione,,bassa,neutro,no,,it
+COM-STR-00766,NOL-STR-01649,incidente_sinistro,,alta,negativo,si,19,it
+COM-STR-00767,NOL-STR-01632,cancellazione,,bassa,neutro,no,,it
+COM-STR-00768,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00769,NOL-STR-01677,guasto_elettrico_batteria,display,media,negativo,si,6,it
+COM-STR-00770,NOL-STR-01698,cancellazione,,bassa,neutro,no,,it
+COM-STR-00771,NOL-STR-01736,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00772,NOL-STR-01688,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-STR-00773,NOL-STR-01702,cancellazione,,bassa,neutro,no,,it
+COM-STR-00774,NOL-STR-01693,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00775,NOL-STR-01638,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00776,NOL-STR-01705,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00777,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00778,NOL-STR-01685,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00779,NOL-STR-01683,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-STR-00780,NOL-STR-01652,danno_carrozzeria,paraurti posteriore,media,negativo,si,4,it
+COM-STR-00781,NOL-STR-01636,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-STR-00782,NOL-STR-01702,cancellazione,,bassa,neutro,no,,it
+COM-STR-00783,NOL-STR-01681,danno_carrozzeria,portiera lato guida,bassa,negativo,si,5,it
+COM-STR-00784,NOL-STR-01670,foratura,pneumatico,bassa,negativo,si,6,it
+COM-STR-00785,NOL-STR-01733,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00786,NOL-STR-01647,danno_carrozzeria,specchietto destro,bassa,negativo,no,,it
+COM-STR-00787,NOL-STR-01766,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-STR-00788,NOL-STR-01745,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00789,NOL-STR-01781,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00790,NOL-STR-01836,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00791,NOL-STR-01755,guasto_elettrico_batteria,display,bassa,negativo,si,6,it
+COM-STR-00792,NOL-STR-01798,cancellazione,,bassa,neutro,no,,it
+COM-STR-00793,NOL-STR-01777,danno_carrozzeria,specchietto destro,alta,neutro,no,,it
+COM-STR-00794,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00795,NOL-STR-01777,danno_carrozzeria,paraurti posteriore,media,negativo,si,6,it
+COM-STR-00796,NOL-STR-01796,danno_carrozzeria,portiera lato guida,bassa,negativo,si,9,it
+COM-STR-00797,NOL-STR-01789,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00798,NOL-STR-01789,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00799,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00800,NOL-STR-01796,danno_carrozzeria,cerchio anteriore,alta,negativo,si,8,it
+COM-STR-00801,NOL-STR-01788,assistenza_stradale,assistenza,bassa,negativo,si,1,it
+COM-STR-00802,NOL-STR-01754,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00803,NOL-STR-01777,danno_carrozzeria,fanale posteriore,media,neutro,si,2,it
+COM-STR-00804,NOL-STR-01796,danno_carrozzeria,cerchio anteriore,media,neutro,si,6,it
+COM-STR-00805,NOL-STR-01822,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00806,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00807,NOL-STR-01786,guasto_meccanico,climatizzatore,bassa,negativo,si,7,it
+COM-STR-00808,NOL-STR-01831,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00809,NOL-STR-01777,danno_carrozzeria,fanale posteriore,bassa,neutro,si,8,it
+COM-STR-00810,NOL-STR-01786,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,1,it
+COM-STR-00811,NOL-STR-01752,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00812,NOL-STR-01777,danno_carrozzeria,fanale posteriore,bassa,neutro,si,3,it
+COM-STR-00813,NOL-STR-01805,guasto_meccanico,climatizzatore,bassa,negativo,si,1,it
+COM-STR-00814,NOL-STR-01768,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00815,NOL-STR-01777,danno_carrozzeria,fanale posteriore,bassa,neutro,si,5,it
+COM-STR-00816,NOL-STR-01830,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00817,NOL-STR-01853,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00818,NOL-STR-01900,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00819,NOL-STR-01849,cancellazione,,bassa,neutro,no,,it
+COM-STR-00820,NOL-STR-01941,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-STR-00821,NOL-STR-01879,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00822,NOL-STR-01921,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00823,NOL-STR-01927,danno_carrozzeria,cerchio anteriore,media,neutro,si,9,it
+COM-STR-00824,NOL-STR-01884,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00825,NOL-STR-01889,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00826,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00827,NOL-STR-01885,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00828,NOL-STR-01927,danno_carrozzeria,paraurti posteriore,alta,negativo,no,,it
+COM-STR-00829,NOL-STR-01930,danno_carrozzeria,parafango anteriore,bassa,negativo,si,6,it
+COM-STR-00830,NOL-STR-01872,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-STR-00831,NOL-STR-01885,danno_carrozzeria,cerchio anteriore,media,negativo,si,1,it
+COM-STR-00832,NOL-STR-01919,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00833,NOL-STR-01911,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00834,NOL-STR-01904,guasto_elettrico_batteria,batteria,bassa,negativo,si,2,it
+COM-STR-00835,NOL-STR-01847,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00836,NOL-STR-01844,danno_carrozzeria,parafango anteriore,media,negativo,si,4,it
+COM-STR-00837,NOL-STR-01899,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00838,NOL-STR-01911,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00839,NOL-STR-01931,danno_carrozzeria,specchietto destro,bassa,neutro,si,1,it
+COM-STR-00840,NOL-STR-01921,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00841,NOL-STR-01923,cancellazione,,bassa,neutro,no,,it
+COM-STR-00842,NOL-STR-01931,danno_carrozzeria,specchietto destro,media,neutro,si,14,it
+COM-STR-00843,NOL-STR-01932,cancellazione,,bassa,neutro,no,,it
+COM-STR-00844,NOL-STR-01846,danno_carrozzeria,paraurti posteriore,media,negativo,no,,it
+COM-STR-00845,NOL-STR-01897,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00846,,richiesta_info,,bassa,neutro,no,,it
+COM-STR-00847,NOL-STR-02002,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00848,NOL-STR-02014,cancellazione,,bassa,neutro,no,,it
+COM-STR-00849,NOL-STR-01966,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00850,NOL-STR-01990,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00851,NOL-STR-01949,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-STR-00852,NOL-STR-02007,cancellazione,,bassa,neutro,no,,it
+COM-STR-00853,NOL-STR-01987,danno_carrozzeria,fanale posteriore,bassa,negativo,si,14,it
+COM-STR-00854,NOL-STR-01987,danno_carrozzeria,portiera lato guida,bassa,negativo,si,5,it
+COM-STR-00855,NOL-STR-01971,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-STR-00856,NOL-STR-01961,cancellazione,,bassa,neutro,no,,it
+COM-STR-00857,NOL-STR-02049,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00858,NOL-STR-01978,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00859,NOL-STR-01976,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00860,NOL-STR-01963,danno_carrozzeria,specchietto destro,media,negativo,si,10,it
+COM-STR-00861,NOL-STR-01985,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00862,NOL-STR-01990,guasto_meccanico,frizione,bassa,negativo,si,6,it
+COM-STR-00863,NOL-STR-02056,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-STR-00864,NOL-STR-02016,guasto_meccanico,freni,bassa,negativo,si,4,it
+COM-STR-00865,NOL-STR-02027,danno_carrozzeria,portiera lato guida,alta,negativo,si,9,it
+COM-STR-00866,NOL-STR-01963,modifica_prenotazione,,bassa,neutro,no,,it
+COM-STR-00867,NOL-STR-01960,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-STR-00868,NOL-STR-01953,danno_carrozzeria,parafango anteriore,alta,negativo,si,11,it
+COM-STR-00869,NOL-STR-02014,cancellazione,,bassa,neutro,no,,it
+COM-STR-00870,NOL-STR-01985,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-STR-00871,NOL-STR-01999,feedback_positivo,,bassa,positivo,no,,it
+COM-STR-00872,NOL-STR-01964,cancellazione,,bassa,neutro,no,,it
+COM-STR-00873,NOL-STR-02037,foratura,pneumatico,bassa,negativo,si,6,it
+COM-STR-00874,NOL-STR-02008,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-STR-00875,NOL-STR-01948,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00876,NOL-STR-01980,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-STR-00877,NOL-STR-01960,guasto_meccanico,frizione,bassa,negativo,si,4,it
+COM-STR-00878,NOL-STR-01971,reclamo_addebito,,media,negativo,no,,it
+COM-STR-00879,NOL-STR-01945,feedback_positivo,,bassa,positivo,no,,it

@@ -52,7 +52,7 @@ Ogni settimana il referente manda al cliente un breve stato scritto (richiesto d
 Dati sintetici: nessuna persona o azienda reale. Periodo: 01/11/2025 – 10/11/2026. Sedi: `TOR` (Torino Lingotto), `ALB` (Alba), `BAR` (Bardonecchia), `STR` (Stresa), `CAS` (Casale Monferrato). Dettagli sui difetti presenti nei dati grezzi in `dati/README_dati_sporchi.md`.
 
 ```
-files/                          anagrafiche: sedi, flotta (64 veicoli), tariffe
+files/                          anagrafiche: sedi, flotta (150 veicoli), tariffe
 dati/buby_rent_dati_sporchi/    dati grezzi per sede: noleggi, manutenzioni, comunicazioni
 dati/buby_rent_dati_sporchi/_ground_truth/   etichette corrette e log dei difetti: SOLO per valutare
 dati/Notebooks_Buby_Rent/       notebook della pipeline
@@ -67,7 +67,7 @@ cd dati/Notebooks_Buby_Rent
 jupyter nbconvert --to notebook --execute --inplace 01_data_noleggi.ipynb
 ```
 
-Volumi puliti: 4.997 noleggi, 861 interventi di manutenzione, 2.181 comunicazioni.
+Volumi puliti: 11.402 noleggi, 1.865 interventi di manutenzione, 5.033 comunicazioni.
 
 Le comunicazioni pulite **non hanno ancora etichette**: la classificazione è la componente AI ancora da fare (sezione 5). Il collegamento tra messaggi e noleggi (`id_noleggio_corretto`) concorda al 90,05% con il ground truth: alcune richieste di informazioni vengono collegate a un noleggio vicino. Quando ci sarà il classificatore, il notebook 03 potrà escluderle di nuovo (con le categorie si arrivava al 95%).
 
@@ -106,9 +106,9 @@ L'app importa CSV con `python -m app.import_csv` (`../buby-rent/api/app/import_c
 
 | File | Colonne | Righe |
 | --- | --- | --- |
-| `veicoli.csv` | `sede, citta, tipo, targa, stato, km` | 64 |
-| `prenotazioni.csv` | `email_cliente, nome_cliente, targa, inizio, fine, stato` | 4.905 |
-| `segnalazioni.csv` | `email_mittente, oggetto, testo, ricevuta_il, targa, categoria, urgenza, sintesi, targa_estratta` | 1.388 |
+| `veicoli.csv` | `sede, citta, tipo, targa, stato, km` | 150 |
+| `prenotazioni.csv` | `email_cliente, nome_cliente, targa, inizio, fine, stato` | 11.306 |
+| `segnalazioni.csv` | `email_mittente, oggetto, testo, ricevuta_il, targa, categoria, urgenza, sintesi, targa_estratta` | 3.439 |
 
 Verificati con l'importatore di WSA su un database di prova: tutte le righe importate, nessuna scartata.
 

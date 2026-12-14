@@ -152,7 +152,7 @@ COM-BAR-00086,NOL-BAR-00219,2026-04-04 03:38:00,telefonata_trascritta,cliente,36
 COM-BAR-00087,NOL-BAR-00219,2026-05-04 00:00:00,nota_tecnico,tecnico,Fabio,,"BAR-07 - CAI RICEVUTO, CONTROPARTE IDENTIFICATA, IN ATTESA PERIZIA. FERMO 23GG. LUCA B."
 COM-BAR-00088,NOL-BAR-00201,2026-04-09 15:00:00,telefonata_trascritta,cliente,3517135027,,"trascr. chiamata ore 16:13 (op. simona) - cliente nicolò moretti: ho chiuso le chiavi dentro il mezzo a rochemolles, potete aiutarmi?"
 COM-BAR-00089,NOL-BAR-00225,2026-04-10 00:00:00,sms,cliente,3595500805,,"sto arrivando ma ho incidente in tangenziale, tra 2 ore sono da voi"
-COM-BAR-00090,NOL-BAR-00225,2026-04-10 13:43:00,nota_tecnico,tecnico,Stefano,,BAR-04: portiera lato guida -> leggera ammaccatura. ritocco vernice // no fermo
+COM-BAR-00090,NOL-BAR-00171,2026-04-10 13:43:00,nota_tecnico,tecnico,Stefano,,BAR-04: portiera lato guida -> leggera ammaccatura. ritocco vernice // no fermo
 COM-BAR-00091,NOL-BAR-00196,2026-04-12 11:26:00,whatsapp,cliente,3820064464,,"ritardo di 2h per ritardo del treno, scusate. Mezzo Dacia Duster"
 COM-BAR-00092,NOL-BAR-00215,2026-04-14 17:20:00,telefonata_trascritta,cliente,3275038750,,"Trascr. chiamata ore 15:21 (op. Luca) - cliente Elisa: ho aspettato 40 minuti al ritiro perche' il personale non c'era. Servizio pessimo, vorrei un rimborso parziale"
 COM-BAR-00093,NOL-BAR-00242,2026-04-14 22:48:00,email,cliente,alessia.bosio@example.net,Richiesta informazioni,"Gentile Buby Rent,
@@ -378,7 +378,7 @@ Tutto ok, mezzo comodo e consumi bassi. Grazie!
 In attesa di un vostro riscontro
 Elisa Ricci"
 COM-BAR-00230,NOL-BAR-00507,2026-08-14 15:13:00,email,cliente,ebrunetti@example.com,Graffio sul mezzo,Mentre facevo retromarcia a Beaulard ho toccato un palo e si e' rovinato il fanale posteriore. Nessun ferito. Cosa devo fare?
-COM-BAR-00231,NOL-BAR-00552,2026-08-16 11:38:00,email,cliente,matteo.dellavalle@example.net,Richiesta informazioni,"Spett.le Buby Rent,
+COM-BAR-00231,NOL-BAR-00505,2026-08-16 11:38:00,email,cliente,matteo.dellavalle@example.net,Richiesta informazioni,"Spett.le Buby Rent,
 Accettate carte di debito per la cauzione o serve per forza la carta di credito?
 Matteo Dellavalle"
 COM-BAR-00232,NOL-BAR-00507,2026-08-16 19:02:00,nota_tecnico,tecnico,Fabio,,BAR-01: fanale post. -> leggera ammaccatura. da lucidare // no fermo
@@ -484,3 +484,800 @@ COM-BAR-00293,NOL-BAR-00669,2026-11-09 01:40:00,email,cliente,roberto.rossi@exam
 complimenti all'operatore di sede, molto disponibile. prezzo onesto
 distinti saluti
 roberto rossi"
+COM-BAR-00294,NOL-BAR-00694,2026-01-15 19:09:00,whatsapp,cliente,3335756730,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-BAR-00295,NOL-BAR-00694,2026-01-27 13:43:00,sms,cliente,3335756730,,"Al ritiro il mezzo (BAR-08) presentava sporco all'interno (sedili macchiati), segnalo per correttezza."
+COM-BAR-00296,NOL-BAR-00706,2026-03-24 10:47:00,nota_tecnico,tecnico,Davide,,"BAR-08: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Stefano"
+COM-BAR-00297,NOL-BAR-00709,2026-04-11 14:29:00,nota_tecnico,tecnico,Davide,,"BAR-08 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 1gg. L.G."
+COM-BAR-00298,NOL-BAR-00700,2026-03-05 21:51:00,email,cliente,info@colombo83.example.com,Chiarimento fattura,"Salve,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (Toyota RAV4 Hybrid AWD).
+Colombo Meccanica Spa"
+COM-BAR-00299,NOL-BAR-00706,2026-03-26 19:02:00,email,cliente,claudio.amato.420@example.it,Graffio al veicolo,"Egregi signori,
+Segnalo un'ammaccatura su parauri posteriore rilevata su Toyota RAV4 Hybrid AWD a Sauze d'Oulx, il veicolo comunque marcia regolarmente.
+Claudio Amato"
+COM-BAR-00300,NOL-BAR-00731,2026-09-04 12:28:00,whatsapp,cliente,3544941873,,"Al ritiro il mezzo (BAR-08) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza."
+COM-BAR-00301,NOL-BAR-00707,2026-04-01 13:13:00,nota_tecnico,tecnico,Stefano,,"BAR-08: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. Davide"
+COM-BAR-00302,NOL-BAR-00681,2025-11-20 10:36:00,sms,cliente,3357831712,,"Vorrei prolungare il noleggio di Toyota RAV4 Hybrid AWD di altri 2 giorni, il mezzo e' libero?"
+COM-BAR-00303,NOL-BAR-00699,2026-02-23 19:56:00,email,cliente,federica.desantis.450@example.com,Contestazione addebito,"Buongiorno,
+Contesto l'addebito di 120 euro sul noleggio di GV415AB: i chilometri extra non tornano con il contachilometri.
+Distinti saluti
+Federica De Santis"
+COM-BAR-00304,NOL-BAR-00718,2026-06-10 14:29:00,nota_tecnico,tecnico,M.R.,,"BAR-08 - recupero con carro attrezzi da Susa, mezzo rientrato in officina. fermo 7gg. Marco"
+COM-BAR-00305,NOL-BAR-00707,2026-04-07 09:00:00,nota_tecnico,tecnico,L.G.,,"BAR-08: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. L.G."
+COM-BAR-00306,NOL-BAR-00732,2026-09-16 16:03:00,email,cliente,nicola.costa.519@example.org,Grazie!,"Gentile Buby Rent,
+Ottimo servizio alla sede, il veicolo (Toyota RAV4 Hybrid AWD) era in perfetto stato e il ritiro rapidissimo.
+Nicola Costa"
+COM-BAR-00307,NOL-BAR-00709,2026-04-14 12:05:00,whatsapp,cliente,3451403304,,"Chiedo verifica della fattura per GV415AB, l'importo addebitato e' superiore di 120 euro rispetto al preventivo."
+COM-BAR-00308,NOL-BAR-00696,2026-02-04 09:50:00,email,cliente,info@barbieri133.example.com,Ritardo riconsegna,"Buongiorno,
+Ritardo di 4h per coda sulla strada da Oulx, scusate. Mezzo GV415AB
+Distinti saluti
+Barbieri Distribuzione Srl"
+COM-BAR-00309,NOL-BAR-00691,2026-01-16 13:07:00,email,cliente,martina.lombardi.447@example.it,Ritardo riconsegna,"Salve,
+Posso consegnae il mezzo (BAR-08) con 3 ore di ritardo? Il treno da Oulx e' in ritardo.
+Distinti saluti
+Martina Lombardi"
+COM-BAR-00310,NOL-BAR-00697,2026-02-11 09:05:00,whatsapp,cliente,3973576883,,"Grazie mille, tutto perfetto con Toyota RAV4 Hybrid AWD: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-BAR-00311,NOL-BAR-00691,2026-01-16 11:14:00,sms,cliente,3494484470,,Posso consegnare il mezzo (Toyota RAV4 Hybrid AWD) con 3 ore di ritardo? Il treno da Susa e' in ritardo.
+COM-BAR-00312,NOL-BAR-00731,2026-09-06 12:35:00,email,cliente,cristina.bianchi.577@example.com,Guasto GV415AB,"Egregi signori,
+Si e' accesa una spia motore e sento un rumore anomalo su meccanica guidando vicino a Sestriere (BAR-08).
+Cristina Bianchi"
+COM-BAR-00313,NOL-BAR-00710,2026-04-11 15:09:00,modulo_web,cliente,info@amato106.example.org,Richiesta informazioni,"Nome: Amato Edilizia Srl | Email: info@amato106.example.org | Tel: 3963640015 | Messaggio: Buongiorno, possiamo ritirare il mezzo fuori oraro a Bussoleno? Arriviamo in treno la sera."
+COM-BAR-00314,NOL-BAR-00706,2026-03-25 12:49:00,whatsapp,cliente,3797666948,,"Buongiorno, durante il parcheggio vicino a Cesana ho graffiato il fanale psteriore del mezzo (BAR-08). Allego foto appena possibile."
+COM-BAR-00315,NOL-BAR-00680,2025-11-18 20:59:00,sms,cliente,3317556103,,"Buongiorno, possiamo ritirare il mezzo fuori orario a Bardonecchia? Arriviamo in treno la sera."
+COM-BAR-00316,NOL-BAR-00707,2026-04-01 14:46:00,nota_tecnico,tecnico,Elena,,"BAR-08: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. Elena"
+COM-BAR-00317,NOL-BAR-00717,2026-06-07 18:14:00,nota_tecnico,tecnico,Davide,,"BAR-08 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 6gg. L.G."
+COM-BAR-00318,NOL-BAR-00678,2025-11-08 11:15:00,email,cliente,federica.bianchi.433@example.it,Pulizia veicolo,"Buongiorno,
+Al ritiro il mezzo (BAR-08) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza.
+Federica Bianchi"
+COM-BAR-00319,NOL-BAR-00695,2026-02-06 21:20:00,email,cliente,roberta.amato.530@example.it,Ottimo servizio,"Gentile Buby Rent,
+Esperienza eccellente nei dintorni di Exilles, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Grazie e saluti
+Roberta Amato"
+COM-BAR-00320,NOL-BAR-00723,2026-07-16 21:41:00,telefonata_trascritta,cliente,3709768968,,Trascr. chiamata ore 12:32 (op. Chiara) - cliente Matteo Mariani: Si e' accesa una spia motore e sento un rumore anomalo su frizione guidando vicino a Cesana (BAR-08).
+COM-BAR-00321,NOL-BAR-01237,2026-03-04 18:37:00,sms,cliente,3947926519,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-BAR-00322,NOL-BAR-00721,2026-07-08 18:55:00,whatsapp,cliente,3835434469,,Credo di aver dimenticato ombello nel bagagliaio di Toyota RAV4 Hybrid AWD alla riconsegna. Si puo' recuperare?
+COM-BAR-00323,NOL-BAR-00706,2026-03-25 12:01:00,email,cliente,claudio.amato.420@example.it,Danno GV415AB,"Buongiorno,
+Segnalo un'ammaccatura su cerchio anteriore rilevata su GV415AB a Torino, il veicolo comunque marcia regolarmente.
+Claudio Amato"
+COM-BAR-00324,NOL-BAR-00706,2026-03-24 20:53:00,nota_tecnico,tecnico,Marco,,"BAR-08: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. L.G."
+COM-BAR-00325,NOL-BAR-00769,2026-06-20 16:58:00,modulo_web,cliente,info@barbieri133.example.com,Assistenza stradale urgente,"Nome: Barbieri Distribuzione Srl | Email: info@barbieri133.example.com | Tel: 3954681979 | Messaggio: Il mezzo (Jeep Compass 4xe) non parte piu' vicino a Torino, serve urgentemente assistenza stradale / carro attrezzi."
+COM-BAR-00326,NOL-BAR-00746,2026-01-10 16:19:00,nota_tecnico,tecnico,Marco,,"BAR-09: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Davide"
+COM-BAR-00327,NOL-BAR-00771,2026-06-26 16:57:00,nota_tecnico,tecnico,L.G.,,"BAR-09: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. L.G."
+COM-BAR-00328,NOL-BAR-00775,2026-06-27 14:23:00,whatsapp,cliente,3264170559,,"Buongiorno, possiamo ritirare il mezzo fuori orario a Susa? Arriviamo in treno la sera."
+COM-BAR-00329,NOL-BAR-00753,2026-03-17 10:13:00,email,cliente,info@giordano111.example.net,Ottimo servizio,"Egregi signori,
+Esperienza eccellente nei dintorni di Oulx, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Distinti saluti
+Giordano Service Srl"
+COM-BAR-00330,NOL-BAR-00793,2026-10-10 09:28:00,sms,cliente,3222655952,,"Ritardo di 4h per coda sulla strada da Torino, scusate. Mezzo BAR-09"
+COM-BAR-00331,NOL-BAR-00774,2026-06-26 16:49:00,email,cliente,gabriele.esposito.378@example.com,Disdetta,"Salve,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Gabriele Esposito"
+COM-BAR-00332,NOL-BAR-00793,2026-10-11 12:53:00,telefonata_trascritta,cliente,3222655952,,Trascr. chiamata ore 08:51 (op. Franco) - cliente Gerbino Logistica Srl: Posso consegnare il mezzo (GW428BC) con 3 ore di ritardo? Il treno da Toino e' in ritardo.
+COM-BAR-00333,NOL-BAR-00793,2026-10-10 18:15:00,email,cliente,info@gerbino100.example.net,Riconsegna GW428BC,"Salve,
+Posso consegnare il mezzo (GW428BC) con 2 ore di ritardo? Il treno da Sestriere e' in ritardo.
+Grazie e saluti
+Gerbino Logistica Srl"
+COM-BAR-00334,NOL-BAR-00747,2026-01-18 10:39:00,email,cliente,emanuele.dangelo.475@example.org,Problema meccanico,"Salve,
+Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Exilles (GW428BC).
+Grazie e saluti
+Emanuele D'Angelo"
+COM-BAR-00335,NOL-BAR-00742,2025-12-18 10:54:00,sms,cliente,3855255654,,"Al ritiro il mezzo (BAR-09) presentava sprco all'interno (peli animale), segnalo per correttezza."
+COM-BAR-00336,NOL-BAR-00783,2026-08-20 16:39:00,whatsapp,cliente,3366900179,,"Esperienza eccellente nei dintorni di Oulx, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00337,NOL-BAR-00757,2026-04-20 18:09:00,sms,cliente,3644982106,,"Ottimo servizio alla sede, il veicolo (Jeep Copass 4xe) era in perfetto stato e il ritiro rapidissimo."
+COM-BAR-00338,NOL-BAR-00791,2026-10-03 09:43:00,nota_tecnico,tecnico,Elena,,"RIT BAR-09: interno sporco (fango), lavaggio straordinario, addebito pulizia 60 euro. Stefano"
+COM-BAR-00339,NOL-BAR-00753,2026-03-16 13:39:00,email,cliente,info@giordano111.example.net,Preventivo,"Egregi signori,
+Buongiorno, possiamo ritirare il mezzo fuori orario a Bussoleno? Arriviamo in treno la sera.
+Giordano Service Srl"
+COM-BAR-00340,NOL-BAR-00793,2026-10-05 09:27:00,modulo_web,cliente,info@gerbino100.example.net,Ritardo riconsegna,"Nome: Gerbino Logistica Srl | Email: info@gerbino100.example.net | Tel: 3222655952 | Messaggio: Ritardo di 4h per coda sulla strada da Susa, scusate. Mezzo BAR-09"
+COM-BAR-00341,NOL-BAR-01652,2026-06-29 12:37:00,telefonata_trascritta,cliente,3738095953,,"Trascr. chiamata ore 09:14 (op. Franco) - cliente Emanuele Rossi: Buongiorno, possiamo ritirare il mezzo fuori orario a Bardonecchia? Arriviamo in treno la sera."
+COM-BAR-00342,NOL-BAR-00739,2025-11-01 10:09:00,email,cliente,martina.gamba.561@example.it,Annullo noleggio,"Egregi signori,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggo prenotato. Qual e' la penale?
+Grazie e saluti
+Martina Gamba"
+COM-BAR-00343,NOL-BAR-00757,2026-04-17 21:41:00,email,cliente,info@ferrero81.example.com,Guasto GW428BC,"Gentile Buby Rent,
+Si e' accesa una spia motore e sento un rumore anomalo su cambo guidando vicino a Sauze d'Oulx (BAR-09).
+Distinti saluti
+Ferrero Impianti Snc"
+COM-BAR-00344,NOL-BAR-00746,2026-01-11 13:02:00,nota_tecnico,tecnico,M.R.,,"BAR-09: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Marco"
+COM-BAR-00345,NOL-BAR-00793,2026-10-12 08:34:00,whatsapp,cliente,3222655952,,"Non riesco ad arrivare in orario per il rientro di Jeep Compass 4xe, traffico intenso vicino a Bussoleno, arrivo tra 1 ore."
+COM-BAR-00346,NOL-BAR-00742,2025-12-08 09:04:00,email,cliente,martina.costa.468@example.net,Cancellazione prenotazione,"Salve,
+Devo disdire la prenotazione per imprevisto familiare, confermte l'annullamento?
+Distinti saluti
+Martina Costa"
+COM-BAR-00347,NOL-BAR-00794,2026-10-21 15:46:00,email,cliente,info@serra123.example.com,Ritardo riconsegna,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di Jeep Compass 4xe, traffico intenso vicino a Sestriere, arrivo tra 2 ore.
+Grazie e saluti
+Serra Meccanica Spa"
+COM-BAR-00348,NOL-BAR-00743,2025-12-12 10:08:00,email,cliente,giorgio.marchetti.358@example.com,Cancellazione prenotazione,"Egregi signori,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Giorgio Marchetti"
+COM-BAR-00349,NOL-BAR-00794,2026-10-28 08:46:00,email,cliente,info@serra123.example.com,Ritardo riconsegna,"Salve,
+Non rieco ad arrivare in orario per il rientro di GW428BC, traffico intenso vicino a Sauze d'Oulx, arrivo tra 1 ore.
+Grazie e saluti
+Serra Meccanica Spa"
+COM-BAR-00350,NOL-BAR-00784,2026-08-19 14:53:00,email,cliente,sara.barbieri.333@example.it,Chiarimento fattura,"Egregi signori,
+Chiedo verifica della fattura per BAR-09, l'importo addebitato e' superiore di 50 euro rispetto al preventivo.
+Grazie e saluti
+Sara Barbieri"
+COM-BAR-00351,NOL-BAR-00746,2026-01-10 20:10:00,nota_tecnico,tecnico,M.R.,,"BAR-09: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Marco"
+COM-BAR-00352,NOL-BAR-00793,2026-10-06 14:07:00,modulo_web,cliente,info@gerbino100.example.net,Riconsegna GW428BC,Nome: Gerbino Logistica Srl | Email: info@gerbino100.example.net | Tel: 3222655952 | Messaggio: Posso consegnare il mezzo (BAR-09) con 1 ore di ritardo? Il treno da Oulx e' in ritardo.
+COM-BAR-00353,NOL-BAR-00749,2026-01-27 09:01:00,email,cliente,chiara.fontana.556@example.it,Richiesta informazioni,"Egregi signori,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Distinti saluti
+Chiara Fontana"
+COM-BAR-00354,NOL-BAR-00761,2026-05-28 21:17:00,telefonata_trascritta,cliente,3563468345,,Trascr. chiamata ore 13:32 (op. Chiara) - cliente DeSantis Edilizia Srl: Credo di aver dimenticato occhiali da sole nel bagagliaio di Jeep Compass 4xe alla riconsegna. Si puo' recuperare?
+COM-BAR-00355,NOL-BAR-00741,2025-12-04 11:49:00,nota_tecnico,tecnico,Stefano,,"BAR-09 - guasto cambio riscontrato al rientro, ricambio ordinato in officina. fermo 3gg. M.R."
+COM-BAR-00356,NOL-BAR-00771,2026-06-27 08:48:00,email,cliente,info@costa71.example.org,Danno GW428BC,"Egregi signori,
+Purtroppo un sasso/urto in manovra a Sauze d'Oulx ha danneggiato il parafango anteriore (GW428BC), come procediamo?
+Costa Tech Srl"
+COM-BAR-00357,NOL-BAR-00795,2026-10-30 21:08:00,telefonata_trascritta,cliente,3803379788,,Trascr. chiamata ore 12:33 (op. Giulia) - cliente Claudio Costa: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-BAR-00358,NOL-BAR-00821,2026-05-02 14:54:00,whatsapp,cliente,3312236391,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-BAR-00359,NOL-BAR-00825,2026-05-31 16:51:00,sms,cliente,3558173547,,Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+COM-BAR-00360,NOL-BAR-00846,2026-09-02 12:49:00,email,cliente,serena.desantis.400@example.org,Disponibilita',"Gentile Buby Rent,
+Buongiorno, possiamo ritirare il mezzo fuori orario a Susa? Arriviamo in treno la sera.
+Distinti saluti
+Serena De Santis"
+COM-BAR-00361,NOL-BAR-00821,2026-04-30 21:14:00,modulo_web,cliente,serena.coppola.551@example.net,Annullo noleggio,"Nome: Serena Coppola | Email: serena.coppola.551@example.net | Tel: 3312236391 | Messaggio: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-BAR-00362,NOL-BAR-00847,2026-09-18 13:17:00,telefonata_trascritta,cliente,3952349309,,Trascr. chiamata ore 13:48 (op. Chiara) - cliente Giulia Tosco: I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00363,NOL-BAR-00838,2026-08-14 11:26:00,sms,cliente,3242497831,,"Il mezzo (Skoda Kodiaq 2.0 TDI 4x4) non parte piu' viino a Bussoleno, serve urgentemente assistenza stradale / carro attrezzi."
+COM-BAR-00364,NOL-BAR-00850,2026-09-29 18:58:00,sms,cliente,3567826608,,Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Susa (BAR-10).
+COM-BAR-00365,NOL-BAR-00851,2026-10-02 08:18:00,nota_tecnico,tecnico,L.G.,,"BAR-10: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Elena"
+COM-BAR-00366,NOL-BAR-00820,2026-04-10 12:37:00,sms,cliente,3551348798,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00367,NOL-BAR-00815,2026-03-29 21:28:00,email,cliente,paola.deluca.533@example.org,Danno GT712CD,"Salve,
+Segnalo un'ammaccatura su parafango anteriore rilevata su BAR-10 a Cesana, il veicolo comunque marcia regolarmente.
+Grazie e saluti
+Paola De Luca"
+COM-BAR-00368,NOL-BAR-00801,2025-12-01 21:59:00,nota_operatore,operatore,Paola,,"verbale GT712CD - Susa - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-BAR-00369,NOL-BAR-00827,2026-06-18 13:13:00,email,cliente,federica.galli.496@example.org,Foratura GT712CD,"Gentile Buby Rent,
+Ho bucato una gomma con GT712CD vicino a Sauze d'Oulx, c'e' il kit riparazione o mandate un gommista?
+Distinti saluti
+Federica Galli"
+COM-BAR-00370,NOL-BAR-00837,2026-08-05 19:44:00,email,cliente,emanuele.rossi.397@example.it,Estensione noleggio,"Buongiorno,
+Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+Distinti saluti
+Emanuele Rossi"
+COM-BAR-00371,NOL-BAR-00851,2026-10-02 08:16:00,whatsapp,cliente,3462706787,,"Buongiorno, durante il parcheggio vicino a Bussoleno ho graffiato il specchietto destro del mezzo (GT712CD). Allego foto appena possibile."
+COM-BAR-00372,NOL-BAR-00820,2026-04-29 21:46:00,email,cliente,riccardo.amato.562@example.it,Problema batteria,"Egregi signori,
+Il batteria del mezzo Skoda Kodiaq 2.0 TDI 4x4 non si ricarica e segnala errore vicino a Exilles, potete darci indicazioni?
+Riccardo Amato"
+COM-BAR-00373,NOL-BAR-00816,2026-04-04 21:57:00,nota_tecnico,tecnico,Elena,,"BAR-10 - guasto cambio riscontrato al rientro, ricambio ordinato in officina. fermo 5gg. Elena"
+COM-BAR-00374,NOL-BAR-00854,2026-10-22 09:58:00,email,cliente,beatrice.vitale.355@example.it,Riconsegna GT712CD,"Gentile Buby Rent,
+Ritardo di 1h per coda sulla strada da Susa, scusate. Mezzo Skoda Kodiaq 2.0 TDI 4x4
+Beatrice Vitale"
+COM-BAR-00375,NOL-BAR-00848,2026-09-24 13:46:00,email,cliente,info@colombo136.example.com,Riconsegna GT712CD,"Buongiorno,
+Non riesco ad arrivare in orario per il rientro di BAR-10, traffico intenso vicino a Torino, arrivo tra 2 ore.
+Distinti saluti
+Colombo Logistica Srl"
+COM-BAR-00376,NOL-BAR-00854,2026-10-23 20:11:00,email,cliente,beatrice.vitale.355@example.it,Ritardo riconsegna,"Buongiorno,
+Posso consegnare il mezzo (BAR-10) con 1 ore di ritardo? Il treno da Exilles e' in ritardo.
+Beatrice Vitale"
+COM-BAR-00377,NOL-BAR-00837,2026-08-02 11:19:00,email,cliente,emanuele.rossi.397@example.it,Cancellazione prenotazione,"Gentile Buby Rent,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noeggio prenotato. Qual e' la penale?
+Emanuele Rossi"
+COM-BAR-00378,NOL-BAR-00851,2026-10-03 10:58:00,nota_tecnico,tecnico,L.G.,,"BAR-10: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. Stefano"
+COM-BAR-00379,NOL-BAR-00851,2026-10-03 17:42:00,nota_tecnico,tecnico,L.G.,,"BAR-10: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. L.G."
+COM-BAR-00380,NOL-BAR-00805,2026-01-01 11:24:00,email,cliente,simone.greco.495@example.it,Ottimo servizio,"Buongiorno,
+Grazie mille, tutto perfetto con BAR-10: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Simone Greco"
+COM-BAR-00381,NOL-BAR-00831,2026-07-23 12:46:00,email,cliente,chiara.fontana.556@example.it,Grazie!,"Buongiorno,
+Ottimo servizio alla sede, il veicolo (Skoda Kodiaq 2.0 TDI 4x4) era in perfetto stato e il rtiro rapidissimo.
+Chiara Fontana"
+COM-BAR-00382,NOL-BAR-00815,2026-03-29 13:50:00,nota_tecnico,tecnico,L.G.,,"BAR-10: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. Davide"
+COM-BAR-00383,NOL-BAR-00809,2026-01-14 14:48:00,email,cliente,marco.barbieri.374@example.net,Disponibilita',"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Marco Barbieri"
+COM-BAR-00384,NOL-BAR-00851,2026-10-03 11:58:00,modulo_web,cliente,info@sacco76.example.net,Danno GT712CD,"Nome: Sacco Impianti Snc | Email: info@sacco76.example.net | Tel: 3462706787 | Messaggio: Segnlo un'ammaccatura su cerchio anteriore rilevata su BAR-10 a Sestriere, il veicolo comunque marcia regolarmente."
+COM-BAR-00385,NOL-BAR-00849,2026-09-28 09:31:00,nota_tecnico,tecnico,L.G.,,"BAR-10 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 1gg. M.R."
+COM-BAR-00386,NOL-BAR-00815,2026-03-27 20:20:00,whatsapp,cliente,3381936750,,"Segnalo un'ammaccatura su portiera lato guida rilevta su Skoda Kodiaq 2.0 TDI 4x4 a Susa, il veicolo comunque marcia regolarmente."
+COM-BAR-00387,NOL-BAR-00815,2026-03-27 08:57:00,email,cliente,paola.deluca.533@example.org,Segnalazione danno,"Buongiorno,
+Buongiorno, durante il parcheggio vicino a Torino ho graffiato il paraurti posteriore del mezzo (BAR-10). Allego foto appena possibile.
+Distinti saluti
+Paola De Luca"
+COM-BAR-00388,NOL-BAR-00809,2026-01-27 08:03:00,email,cliente,marco.barbieri.374@example.net,Richiesta carro attrezzi,"Buongiorno,
+Il mezzo (GT712CD) non parte piu' vicino a Sauze d'Oulx, serve urgentemente assistenza stradale / carro attrezzi.
+Distinti saluti
+Marco Barbieri"
+COM-BAR-00389,NOL-BAR-00809,2026-02-08 12:02:00,email,cliente,marco.barbieri.374@example.net,Segnalazione igiene,"Buongiorno,
+Al ritiro il mezzo (BAR-10) presentava sporco all'interno (rifiuti nel bagagliaio), segnalo per correttezza.
+Distinti saluti
+Marco Barbieri"
+COM-BAR-00390,NOL-BAR-00829,2026-06-26 19:58:00,whatsapp,cliente,3448576610,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00391,NOL-BAR-00802,2025-12-11 17:42:00,email,cliente,monica.martinelli.557@example.it,Ottimo servizio,"Gentile Buby Rent,
+Esperienza eccellente nei dintorni di Bussoleno, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Grazie e saluti
+Monica Martinelli"
+COM-BAR-00392,NOL-BAR-00850,2026-10-02 11:18:00,sms,cliente,3567826608,,"Esperienza eccellente nei dintorni di Sauze d'Oulx, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00393,NOL-BAR-00911,2026-10-16 13:14:00,email,cliente,roberta.colombo.427@example.it,Notifica verbale,"Salve,
+Ho ricevuto una notifica per ingresso ZTL vicino a Torino con il veicolo GV436DE, come saldo la pratica?
+Grazie e saluti
+Roberta Colombo"
+COM-BAR-00394,NOL-BAR-00885,2026-05-30 11:21:00,sms,cliente,3664007769,,"Al ritiro il mezzo (Suzuki Ignis 4x4) presentava sporco all'interno (fango), segnalo per correttezza."
+COM-BAR-00395,NOL-BAR-00896,2026-07-08 15:55:00,nota_tecnico,tecnico,Davide,,"BAR-11 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 5gg. Stefano"
+COM-BAR-00396,NOL-BAR-00887,2026-06-16 13:58:00,email,cliente,info@gallo98.example.it,Feedback noleggio,"Salve,
+Ottimo servizio alla sede, il veicolo (Suzuki Ignis 4x4) era in perfetto stato e il ritiro rapidissimo.
+Gallo Consulting Srl"
+COM-BAR-00397,NOL-BAR-00885,2026-05-25 17:13:00,nota_tecnico,tecnico,Stefano,,"BAR-11 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 6gg. Davide"
+COM-BAR-00398,NOL-BAR-00865,2026-01-26 08:17:00,nota_operatore,operatore,Paola,,"verbale GV436DE - Bussoleno - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-BAR-00399,NOL-BAR-00864,2026-01-17 18:13:00,sms,cliente,3517514652,,"Non riesco ad arrivare in orario per il rientro di Suzuki Ignis 4x4, traffico intenso vicino a Torino, arrivo tra 3 ore."
+COM-BAR-00400,NOL-BAR-00911,2026-10-15 17:06:00,nota_tecnico,tecnico,Davide,,"BAR-11 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 3gg. Davide"
+COM-BAR-00401,NOL-BAR-00905,2026-09-19 12:16:00,email,cliente,stefano.desantis.506@example.org,Graffio al veicolo,"Buongiorno,
+Purtroppo un sasso/urto in manovra a Oulx ha danneggiato il portiera lato guida (Suzuki Ignis 4x4), come procediamo?
+Grazie e saluti
+Stefano De Santis"
+COM-BAR-00402,NOL-BAR-00859,2025-12-05 20:34:00,nota_operatore,operatore,Luca,,"verbale GV436DE - Sauze d'Oulx - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-BAR-00403,NOL-BAR-00905,2026-09-20 19:25:00,nota_tecnico,tecnico,M.R.,,"BAR-11: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. Elena"
+COM-BAR-00404,NOL-BAR-00865,2026-01-25 10:00:00,telefonata_trascritta,cliente,3787276806,,"Trascr. chiamata ore 11:00 (op. Paola) - cliente Marchetti Cantine Srl: Buongiorno, durante il parcheggio vicino a Bardonecchia ho graffiato il cerchio anteriore del mezzo (BAR-11). Allego foto appena possibile."
+COM-BAR-00405,NOL-BAR-00865,2026-01-23 08:49:00,whatsapp,cliente,3787276806,,"Segnalo un'ammaccatura su cerchio anteriore rilevata su BAR-11 a Exilles, il veicolo comunque marcia regolarmente."
+COM-BAR-00406,NOL-BAR-00903,2026-08-22 20:38:00,telefonata_trascritta,cliente,3878177843,,"Trascr. chiamata ore 19:14 (op. Luca) - cliente Paolo Rinaldi: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00407,NOL-BAR-00882,2026-05-15 21:54:00,sms,cliente,3552371029,,"Ritardo di 1h per coda sulla strada da Bussoleno, scusate. Mezzo GV436DE"
+COM-BAR-00408,NOL-BAR-00864,2026-01-17 20:18:00,telefonata_trascritta,cliente,3517514652,,"Trascr. chiamata ore 10:44 (op. Franco) - cliente Francesca Marchetti: Non riesco ad arrivare in orario per il rientro di GV436DE, traffico intenso vicino a Susa, arrivo tra 3 ore."
+COM-BAR-00409,NOL-BAR-00907,2026-10-04 13:05:00,email,cliente,matteo.gentile.470@example.it,Ottimo servizio,"Gentile Buby Rent,
+Grazie mille, tutto perfetto con Suzuki Ignis 4x4: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Matteo Gentile"
+COM-BAR-00410,NOL-BAR-00882,2026-05-16 18:37:00,sms,cliente,3552371029,,"Ritardo di 1h per coda sulla strada da Susa, scusate. Mezzo Suzuki Ignis 4x4"
+COM-BAR-00411,NOL-BAR-00865,2026-01-24 09:31:00,modulo_web,cliente,info@marchetti84.example.it,Graffio al veicolo,"Nome: Marchetti Cantine Srl | Email: info@marchetti84.example.it | Tel: 3787276806 | Messaggio: Buongiorno, durante il parcheggio vicino a Torino ho graffiato il portiera lato guida del mezzo (GV436DE). Allego foto appena possibile."
+COM-BAR-00412,NOL-BAR-00868,2026-02-21 13:17:00,modulo_web,cliente,ilaria.moretti.572@example.com,Grazie!,"Nome: Ilaria Moretti | Email: ilaria.moretti.572@example.com | Tel: 3829475301 | Messaggio: Ottimo servizio alla sede, il veicolo (Suzuki Ignis 4x4) era in perfetto stato e il ritiro rapidissimo."
+COM-BAR-00413,NOL-BAR-00865,2026-01-24 09:38:00,nota_tecnico,tecnico,Davide,,"BAR-11: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. M.R."
+COM-BAR-00414,NOL-BAR-00914,2026-11-04 10:15:00,email,cliente,chiara.sacco.463@example.org,Annullo noleggio,"Gentile Buby Rent,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Chiara Sacco"
+COM-BAR-00415,NOL-BAR-00864,2026-01-18 21:39:00,whatsapp,cliente,3517514652,,"Ritardo di 2h per coda sulla strada da Susa, scusate. Mezzo BAR-11"
+COM-BAR-00416,NOL-BAR-00899,2026-07-27 12:38:00,email,cliente,martina.gamba.561@example.it,Gomma forata,"Gentile Buby Rent,
+Ho bucato una gomma con GV436DE vicino a Torino, c'e' il kit riparazione o madate un gommista?
+Martina Gamba"
+COM-BAR-00417,NOL-BAR-00863,2026-01-14 13:29:00,email,cliente,alessandro.romano.339@example.com,Guasto elettrico GV436DE,"Egregi signori,
+Il display del mezzo Suzuki Ignis 4x4 non si ricarica e segnala errore vicino a Cesana, potete darci indicazioni?
+Grazie e saluti
+Alessandro Romano"
+COM-BAR-00418,NOL-BAR-00904,2026-09-14 10:18:00,nota_operatore,operatore,Chiara,,"verbale GV436DE - Sauze d'Oulx - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-BAR-00419,NOL-BAR-00860,2025-12-20 16:34:00,sms,cliente,3665599568,,"Il mezzo (GV436DE) non parte piu' vicino a Torino, serve urgentemente assistenza stradale / carro attrezzi."
+COM-BAR-00420,NOL-BAR-00891,2026-06-25 21:53:00,nota_tecnico,tecnico,Elena,,"BAR-11 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 4gg. M.R."
+COM-BAR-00421,NOL-BAR-00887,2026-06-14 20:30:00,whatsapp,cliente,3382869274,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-BAR-00422,NOL-BAR-00885,2026-05-27 14:41:00,telefonata_trascritta,cliente,3664007769,,Trascr. chiamata ore 19:48 (op. Luca) - cliente Elisa Rizzo: Si e' accesa una spia motore e sento un rumore anomalo su frizione guidando vicino a Cesana (GV436DE).
+COM-BAR-00423,NOL-BAR-00868,2026-02-18 15:49:00,nota_tecnico,tecnico,Stefano,,"BAR-11: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 14gg. Elena"
+COM-BAR-00424,NOL-BAR-00881,2026-05-09 12:00:00,nota_tecnico,tecnico,L.G.,,"BAR-11: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 15gg. Stefano"
+COM-BAR-00425,NOL-BAR-00882,2026-05-21 18:41:00,email,cliente,andrea.marchetti.350@example.net,Feedback noleggio,"Egregi signori,
+Ottimo servizio alla sede, il veicolo (Suzuki Ignis 4x4) era in perfetto stato e il ritiro rapidissimo.
+Andrea Marchetti"
+COM-BAR-00426,NOL-BAR-00943,2026-04-28 12:10:00,modulo_web,cliente,lorenzo.fontana.418@example.it,Problema meccanico,Nome: Lorenzo Fontana | Email: lorenzo.fontana.418@example.it | Tel: 3824580403 | Messaggio: Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Oulx (Suzuki Swift 4x4 Hybrid).
+COM-BAR-00427,NOL-BAR-00916,2025-11-14 08:47:00,sms,cliente,3853608398,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-BAR-00428,NOL-BAR-00966,2026-08-29 21:33:00,whatsapp,cliente,3703959735,,"Non riesco ad arrivare in orario per il rientro di GW449EF, traffico intenso vicino a Sestriere, arrivo tra 4 ore."
+COM-BAR-00429,NOL-BAR-00925,2025-12-24 12:24:00,telefonata_trascritta,cliente,3613555700,,Trascr. chiamata ore 15:28 (op. Giulia) - cliente Ricci Trasporti Spa: Posso consegnare il mezzo (BAR-12) con 2 ore di ritardo? Il treno da Susa e' in ritardo.
+COM-BAR-00430,NOL-BAR-00974,2026-10-11 08:39:00,modulo_web,cliente,monica.martinelli.557@example.it,Contestazione addebito,Nome: Monica Martinelli | Email: monica.martinelli.557@example.it | Tel: 3749598152 | Messaggio: La cauzione non e' ancora stata sbloccata e vedo un addebito di 120 euro per un danno gia' presente al ritiro (GW449EF).
+COM-BAR-00431,NOL-BAR-00964,2026-08-17 10:45:00,email,cliente,claudio.gamba.535@example.org,Disponibilita',"Salve,
+Per un'azienda con partita IVA c'e' una tariffa agvolata sui noleggi settimanali?
+Claudio Gamba"
+COM-BAR-00432,NOL-BAR-00916,2025-11-18 14:22:00,email,cliente,chiara.ferrero.580@example.com,Avviso ritardo,"Egregi signori,
+Posso consegnare il mezzo (Suzuki Swift 4x4 Hybrid) con 3 ore di ritardo? Il treno da Torino e' in ritardo.
+Chiara Ferrero"
+COM-BAR-00433,NOL-BAR-00939,2026-04-14 19:31:00,modulo_web,cliente,beatrice.vitale.355@example.it,Graffio al veicolo,"Nome: Beatrice Vitale | Email: beatrice.vitale.355@example.it | Tel: 3943753304 | Messaggio: Segnalo un'ammaccatura su specchietto destro rilevata su GW449EF a Bardonecchia, il veicolo comunque marcia regolarmente."
+COM-BAR-00434,NOL-BAR-00971,2026-09-27 16:05:00,nota_tecnico,tecnico,L.G.,,"BAR-12: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 2gg. Stefano"
+COM-BAR-00435,NOL-BAR-00929,2026-01-15 12:01:00,whatsapp,cliente,3563468345,,"Purtoppo un sasso/urto in manovra a Torino ha danneggiato il specchietto destro (GW449EF), come procediamo?"
+COM-BAR-00436,NOL-BAR-00964,2026-08-22 15:59:00,nota_tecnico,tecnico,Stefano,,"BAR-12 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 4gg. Davide"
+COM-BAR-00437,NOL-BAR-00941,2026-04-12 17:05:00,email,cliente,serena.desantis.505@example.com,Disdetta,"Gentile Buby Rent,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Grazie e saluti
+Serena De Santis"
+COM-BAR-00438,NOL-BAR-00977,2026-11-05 09:56:00,email,cliente,francesca.dangelo.363@example.it,Problema meccanico,"Gentile Buby Rent,
+Si e' accesa una spia motore e sento un rumore anomalo su cambio guidando vicino a Susa (GW449EF).
+Francesca D'Angelo"
+COM-BAR-00439,NOL-BAR-00966,2026-08-27 21:27:00,email,cliente,roberta.pellegrino.474@example.com,Ritardo riconsegna,"Egregi signori,
+Posso consegnare il mezzo (GW449EF) con 4 ore di ritardo? Il treno da Susa e' in ritardo.
+Roberta Pellegrino"
+COM-BAR-00440,NOL-BAR-00925,2025-12-25 08:04:00,whatsapp,cliente,3613555700,,"Non riesco ad arrivare in orrio per il rientro di GW449EF, traffico intenso vicino a Exilles, arrivo tra 2 ore."
+COM-BAR-00441,NOL-BAR-00925,2025-12-23 20:50:00,email,cliente,info@ricci135.example.net,Avviso ritardo,"Gentile Buby Rent,
+Non riesco ad arrivare in orario per il rientro di Suzuki Swift 4x4 Hybrid, traffico intenso vicino a Cesana, arrivo tra 4 ore.
+Grazie e saluti
+Ricci Trasporti Spa"
+COM-BAR-00442,NOL-BAR-00923,2025-12-17 17:20:00,email,cliente,gabriele.esposito.378@example.com,Graffio al veicolo,"Egregi signori,
+Purtroppo un sasso/urto in manovra a Sauze d'Oulx ha danneggiato il paraurti posteriore (BAR-12), come procediamo?
+Grazie e saluti
+Gabriele Esposito"
+COM-BAR-00443,NOL-BAR-00941,2026-04-11 12:09:00,whatsapp,cliente,3693509354,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-BAR-00444,NOL-BAR-00952,2026-06-19 12:42:00,telefonata_trascritta,cliente,3403373947,,Trascr. chiamata ore 08:04 (op. Giulia) - cliente Chiara Olivero: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-BAR-00445,NOL-BAR-00946,2026-06-13 16:13:00,nota_tecnico,tecnico,Davide,,"BAR-12 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 3gg. Davide"
+COM-BAR-00446,NOL-BAR-00916,2025-11-20 08:39:00,whatsapp,cliente,3853608398,,"Ottimo servizio alla sede, il veicolo (Suzuki Swift 4x4 Hybrid) era in perfetto stato e il ritiro rapidissimo."
+COM-BAR-00447,NOL-BAR-00956,2026-07-08 12:29:00,email,cliente,sara.barbieri.438@example.org,Annullo noleggio,"Gentile Buby Rent,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Grazie e saluti
+Sara Barbieri"
+COM-BAR-00448,NOL-BAR-00967,2026-09-12 17:17:00,modulo_web,cliente,info@costa71.example.org,Re: Cauzione,Nome: Costa Tech Srl | Email: info@costa71.example.org | Tel: 3766006966 | Messaggio: Contesto l'addebito di 85 euro sul noleggio di BAR-12: i chilometri extra non tornano con il contachilometri.
+COM-BAR-00449,NOL-BAR-00920,2025-12-02 10:25:00,telefonata_trascritta,cliente,3427997163,,"Trascr. chiamata ore 19:31 (op. Giulia) - cliente Elisa Longo: Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-BAR-00450,NOL-BAR-00933,2026-02-15 08:00:00,email,cliente,emanuele.dangelo.475@example.org,Ottimo servizio,"Salve,
+Ottimo servizio alla sede, il veicolo (Suzuki Swift 4x4 Hybrid) era in perfetto stato e il ritiro rapidissimo.
+Distinti saluti
+Emanuele D'Angelo"
+COM-BAR-00451,NOL-BAR-00969,2026-09-22 17:51:00,nota_tecnico,tecnico,M.R.,,"RIT BAR-12: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 30 euro. Elena"
+COM-BAR-00452,NOL-BAR-00945,2026-05-14 12:22:00,whatsapp,cliente,3693509354,,Posso consegnare il mezzo (GW449EF) con 4 ore di ritardo? Il treno da Exilles e' in ritardo.
+COM-BAR-00453,NOL-BAR-00958,2026-07-28 20:00:00,whatsapp,cliente,3451403304,,"Al ritiro il mezzo (Suzuki Swift 4x4 Hybrid) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-BAR-00454,NOL-BAR-00958,2026-07-24 19:11:00,email,cliente,claudio.lombardo.373@example.org,Problema meccanico,"Buongiorno,
+Si e' accesa una spia motore e sento un rumore anomalo su cambio guidando vicino a Exilles (Suzuki Swift 4x4 Hybrid).
+Claudio Lombardo"
+COM-BAR-00455,NOL-BAR-00950,2026-06-28 19:53:00,sms,cliente,3362302022,,"Grazie mille, tutto perfetto con BAR-12: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-BAR-00456,NOL-BAR-01029,2026-08-22 17:46:00,email,cliente,info@mariani115.example.org,Richiesta informazioni,"Gentile Buby Rent,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Mariani Architettura Studio"
+COM-BAR-00457,NOL-BAR-01028,2026-08-12 09:34:00,modulo_web,cliente,silvia.dangelo.330@example.org,Disdetta,"Nome: Silvia D'Angelo | Email: silvia.dangelo.330@example.org | Tel: 3505739466 | Messaggio: Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00458,NOL-BAR-00992,2026-02-20 13:56:00,whatsapp,cliente,3282744222,,"Buongiorno, durante il parcheggio vicino a Torino ho graffiato il parafango anteriore del mezzo (BAR-13). Allego foto appena possibile."
+COM-BAR-00459,NOL-BAR-01023,2026-08-04 08:47:00,email,cliente,valentina.moretti.514@example.org,Graffio al veicolo,"Egregi signori,
+Segnalo un'ammaccatura su fanale posteriore rilevata su Skoda Octavia Wagon 2.0 TDI a Oulx, il veicolo comunque marcia regolarmente.
+Distinti saluti
+Valentina Moretti"
+COM-BAR-00460,NOL-BAR-01010,2026-06-09 18:57:00,sms,cliente,3985200745,,"Ritardo di 1h per coda sulla strada da Susa, scusate. Mezzo BAR-13"
+COM-BAR-00461,NOL-BAR-01009,2026-05-31 09:14:00,sms,cliente,3274574380,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00462,NOL-BAR-01006,2026-05-25 21:35:00,email,cliente,alessandro.galli.412@example.net,Avviso ritardo,"Egregi signori,
+Non riesco ad arrvare in orario per il rientro di Skoda Octavia Wagon 2.0 TDI, traffico intenso vicino a Susa, arrivo tra 2 ore.
+Alessandro Galli"
+COM-BAR-00463,NOL-BAR-01031,2026-09-07 18:56:00,whatsapp,cliente,3723495664,,"Al ritiro il mezzo (BAR-13) presentava sporco all'interno (sedili macchiati), segnalo per correttezza."
+COM-BAR-00464,NOL-BAR-00984,2026-01-07 13:59:00,telefonata_trascritta,cliente,3937048160,,"Trascr. chiamata ore 15:40 (op. Paola) - cliente Davide Costa: Chiedo verifica della fattura per BAR-13, l'importo addebitato e' superiore di 50 euro rispetto al preventivo."
+COM-BAR-00465,NOL-BAR-01023,2026-08-05 16:22:00,modulo_web,cliente,valentina.moretti.514@example.org,Graffio al veicolo,"Nome: Valentina Moretti | Email: valentina.moretti.514@example.org | Tel: 3691334673 | Messaggio: Purtroppo un sasso/urto in manovra a Sauze d'Oulx ha danneggiato il paraurti posteriore (Skoda Octavia Wagon 2.0 TDI), come procediamo?"
+COM-BAR-00466,NOL-BAR-00994,2026-03-03 15:51:00,nota_operatore,operatore,Chiara,,"verbale GP618FG - Torino - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-BAR-00467,NOL-BAR-01013,2026-06-29 19:35:00,whatsapp,cliente,3202388927,,"Ottio servizio alla sede, il veicolo (Skoda Octavia Wagon 2.0 TDI) era in perfetto stato e il ritiro rapidissimo."
+COM-BAR-00468,NOL-BAR-01040,2026-11-12 17:22:00,nota_tecnico,tecnico,Stefano,,"RIT BAR-13: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 45 euro. M.R."
+COM-BAR-00469,NOL-BAR-01018,2026-07-21 20:26:00,nota_operatore,operatore,Luca,,"verbale GP618FG - Bardonecchia - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-BAR-00470,NOL-BAR-00991,2026-02-12 12:08:00,nota_tecnico,tecnico,M.R.,,"BAR-13: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. L.G."
+COM-BAR-00471,NOL-BAR-00994,2026-03-04 09:49:00,nota_operatore,operatore,Giulia,,"verbale GP618FG - Cesana - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-BAR-00472,NOL-BAR-01000,2026-04-18 08:14:00,nota_operatore,operatore,Chiara,,"verbale GP618FG - Sestriere - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-BAR-00473,NOL-BAR-00989,2026-01-28 16:15:00,nota_operatore,operatore,Franco,,"verbale GP618FG - Torino - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-BAR-00474,NOL-BAR-01138,2026-07-22 15:29:00,email,cliente,paolo.martini.395@example.org,Preventivo,"Egregi signori,
+Ho la patente da 2 anni, posso noeggiare un'auto o serve un'eta' minima?
+Distinti saluti
+Paolo Martini"
+COM-BAR-00475,NOL-BAR-00999,2026-03-25 09:10:00,email,cliente,davide.costa.370@example.org,Disdetta,"Egregi signori,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Davide Costa"
+COM-BAR-00476,NOL-BAR-00980,2025-11-29 12:45:00,nota_tecnico,tecnico,Davide,,"BAR-13: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 12gg. Elena"
+COM-BAR-00477,NOL-BAR-00992,2026-02-18 09:35:00,whatsapp,cliente,3282744222,,"Il impianto elettrico del mezzo GP618FG non si ricarica e segnala errore vicino a Torino, ptete darci indicazioni?"
+COM-BAR-00478,NOL-BAR-00986,2026-01-13 10:23:00,email,cliente,laura.perotti.549@example.net,Riconsegna GP618FG,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di BAR-13, traffico intenso vicino a Bardonecchia, arrivo tra 4 ore.
+Laura Perotti"
+COM-BAR-00479,NOL-BAR-00991,2026-02-13 09:17:00,modulo_web,cliente,nicola.ferraro.554@example.com,Graffio al veicolo,"Nome: Nicola Ferraro | Email: nicola.ferraro.554@example.com | Tel: 3282744222 | Messaggio: Purtroppo un sasso/urto in manovra a Exilles ha danneggiato il fanale posteriore (BAR-13), come procediamo?"
+COM-BAR-00480,NOL-BAR-01014,2026-06-23 19:31:00,telefonata_trascritta,cliente,3651877296,,Trascr. chiamata ore 10:23 (op. Giulia) - cliente Sara Ricci: Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+COM-BAR-00481,NOL-BAR-01022,2026-07-24 20:26:00,whatsapp,cliente,3524150806,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00482,NOL-BAR-00979,2025-11-20 20:41:00,nota_tecnico,tecnico,Davide,,"BAR-13 - guasto frizione riscontrato al rientro, ricambio ordinato in officina. fermo 5gg. Stefano"
+COM-BAR-00483,NOL-BAR-01022,2026-07-26 09:29:00,whatsapp,cliente,3524150806,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00484,NOL-BAR-00993,2026-02-14 11:19:00,email,cliente,giulia.tosco.332@example.com,Annullo noleggio,"Gentile Buby Rent,
+Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?
+Distinti saluti
+Giulia Tosco"
+COM-BAR-00485,NOL-BAR-01032,2026-09-20 09:58:00,sms,cliente,3887431674,,"Al ritiro il mezzo (Skoda Octavia Wagon 2.0 TDI) presentava sporco all'interno (fango), segnalo per correttezza."
+COM-BAR-00486,NOL-BAR-00985,2026-01-11 10:51:00,whatsapp,cliente,3963640015,,"Chiedo verifica della fattura per Skoda Octavia Wagon 2.0 TDI, l'importo addebitato e' superiore di 85 euro rispetto al preventivo."
+COM-BAR-00487,NOL-BAR-00983,2025-12-26 15:11:00,nota_tecnico,tecnico,L.G.,,"RIT BAR-13: interno sporco (fango), lavaggio straordinario, addebito pulizia 60 euro. Davide"
+COM-BAR-00488,NOL-BAR-01031,2026-08-29 11:59:00,whatsapp,cliente,3664007769,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00489,NOL-BAR-01091,2026-09-06 10:49:00,telefonata_trascritta,cliente,3277751089,,"Trascr. chiamata ore 12:25 (op. Franco) - cliente Marco Caruso: Incidente stradale vicino a Cesana con il mezzo (Volkswagen Passat Variant 2.0 TDI): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-BAR-00490,NOL-BAR-01074,2026-06-20 10:18:00,nota_tecnico,tecnico,Elena,,"BAR-14: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Stefano"
+COM-BAR-00491,NOL-BAR-01074,2026-06-20 17:53:00,sms,cliente,3274574380,,"Buongiorno, durante il parcheggio vicino a Susa ho graffiato il paraurti posteriore del mezzo (GV453GH). Allego foto appena possibile."
+COM-BAR-00492,NOL-BAR-01050,2026-01-07 13:49:00,nota_tecnico,tecnico,Elena,,"RIT BAR-14: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 45 euro. Stefano"
+COM-BAR-00493,NOL-BAR-01062,2026-03-10 13:13:00,nota_tecnico,tecnico,Davide,,"BAR-14: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Davide"
+COM-BAR-00494,NOL-BAR-01100,2026-10-30 20:57:00,modulo_web,cliente,emanuele.rizzo.525@example.it,Problema batteria,"Nome: Emanuele Rizzo | Email: emanuele.rizzo.525@example.it | Tel: 3417086499 | Messaggio: Il batteria del mezzo BAR-14 non si ricarica e segnala errore vicino a Torino, potete darci indicazioni?"
+COM-BAR-00495,NOL-BAR-01090,2026-08-27 21:23:00,whatsapp,cliente,3496651430,,"Vorrei prolungare il noleggio di Volkswagen Passat Variant 2.0 TDI di altri 2 giorni, il mezzo e' libero?"
+COM-BAR-00496,NOL-BAR-01072,2026-06-06 09:46:00,email,cliente,roberta.pellegrino.474@example.com,Ritardo riconsegna,"Salve,
+Posso consegnare il mezzo (GV453GH) con 4 ore di ritardo? Il treno da Torino e' in ritardo.
+Roberta Pellegrino"
+COM-BAR-00497,NOL-BAR-01100,2026-10-11 14:41:00,email,cliente,emanuele.rizzo.525@example.it,Preventivo,"Gentile Buby Rent,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Emanuele Rizzo"
+COM-BAR-00498,NOL-BAR-01074,2026-06-19 13:42:00,nota_tecnico,tecnico,Elena,,"BAR-14: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Marco"
+COM-BAR-00499,NOL-BAR-01064,2026-03-27 12:05:00,telefonata_trascritta,cliente,3684312242,,"Trascr. chiamata ore 10:33 (op. Giulia) - cliente Camilla Mariani: Ritardo di 3h per coda sulla strada da Cesana, scusate. Mezzo BAR-14"
+COM-BAR-00500,NOL-BAR-01096,2026-10-14 18:36:00,nota_tecnico,tecnico,L.G.,,"BAR-14 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 2gg. L.G."
+COM-BAR-00501,NOL-BAR-01060,2026-03-04 21:16:00,sms,cliente,3449470313,,Contesto l'addebito di 50 euro sul noleggio di GV453GH: i chilometri extra non tornano con il contachilometri.
+COM-BAR-00502,NOL-BAR-01063,2026-02-28 10:00:00,telefonata_trascritta,cliente,3505739466,,"Trascr. chiamata ore 11:44 (op. Giulia) - cliente Silvia D'Angelo: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00503,NOL-BAR-01054,2026-01-20 08:26:00,modulo_web,cliente,emanuele.martini.491@example.it,Avviso ritardo,"Nome: Emanuele Martini | Email: emanuele.martini.491@example.it | Tel: 3749974451 | Messaggio: Non riesco ad arrivare in orario per il rientro di GV453GH, traffico intenso vicino a Susa, arrivo tra 2 ore."
+COM-BAR-00504,NOL-BAR-01086,2026-08-13 08:54:00,nota_tecnico,tecnico,L.G.,,"RIT BAR-14: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 20 euro. Marco"
+COM-BAR-00505,NOL-BAR-01074,2026-06-19 11:14:00,nota_tecnico,tecnico,Davide,,"BAR-14: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Marco"
+COM-BAR-00506,NOL-BAR-01062,2026-03-07 15:23:00,nota_tecnico,tecnico,Davide,,"BAR-14: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 14gg. L.G."
+COM-BAR-00507,NOL-BAR-01081,2026-06-28 20:48:00,email,cliente,paola.coppola.369@example.com,Modifica prenotazione,"Salve,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Paola Coppola"
+COM-BAR-00508,NOL-BAR-01069,2026-05-29 19:15:00,email,cliente,alessia.tosco.559@example.it,Grazie!,"Buongiorno,
+Ottimo servizio alla sede, il veicolo (Volkswagen Passat Variant 2.0 TDI) era in perfetto stato e il ritiro rapidissimo.
+Alessia Tosco"
+COM-BAR-00509,NOL-BAR-01090,2026-08-28 12:46:00,email,cliente,laura.gerbino.431@example.net,Cancellazione prenotazione,"Gentile Buby Rent,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Laura Gerbino"
+COM-BAR-00510,NOL-BAR-01062,2026-03-06 09:59:00,nota_tecnico,tecnico,Marco,,"BAR-14: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Elena"
+COM-BAR-00511,NOL-BAR-01090,2026-08-30 13:54:00,nota_tecnico,tecnico,L.G.,,"BAR-14 - recupero con carro attrezzi da Bardonecchia, mezzo rientrato in officina. fermo 5gg. Davide"
+COM-BAR-00512,NOL-BAR-01063,2026-03-20 11:50:00,email,cliente,silvia.dangelo.330@example.org,Ottimo servizio,"Egregi signori,
+Grazie mille, tutto perfetto con Volkswagen Passat Variant 2.0 TDI: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Distinti saluti
+Silvia D'Angelo"
+COM-BAR-00513,NOL-BAR-01071,2026-06-02 20:26:00,email,cliente,riccardo.martini.550@example.net,Avviso ritardo,"Salve,
+Non riesco ad arrivare in orario per il rientro di BAR-14, traffico intenso vicino a Bussoleno, arrvo tra 4 ore.
+Riccardo Martini"
+COM-BAR-00514,NOL-BAR-01072,2026-05-18 19:00:00,email,cliente,roberta.pellegrino.474@example.com,Disponibilita',"Egregi signori,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Roberta Pellegrino"
+COM-BAR-00515,NOL-BAR-01093,2026-09-28 08:17:00,sms,cliente,3273317274,,Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Sauze d'Oulx (GV453GH).
+COM-BAR-00516,NOL-BAR-01091,2026-08-22 13:04:00,whatsapp,cliente,3277751089,,"Buongiorno, possiamo ritirare il mezzo fuori orrio a Susa? Arriviamo in treno la sera."
+COM-BAR-00517,NOL-BAR-01085,2026-08-09 19:02:00,nota_operatore,operatore,Franco,,"verbale GV453GH - Bardonecchia - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-BAR-00518,NOL-BAR-01043,2025-11-29 14:25:00,nota_tecnico,tecnico,Marco,,"BAR-14 - guasto freni riscontrato al rientro, ricambio ordinato in officina. fermo 6gg. Elena"
+COM-BAR-00519,NOL-BAR-01068,2026-04-30 17:26:00,email,cliente,laura.perotti.549@example.net,Preventivo,"Buongiorno,
+Buongiorno, possiamo ritirre il mezzo fuori orario a Sauze d'Oulx? Arriviamo in treno la sera.
+Grazie e saluti
+Laura Perotti"
+COM-BAR-00520,NOL-BAR-01092,2026-09-21 18:00:00,nota_operatore,operatore,Giulia,,"verbale GV453GH - Bussoleno - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-BAR-00521,NOL-BAR-01067,2026-04-23 15:28:00,email,cliente,claudio.dangelo.539@example.it,Disponibilita',"Gentile Buby Rent,
+Hi, can I pick up the vehicle late in the evening? We arrive by train and have luggage.
+Claudio D'Angelo"
+COM-BAR-00522,NOL-BAR-01062,2026-03-08 11:37:00,email,cliente,riccardo.marino.569@example.com,Danno GV453GH,"Buongiorno,
+Segnalo un'ammaccatura su cerchio anteriore rilevata su GV453GH a Cesana, il veicolo comunque marcia regolarmente.
+Riccardo Marino"
+COM-BAR-00523,NOL-BAR-01126,2026-05-11 14:35:00,email,cliente,chiara.ricci.391@example.com,Modifica prenotazione,"Salve,
+Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+Chiara Ricci"
+COM-BAR-00524,NOL-BAR-01114,2026-03-15 17:04:00,email,cliente,info@vitale87.example.net,Re: Cauzione,"Salve,
+Chiedo verifica della fattura per BAR-15, l'importo addebitato e' superiore di 120 euro rispetto al preventivo.
+Vitale Trasporti Spa"
+COM-BAR-00525,NOL-BAR-01148,2026-09-10 16:00:00,nota_tecnico,tecnico,Davide,,"BAR-15: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. L.G."
+COM-BAR-00526,NOL-BAR-01120,2026-04-19 08:24:00,whatsapp,cliente,3622195165,,"Ritardo di 2h per coda sulla strada da Bussoleno, scusate. Mezzo Dacia Duster 1.2 mHEV"
+COM-BAR-00527,NOL-BAR-01148,2026-09-12 14:10:00,email,cliente,laura.barbieri.529@example.com,Danno GW467HJ,"Gentile Buby Rent,
+Buongiorno, durante il parcheggio vicino a Sestriere ho graffiato il parafango anteriore del mezzo (GW467HJ). Allego foto appena possibile.
+Grazie e saluti
+Laura Barbieri"
+COM-BAR-00528,NOL-BAR-01138,2026-08-17 13:19:00,whatsapp,cliente,3336776656,,"Grazie mille, tutto perfetto con BAR-15: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-BAR-00529,NOL-BAR-01141,2026-08-15 13:12:00,nota_tecnico,tecnico,Stefano,,"BAR-15: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 7gg. Marco"
+COM-BAR-00530,NOL-BAR-01108,2026-01-04 17:16:00,nota_tecnico,tecnico,Davide,,"BAR-15: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 4gg. M.R."
+COM-BAR-00531,NOL-BAR-01124,2026-04-30 20:03:00,email,cliente,camilla.ferrero.360@example.it,Problema batteria,"Buongiorno,
+Il display del mezzo GW467HJ non si ricaria e segnala errore vicino a Torino, potete darci indicazioni?
+Distinti saluti
+Camilla Ferrero"
+COM-BAR-00532,NOL-BAR-01156,2026-10-17 09:04:00,whatsapp,cliente,3785127105,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00533,NOL-BAR-01126,2026-05-14 09:10:00,whatsapp,cliente,3486494872,,"Ritado di 2h per coda sulla strada da Cesana, scusate. Mezzo Dacia Duster 1.2 mHEV"
+COM-BAR-00534,NOL-BAR-01126,2026-05-12 15:58:00,telefonata_trascritta,cliente,3486494872,,"Trascr. chiamata ore 18:55 (op. Giulia) - cliente Chiara Ricci: Non riesco ad arrivare in orario per il rientro di BAR-15, traffico intenso vicino a Susa, arrivo tra 3 ore."
+COM-BAR-00535,NOL-BAR-01139,2026-08-14 13:46:00,email,cliente,ilaria.martini.527@example.net,Ottimo servizio,"Gentile Buby Rent,
+Esperienza eccellente nei dintorni di Exilles, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Grazie e saluti
+Ilaria Martini"
+COM-BAR-00536,NOL-BAR-01147,2026-09-06 11:01:00,whatsapp,cliente,3263283354,,"Il impianto elettrico del mezzo GW467HJ non si ricarica e segnala errore vicino a Oulx, potete darci indicazioni?"
+COM-BAR-00537,NOL-BAR-01153,2026-10-08 15:10:00,email,cliente,elisa.gerbino.576@example.com,Guasto GW467HJ,"Gentile Buby Rent,
+Si e' accesa una spia motore e sento un rumore anomalo su cambio guidando vicino a Cesana (Dacia Duster 1.2 mHEV).
+Elisa Gerbino"
+COM-BAR-00538,NOL-BAR-01120,2026-04-17 20:31:00,email,cliente,emanuele.rossi.397@example.it,Avviso ritardo,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di Dacia Duster 1.2 mHEV, traffico intenso vicino a Sauze d'Oulx, arrivo tra 4 ore.
+Grazie e saluti
+Emanuele Rossi"
+COM-BAR-00539,NOL-BAR-01121,2026-05-01 13:16:00,nota_tecnico,tecnico,L.G.,,"RIT BAR-15: interno sporco (fango), lavaggio straordinario, addebito pulizia 20 euro. Marco"
+COM-BAR-00540,NOL-BAR-01142,2026-08-20 20:31:00,email,cliente,emanuele.rossi.579@example.net,Re: Cauzione,"Salve,
+La cauzione non e' ancora stata sbloccata e vedo un addebito di 35 euro per un danno gia' presente al ritiro (GW467HJ).
+Distinti saluti
+Emanuele Rossi"
+COM-BAR-00541,NOL-BAR-01111,2026-01-26 20:01:00,modulo_web,cliente,info@costa74.example.com,Richiesta carro attrezzi,"Nome: Costa Architettura Studio | Email: info@costa74.example.com | Tel: 3312188706 | Messaggio: Il mezzo (BAR-15) non parte piu' vicino a Exilles, serve urgentemente assistenza stradale / carro attrezzi."
+COM-BAR-00542,NOL-BAR-01108,2026-01-01 14:03:00,modulo_web,cliente,elisa.gerbino.576@example.com,Avviso ritardo,"Nome: Elisa Gerbino | Email: elisa.gerbino.576@example.com | Tel: 3881799264 | Messaggio: Non riesco ad arrivare in orario per il rientro di BAR-15, traffico intenso vicino a Torino, arrivo tra 4 ore."
+COM-BAR-00543,NOL-BAR-01148,2026-09-09 11:01:00,modulo_web,cliente,laura.barbieri.529@example.com,Danno GW467HJ,"Nome: Laura Barbieri | Email: laura.barbieri.529@example.com | Tel: 3838266051 | Messaggio: Segnalo un'ammaccatura su portiera lato guida rilevata su BAR-15 a Sauze d'Oulx, il veicolo comunque marcia regolarmente."
+COM-BAR-00544,NOL-BAR-01126,2026-05-14 21:15:00,telefonata_trascritta,cliente,3486494872,,"Trascr. chiamata ore 17:09 (op. Luca) - cliente Chiara Ricci: Incidente stradale vicino a Cesana con il mezzo (GW467HJ): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-BAR-00545,NOL-BAR-01120,2026-04-17 18:27:00,sms,cliente,3622195165,,"Non riesco ad arrivare in orario per il rientro di BAR-15, traffico intenso vicino a Sestriere, arrivo tra 2 ore."
+COM-BAR-00546,NOL-BAR-01136,2026-08-01 19:59:00,email,cliente,emanuele.rossi.397@example.it,Chiarimento fattura,"Gentile Buby Rent,
+Chiedo verifica della fattura per Dacia Duster 1.2 mHEV, l'importo addebitato e' supriore di 85 euro rispetto al preventivo.
+Distinti saluti
+Emanuele Rossi"
+COM-BAR-00547,NOL-BAR-01108,2026-01-03 09:52:00,nota_tecnico,tecnico,Davide,,"BAR-15: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 8gg. Marco"
+COM-BAR-00548,NOL-BAR-01124,2026-05-03 11:37:00,email,cliente,info@leone101.example.org,Re: Cauzione,"Gentile Buby Rent,
+Chiedo verifica della fattura per BAR-15, l'importo addebitato e' superiore di 60 euro rispetto al preventivo.
+Grazie e saluti
+Leone Tech Srl"
+COM-BAR-00549,NOL-BAR-01108,2026-01-01 11:07:00,modulo_web,cliente,elisa.gerbino.576@example.com,Ritardo riconsegna,"Nome: Elisa Gerbino | Email: elisa.gerbino.576@example.com | Tel: 3881799264 | Messaggio: Ritardo di 1h per coda sulla strada da Bussoleno, scusate. Mezzo GW467HJ"
+COM-BAR-00550,NOL-BAR-01157,2026-10-20 18:12:00,telefonata_trascritta,cliente,3361809226,,Trascr. chiamata ore 18:20 (op. Franco) - cliente Galli Trasporti Spa: Posso cambiare il vecolo prenotato con un modello piu' spazioso per 5 persone?
+COM-BAR-00551,NOL-BAR-01148,2026-09-09 19:43:00,nota_tecnico,tecnico,M.R.,,"BAR-15: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. L.G."
+COM-BAR-00552,NOL-BAR-01147,2026-09-10 14:26:00,email,cliente,gabriele.ricci.336@example.net,Re: Cauzione,"Egregi signori,
+Chiedo verifica della fattura per Dacia Duster 1.2 mHEV, l'importo addebitato e' superiore di 60 euro rispetto al preventivo.
+Gabriele Ricci"
+COM-BAR-00553,NOL-BAR-01108,2026-01-04 15:55:00,email,cliente,elisa.gerbino.576@example.com,Segnalazione danno,"Gentile Buby Rent,
+Segnalo un'ammaccatura su cerchio anteriore rilevata su GW467HJ a Sestriere, il veicolo comunque marcia regolarmente.
+Elisa Gerbino"
+COM-BAR-00554,NOL-BAR-01116,2026-04-02 12:57:00,whatsapp,cliente,3583598388,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00555,NOL-BAR-01148,2026-09-14 20:41:00,telefonata_trascritta,cliente,3838266051,,Trascr. chiamata ore 09:57 (op. Chiara) - cliente Laura Barbieri: La cauzione non e' ancora stata sbloccata e vedo un addebito di 50 euro per un danno gia' presente al ritiro (BAR-15).
+COM-BAR-00556,NOL-BAR-01108,2026-01-04 09:21:00,email,cliente,elisa.gerbino.576@example.com,Ottimo servizio,"Salve,
+Esperienza eccellente nei dintorni di Oulx, mezzo comodissimo e zero intoppi. Consigliatissimo.
+Distinti saluti
+Elisa Gerbino"
+COM-BAR-00557,NOL-BAR-01151,2026-09-19 12:00:00,modulo_web,cliente,giulia.tosco.332@example.com,Cancellazione prenotazione,"Nome: Giulia Tosco | Email: giulia.tosco.332@example.com | Tel: 3952349309 | Messaggio: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00558,NOL-BAR-01106,2025-12-27 21:52:00,nota_tecnico,tecnico,L.G.,,"RIT BAR-15: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 20 euro. L.G."
+COM-BAR-00559,NOL-BAR-01168,2026-01-01 10:50:00,modulo_web,cliente,giulia.marino.387@example.org,Riconsegna GT735JK,"Nome: Giulia Marino | Email: giulia.marino.387@example.org | Tel: 3234776771 | Messaggio: Non riesco ad arrivare in orario per il rientro di GT735JK, traffico intenso vicino a Sauze d'Oulx, arrivo tra 2 ore."
+COM-BAR-00560,NOL-BAR-01190,2026-06-03 21:52:00,telefonata_trascritta,cliente,3839775847,,"Trascr. chiamata ore 15:10 (op. Luca) - cliente Serra Meccanica Spa: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00561,NOL-BAR-01195,2026-06-25 08:50:00,nota_operatore,operatore,Paola,,"verbale GT735JK - Oulx - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 85 euro"
+COM-BAR-00562,NOL-BAR-01187,2026-05-13 17:44:00,sms,cliente,3298443737,,"Esperienza eccellente nei dintorni di Sestriere, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00563,NOL-BAR-01216,2026-10-22 19:07:00,email,cliente,davide.deluca.494@example.org,Graffio al veicolo,"Egregi signori,
+Segnalo un'ammaccatura su fanale posteriore rilevata su GT735JK a Sauze d'Oulx, il veicolo comunque marcia regolarmente.
+Davide De Luca"
+COM-BAR-00564,NOL-BAR-01180,2026-03-12 11:26:00,whatsapp,cliente,3366900179,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00565,NOL-BAR-01196,2026-06-30 19:59:00,nota_tecnico,tecnico,L.G.,,"RIT BAR-16: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 60 euro. Stefano"
+COM-BAR-00566,NOL-BAR-01216,2026-10-25 19:23:00,email,cliente,davide.deluca.494@example.org,Graffio al veicolo,"Gentile Buby Rent,
+Purtroppo un sasso/urto in manovra a Bardonecchia ha danneggiato il fanale posteriore (BAR-16), come procediamo?
+Davide De Luca"
+COM-BAR-00567,NOL-BAR-01216,2026-10-21 14:17:00,whatsapp,cliente,3939899953,,"Buongiorno, durante il parcheggio vicino a Susa ho graffiato il specchietto destro del mezzo (Dacia Jogger Hybrid 140). Allego foto appena possibile."
+COM-BAR-00568,NOL-BAR-01168,2025-12-29 09:30:00,modulo_web,cliente,giulia.marino.387@example.org,Avviso ritardo,Nome: Giulia Marino | Email: giulia.marino.387@example.org | Tel: 3234776771 | Messaggio: Posso consegnare il mezzo (BAR-16) con 2 ore di ritardo? Il treno da Bussoleno e' in ritardo.
+COM-BAR-00569,NOL-BAR-01170,2026-01-08 14:29:00,modulo_web,cliente,federica.bianchi.433@example.it,Modifica prenotazione,"Nome: Federica Bianchi | Email: federica.bianchi.433@example.it | Tel: 3576903252 | Messaggio: Vorrei prolungare il noleggio di GT735JK di altri 2 giorni, il mezzo e' libero?"
+COM-BAR-00570,NOL-BAR-01198,2026-07-12 14:01:00,modulo_web,cliente,info@conti140.example.it,Feedback noleggio,"Nome: Conti Impianti Snc | Email: info@conti140.example.it | Tel: 3768405872 | Messaggio: Grazie mille, tutto perfetto con BAR-16: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-BAR-00571,NOL-BAR-01165,2025-12-03 11:17:00,telefonata_trascritta,cliente,3695685089,,"Trascr. chiamata ore 11:17 (op. Franco) - cliente Lorenzo Martinelli: Vorrei prolungare il noleggio di GT735JK di altri 2 giorni, il mezzo e' libero?"
+COM-BAR-00572,NOL-BAR-01187,2026-05-09 14:41:00,whatsapp,cliente,3298443737,,"Al ritiro il mezzo (GT735JK) presentava sporco all'interno (sedili macchiati), senalo per correttezza."
+COM-BAR-00573,NOL-BAR-01180,2026-03-13 12:41:00,whatsapp,cliente,3366900179,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00574,NOL-BAR-01168,2026-01-01 11:39:00,telefonata_trascritta,cliente,3234776771,,"Trascr. chiamata ore 18:14 (op. Paola) - cliente Giulia Marino: Buongiorno, durante il parcheggio vicino a Bardonecchia ho graffiato il parafango anteriore del mezzo (GT735JK). Allego foto appena possibile."
+COM-BAR-00575,NOL-BAR-01217,2026-11-03 08:09:00,nota_tecnico,tecnico,M.R.,,"BAR-16: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 17gg. Stefano"
+COM-BAR-00576,NOL-BAR-01216,2026-10-19 21:47:00,sms,cliente,3939899953,,"Purtroppo un sasso/urto in manovra a Bardonecchia ha danneggiato il fanale posteriore (GT735JK), come procediamo?"
+COM-BAR-00577,NOL-BAR-01216,2026-10-17 21:26:00,email,cliente,davide.deluca.494@example.org,Danno GT735JK,"Salve,
+Purtroppo un sasso/urto in manovra a Bardonecchia ha danneggiato il cerchio anteriore (Dacia Jogger Hybrid 140), come procediamo?
+Davide De Luca"
+COM-BAR-00578,NOL-BAR-01180,2026-03-10 17:59:00,whatsapp,cliente,3366900179,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00579,NOL-BAR-01190,2026-06-05 18:51:00,whatsapp,cliente,3839775847,,"Ho la patente da 2 anni, posso nolggiare un'auto o serve un'eta' minima?"
+COM-BAR-00580,NOL-BAR-01200,2026-07-13 12:07:00,email,cliente,info@galli124.example.com,Estensione noleggio,"Gentile Buby Rent,
+Possiamo spostare l'orario di ritiro al pomeriggio e aggiungere un guidatore aggiuntivo?
+Galli Vini & Sapori Srl"
+COM-BAR-00581,NOL-BAR-01180,2026-03-14 19:28:00,email,cliente,sara.barbieri.333@example.it,Cancellazione prenotazione,"Buongiorno,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Sara Barbieri"
+COM-BAR-00582,NOL-BAR-01187,2026-05-01 18:18:00,modulo_web,cliente,valentina.romano.343@example.net,Cancellazione prenotazione,"Nome: Valentina Romano | Email: valentina.romano.343@example.net | Tel: 3298443737 | Messaggio: Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00583,NOL-BAR-01216,2026-10-22 11:19:00,nota_tecnico,tecnico,L.G.,,"BAR-16: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. Elena"
+COM-BAR-00584,NOL-BAR-01200,2026-06-27 16:03:00,modulo_web,cliente,info@galli124.example.com,Preventivo,"Nome: Galli Vini & Sapori Srl | Email: info@galli124.example.com | Tel: 3963813721 | Messaggio: Buongiorno, possiamo ritirare il mezzo fuori orario a Bardonecchia? Arriiamo in treno la sera."
+COM-BAR-00585,NOL-BAR-01166,2025-12-14 17:52:00,whatsapp,cliente,3508338467,,"Grazie mille, tutto perfetto con Dacia Jogger Hybrid 140: personale gentile e mezzo pulitissimo. Torneremo sicuramente!"
+COM-BAR-00586,NOL-BAR-01166,2025-12-11 12:26:00,telefonata_trascritta,cliente,3508338467,,"Trascr. chiamata ore 17:30 (op. Franco) - cliente Roberta Gentile: Il batteria del mezzo GT735JK non si ricarica e segnala errore vicino a Bussoleno, potete darci indicazioni?"
+COM-BAR-00587,NOL-BAR-01181,2026-03-22 20:43:00,email,cliente,beatrice.costa.356@example.net,Annullo noleggio,"Gentile Buby Rent,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Beatrice Costa"
+COM-BAR-00588,NOL-BAR-01168,2025-12-26 19:46:00,nota_tecnico,tecnico,M.R.,,"BAR-16: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. L.G."
+COM-BAR-00589,NOL-BAR-01169,2026-01-09 16:36:00,telefonata_trascritta,cliente,3549717815,,"Trascr. chiamata ore 17:55 (op. Franco) - cliente Simone Galli: Al ritiro il mezzo (Dacia Jogger Hybrid 140) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-BAR-00590,NOL-BAR-01216,2026-10-22 08:34:00,email,cliente,davide.deluca.494@example.org,Segnalazione danno,"Salve,
+Buongiorno, durante il parcheggio vicino a Torino ho graffiato il portiera lato guida del mezzo (Dacia Jogger Hybrid 140). Allego foto appena possibile.
+Grazie e saluti
+Davide De Luca"
+COM-BAR-00591,NOL-BAR-01168,2025-12-26 15:43:00,nota_tecnico,tecnico,L.G.,,"BAR-16: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 1gg. Stefano"
+COM-BAR-00592,NOL-BAR-01208,2026-08-29 18:28:00,email,cliente,chiara.olivero.389@example.org,Problema batteria,"Egregi signori,
+Il display del mezzo GT735JK non si ricarica e segnala errore vicino a Exilles, potete darci indicazioni?
+Grazie e saluti
+Chiara Olivero"
+COM-BAR-00593,NOL-BAR-01259,2026-07-27 20:19:00,nota_tecnico,tecnico,Davide,,"BAR-17: portiera lato guida -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. M.R."
+COM-BAR-00594,NOL-BAR-01236,2026-02-02 08:55:00,email,cliente,info@perotti89.example.com,Richiesta informazioni,"Gentile Buby Rent,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Grazie e saluti
+Perotti Vini & Sapori Srl"
+COM-BAR-00595,NOL-BAR-01267,2026-08-31 20:08:00,telefonata_trascritta,cliente,3773053179,,"Trascr. chiamata ore 09:57 (op. Paola) - cliente Amato Service Srl: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00596,NOL-BAR-01247,2026-06-13 08:43:00,nota_tecnico,tecnico,Elena,,"BAR-17 - guasto climatizzatore riscontrato al rientro, ricambio ordinato in officina. fermo 3gg. M.R."
+COM-BAR-00597,NOL-BAR-01237,2026-03-17 18:09:00,whatsapp,cliente,3947926519,,"Ottimo servizio alla sede, il veicolo (Fiat Scudo) era in perfetto stato e il ritiro rapidissimo."
+COM-BAR-00598,NOL-BAR-01270,2026-09-22 09:38:00,nota_tecnico,tecnico,Davide,,"RIT BAR-17: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 45 euro. Davide"
+COM-BAR-00599,NOL-BAR-01259,2026-07-27 10:08:00,nota_tecnico,tecnico,Marco,,"BAR-17: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Davide"
+COM-BAR-00600,NOL-BAR-01234,2026-02-18 11:59:00,sms,cliente,3308338434,,Posso consegnare il mezzo (GV479KL) con 1 ore di ritardo? Il treno da Sestriere e' in ritardo.
+COM-BAR-00601,NOL-BAR-01240,2026-04-11 15:16:00,nota_tecnico,tecnico,Davide,,"RIT BAR-17: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 45 euro. L.G."
+COM-BAR-00602,NOL-BAR-01265,2026-08-27 13:43:00,email,cliente,sara.barbieri.489@example.net,Avviso ritardo,"Buongiorno,
+Posso consegnare il mezzo (BAR-17) con 2 ore di ritardo? Il treno da Bussoleno e' in ritardo.
+Sara Barbieri"
+COM-BAR-00603,NOL-BAR-01259,2026-07-27 21:42:00,nota_tecnico,tecnico,Marco,,"BAR-17: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. Stefano"
+COM-BAR-00604,NOL-BAR-01263,2026-08-18 11:32:00,nota_tecnico,tecnico,Stefano,,"BAR-17: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 8gg. M.R."
+COM-BAR-00605,NOL-BAR-01234,2026-02-18 12:38:00,email,cliente,camilla.greco.541@example.com,Avviso ritardo,"Gentile Buby Rent,
+Posso consegnare il mezzo (BAR-17) con 2 ore di ritardo? Il treno da Torino e' in ritardo.
+Grazie e saluti
+Camilla Greco"
+COM-BAR-00606,NOL-BAR-01266,2026-08-26 10:14:00,email,cliente,filippo.galli.457@example.com,Riconsegna GV479KL,"Gentile Buby Rent,
+Non riesco ad arrivare in oraio per il rientro di Fiat Scudo, traffico intenso vicino a Torino, arrivo tra 4 ore.
+Filippo Galli"
+COM-BAR-00607,NOL-BAR-01276,2026-10-23 10:00:00,nota_tecnico,tecnico,M.R.,,"RIT BAR-17: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 45 euro. Davide"
+COM-BAR-00608,NOL-BAR-01267,2026-08-29 12:16:00,sms,cliente,3773053179,,"Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00609,NOL-BAR-01266,2026-08-28 20:18:00,email,cliente,filippo.galli.457@example.com,Ritardo riconsegna,"Salve,
+Ritardo di 4h per coda sulla strada da Oulx, scusate. Mezzo GV479KL
+Grazie e saluti
+Filippo Galli"
+COM-BAR-00610,NOL-BAR-01259,2026-07-25 18:18:00,modulo_web,cliente,roberta.martinelli.555@example.org,Danno GV479KL,"Nome: Roberta Martinelli | Email: roberta.martinelli.555@example.org | Tel: 3351947646 | Messaggio: Purtroppo un sasso/urto in manovra a Cesana ha danneggiato il cerchio anteriore (GV479KL), come procediamo?"
+COM-BAR-00611,NOL-BAR-01246,2026-06-04 20:34:00,modulo_web,cliente,info@costa71.example.org,Problema meccanico,Nome: Costa Tech Srl | Email: info@costa71.example.org | Tel: 3766006966 | Messaggio: Si e' accesa una spia motore e sento un rumore anomalo su meccanica guidando vicino a Cesana (GV479KL).
+COM-BAR-00612,NOL-BAR-01247,2026-06-12 09:08:00,email,cliente,info@ricci135.example.net,Richiesta carro attrezzi,"Egregi signori,
+Il mezzo (Fiat Scudo) non parte piu' vicino a Bussoleno, serve urgentemente assistenza stradale / carro attrezzi.
+Ricci Trasporti Spa"
+COM-BAR-00613,NOL-BAR-01265,2026-08-27 08:26:00,sms,cliente,3697809561,,Posso consegnare il mezzo (Fiat Scudo) con 2 ore di ritardo? Il treno da Exilles e' in ritardo.
+COM-BAR-00614,NOL-BAR-01230,2026-01-28 21:23:00,email,cliente,martina.moretti.570@example.net,Segnalazione danno,"Egregi signori,
+Purtroppo un sasso/urto in manovra a Susa ha danneggiato il spcchietto destro (GV479KL), come procediamo?
+Martina Moretti"
+COM-BAR-00615,NOL-BAR-01234,2026-02-17 14:59:00,modulo_web,cliente,camilla.greco.541@example.com,Riconsegna GV479KL,Nome: Camilla Greco | Email: camilla.greco.541@example.com | Tel: 3308338434 | Messaggio: Posso consegnare il mezzo (BAR-17) con 2 ore di ritardo? Il treno da Sestriere e' in ritardo.
+COM-BAR-00616,NOL-BAR-01240,2026-04-10 10:13:00,telefonata_trascritta,cliente,3611540770,,Trascr. chiamata ore 11:34 (op. Paola) - cliente Claudio De Santis: I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00617,NOL-BAR-01266,2026-08-26 16:16:00,whatsapp,cliente,3939526333,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00618,NOL-BAR-01265,2026-08-25 21:13:00,sms,cliente,3697809561,,"Ritardo di 3h per coda sulla straa da Exilles, scusate. Mezzo Fiat Scudo"
+COM-BAR-00619,NOL-BAR-01259,2026-07-27 12:21:00,nota_tecnico,tecnico,Davide,,"BAR-17: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 11gg. M.R."
+COM-BAR-00620,NOL-BAR-01238,2026-03-26 14:48:00,email,cliente,paola.deluca.533@example.org,Disdetta,"Salve,
+Purroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Distinti saluti
+Paola De Luca"
+COM-BAR-00621,NOL-BAR-01263,2026-08-10 11:02:00,sms,cliente,3943753304,,"Il viaggio e' stato rimandato, ciedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00622,NOL-BAR-01230,2026-01-28 15:22:00,email,cliente,martina.moretti.570@example.net,Segnalazione danno,"Egregi signori,
+Buongiorno, durante il parcheggio vicino a Cesana ho graffiato il paraurti posteriore del mezzo (GV479KL). Allego foto appena possibile.
+Distinti saluti
+Martina Moretti"
+COM-BAR-00623,NOL-BAR-01269,2026-09-07 08:51:00,telefonata_trascritta,cliente,3588288830,,"Trascr. chiamata ore 13:54 (op. Giulia) - cliente Gerbino Consulting Srl: Incidente stradale vicino a Sestriere con il mezzo (BAR-17): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-BAR-00624,NOL-BAR-01265,2026-08-26 15:36:00,email,cliente,sara.barbieri.489@example.net,Riconsegna GV479KL,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di GV479KL, traffico intenso vicino a Bussoleno, arrivo tra 2 ore.
+Sara Barbieri"
+COM-BAR-00625,NOL-BAR-01266,2026-08-28 13:27:00,modulo_web,cliente,filippo.galli.457@example.com,Riconsegna GV479KL,"Nome: Filippo Galli | Email: filippo.galli.457@example.com | Tel: 3939526333 | Messaggio: Non riesco ad arrivare in orario per il rientro di GV479KL, traffico intenso vicino a Bardonecchia, arrvo tra 2 ore."
+COM-BAR-00626,NOL-BAR-01455,2026-07-14 17:05:00,telefonata_trascritta,cliente,3739609051,,"Trascr. chiamata ore 17:00 (op. Paola) - cliente Stefano De Santis: Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00627,NOL-BAR-01329,2026-04-19 11:11:00,nota_tecnico,tecnico,Marco,,"EB-BAR-004: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Davide"
+COM-BAR-00628,NOL-BAR-01383,2026-09-21 21:20:00,telefonata_trascritta,cliente,3723495664,,"Trascr. chiamata ore 19:32 (op. Luca) - cliente Mariani Architettura Studio: Esperienza eccellente nei dintorni di Sauze d'Oulx, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00629,NOL-BAR-01327,2026-04-14 09:15:00,nota_tecnico,tecnico,L.G.,,"EB-BAR-004: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. Stefano"
+COM-BAR-00630,NOL-BAR-01342,2026-06-04 11:57:00,whatsapp,cliente,3855733265,,"Ottimo servizio alla sede, il veicolo (Thok E-K2) era in perfetto stato e il ritiro rapidissimo."
+COM-BAR-00631,NOL-BAR-01378,2026-08-31 12:36:00,nota_tecnico,tecnico,Stefano,,"RIT EB-BAR-004: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 30 euro. L.G."
+COM-BAR-00632,NOL-BAR-01366,2026-08-06 13:34:00,whatsapp,cliente,3488258163,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-BAR-00633,NOL-BAR-01387,2026-10-08 20:39:00,email,cliente,alessia.lombardi.507@example.it,Feedback noleggio,"Gentile Buby Rent,
+Grazie mille, tutto perfetto con EB-BAR-004: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Alessia Lombardi"
+COM-BAR-00634,NOL-BAR-01380,2026-09-04 16:21:00,nota_tecnico,tecnico,M.R.,,"EB-BAR-004 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 1gg. L.G."
+COM-BAR-00635,NOL-BAR-01368,2026-08-01 20:50:00,whatsapp,cliente,3883324668,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00636,NOL-BAR-01329,2026-04-18 11:03:00,modulo_web,cliente,info@desantis134.example.com,Graffio al veicolo,"Nome: DeSantis Meccanica Spa | Email: info@desantis134.example.com | Tel: 3888753698 | Messaggio: Purtroppo un sasso/urto in manovra a Bussoleno ha danneggiato il cerchio anteriore (EB-BAR-004), come procediamo?"
+COM-BAR-00637,NOL-BAR-01300,2025-12-26 17:16:00,email,cliente,info@marchetti75.example.org,Problema meccanico,"Egregi signori,
+Si e' accesa una spia motore e sento un rumore anomalo su freni guidando vicino a Cesana (EB-BAR-004).
+Grazie e saluti
+Marchetti Meccanica Spa"
+COM-BAR-00638,NOL-BAR-01360,2026-07-28 17:23:00,nota_tecnico,tecnico,L.G.,,"RIT EB-BAR-004: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 60 euro. Marco"
+COM-BAR-00639,NOL-BAR-01333,2026-04-27 16:37:00,nota_operatore,operatore,Luca,,"verbale EB-BAR-004 - Susa - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-BAR-00640,NOL-BAR-01381,2026-09-06 11:12:00,email,cliente,matteo.dangelo.394@example.net,Disdetta,"Egregi signori,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Matteo D'Angelo"
+COM-BAR-00641,NOL-BAR-01482,2026-09-22 14:36:00,whatsapp,cliente,3862877953,,Per un'azienda con partita IVA c'e' una tariffa agevolata sui noeggi settimanali?
+COM-BAR-00642,NOL-BAR-01310,2026-02-06 16:30:00,email,cliente,info@ferrero119.example.org,Grazie!,"Gentile Buby Rent,
+Grazie mille, tutto perfetto con EB-BAR-004: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Grazie e saluti
+Ferrero Consulting Srl"
+COM-BAR-00643,NOL-BAR-01329,2026-04-21 19:06:00,telefonata_trascritta,cliente,3888753698,,"Trascr. chiamata ore 09:18 (op. Paola) - cliente DeSantis Meccanica Spa: Al ritiro il mezzo (Thok E-K2) presentava sporco all'interno (odore fumo), segnalo per correttezza."
+COM-BAR-00644,NOL-BAR-01286,2025-11-14 20:54:00,whatsapp,cliente,3642417978,,"Non riesco ad arrivare in orario per il rientro di Thok E-K2, traffico intenso vicino a Bardonecchia, arrivo tra 2 ore."
+COM-BAR-00645,NOL-BAR-01344,2026-06-12 19:33:00,nota_operatore,operatore,Chiara,,"verbale EB-BAR-004 - Bussoleno - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-BAR-00646,NOL-BAR-01382,2026-09-19 10:41:00,whatsapp,cliente,3954681979,,"Al ritiro il mezzo (Thok E-K2) presentava sporco all'interno (odore fumo), segnalo per correttezza."
+COM-BAR-00647,NOL-BAR-01311,2026-02-04 17:27:00,sms,cliente,3785127105,,Posso cosegnare il mezzo (EB-BAR-004) con 4 ore di ritardo? Il treno da Torino e' in ritardo.
+COM-BAR-00648,NOL-BAR-01324,2026-03-23 15:01:00,modulo_web,cliente,lorenzo.galli.439@example.com,Disponibilita',Nome: Lorenzo Galli | Email: lorenzo.galli.439@example.com | Tel: 3279993370 | Messaggio: Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+COM-BAR-00649,NOL-BAR-01286,2025-11-14 16:03:00,nota_tecnico,tecnico,L.G.,,"RIT EB-BAR-004: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 30 euro. Stefano"
+COM-BAR-00650,NOL-BAR-01350,2026-06-13 21:02:00,email,cliente,gabriele.bianchi.408@example.org,Disponibilita',"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Gabriele Bianchi"
+COM-BAR-00651,NOL-BAR-01363,2026-07-29 08:16:00,sms,cliente,3255771515,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00652,NOL-BAR-01385,2026-10-02 11:49:00,email,cliente,sara.ricci.552@example.net,Disdetta,"Buongiorno,
+Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?
+Sara Ricci"
+COM-BAR-00653,NOL-BAR-01373,2026-08-19 13:47:00,nota_operatore,operatore,Giulia,,"verbale EB-BAR-004 - Exilles - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-BAR-00654,NOL-BAR-01332,2026-04-06 08:40:00,whatsapp,cliente,3382844417,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00655,NOL-BAR-01334,2026-05-05 21:54:00,whatsapp,cliente,3698969893,,"Non riesco ad arrivare in orario per il rientro di EB-BAR-004, traffico intenso vicino a Cesana, arrivo tra 1 ore."
+COM-BAR-00656,NOL-BAR-01348,2026-06-21 20:06:00,email,cliente,info@gallo130.example.com,Preventivo,"Egregi signori,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Grazie e saluti
+Gallo Architettura Studio"
+COM-BAR-00657,NOL-BAR-01440,2026-05-20 18:00:00,whatsapp,cliente,3462706787,,"Esperienza eccellete nei dintorni di Torino, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00658,NOL-BAR-01433,2026-04-19 20:49:00,nota_operatore,operatore,Luca,,"verbale EB-BAR-005 - Sestriere - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 85 euro"
+COM-BAR-00659,NOL-BAR-01404,2025-12-17 13:19:00,modulo_web,cliente,info@galli92.example.org,Chiarimento fattura,Nome: Galli Meccanica Spa | Email: info@galli92.example.org | Tel: 3471925639 | Messaggio: Contesto l'addebito di 120 euro sul noleggio di Cube Reaction Hybrid: i chilometri extra non tornano con il contachilometri.
+COM-BAR-00660,NOL-BAR-01493,2026-10-30 17:55:00,email,cliente,martina.perotti.337@example.net,Danno EB-BAR-005,"Gentile Buby Rent,
+Segnalo un'ammaccatura su cerchio anteriore rilevata su EB-BAR-005 a Sestriere, il veicolo comunque marcia regolarmente.
+Martina Perotti"
+COM-BAR-00661,NOL-BAR-01432,2026-04-06 11:22:00,email,cliente,lorenzo.leone.421@example.it,Cancellazione prenotazione,"Egregi signori,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Lorenzo Leone"
+COM-BAR-00662,NOL-BAR-01457,2026-07-16 16:27:00,email,cliente,roberta.conti.464@example.com,Ritardo riconsegna,"Gentile Buby Rent,
+Rtardo di 4h per coda sulla strada da Sauze d'Oulx, scusate. Mezzo EB-BAR-005
+Roberta Conti"
+COM-BAR-00663,NOL-BAR-01440,2026-05-11 12:33:00,whatsapp,cliente,3462706787,,"Purtroppo non posso piu' partie per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?"
+COM-BAR-00664,NOL-BAR-01463,2026-07-20 13:16:00,email,cliente,beatrice.costa.356@example.net,Modifica prenotazione,"Buongiorno,
+Posso cambiare il veicolo prenotato con un modello piu' spazioso per 5 persone?
+Beatrice Costa"
+COM-BAR-00665,NOL-BAR-01402,2025-12-06 08:34:00,whatsapp,cliente,3786128825,,"Esperienza eccellente nei dintorni di Bussoleno, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00666,NOL-BAR-01424,2026-03-02 13:16:00,nota_tecnico,tecnico,M.R.,,"EB-BAR-005 - guasto cambio riscontrato al rientro, ricambio ordinato in officina. fermo 5gg. L.G."
+COM-BAR-00667,NOL-BAR-01475,2026-08-27 14:49:00,modulo_web,cliente,daniele.lombardo.502@example.com,Riconsegna EB-BAR-005,"Nome: Daniele Lombardo | Email: daniele.lombardo.502@example.com | Tel: 3359786700 | Messaggio: Ritrdo di 2h per coda sulla strada da Bardonecchia, scusate. Mezzo Cube Reaction Hybrid"
+COM-BAR-00668,NOL-BAR-01474,2026-08-21 17:10:00,modulo_web,cliente,valentina.romano.380@example.net,Problema meccanico,Nome: Valentina Romano | Email: valentina.romano.380@example.net | Tel: 3915521003 | Messaggio: Si e' accesa una spia motore e sento un rumore anomalo su cambio guidando vicino a Cesana (Cube Reaction Hybrid).
+COM-BAR-00669,NOL-BAR-01530,2026-04-20 13:19:00,email,cliente,camilla.ferrero.360@example.it,Richiesta informazioni,"Egregi signori,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Distinti saluti
+Camilla Ferrero"
+COM-BAR-00670,NOL-BAR-01466,2026-08-01 09:52:00,nota_tecnico,tecnico,Elena,,"EB-BAR-005 - pneumatico forato sul fianco, sostituzione gomma in officina. fermo 5gg. L.G."
+COM-BAR-00671,NOL-BAR-01423,2026-02-17 08:13:00,email,cliente,claudio.lombardo.479@example.it,Disdetta,"Gentile Buby Rent,
+Purtroppo non posso piu' partire per motivi di lavoro, devo annullare la prenotazione. Come funziona il rimborso?
+Distinti saluti
+Claudio Lombardo"
+COM-BAR-00672,NOL-BAR-01421,2026-02-13 20:38:00,nota_tecnico,tecnico,Stefano,,"EB-BAR-005: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 10gg. Marco"
+COM-BAR-00673,NOL-BAR-01407,2025-12-23 13:33:00,sms,cliente,3381936750,,"Il batteria del mezzo EB-BAR-005 non si ricarica e segnala errore vicino a Exilles, potete darci indicazioni?"
+COM-BAR-00674,NOL-BAR-01405,2025-12-18 17:24:00,whatsapp,cliente,3363730559,,"Il mezzo (EB-BAR-005) non parte piu' vicino a Bussoleno, serve urgentemente assistenza stradale / carro attrezzi."
+COM-BAR-00675,NOL-BAR-01456,2026-07-11 17:01:00,nota_tecnico,tecnico,Davide,,"RIT EB-BAR-005: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 20 euro. L.G."
+COM-BAR-00676,NOL-BAR-01467,2026-08-03 09:47:00,nota_tecnico,tecnico,L.G.,,"EB-BAR-005: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Davide"
+COM-BAR-00677,NOL-BAR-01467,2026-07-30 08:08:00,email,cliente,emanuele.marchetti.478@example.net,Richiesta informazioni,"Egregi signori,
+I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+Emanuele Marchetti"
+COM-BAR-00678,NOL-BAR-01485,2026-10-10 17:06:00,nota_tecnico,tecnico,Elena,,"RIT EB-BAR-005: interno sporco (odore fumo), lavaggio straordinario, addebito pulizia 45 euro. Marco"
+COM-BAR-00679,NOL-BAR-01401,2025-11-29 13:21:00,email,cliente,paola.perotti.513@example.it,Assistenza stradale urgente,"Egregi signori,
+Il mezzo (EB-BAR-005) non parte piu' vicino a Cesana, serve urgentemente assistenza stradale / carro attrezzi.
+Paola Perotti"
+COM-BAR-00680,NOL-BAR-01396,2025-11-09 08:26:00,nota_tecnico,tecnico,Davide,,"RIT EB-BAR-005: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 60 euro. Davide"
+COM-BAR-00681,NOL-BAR-01408,2025-12-16 11:09:00,whatsapp,cliente,3394397242,,"Buongiorno, possiamo ritirare il mezzo fuori orario a Bardonecchia? Arriviamo in treno la sera."
+COM-BAR-00682,NOL-BAR-01463,2026-08-03 16:16:00,nota_operatore,operatore,Paola,,"verbale EB-BAR-005 - Bardonecchia - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-BAR-00683,NOL-BAR-01401,2025-11-28 10:58:00,email,cliente,paola.perotti.513@example.it,Avviso ritardo,"Salve,
+Posso consegnare il mezzo (EB-BAR-005) con 3 ore di ritardo? Il treno da Bussoleno e' in ritardo.
+Paola Perotti"
+COM-BAR-00684,NOL-BAR-01480,2026-09-15 09:28:00,modulo_web,cliente,ilaria.martini.527@example.net,Graffio al veicolo,"Nome: Ilaria Martini | Email: ilaria.martini.527@example.net | Tel: 3303296364 | Messaggio: Purtroppo un sasso/urto in manovra a Susa ha danneggiato il fanale posterire (EB-BAR-005), come procediamo?"
+COM-BAR-00685,NOL-BAR-01444,2026-06-03 14:45:00,modulo_web,cliente,camilla.greco.486@example.org,Segnalazione igiene,"Nome: Camilla Greco | Email: camilla.greco.486@example.org | Tel: 3726042167 | Messaggio: Al ritiro il mezzo (EB-BAR-005) presentava sporco all'interno (rifiuti nel bagagliaio), senalo per correttezza."
+COM-BAR-00686,NOL-BAR-01410,2026-01-11 17:18:00,whatsapp,cliente,3965213757,,"Esperienza eccellente nei dintorni di Sestriere, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00687,NOL-BAR-01490,2026-10-19 12:17:00,nota_tecnico,tecnico,L.G.,,"EB-BAR-005: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 19gg. L.G."
+COM-BAR-00688,NOL-BAR-01408,2025-12-25 16:13:00,email,cliente,info@marchetti75.example.org,Riconsegna EB-BAR-005,"Egregi signori,
+Non riesco ad arrivare in orario per il rientro di Cube Reaction Hybrid, traffico intenso vicino a Sauze d'Oulx, arrivo tra 3 ore.
+Distinti saluti
+Marchetti Meccanica Spa"
+COM-BAR-00689,NOL-BAR-01521,2026-03-09 08:06:00,sms,cliente,3433191562,,"Devo disdire la prenotazione per imprevisto familiare, confermate l'annullamento?"
+COM-BAR-00690,NOL-BAR-01508,2026-01-05 17:58:00,nota_operatore,operatore,Chiara,,"verbale EB-BAR-006 - Susa - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 145 euro"
+COM-BAR-00691,NOL-BAR-01549,2026-06-06 21:20:00,nota_tecnico,tecnico,Stefano,,"EB-BAR-006 - guasto meccanica riscontrato al rientro, ricambio ordinato in officina. fermo 6gg. Davide"
+COM-BAR-00692,NOL-BAR-01506,2025-12-26 14:08:00,sms,cliente,3377452886,,Credo di aver dimenticato zaino nel bagaliaio di EB-BAR-006 alla riconsegna. Si puo' recuperare?
+COM-BAR-00693,NOL-BAR-01545,2026-05-22 14:21:00,nota_tecnico,tecnico,Marco,,"RIT EB-BAR-006: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 45 euro. Davide"
+COM-BAR-00694,NOL-BAR-01582,2026-09-28 08:36:00,sms,cliente,3202388927,,"Incidente stradale vicino a Bussoleno con il mezzo (EB-BAR-006): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-BAR-00695,NOL-BAR-01532,2026-04-26 14:27:00,nota_tecnico,tecnico,Elena,,"RIT EB-BAR-006: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 60 euro. Elena"
+COM-BAR-00696,NOL-BAR-01589,2026-11-03 15:26:00,sms,cliente,3551348798,,"Al ritiro il mezzo (Thok E-K2) presentava sporco all'interno (fango), segnlo per correttezza."
+COM-BAR-00697,NOL-BAR-01542,2026-05-17 08:40:00,sms,cliente,3853608398,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00698,NOL-BAR-01568,2026-08-04 09:45:00,nota_tecnico,tecnico,Marco,,"EB-BAR-006: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. Stefano"
+COM-BAR-00699,NOL-BAR-01564,2026-07-23 14:06:00,email,cliente,info@desantis141.example.org,Segnalazione igiene,"Buongiorno,
+Al ritiro il mezzo (Thok E-K2) presentava sporco all'interno (sedili macchiati), segnalo per correttezza.
+DeSantis Edilizia Srl"
+COM-BAR-00700,NOL-BAR-01557,2026-06-24 11:24:00,telefonata_trascritta,cliente,3549872300,,"Trascr. chiamata ore 18:39 (op. Giulia) - cliente Ilaria De Luca: Al ritiro il mezzo (Thok E-K2) presentava sporco all'interno (peli animale), segnalo per correttezza."
+COM-BAR-00701,NOL-BAR-01573,2026-08-29 15:44:00,sms,cliente,3901531621,,"Non riesco ad arrivare in orario per il rientro di EB-BAR-006, traffico intenso vicino a Bardonecchia, arrivo tra 1 ore."
+COM-BAR-00702,NOL-BAR-01637,2026-05-10 12:24:00,sms,cliente,3695685089,,"Il viggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00703,NOL-BAR-01501,2025-11-29 08:49:00,email,cliente,gabriele.perotti.377@example.org,Grazie!,"Salve,
+Grazie mille, tutto perfetto con Thok E-K2: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Distinti saluti
+Gabriele Perotti"
+COM-BAR-00704,NOL-BAR-01540,2026-05-17 15:22:00,nota_tecnico,tecnico,L.G.,,"RIT EB-BAR-006: interno sporco (sedili macchiati), lavaggio straordinario, addebito pulizia 20 euro. M.R."
+COM-BAR-00705,NOL-BAR-01510,2026-01-08 21:23:00,telefonata_trascritta,cliente,3494484470,,"Trascr. chiamata ore 17:26 (op. Chiara) - cliente Martina Lombardi: Ritardo di 3h per coda sulla strada da Bussoleno, scusate. Mezzo Thok E-K2"
+COM-BAR-00706,NOL-BAR-01558,2026-06-19 10:39:00,modulo_web,cliente,ilaria.deluca.482@example.net,Graffio al veicolo,"Nome: Ilaria De Luca | Email: ilaria.deluca.482@example.net | Tel: 3549872300 | Messaggio: Purtroppo un sasso/urto in manovra a Bardonecchia ha danneggiato il portiera lato guida (EB-BAR-006), come procediamo?"
+COM-BAR-00707,NOL-BAR-01568,2026-08-04 19:17:00,nota_tecnico,tecnico,Elena,,"EB-BAR-006: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. Stefano"
+COM-BAR-00708,NOL-BAR-01525,2026-04-01 19:15:00,email,cliente,giulia.martini.417@example.com,Chiarimento fattura,"Egregi signori,
+Chiedo verifica della fattura per EB-BAR-006, l'importo addebitato e' superiore di 35 euro rispetto al preventivo.
+Distinti saluti
+Giulia Martini"
+COM-BAR-00709,NOL-BAR-01499,2025-11-23 21:17:00,nota_tecnico,tecnico,L.G.,,"EB-BAR-006 - anomalia display, diagnosi centralina e sostituzione batteria. fermo 7gg. M.R."
+COM-BAR-00710,NOL-BAR-01526,2026-04-04 09:39:00,telefonata_trascritta,cliente,3508338467,,Trascr. chiamata ore 16:16 (op. Luca) - cliente Roberta Gentile: I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00711,NOL-BAR-01499,2025-11-22 11:33:00,nota_operatore,operatore,Paola,,"verbale EB-BAR-006 - Torino - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 100 euro"
+COM-BAR-00712,NOL-BAR-01495,2025-11-15 18:17:00,modulo_web,cliente,paolo.ferrero.392@example.org,Ottimo servizio,"Nome: Paolo Ferrero | Email: paolo.ferrero.392@example.org | Tel: 3818516074 | Messaggio: Esprienza eccellente nei dintorni di Oulx, mezzo comodissimo e zero intoppi. Consigliatissimo."
+COM-BAR-00713,NOL-BAR-01579,2026-09-19 13:20:00,telefonata_trascritta,cliente,3873637707,,"Trascr. chiamata ore 10:25 (op. Giulia) - cliente Camilla Longo: Buongiorno, durante il parcheggio vicino a Torino ho graffiato il fanale posteriore del mezzo (EB-BAR-006). Allego foto appena possibile."
+COM-BAR-00714,NOL-BAR-01574,2026-08-29 20:51:00,email,cliente,laura.barbieri.544@example.net,Danno EB-BAR-006,"Buongiorno,
+Segnalo un'ammaccatura su specchietto destro rilevata su EB-BAR-006 a Torino, il veicolo comunque marcia regolarmente.
+Distinti saluti
+Laura Barbieri"
+COM-BAR-00715,NOL-BAR-01568,2026-08-04 08:03:00,nota_tecnico,tecnico,Davide,,"EB-BAR-006: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. L.G."
+COM-BAR-00716,NOL-BAR-01541,2026-05-15 17:36:00,nota_tecnico,tecnico,Marco,,"EB-BAR-006 - guasto frizione riscontrato al rientro, ricambio ordinato in officina. fermo 5gg. Elena"
+COM-BAR-00717,NOL-BAR-01579,2026-09-19 20:25:00,nota_tecnico,tecnico,L.G.,,"EB-BAR-006: fanale posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. Davide"
+COM-BAR-00718,NOL-BAR-01552,2026-06-11 13:45:00,modulo_web,cliente,alessandro.rossi.416@example.net,Danno EB-BAR-006,"Nome: Alessandro Rossi | Email: alessandro.rossi.416@example.net | Tel: 3369398559 | Messaggio: Purtroppo un sasso/urto in manovra a Torino ha danneggiato il specchietto destro (EB-BAR-006), come procediamo?"
+COM-BAR-00719,NOL-BAR-01557,2026-06-19 08:43:00,sms,cliente,3549872300,,"Purtroppo un sasso/urto in manovra a Exilles ha danneggiato il paraurti posteriore (EB-BAR-006), come procediamo?"
+COM-BAR-00720,NOL-BAR-01584,2026-10-08 17:26:00,nota_tecnico,tecnico,L.G.,,"EB-BAR-006 - anomalia impianto elettrico, diagnosi centralina e sostituzione batteria. fermo 6gg. Davide"
+COM-BAR-00721,NOL-BAR-01650,2026-06-27 12:09:00,email,cliente,chiara.fontana.556@example.it,Contestazione addebito,"Salve,
+Chiedo verifica della fattura per EB-BAR-007, l'importo addebitato e' superiore di 35 euro rispetto al preventivo.
+Chiara Fontana"
+COM-BAR-00722,NOL-BAR-01620,2026-02-23 18:10:00,nota_tecnico,tecnico,Davide,,"EB-BAR-007 - anomalia batteria, diagnosi centralina e sostituzione batteria. fermo 6gg. Elena"
+COM-BAR-00723,NOL-BAR-01607,2026-01-10 08:18:00,nota_tecnico,tecnico,Elena,,"EB-BAR-007: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 6gg. Elena"
+COM-BAR-00724,NOL-BAR-01690,2026-09-30 12:10:00,email,cliente,simone.galli.367@example.org,Preventivo,"Gentile Buby Rent,
+Per un'azienda con partita IVA c'e' una tariffa agevolata sui noleggi settimanali?
+Simone Galli"
+COM-BAR-00725,NOL-BAR-01697,2026-10-27 19:00:00,nota_tecnico,tecnico,M.R.,,"EB-BAR-007: parafango anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Marco"
+COM-BAR-00726,NOL-BAR-01648,2026-06-25 08:38:00,email,cliente,gabriele.serra.522@example.it,Oggetto dimenticato,"Salve,
+Credo di aver dimenticato ombrello nel bagagliaio di Cube Kathmandu Hybrid alla riconsegna. Si puo' recuperare?
+Gabriele Serra"
+COM-BAR-00727,NOL-BAR-01689,2026-09-29 17:41:00,email,cliente,sara.barbieri.438@example.org,Re: Cauzione,"Egregi signori,
+Contesto l'addebito di 50 euro sul noleggio di Cube Kathmandu Hybrid: i chilometri extra non tornano con il contachilometri.
+Sara Barbieri"
+COM-BAR-00728,NOL-BAR-01654,2026-06-29 09:14:00,nota_tecnico,tecnico,Marco,,"EB-BAR-007 - guasto freni riscontrato al rientro, ricambio ordinato in officina. fermo 2gg. Davide"
+COM-BAR-00729,NOL-BAR-01627,2026-03-15 17:11:00,nota_tecnico,tecnico,Davide,,"EB-BAR-007: sinistro stradale con danni anteriori, compilato CID, mezzo fermo per perizia // fermo 22gg. Stefano"
+COM-BAR-00730,NOL-BAR-01682,2026-09-12 14:59:00,modulo_web,cliente,nicola.gallo.516@example.net,Oggetto smarrito in auto,Nome: Nicola Gallo | Email: nicola.gallo.516@example.net | Tel: 3277228484 | Messaggio: Credo di aver dmenticato occhiali da sole nel bagagliaio di Cube Kathmandu Hybrid alla riconsegna. Si puo' recuperare?
+COM-BAR-00731,NOL-BAR-01611,2026-01-24 21:04:00,whatsapp,cliente,3734571127,,"Incidente stradale vicino a Torino con il mezzo (EB-BAR-007): tamponamento a bassa velocita', nessuno ferito, compilato CID."
+COM-BAR-00732,NOL-BAR-01638,2026-05-12 12:43:00,whatsapp,cliente,3258221193,,"Purtroppo un sasso/urto in manovra a Susa ha danneggiato il specchietto destro (EB-BAR-007), come procediamo?"
+COM-BAR-00733,NOL-BAR-01638,2026-05-12 15:46:00,nota_tecnico,tecnico,M.R.,,"EB-BAR-007: paraurti posteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 9gg. Stefano"
+COM-BAR-00734,NOL-BAR-01621,2026-02-27 19:55:00,nota_tecnico,tecnico,M.R.,,"RIT EB-BAR-007: interno sporco (peli animale), lavaggio straordinario, addebito pulizia 45 euro. Marco"
+COM-BAR-00735,NOL-BAR-01623,2026-03-05 10:05:00,email,cliente,laura.barbieri.529@example.com,Riconsegna EB-BAR-007,"Buongiorno,
+Non riesco ad arrivare in orario per il rientro di EB-BAR-007, traffico intenso vicino a Torino, arrivo tra 3 ore.
+Laura Barbieri"
+COM-BAR-00736,NOL-BAR-01640,2026-05-23 17:04:00,email,cliente,marco.barbieri.374@example.net,Grazie!,"Salve,
+Grazie mille, tutto perfetto con EB-BAR-007: personale gentile e mezzo pulitissimo. Torneremo sicuramente!
+Distinti saluti
+Marco Barbieri"
+COM-BAR-00737,NOL-BAR-01598,2025-12-18 14:03:00,email,cliente,paola.mariani.567@example.it,Graffio al veicolo,"Salve,
+Purtroppo un sasso/urto in manovra a Sestriere ha danneggiato il portiera lato guida (Cube Kathmandu Hybrid), come procediamo?
+Grazie e saluti
+Paola Mariani"
+COM-BAR-00738,NOL-BAR-01607,2026-01-09 17:33:00,email,cliente,info@colombo83.example.com,Graffio al veicolo,"Gentile Buby Rent,
+Buongiorno, durante il parcheggio vicino a Cesana ho graffiato il cerchio anteriore del mezzo (Cube Kathmandu Hybrid). Allego foto appena possibile.
+Grazie e saluti
+Colombo Meccanica Spa"
+COM-BAR-00739,NOL-BAR-01676,2026-08-04 15:10:00,modulo_web,cliente,info@amato121.example.org,Disponibilita',Nome: Amato Service Srl | Email: info@amato121.example.org | Tel: 3773053179 | Messaggio: I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?
+COM-BAR-00740,NOL-BAR-01700,2026-11-01 10:13:00,nota_tecnico,tecnico,M.R.,,"EB-BAR-007: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 13gg. M.R."
+COM-BAR-00741,NOL-BAR-01602,2025-12-28 10:09:00,telefonata_trascritta,cliente,3954681979,,"Trascr. chiamata ore 09:11 (op. Giulia) - cliente Barbieri Distribuzione Srl: Ho bucato una gomma con EB-BAR-007 vicino a Sauze d'Oulx, c'e' il kit riparazione o mandate un gommista?"
+COM-BAR-00742,NOL-BAR-01610,2026-01-26 17:28:00,nota_operatore,operatore,Paola,,"verbale EB-BAR-007 - Oulx - violazione ZTL/pedaggio, comunicazione dati conducente inviata, spese 65 euro"
+COM-BAR-00743,NOL-BAR-01689,2026-09-29 10:15:00,modulo_web,cliente,sara.barbieri.438@example.org,Re: Cauzione,Nome: Sara Barbieri | Email: sara.barbieri.438@example.org | Tel: 3239113090 | Messaggio: Contesto l'addebito di 35 euro sul noleggio di EB-BAR-007: i chilometri extra non tornano con il contachilometri.
+COM-BAR-00744,NOL-BAR-01669,2026-08-07 08:45:00,nota_tecnico,tecnico,M.R.,,"EB-BAR-007: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 3gg. L.G."
+COM-BAR-00745,NOL-BAR-01701,2026-11-02 11:53:00,nota_tecnico,tecnico,Marco,,"EB-BAR-007: cerchio anteriore -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. L.G."
+COM-BAR-00746,NOL-BAR-01606,2026-01-13 13:46:00,nota_tecnico,tecnico,Davide,,"RIT EB-BAR-007: interno sporco (rifiuti nel bagagliaio), lavaggio straordinario, addebito pulizia 60 euro. L.G."
+COM-BAR-00747,NOL-BAR-01595,2025-11-22 21:37:00,email,cliente,filippo.olivero.512@example.org,Preventivo,"Buongiorno,
+Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?
+Grazie e saluti
+Filippo Olivero"
+COM-BAR-00748,NOL-BAR-01632,2026-04-23 19:20:00,telefonata_trascritta,cliente,3919690964,,Trascr. chiamata ore 19:39 (op. Franco) - cliente Simone Conti: Contesto l'addebito di 60 euro sul noleggio di EB-BAR-007: i chilometri extra non tornano con il contachilometri.
+COM-BAR-00749,NOL-BAR-01606,2026-01-06 09:42:00,whatsapp,cliente,3382844417,,"Il viaggio e' stato rimandato, chiedo la cancellazione del noleggio prenotato. Qual e' la penale?"
+COM-BAR-00750,NOL-BAR-01606,2026-01-09 12:50:00,nota_tecnico,tecnico,M.R.,,"EB-BAR-007: specchietto destro -> graffio/ammaccatura rilevata al rientro, da mandare in carrozzeria // fermo 5gg. Marco"
+COM-BAR-00751,NOL-BAR-01676,2026-08-13 10:33:00,sms,cliente,3773053179,,"Ho la patente da 2 anni, posso noleggiare un'auto o serve un'eta' minima?"
+COM-BAR-00752,NOL-BAR-01680,2026-08-23 10:59:00,whatsapp,cliente,3971183596,,I chilometri illimitati si possono aggiungere anche al momento del ritiro in sede?

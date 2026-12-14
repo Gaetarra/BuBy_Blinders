@@ -31,3 +31,13 @@ export const sedeLabel = (id: number | null | undefined, fallback: Record<number
 export function tipoIconSafe(icons: Record<string, LucideIcon>, tipo: string | undefined, fallback: LucideIcon): LucideIcon {
   return (tipo && icons[tipo]) || fallback;
 }
+
+export function nomeVeicolo(v?: { marca?: string | null; modello?: string | null } | null): string {
+  return [v?.marca, v?.modello].filter(Boolean).join(" ");
+}
+
+export function specificheVeicolo(v?: { alimentazione?: string | null; posti?: number | null } | null): string {
+  return [v?.alimentazione, v?.posti != null ? `${v.posti} ${v.posti === 1 ? "posto" : "posti"}` : null]
+    .filter(Boolean)
+    .join(" · ");
+}

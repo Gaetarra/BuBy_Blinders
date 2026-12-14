@@ -773,3 +773,1000 @@ COM-TOR-00771,NOL-TOR-01363,multa_ztl_pedaggio,,bassa,neutro,no,,it
 COM-TOR-00772,NOL-TOR-01692,danno_carrozzeria,portiera lato guida,bassa,neutro,no,0,it
 COM-TOR-00773,NOL-TOR-01712,guasto_meccanico,,bassa,neutro,si,5,it
 COM-TOR-00774,NOL-TOR-01678,danno_carrozzeria,lunotto,media,neutro,si,8,it
+COM-TOR-00775,NOL-TOR-01779,danno_carrozzeria,parafango anteriore,media,negativo,si,2,it
+COM-TOR-00776,NOL-TOR-01779,danno_carrozzeria,parafango anteriore,bassa,neutro,si,1,it
+COM-TOR-00777,NOL-TOR-01771,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-00778,NOL-TOR-01769,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-00779,NOL-TOR-01757,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00780,NOL-TOR-01761,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-00781,NOL-TOR-01781,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00782,NOL-TOR-01766,danno_carrozzeria,specchietto destro,bassa,neutro,si,3,it
+COM-TOR-00783,NOL-TOR-01781,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00784,NOL-TOR-01778,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00785,NOL-TOR-01742,danno_carrozzeria,cerchio anteriore,alta,neutro,si,2,it
+COM-TOR-00786,NOL-TOR-01775,incidente_sinistro,,media,negativo,si,9,it
+COM-TOR-00787,NOL-TOR-01759,danno_carrozzeria,portiera lato guida,bassa,neutro,si,10,it
+COM-TOR-00788,NOL-TOR-01767,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00789,NOL-TOR-01781,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00790,NOL-TOR-01775,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00791,NOL-TOR-01769,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-TOR-00792,NOL-TOR-01788,guasto_elettrico_batteria,display,bassa,negativo,si,3,it
+COM-TOR-00793,NOL-TOR-01781,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00794,NOL-TOR-01787,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00795,NOL-TOR-01757,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,12,it
+COM-TOR-00796,NOL-TOR-01757,danno_carrozzeria,cerchio anteriore,media,negativo,si,12,it
+COM-TOR-00797,NOL-TOR-01765,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-00798,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00799,NOL-TOR-01757,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-00800,NOL-TOR-01776,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00801,NOL-TOR-01753,danno_carrozzeria,cerchio anteriore,media,negativo,si,5,it
+COM-TOR-00802,NOL-TOR-01759,danno_carrozzeria,parafango anteriore,bassa,negativo,si,1,it
+COM-TOR-00803,NOL-TOR-01779,danno_carrozzeria,fanale posteriore,bassa,negativo,si,6,it
+COM-TOR-00804,NOL-TOR-01781,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00805,NOL-TOR-01759,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,2,it
+COM-TOR-00806,NOL-TOR-01757,danno_carrozzeria,portiera lato guida,media,negativo,si,5,it
+COM-TOR-00807,NOL-TOR-01732,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00808,NOL-TOR-01790,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-00809,NOL-TOR-01781,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00810,NOL-TOR-01831,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00811,NOL-TOR-01845,guasto_meccanico,freni,bassa,negativo,si,2,it
+COM-TOR-00812,NOL-TOR-01830,danno_carrozzeria,paraurti posteriore,bassa,neutro,no,,it
+COM-TOR-00813,NOL-TOR-01827,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00814,NOL-TOR-01809,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00815,NOL-TOR-01826,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00816,NOL-TOR-01793,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00817,NOL-TOR-01847,danno_carrozzeria,specchietto destro,bassa,negativo,si,6,it
+COM-TOR-00818,NOL-TOR-01806,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00819,NOL-TOR-01830,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00820,NOL-TOR-01806,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00821,NOL-TOR-01830,danno_carrozzeria,paraurti posteriore,media,neutro,si,5,it
+COM-TOR-00822,NOL-TOR-01830,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00823,NOL-TOR-01808,incidente_sinistro,,alta,negativo,si,5,it
+COM-TOR-00824,NOL-TOR-01830,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,3,it
+COM-TOR-00825,NOL-TOR-01842,incidente_sinistro,,alta,negativo,si,17,it
+COM-TOR-00826,NOL-TOR-01821,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-00827,NOL-TOR-01809,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-00828,NOL-TOR-01820,foratura,pneumatico,bassa,negativo,si,5,it
+COM-TOR-00829,NOL-TOR-01818,danno_carrozzeria,parafango anteriore,bassa,neutro,si,4,it
+COM-TOR-00830,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00831,NOL-TOR-01830,danno_carrozzeria,fanale posteriore,bassa,neutro,si,5,it
+COM-TOR-00832,NOL-TOR-01846,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00833,NOL-TOR-01836,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00834,NOL-TOR-01799,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-00835,NOL-TOR-01836,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00836,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00837,NOL-TOR-01820,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00838,NOL-TOR-01806,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00839,NOL-TOR-01797,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00840,NOL-TOR-01884,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00841,NOL-TOR-01855,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00842,NOL-TOR-01876,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00843,NOL-TOR-01888,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00844,NOL-TOR-01916,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00845,NOL-TOR-01876,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00846,NOL-TOR-01904,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00847,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00848,NOL-TOR-01873,danno_carrozzeria,paraurti posteriore,bassa,negativo,no,,it
+COM-TOR-00849,NOL-TOR-01884,foratura,pneumatico,bassa,negativo,si,6,it
+COM-TOR-00850,NOL-TOR-01866,danno_carrozzeria,portiera lato guida,media,neutro,si,12,it
+COM-TOR-00851,NOL-TOR-01907,guasto_meccanico,cambio,media,negativo,si,7,it
+COM-TOR-00852,NOL-TOR-01855,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00853,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00854,NOL-TOR-01863,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00855,NOL-TOR-01905,danno_carrozzeria,fanale posteriore,media,neutro,si,7,it
+COM-TOR-00856,NOL-TOR-01891,guasto_elettrico_batteria,batteria,alta,negativo,si,4,it
+COM-TOR-00857,NOL-TOR-01906,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00858,NOL-TOR-01874,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00859,NOL-TOR-01855,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00860,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00861,NOL-TOR-01888,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00862,NOL-TOR-01874,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-00863,NOL-TOR-01907,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00864,NOL-TOR-01864,danno_carrozzeria,portiera lato guida,media,negativo,si,7,it
+COM-TOR-00865,NOL-TOR-01891,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00866,NOL-TOR-01855,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00867,NOL-TOR-01916,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00868,NOL-TOR-01894,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00869,NOL-TOR-01894,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-TOR-00870,NOL-TOR-01958,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00871,NOL-TOR-01985,danno_carrozzeria,portiera lato guida,media,negativo,si,5,it
+COM-TOR-00872,NOL-TOR-01954,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00873,NOL-TOR-01964,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00874,NOL-TOR-01958,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-TOR-00875,NOL-TOR-01980,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00876,NOL-TOR-01972,danno_carrozzeria,fanale posteriore,media,negativo,no,,it
+COM-TOR-00877,NOL-TOR-01972,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00878,NOL-TOR-01934,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00879,NOL-TOR-01977,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00880,NOL-TOR-01936,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00881,NOL-TOR-01983,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00882,NOL-TOR-01930,guasto_meccanico,meccanica,media,negativo,si,7,it
+COM-TOR-00883,NOL-TOR-01937,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00884,NOL-TOR-01972,danno_carrozzeria,fanale posteriore,bassa,negativo,si,9,it
+COM-TOR-00885,NOL-TOR-01938,incidente_sinistro,,media,negativo,si,18,it
+COM-TOR-00886,NOL-TOR-01939,danno_carrozzeria,specchietto destro,bassa,negativo,si,7,it
+COM-TOR-00887,NOL-TOR-01953,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00888,NOL-TOR-01934,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00889,NOL-TOR-01963,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00890,NOL-TOR-01939,danno_carrozzeria,cerchio anteriore,alta,negativo,si,13,it
+COM-TOR-00891,NOL-TOR-01927,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-00892,NOL-TOR-01927,incidente_sinistro,,media,negativo,si,14,it
+COM-TOR-00893,NOL-TOR-01953,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00894,NOL-TOR-01934,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00895,NOL-TOR-01969,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00896,NOL-TOR-01936,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00897,NOL-TOR-01922,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00898,NOL-TOR-01951,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-00899,NOL-TOR-01922,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00900,NOL-TOR-02003,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-TOR-00901,NOL-TOR-02022,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00902,NOL-TOR-02028,danno_carrozzeria,parafango anteriore,bassa,neutro,si,11,it
+COM-TOR-00903,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00904,NOL-TOR-02010,guasto_meccanico,frizione,media,negativo,si,4,it
+COM-TOR-00905,NOL-TOR-01999,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00906,NOL-TOR-02043,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00907,NOL-TOR-02020,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-00908,NOL-TOR-02004,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00909,NOL-TOR-01996,guasto_meccanico,frizione,bassa,negativo,si,7,it
+COM-TOR-00910,NOL-TOR-02007,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-00911,NOL-TOR-02020,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-TOR-00912,NOL-TOR-02035,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-TOR-00913,NOL-TOR-02030,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-00914,NOL-TOR-01999,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00915,NOL-TOR-02037,incidente_sinistro,,media,negativo,si,5,it
+COM-TOR-00916,NOL-TOR-01994,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00917,NOL-TOR-01997,guasto_meccanico,climatizzatore,bassa,negativo,si,1,it
+COM-TOR-00918,NOL-TOR-02050,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-00919,NOL-TOR-02029,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00920,NOL-TOR-02035,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-00921,NOL-TOR-02048,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,7,it
+COM-TOR-00922,NOL-TOR-02043,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00923,NOL-TOR-02043,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00924,NOL-TOR-02017,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00925,NOL-TOR-02035,guasto_meccanico,meccanica,bassa,negativo,si,6,it
+COM-TOR-00926,NOL-TOR-01990,danno_carrozzeria,cerchio anteriore,media,neutro,si,5,it
+COM-TOR-00927,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00928,NOL-TOR-02037,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00929,NOL-TOR-01998,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00930,NOL-TOR-02067,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00931,NOL-TOR-02102,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00932,NOL-TOR-02060,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-00933,NOL-TOR-02080,guasto_meccanico,cambio,alta,negativo,si,4,it
+COM-TOR-00934,NOL-TOR-02098,danno_carrozzeria,paraurti posteriore,media,neutro,no,,it
+COM-TOR-00935,NOL-TOR-02118,danno_carrozzeria,specchietto destro,bassa,negativo,si,11,it
+COM-TOR-00936,NOL-TOR-02060,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-00937,NOL-TOR-02075,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-00938,NOL-TOR-02097,danno_carrozzeria,portiera lato guida,media,neutro,si,4,it
+COM-TOR-00939,NOL-TOR-02122,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00940,NOL-TOR-02100,danno_carrozzeria,parafango anteriore,alta,neutro,si,8,it
+COM-TOR-00941,NOL-TOR-02093,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00942,NOL-TOR-02117,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00943,NOL-TOR-02058,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00944,NOL-TOR-02112,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-TOR-00945,NOL-TOR-02075,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00946,NOL-TOR-02114,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,3,it
+COM-TOR-00947,NOL-TOR-02125,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00948,NOL-TOR-02071,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-00949,NOL-TOR-02097,danno_carrozzeria,specchietto destro,media,neutro,si,13,it
+COM-TOR-00950,NOL-TOR-02080,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00951,NOL-TOR-02062,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00952,NOL-TOR-02080,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00953,NOL-TOR-02084,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00954,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00955,NOL-TOR-02111,assistenza_stradale,assistenza,bassa,negativo,si,5,it
+COM-TOR-00956,NOL-TOR-02060,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00957,NOL-TOR-02093,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00958,NOL-TOR-02108,incidente_sinistro,,media,negativo,si,7,it
+COM-TOR-00959,NOL-TOR-02073,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00960,NOL-TOR-02098,danno_carrozzeria,portiera lato guida,bassa,neutro,si,8,it
+COM-TOR-00961,NOL-TOR-02087,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-TOR-00962,NOL-TOR-02078,guasto_meccanico,cambio,bassa,negativo,si,2,it
+COM-TOR-00963,NOL-TOR-02061,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-00964,NOL-TOR-02099,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00965,NOL-TOR-02061,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-00966,NOL-TOR-02074,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00967,NOL-TOR-02146,guasto_elettrico_batteria,batteria,alta,negativo,si,1,it
+COM-TOR-00968,NOL-TOR-02168,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00969,NOL-TOR-02168,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00970,NOL-TOR-02161,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00971,NOL-TOR-02144,danno_carrozzeria,portiera lato guida,alta,negativo,si,8,it
+COM-TOR-00972,NOL-TOR-02132,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00973,NOL-TOR-02144,danno_carrozzeria,cerchio anteriore,alta,negativo,si,2,it
+COM-TOR-00974,NOL-TOR-02162,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00975,NOL-TOR-02130,guasto_meccanico,cambio,alta,negativo,si,6,it
+COM-TOR-00976,NOL-TOR-02185,danno_carrozzeria,paraurti posteriore,alta,negativo,si,13,it
+COM-TOR-00977,NOL-TOR-02133,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-00978,NOL-TOR-02137,incidente_sinistro,,alta,negativo,si,21,it
+COM-TOR-00979,NOL-TOR-02180,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00980,NOL-TOR-02159,danno_carrozzeria,paraurti posteriore,alta,neutro,si,4,it
+COM-TOR-00981,NOL-TOR-02136,guasto_meccanico,cambio,media,negativo,si,3,it
+COM-TOR-00982,NOL-TOR-02162,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00983,NOL-TOR-02185,danno_carrozzeria,portiera lato guida,media,negativo,si,5,it
+COM-TOR-00984,NOL-TOR-02178,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-00985,NOL-TOR-02142,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00986,NOL-TOR-02162,danno_carrozzeria,specchietto destro,bassa,neutro,si,12,it
+COM-TOR-00987,NOL-TOR-02144,danno_carrozzeria,specchietto destro,bassa,neutro,si,8,it
+COM-TOR-00988,NOL-TOR-02172,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-00989,NOL-TOR-02158,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-00990,NOL-TOR-02167,danno_carrozzeria,portiera lato guida,media,neutro,si,9,it
+COM-TOR-00991,NOL-TOR-02158,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-00992,NOL-TOR-02162,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00993,NOL-TOR-02162,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00994,NOL-TOR-02163,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-00995,NOL-TOR-02182,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00996,NOL-TOR-02168,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-00997,NOL-TOR-02159,danno_carrozzeria,cerchio anteriore,media,neutro,no,,it
+COM-TOR-00998,NOL-TOR-02179,cancellazione,,bassa,neutro,no,,it
+COM-TOR-00999,NOL-TOR-02167,danno_carrozzeria,cerchio anteriore,media,neutro,no,,it
+COM-TOR-01000,NOL-TOR-02216,danno_carrozzeria,specchietto destro,bassa,neutro,si,9,it
+COM-TOR-01001,NOL-TOR-02210,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01002,NOL-TOR-02244,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01003,NOL-TOR-02203,danno_carrozzeria,specchietto destro,bassa,neutro,si,2,it
+COM-TOR-01004,NOL-TOR-02216,danno_carrozzeria,portiera lato guida,bassa,neutro,si,12,it
+COM-TOR-01005,NOL-TOR-02224,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01006,NOL-TOR-02223,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-01007,NOL-TOR-02244,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01008,NOL-TOR-02217,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01009,NOL-TOR-02197,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01010,NOL-TOR-02194,incidente_sinistro,,alta,negativo,si,24,it
+COM-TOR-01011,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01012,NOL-TOR-02203,guasto_meccanico,frizione,bassa,negativo,si,7,it
+COM-TOR-01013,NOL-TOR-02203,danno_carrozzeria,paraurti posteriore,alta,neutro,si,1,it
+COM-TOR-01014,NOL-TOR-02210,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01015,NOL-TOR-02213,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01016,NOL-TOR-02216,danno_carrozzeria,portiera lato guida,media,negativo,si,13,it
+COM-TOR-01017,NOL-TOR-02212,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01018,NOL-TOR-02190,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01019,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01020,NOL-TOR-02216,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,1,it
+COM-TOR-01021,NOL-TOR-02246,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01022,NOL-TOR-02216,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,7,it
+COM-TOR-01023,NOL-TOR-02193,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01024,NOL-TOR-02195,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01025,NOL-TOR-02194,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-TOR-01026,NOL-TOR-02232,guasto_meccanico,meccanica,bassa,negativo,si,3,it
+COM-TOR-01027,NOL-TOR-02208,guasto_meccanico,meccanica,bassa,negativo,si,7,it
+COM-TOR-01028,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01029,NOL-TOR-02222,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01030,NOL-TOR-02189,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01031,NOL-TOR-02210,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-TOR-01032,NOL-TOR-02284,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01033,NOL-TOR-02304,guasto_meccanico,freni,bassa,negativo,si,6,it
+COM-TOR-01034,NOL-TOR-02264,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01035,NOL-TOR-02278,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01036,NOL-TOR-02273,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,5,it
+COM-TOR-01037,NOL-TOR-02254,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-TOR-01038,NOL-TOR-02255,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01039,NOL-TOR-02285,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01040,NOL-TOR-02264,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01041,NOL-TOR-02256,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01042,NOL-TOR-02296,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01043,NOL-TOR-02270,guasto_elettrico_batteria,display,media,negativo,si,2,it
+COM-TOR-01044,NOL-TOR-02273,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01045,NOL-TOR-02271,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01046,NOL-TOR-02277,danno_carrozzeria,cerchio anteriore,bassa,neutro,no,,it
+COM-TOR-01047,NOL-TOR-02250,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01048,NOL-TOR-02277,danno_carrozzeria,portiera lato guida,bassa,negativo,si,2,it
+COM-TOR-01049,NOL-TOR-02277,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,3,it
+COM-TOR-01050,NOL-TOR-02256,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01051,NOL-TOR-02277,danno_carrozzeria,fanale posteriore,alta,negativo,si,13,it
+COM-TOR-01052,NOL-TOR-02273,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01053,NOL-TOR-02305,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01054,NOL-TOR-02266,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01055,NOL-TOR-02277,danno_carrozzeria,fanale posteriore,media,negativo,si,8,it
+COM-TOR-01056,NOL-TOR-02275,guasto_meccanico,climatizzatore,bassa,negativo,si,6,it
+COM-TOR-01057,NOL-TOR-02307,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01058,NOL-TOR-02277,danno_carrozzeria,paraurti posteriore,bassa,neutro,no,,it
+COM-TOR-01059,NOL-TOR-02305,foratura,pneumatico,media,negativo,si,7,it
+COM-TOR-01060,NOL-TOR-02264,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01061,NOL-TOR-02279,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-TOR-01062,NOL-TOR-02277,danno_carrozzeria,specchietto destro,media,neutro,si,11,it
+COM-TOR-01063,NOL-TOR-02277,danno_carrozzeria,specchietto destro,bassa,negativo,si,8,it
+COM-TOR-01064,NOL-TOR-02296,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01065,NOL-TOR-02299,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01066,NOL-TOR-02266,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01067,NOL-TOR-02277,danno_carrozzeria,portiera lato guida,media,negativo,si,12,it
+COM-TOR-01068,NOL-TOR-02255,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-TOR-01069,NOL-TOR-02367,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01070,NOL-TOR-02367,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01071,NOL-TOR-02316,guasto_elettrico_batteria,batteria,media,negativo,si,5,it
+COM-TOR-01072,NOL-TOR-02336,incidente_sinistro,,alta,negativo,si,21,it
+COM-TOR-01073,NOL-TOR-02341,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01074,NOL-TOR-02367,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01075,NOL-TOR-02359,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01076,NOL-TOR-02373,incidente_sinistro,,alta,negativo,si,14,it
+COM-TOR-01077,NOL-TOR-02372,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-TOR-01078,NOL-TOR-02324,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01079,NOL-TOR-02324,assistenza_stradale,assistenza,bassa,negativo,si,4,it
+COM-TOR-01080,NOL-TOR-02367,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01081,NOL-TOR-02342,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01082,NOL-TOR-02318,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01083,NOL-TOR-02349,danno_carrozzeria,specchietto destro,bassa,negativo,si,9,it
+COM-TOR-01084,NOL-TOR-02367,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01085,NOL-TOR-02367,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-01086,NOL-TOR-02324,danno_carrozzeria,fanale posteriore,media,negativo,si,6,it
+COM-TOR-01087,NOL-TOR-02347,guasto_meccanico,cambio,alta,negativo,si,3,it
+COM-TOR-01088,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01089,NOL-TOR-02356,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01090,NOL-TOR-02359,guasto_elettrico_batteria,display,bassa,negativo,si,3,it
+COM-TOR-01091,NOL-TOR-02351,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-TOR-01092,NOL-TOR-02324,danno_carrozzeria,portiera lato guida,media,neutro,no,,it
+COM-TOR-01093,NOL-TOR-02327,foratura,pneumatico,bassa,negativo,si,2,it
+COM-TOR-01094,NOL-TOR-02372,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01095,NOL-TOR-02324,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01096,NOL-TOR-02367,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01097,NOL-TOR-02337,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01098,NOL-TOR-02312,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01099,NOL-TOR-02330,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01100,NOL-TOR-02331,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-01101,NOL-TOR-02344,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01102,NOL-TOR-02336,danno_carrozzeria,fanale posteriore,media,negativo,si,8,it
+COM-TOR-01103,NOL-TOR-02374,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01104,NOL-TOR-02388,danno_carrozzeria,fanale posteriore,media,neutro,si,5,it
+COM-TOR-01105,NOL-TOR-02387,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01106,NOL-TOR-02387,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01107,NOL-TOR-02384,danno_carrozzeria,specchietto destro,bassa,neutro,no,,it
+COM-TOR-01108,NOL-TOR-02390,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-TOR-01109,NOL-TOR-02387,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01110,NOL-TOR-02408,assistenza_stradale,assistenza,bassa,negativo,si,1,it
+COM-TOR-01111,NOL-TOR-02404,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01112,NOL-TOR-02416,danno_carrozzeria,specchietto destro,bassa,negativo,si,14,it
+COM-TOR-01113,NOL-TOR-02416,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01114,NOL-TOR-02409,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01115,NOL-TOR-02411,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01116,NOL-TOR-02437,danno_carrozzeria,portiera lato guida,alta,neutro,si,14,it
+COM-TOR-01117,NOL-TOR-02437,danno_carrozzeria,parafango anteriore,bassa,negativo,si,6,it
+COM-TOR-01118,NOL-TOR-02437,danno_carrozzeria,fanale posteriore,media,negativo,si,7,it
+COM-TOR-01119,NOL-TOR-02384,danno_carrozzeria,specchietto destro,bassa,negativo,si,12,it
+COM-TOR-01120,NOL-TOR-02384,danno_carrozzeria,specchietto destro,bassa,negativo,si,5,it
+COM-TOR-01121,NOL-TOR-02409,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01122,NOL-TOR-02398,guasto_meccanico,cambio,bassa,negativo,si,2,it
+COM-TOR-01123,NOL-TOR-02432,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01124,NOL-TOR-02391,incidente_sinistro,,media,negativo,si,7,it
+COM-TOR-01125,NOL-TOR-02403,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01126,NOL-TOR-02376,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01127,NOL-TOR-02435,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01128,NOL-TOR-02424,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01129,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01130,NOL-TOR-02424,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01131,NOL-TOR-02426,guasto_elettrico_batteria,display,bassa,negativo,si,3,it
+COM-TOR-01132,NOL-TOR-02430,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01133,NOL-TOR-02397,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01134,NOL-TOR-02385,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01135,NOL-TOR-02455,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01136,NOL-TOR-02464,incidente_sinistro,,alta,negativo,si,14,it
+COM-TOR-01137,NOL-TOR-02455,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-TOR-01138,NOL-TOR-02448,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-01139,NOL-TOR-02448,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01140,NOL-TOR-02482,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01141,NOL-TOR-02479,guasto_meccanico,cambio,bassa,negativo,si,6,it
+COM-TOR-01142,NOL-TOR-02482,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01143,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01144,NOL-TOR-02492,danno_carrozzeria,parafango anteriore,alta,negativo,si,5,it
+COM-TOR-01145,NOL-TOR-02443,danno_carrozzeria,fanale posteriore,bassa,neutro,si,5,it
+COM-TOR-01146,NOL-TOR-02468,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01147,NOL-TOR-02485,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01148,NOL-TOR-02491,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01149,NOL-TOR-02502,danno_carrozzeria,cerchio anteriore,bassa,negativo,no,,it
+COM-TOR-01150,NOL-TOR-02500,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01151,NOL-TOR-02502,danno_carrozzeria,cerchio anteriore,media,neutro,si,12,it
+COM-TOR-01152,NOL-TOR-02451,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,6,it
+COM-TOR-01153,NOL-TOR-02496,furto_smarrimento,,alta,negativo,no,,it
+COM-TOR-01154,NOL-TOR-02479,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01155,NOL-TOR-02502,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,13,it
+COM-TOR-01156,NOL-TOR-02460,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01157,NOL-TOR-02484,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01158,NOL-TOR-02491,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01159,NOL-TOR-02446,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01160,NOL-TOR-02500,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01161,NOL-TOR-02500,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01162,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01163,NOL-TOR-02484,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-TOR-01164,NOL-TOR-02444,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01165,NOL-TOR-02469,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01166,NOL-TOR-02492,danno_carrozzeria,portiera lato guida,bassa,neutro,si,4,it
+COM-TOR-01167,NOL-TOR-02492,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01168,NOL-TOR-02485,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01169,NOL-TOR-02502,danno_carrozzeria,cerchio anteriore,media,neutro,no,,it
+COM-TOR-01170,NOL-TOR-02516,danno_carrozzeria,paraurti posteriore,media,neutro,no,,it
+COM-TOR-01171,NOL-TOR-02535,danno_carrozzeria,paraurti posteriore,media,neutro,si,1,it
+COM-TOR-01172,NOL-TOR-02518,danno_carrozzeria,specchietto destro,bassa,neutro,si,12,it
+COM-TOR-01173,NOL-TOR-02556,guasto_elettrico_batteria,batteria,bassa,negativo,si,6,it
+COM-TOR-01174,NOL-TOR-02516,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,11,it
+COM-TOR-01175,NOL-TOR-02516,danno_carrozzeria,portiera lato guida,bassa,negativo,no,,it
+COM-TOR-01176,NOL-TOR-02518,danno_carrozzeria,specchietto destro,media,neutro,si,9,it
+COM-TOR-01177,NOL-TOR-02516,danno_carrozzeria,parafango anteriore,media,negativo,si,7,it
+COM-TOR-01178,NOL-TOR-02568,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01179,NOL-TOR-02526,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01180,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01181,NOL-TOR-02573,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01182,NOL-TOR-02566,incidente_sinistro,,media,negativo,si,6,it
+COM-TOR-01183,NOL-TOR-02551,danno_carrozzeria,cerchio anteriore,media,negativo,si,3,it
+COM-TOR-01184,NOL-TOR-02553,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01185,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01186,NOL-TOR-02518,danno_carrozzeria,parafango anteriore,bassa,neutro,si,11,it
+COM-TOR-01187,NOL-TOR-02540,danno_carrozzeria,paraurti posteriore,media,neutro,si,9,it
+COM-TOR-01188,NOL-TOR-02568,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01189,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01190,NOL-TOR-02510,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01191,NOL-TOR-02551,danno_carrozzeria,specchietto destro,bassa,negativo,si,6,it
+COM-TOR-01192,NOL-TOR-02553,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01193,NOL-TOR-02520,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01194,NOL-TOR-02541,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-TOR-01195,NOL-TOR-02554,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01196,NOL-TOR-02540,danno_carrozzeria,fanale posteriore,bassa,negativo,si,6,it
+COM-TOR-01197,NOL-TOR-02542,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01198,NOL-TOR-02528,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01199,NOL-TOR-02554,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01200,NOL-TOR-02518,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01201,NOL-TOR-02521,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01202,NOL-TOR-02504,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01203,NOL-TOR-02518,danno_carrozzeria,parafango anteriore,media,neutro,si,10,it
+COM-TOR-01204,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01205,NOL-TOR-02592,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01206,NOL-TOR-02591,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-01207,NOL-TOR-02596,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01208,NOL-TOR-02635,foratura,pneumatico,bassa,negativo,si,5,it
+COM-TOR-01209,NOL-TOR-02625,danno_carrozzeria,specchietto destro,bassa,negativo,si,9,it
+COM-TOR-01210,NOL-TOR-02607,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-TOR-01211,NOL-TOR-02638,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,6,it
+COM-TOR-01212,NOL-TOR-02634,danno_carrozzeria,portiera lato guida,bassa,neutro,si,6,it
+COM-TOR-01213,NOL-TOR-02582,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-01214,NOL-TOR-02638,danno_carrozzeria,portiera lato guida,bassa,negativo,si,5,it
+COM-TOR-01215,NOL-TOR-02619,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01216,NOL-TOR-02585,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01217,NOL-TOR-02597,danno_carrozzeria,paraurti posteriore,bassa,neutro,no,,it
+COM-TOR-01218,NOL-TOR-02625,danno_carrozzeria,paraurti posteriore,media,negativo,si,10,it
+COM-TOR-01219,NOL-TOR-02605,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01220,NOL-TOR-02634,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,10,it
+COM-TOR-01221,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01222,NOL-TOR-02628,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,1,it
+COM-TOR-01223,NOL-TOR-02610,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01224,NOL-TOR-02620,guasto_meccanico,freni,bassa,negativo,si,1,it
+COM-TOR-01225,NOL-TOR-02601,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01226,NOL-TOR-02585,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01227,NOL-TOR-02588,guasto_meccanico,frizione,bassa,negativo,si,5,it
+COM-TOR-01228,NOL-TOR-02606,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01229,NOL-TOR-02583,incidente_sinistro,,alta,negativo,si,11,it
+COM-TOR-01230,NOL-TOR-02595,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01231,NOL-TOR-02592,guasto_meccanico,freni,media,negativo,si,4,it
+COM-TOR-01232,NOL-TOR-02634,danno_carrozzeria,paraurti posteriore,alta,neutro,si,3,it
+COM-TOR-01233,NOL-TOR-02608,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01234,NOL-TOR-02638,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01235,NOL-TOR-02636,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01236,NOL-TOR-02583,guasto_elettrico_batteria,batteria,media,negativo,si,4,it
+COM-TOR-01237,NOL-TOR-02639,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01238,NOL-TOR-02612,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01239,NOL-TOR-02668,danno_carrozzeria,fanale posteriore,bassa,negativo,si,2,it
+COM-TOR-01240,NOL-TOR-02667,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01241,NOL-TOR-02675,furto_smarrimento,,alta,negativo,no,,it
+COM-TOR-01242,NOL-TOR-02681,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01243,NOL-TOR-02668,danno_carrozzeria,portiera lato guida,alta,negativo,si,4,it
+COM-TOR-01244,NOL-TOR-02686,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01245,NOL-TOR-02682,guasto_elettrico_batteria,display,alta,negativo,si,3,it
+COM-TOR-01246,NOL-TOR-02661,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01247,NOL-TOR-02682,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01248,NOL-TOR-02683,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-01249,NOL-TOR-02668,danno_carrozzeria,fanale posteriore,bassa,negativo,no,,it
+COM-TOR-01250,NOL-TOR-02669,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01251,NOL-TOR-02694,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01252,NOL-TOR-02646,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01253,NOL-TOR-02669,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01254,NOL-TOR-02694,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01255,NOL-TOR-02671,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01256,NOL-TOR-02686,guasto_meccanico,meccanica,bassa,negativo,si,7,it
+COM-TOR-01257,NOL-TOR-02663,danno_carrozzeria,paraurti posteriore,media,neutro,si,6,it
+COM-TOR-01258,NOL-TOR-02645,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01259,NOL-TOR-02684,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01260,NOL-TOR-02693,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01261,NOL-TOR-02668,danno_carrozzeria,paraurti posteriore,alta,negativo,si,7,it
+COM-TOR-01262,NOL-TOR-02703,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01263,NOL-TOR-02696,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01264,NOL-TOR-02663,danno_carrozzeria,parafango anteriore,bassa,negativo,si,14,it
+COM-TOR-01265,NOL-TOR-02698,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,13,it
+COM-TOR-01266,NOL-TOR-02679,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01267,NOL-TOR-02668,danno_carrozzeria,specchietto destro,bassa,neutro,si,9,it
+COM-TOR-01268,NOL-TOR-02698,danno_carrozzeria,parafango anteriore,bassa,negativo,si,2,it
+COM-TOR-01269,NOL-TOR-02681,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01270,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01271,NOL-TOR-02716,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01272,NOL-TOR-02726,danno_carrozzeria,portiera lato guida,media,negativo,si,4,it
+COM-TOR-01273,NOL-TOR-02714,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01274,NOL-TOR-02729,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-01275,NOL-TOR-02754,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01276,NOL-TOR-02747,foratura,pneumatico,bassa,negativo,si,4,it
+COM-TOR-01277,NOL-TOR-02753,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01278,NOL-TOR-02730,furto_smarrimento,,alta,negativo,no,,it
+COM-TOR-01279,NOL-TOR-02745,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01280,NOL-TOR-02709,guasto_meccanico,climatizzatore,bassa,negativo,si,7,it
+COM-TOR-01281,NOL-TOR-02733,incidente_sinistro,,alta,negativo,si,15,it
+COM-TOR-01282,NOL-TOR-02747,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01283,NOL-TOR-02758,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01284,NOL-TOR-02734,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01285,NOL-TOR-02726,danno_carrozzeria,portiera lato guida,bassa,negativo,si,12,it
+COM-TOR-01286,NOL-TOR-02728,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01287,NOL-TOR-02719,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01288,NOL-TOR-02726,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,12,it
+COM-TOR-01289,NOL-TOR-02748,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01290,NOL-TOR-02726,danno_carrozzeria,parafango anteriore,media,neutro,si,7,it
+COM-TOR-01291,NOL-TOR-02754,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01292,NOL-TOR-02726,danno_carrozzeria,cerchio anteriore,media,negativo,no,,it
+COM-TOR-01293,NOL-TOR-02756,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01294,NOL-TOR-02745,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-TOR-01295,NOL-TOR-02748,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01296,NOL-TOR-02726,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,3,it
+COM-TOR-01297,NOL-TOR-02711,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01298,NOL-TOR-02726,danno_carrozzeria,parafango anteriore,alta,negativo,si,5,it
+COM-TOR-01299,NOL-TOR-02727,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01300,NOL-TOR-02728,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01301,NOL-TOR-02726,danno_carrozzeria,portiera lato guida,bassa,negativo,si,12,it
+COM-TOR-01302,NOL-TOR-02726,danno_carrozzeria,portiera lato guida,alta,neutro,no,,it
+COM-TOR-01303,NOL-TOR-02720,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01304,NOL-TOR-02755,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01305,NOL-TOR-02821,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01306,NOL-TOR-02794,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01307,NOL-TOR-02811,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01308,NOL-TOR-02831,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01309,NOL-TOR-02777,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,10,it
+COM-TOR-01310,NOL-TOR-02791,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01311,NOL-TOR-02780,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01312,NOL-TOR-02772,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01313,NOL-TOR-02777,danno_carrozzeria,parafango anteriore,bassa,negativo,si,7,it
+COM-TOR-01314,NOL-TOR-02805,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-01315,NOL-TOR-02824,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01316,NOL-TOR-02825,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01317,NOL-TOR-02790,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01318,NOL-TOR-02821,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01319,NOL-TOR-02809,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01320,NOL-TOR-02777,danno_carrozzeria,cerchio anteriore,media,neutro,si,4,it
+COM-TOR-01321,NOL-TOR-02797,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01322,NOL-TOR-02808,danno_carrozzeria,specchietto destro,bassa,negativo,si,10,it
+COM-TOR-01323,NOL-TOR-02814,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01324,NOL-TOR-02818,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01325,NOL-TOR-02798,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01326,NOL-TOR-02792,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01327,NOL-TOR-02814,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01328,NOL-TOR-02786,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01329,NOL-TOR-02808,danno_carrozzeria,portiera lato guida,media,neutro,si,5,it
+COM-TOR-01330,NOL-TOR-02781,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01331,NOL-TOR-02802,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01332,NOL-TOR-02781,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01333,NOL-TOR-02807,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01334,NOL-TOR-02777,danno_carrozzeria,paraurti posteriore,media,negativo,no,,it
+COM-TOR-01335,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01336,NOL-TOR-02789,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01337,NOL-TOR-02808,danno_carrozzeria,parafango anteriore,alta,negativo,si,12,it
+COM-TOR-01338,NOL-TOR-02800,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01339,NOL-TOR-02887,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01340,NOL-TOR-02886,incidente_sinistro,,media,negativo,si,13,it
+COM-TOR-01341,NOL-TOR-02861,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-01342,NOL-TOR-02843,danno_carrozzeria,portiera lato guida,bassa,negativo,si,13,it
+COM-TOR-01343,NOL-TOR-02893,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,1,it
+COM-TOR-01344,NOL-TOR-02850,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01345,NOL-TOR-02898,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01346,NOL-TOR-02894,foratura,pneumatico,bassa,negativo,si,6,it
+COM-TOR-01347,NOL-TOR-02894,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01348,NOL-TOR-02836,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01349,NOL-TOR-02833,guasto_meccanico,frizione,alta,negativo,si,5,it
+COM-TOR-01350,NOL-TOR-02857,incidente_sinistro,,media,negativo,si,13,it
+COM-TOR-01351,NOL-TOR-02891,incidente_sinistro,,alta,negativo,si,20,it
+COM-TOR-01352,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01353,NOL-TOR-02892,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01354,NOL-TOR-02849,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01355,NOL-TOR-02843,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,1,it
+COM-TOR-01356,NOL-TOR-02874,danno_carrozzeria,cerchio anteriore,media,negativo,si,5,it
+COM-TOR-01357,NOL-TOR-02888,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01358,NOL-TOR-02863,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-TOR-01359,NOL-TOR-02890,assistenza_stradale,assistenza,bassa,negativo,si,2,it
+COM-TOR-01360,NOL-TOR-02874,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01361,NOL-TOR-02893,danno_carrozzeria,parafango anteriore,bassa,negativo,si,5,it
+COM-TOR-01362,NOL-TOR-02853,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01363,NOL-TOR-02891,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01364,NOL-TOR-02857,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-01365,NOL-TOR-02866,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01366,NOL-TOR-02836,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01367,NOL-TOR-02871,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01368,NOL-TOR-02861,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01369,NOL-TOR-02858,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01370,NOL-TOR-02864,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01371,NOL-TOR-02848,foratura,pneumatico,bassa,negativo,si,6,it
+COM-TOR-01372,NOL-TOR-02927,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01373,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01374,NOL-TOR-02911,danno_carrozzeria,parafango anteriore,bassa,negativo,si,3,it
+COM-TOR-01375,NOL-TOR-02931,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01376,NOL-TOR-02929,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-01377,NOL-TOR-02922,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01378,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01379,NOL-TOR-02954,danno_carrozzeria,portiera lato guida,bassa,negativo,si,5,it
+COM-TOR-01380,NOL-TOR-02951,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01381,NOL-TOR-02952,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01382,NOL-TOR-02961,incidente_sinistro,,alta,negativo,si,15,it
+COM-TOR-01383,NOL-TOR-02922,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01384,NOL-TOR-02943,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-TOR-01385,NOL-TOR-02922,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01386,NOL-TOR-02924,danno_carrozzeria,fanale posteriore,bassa,negativo,si,2,it
+COM-TOR-01387,NOL-TOR-02925,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01388,NOL-TOR-02939,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01389,NOL-TOR-02924,danno_carrozzeria,parafango anteriore,media,neutro,si,6,it
+COM-TOR-01390,NOL-TOR-02924,danno_carrozzeria,portiera lato guida,bassa,neutro,no,,it
+COM-TOR-01391,NOL-TOR-02951,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01392,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01393,NOL-TOR-02907,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-TOR-01394,NOL-TOR-02965,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01395,NOL-TOR-02956,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,12,it
+COM-TOR-01396,NOL-TOR-02917,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-TOR-01397,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01398,NOL-TOR-02964,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,si,1,it
+COM-TOR-01399,NOL-TOR-02943,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01400,NOL-TOR-02924,danno_carrozzeria,cerchio anteriore,media,negativo,si,9,it
+COM-TOR-01401,NOL-TOR-02939,pulizia_igiene,sedili macchiati,bassa,negativo,si,1,it
+COM-TOR-01402,NOL-TOR-02910,incidente_sinistro,,alta,negativo,si,21,it
+COM-TOR-01403,NOL-TOR-02961,danno_carrozzeria,portiera lato guida,media,neutro,si,6,it
+COM-TOR-01404,NOL-TOR-02909,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01405,NOL-TOR-02911,danno_carrozzeria,portiera lato guida,media,neutro,si,9,it
+COM-TOR-01406,NOL-TOR-02968,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01407,NOL-TOR-02942,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01408,NOL-TOR-02906,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01409,NOL-TOR-02930,guasto_elettrico_batteria,display,bassa,negativo,si,6,it
+COM-TOR-01410,NOL-TOR-03046,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01411,NOL-TOR-03029,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01412,NOL-TOR-03035,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01413,NOL-TOR-03000,incidente_sinistro,,alta,negativo,si,17,it
+COM-TOR-01414,NOL-TOR-03025,foratura,pneumatico,bassa,negativo,si,2,it
+COM-TOR-01415,NOL-TOR-03046,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,6,it
+COM-TOR-01416,NOL-TOR-03025,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01417,NOL-TOR-02992,danno_carrozzeria,cerchio anteriore,alta,negativo,si,6,it
+COM-TOR-01418,NOL-TOR-03005,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01419,NOL-TOR-03046,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01420,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01421,NOL-TOR-02985,danno_carrozzeria,parafango anteriore,bassa,neutro,si,2,it
+COM-TOR-01422,NOL-TOR-03006,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01423,NOL-TOR-03013,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01424,NOL-TOR-03015,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01425,NOL-TOR-02997,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01426,NOL-TOR-02992,danno_carrozzeria,parafango anteriore,media,neutro,si,1,it
+COM-TOR-01427,NOL-TOR-02982,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01428,NOL-TOR-03020,danno_carrozzeria,cerchio anteriore,alta,neutro,si,3,it
+COM-TOR-01429,NOL-TOR-03044,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01430,NOL-TOR-03030,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01431,NOL-TOR-02994,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01432,NOL-TOR-03020,danno_carrozzeria,portiera lato guida,bassa,neutro,si,1,it
+COM-TOR-01433,NOL-TOR-02993,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01434,NOL-TOR-02998,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01435,NOL-TOR-02978,danno_carrozzeria,fanale posteriore,media,negativo,si,2,it
+COM-TOR-01436,NOL-TOR-02993,guasto_meccanico,meccanica,bassa,negativo,si,6,it
+COM-TOR-01437,NOL-TOR-02979,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01438,NOL-TOR-03038,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01439,NOL-TOR-03015,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,5,it
+COM-TOR-01440,NOL-TOR-03029,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01441,NOL-TOR-02997,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01442,NOL-TOR-03109,guasto_meccanico,climatizzatore,bassa,negativo,si,7,it
+COM-TOR-01443,NOL-TOR-03087,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01444,NOL-TOR-03069,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01445,NOL-TOR-03057,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01446,NOL-TOR-03112,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01447,NOL-TOR-03075,guasto_meccanico,freni,media,negativo,si,4,it
+COM-TOR-01448,NOL-TOR-03099,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01449,NOL-TOR-03116,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01450,NOL-TOR-03060,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,7,it
+COM-TOR-01451,NOL-TOR-03056,danno_carrozzeria,portiera lato guida,bassa,neutro,si,8,it
+COM-TOR-01452,NOL-TOR-03054,danno_carrozzeria,parafango anteriore,bassa,negativo,si,12,it
+COM-TOR-01453,NOL-TOR-03054,foratura,pneumatico,bassa,negativo,si,3,it
+COM-TOR-01454,NOL-TOR-03060,danno_carrozzeria,parafango anteriore,bassa,negativo,no,,it
+COM-TOR-01455,NOL-TOR-03101,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01456,NOL-TOR-03052,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01457,NOL-TOR-03060,danno_carrozzeria,cerchio anteriore,media,negativo,si,9,it
+COM-TOR-01458,NOL-TOR-03054,danno_carrozzeria,fanale posteriore,alta,neutro,si,9,it
+COM-TOR-01459,NOL-TOR-03100,guasto_elettrico_batteria,batteria,bassa,negativo,si,5,it
+COM-TOR-01460,NOL-TOR-03054,danno_carrozzeria,parafango anteriore,bassa,negativo,si,10,it
+COM-TOR-01461,NOL-TOR-03047,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01462,NOL-TOR-03117,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01463,NOL-TOR-03105,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01464,NOL-TOR-03086,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01465,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01466,NOL-TOR-03101,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01467,,richiesta_info,,bassa,neutro,no,,en
+COM-TOR-01468,NOL-TOR-03061,foratura,pneumatico,bassa,negativo,si,6,it
+COM-TOR-01469,NOL-TOR-03054,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-TOR-01470,NOL-TOR-03092,foratura,pneumatico,bassa,negativo,si,3,it
+COM-TOR-01471,NOL-TOR-03060,danno_carrozzeria,fanale posteriore,media,neutro,si,9,it
+COM-TOR-01472,NOL-TOR-03063,guasto_elettrico_batteria,batteria,bassa,negativo,si,2,it
+COM-TOR-01473,NOL-TOR-03059,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01474,NOL-TOR-03083,guasto_meccanico,meccanica,bassa,negativo,si,5,it
+COM-TOR-01475,NOL-TOR-03060,danno_carrozzeria,portiera lato guida,media,negativo,no,,it
+COM-TOR-01476,NOL-TOR-03090,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01477,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01478,NOL-TOR-03151,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01479,NOL-TOR-03167,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01480,NOL-TOR-03135,danno_carrozzeria,fanale posteriore,media,neutro,si,4,it
+COM-TOR-01481,NOL-TOR-03170,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01482,NOL-TOR-03170,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01483,NOL-TOR-03126,guasto_meccanico,climatizzatore,media,negativo,si,6,it
+COM-TOR-01484,NOL-TOR-03142,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01485,NOL-TOR-03166,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01486,NOL-TOR-03138,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,2,it
+COM-TOR-01487,NOL-TOR-03134,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01488,NOL-TOR-03138,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01489,NOL-TOR-03173,guasto_meccanico,meccanica,bassa,negativo,si,6,it
+COM-TOR-01490,NOL-TOR-03166,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01491,NOL-TOR-03121,danno_carrozzeria,paraurti posteriore,bassa,neutro,no,,it
+COM-TOR-01492,NOL-TOR-03138,danno_carrozzeria,cerchio anteriore,media,negativo,si,8,it
+COM-TOR-01493,NOL-TOR-03166,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01494,NOL-TOR-03138,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01495,NOL-TOR-03170,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01496,NOL-TOR-03137,incidente_sinistro,,alta,negativo,si,24,it
+COM-TOR-01497,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01498,NOL-TOR-03167,assistenza_stradale,assistenza,media,negativo,si,6,it
+COM-TOR-01499,NOL-TOR-03169,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01500,NOL-TOR-03172,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01501,NOL-TOR-03166,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01502,NOL-TOR-03181,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,3,it
+COM-TOR-01503,NOL-TOR-03176,assistenza_stradale,assistenza,media,negativo,si,5,it
+COM-TOR-01504,NOL-TOR-03166,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01505,NOL-TOR-03166,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01506,NOL-TOR-03173,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01507,NOL-TOR-03133,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01508,NOL-TOR-03144,incidente_sinistro,,alta,negativo,si,6,it
+COM-TOR-01509,NOL-TOR-03173,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01510,NOL-TOR-03220,pulizia_igiene,sedili macchiati,bassa,negativo,no,0,it
+COM-TOR-01511,NOL-TOR-03206,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01512,NOL-TOR-03209,assistenza_stradale,assistenza,bassa,negativo,si,1,it
+COM-TOR-01513,NOL-TOR-03237,guasto_elettrico_batteria,display,bassa,negativo,si,5,it
+COM-TOR-01514,NOL-TOR-03219,incidente_sinistro,,alta,negativo,si,18,it
+COM-TOR-01515,NOL-TOR-03207,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01516,NOL-TOR-03185,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01517,NOL-TOR-03228,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01518,NOL-TOR-03228,danno_carrozzeria,portiera lato guida,bassa,neutro,si,12,it
+COM-TOR-01519,NOL-TOR-03214,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01520,NOL-TOR-03194,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01521,NOL-TOR-03183,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01522,NOL-TOR-03228,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01523,NOL-TOR-03192,danno_carrozzeria,paraurti posteriore,media,negativo,no,,it
+COM-TOR-01524,NOL-TOR-03204,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01525,NOL-TOR-03231,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01526,NOL-TOR-03238,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-01527,NOL-TOR-03229,incidente_sinistro,,alta,negativo,si,11,it
+COM-TOR-01528,NOL-TOR-03219,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01529,NOL-TOR-03221,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01530,NOL-TOR-03199,guasto_meccanico,frizione,bassa,negativo,si,2,it
+COM-TOR-01531,NOL-TOR-03192,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,13,it
+COM-TOR-01532,NOL-TOR-03191,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01533,NOL-TOR-03192,danno_carrozzeria,specchietto destro,media,negativo,si,14,it
+COM-TOR-01534,NOL-TOR-03228,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01535,NOL-TOR-03228,danno_carrozzeria,portiera lato guida,media,negativo,si,10,it
+COM-TOR-01536,NOL-TOR-03228,danno_carrozzeria,portiera lato guida,media,neutro,si,5,it
+COM-TOR-01537,NOL-TOR-03209,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01538,NOL-TOR-03228,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,7,it
+COM-TOR-01539,NOL-TOR-03234,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01540,NOL-TOR-03192,danno_carrozzeria,parafango anteriore,bassa,negativo,si,10,it
+COM-TOR-01541,NOL-TOR-03215,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-01542,NOL-TOR-03194,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01543,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01544,NOL-TOR-03231,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01545,NOL-TOR-03204,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01546,NOL-TOR-03228,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,6,it
+COM-TOR-01547,NOL-TOR-03227,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01548,NOL-TOR-03292,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01549,NOL-TOR-03311,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01550,NOL-TOR-03267,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,1,it
+COM-TOR-01551,NOL-TOR-03250,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01552,NOL-TOR-03273,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-TOR-01553,NOL-TOR-03308,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01554,NOL-TOR-03304,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,4,it
+COM-TOR-01555,NOL-TOR-03262,danno_carrozzeria,fanale posteriore,media,negativo,no,,it
+COM-TOR-01556,NOL-TOR-03251,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01557,NOL-TOR-03283,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01558,NOL-TOR-03290,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01559,NOL-TOR-03292,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01560,NOL-TOR-03292,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01561,NOL-TOR-03310,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01562,NOL-TOR-03285,guasto_meccanico,meccanica,bassa,negativo,si,3,it
+COM-TOR-01563,NOL-TOR-03272,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01564,NOL-TOR-03290,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01565,NOL-TOR-03251,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01566,NOL-TOR-03304,guasto_meccanico,cambio,bassa,negativo,si,1,it
+COM-TOR-01567,NOL-TOR-03294,foratura,pneumatico,alta,negativo,si,2,it
+COM-TOR-01568,NOL-TOR-03282,guasto_elettrico_batteria,display,bassa,negativo,si,4,it
+COM-TOR-01569,NOL-TOR-03279,foratura,pneumatico,bassa,negativo,si,1,it
+COM-TOR-01570,NOL-TOR-03304,danno_carrozzeria,specchietto destro,bassa,neutro,si,12,it
+COM-TOR-01571,NOL-TOR-03292,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01572,NOL-TOR-03262,danno_carrozzeria,cerchio anteriore,bassa,neutro,si,12,it
+COM-TOR-01573,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01574,NOL-TOR-03253,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01575,NOL-TOR-03303,incidente_sinistro,,media,negativo,si,19,it
+COM-TOR-01576,NOL-TOR-03292,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01577,NOL-TOR-03248,guasto_meccanico,frizione,bassa,negativo,si,6,it
+COM-TOR-01578,NOL-TOR-03340,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01579,NOL-TOR-03362,danno_carrozzeria,paraurti posteriore,media,neutro,si,6,it
+COM-TOR-01580,NOL-TOR-03326,incidente_sinistro,,media,negativo,si,21,it
+COM-TOR-01581,NOL-TOR-03334,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01582,NOL-TOR-03362,danno_carrozzeria,specchietto destro,media,neutro,si,14,it
+COM-TOR-01583,NOL-TOR-03362,danno_carrozzeria,specchietto destro,media,negativo,si,12,it
+COM-TOR-01584,NOL-TOR-03368,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01585,NOL-TOR-03336,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01586,NOL-TOR-03362,danno_carrozzeria,parafango anteriore,media,negativo,si,8,it
+COM-TOR-01587,NOL-TOR-03335,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01588,NOL-TOR-03318,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01589,NOL-TOR-03349,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01590,NOL-TOR-03328,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01591,NOL-TOR-03325,guasto_meccanico,cambio,media,negativo,si,1,it
+COM-TOR-01592,NOL-TOR-03362,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,12,it
+COM-TOR-01593,NOL-TOR-03352,guasto_meccanico,frizione,media,negativo,si,1,it
+COM-TOR-01594,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01595,NOL-TOR-03345,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01596,NOL-TOR-03328,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01597,NOL-TOR-03374,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01598,NOL-TOR-03327,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01599,NOL-TOR-03326,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01600,NOL-TOR-03321,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01601,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01602,NOL-TOR-03315,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01603,NOL-TOR-03359,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01604,NOL-TOR-03335,incidente_sinistro,,alta,negativo,si,23,it
+COM-TOR-01605,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01606,NOL-TOR-03356,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01607,NOL-TOR-03376,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01608,NOL-TOR-03347,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01609,NOL-TOR-03328,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01610,NOL-TOR-03315,pulizia_igiene,rifiuti nel bagagliaio,bassa,negativo,no,0,it
+COM-TOR-01611,NOL-TOR-03328,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01612,NOL-TOR-03359,pulizia_igiene,odore fumo,bassa,negativo,si,1,it
+COM-TOR-01613,NOL-TOR-03335,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01614,NOL-TOR-03404,guasto_meccanico,freni,bassa,negativo,si,4,it
+COM-TOR-01615,NOL-TOR-03454,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01616,NOL-TOR-03429,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01617,NOL-TOR-03429,danno_carrozzeria,parafango anteriore,media,neutro,si,4,it
+COM-TOR-01618,NOL-TOR-03387,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01619,NOL-TOR-03440,danno_carrozzeria,cerchio anteriore,alta,neutro,si,3,it
+COM-TOR-01620,NOL-TOR-03412,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01621,NOL-TOR-03454,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01622,NOL-TOR-03424,foratura,pneumatico,bassa,negativo,si,2,it
+COM-TOR-01623,NOL-TOR-03444,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01624,NOL-TOR-03401,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01625,NOL-TOR-03402,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01626,NOL-TOR-03440,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,8,it
+COM-TOR-01627,NOL-TOR-03477,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01628,NOL-TOR-03477,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01629,NOL-TOR-03429,danno_carrozzeria,specchietto destro,alta,neutro,si,4,it
+COM-TOR-01630,NOL-TOR-03438,danno_carrozzeria,fanale posteriore,bassa,negativo,si,1,it
+COM-TOR-01631,NOL-TOR-03468,guasto_elettrico_batteria,batteria,bassa,negativo,si,5,it
+COM-TOR-01632,NOL-TOR-03390,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01633,NOL-TOR-03398,incidente_sinistro,,alta,negativo,si,25,it
+COM-TOR-01634,NOL-TOR-03440,guasto_meccanico,frizione,bassa,negativo,si,4,it
+COM-TOR-01635,NOL-TOR-03394,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01636,NOL-TOR-03467,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01637,NOL-TOR-03408,guasto_meccanico,frizione,bassa,negativo,si,4,it
+COM-TOR-01638,NOL-TOR-03471,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,12,it
+COM-TOR-01639,NOL-TOR-03429,danno_carrozzeria,parafango anteriore,alta,neutro,si,14,it
+COM-TOR-01640,NOL-TOR-03450,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01641,NOL-TOR-03449,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01642,NOL-TOR-03383,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01643,NOL-TOR-03440,danno_carrozzeria,fanale posteriore,bassa,neutro,si,14,it
+COM-TOR-01644,NOL-TOR-03444,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01645,NOL-TOR-03402,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01646,NOL-TOR-03556,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01647,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01648,NOL-TOR-03574,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01649,NOL-TOR-03479,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01650,NOL-TOR-03495,guasto_elettrico_batteria,batteria,alta,negativo,si,6,it
+COM-TOR-01651,NOL-TOR-03499,danno_carrozzeria,fanale posteriore,media,neutro,si,14,it
+COM-TOR-01652,NOL-TOR-03530,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01653,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01654,NOL-TOR-03575,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01655,NOL-TOR-03499,danno_carrozzeria,portiera lato guida,bassa,negativo,si,13,it
+COM-TOR-01656,NOL-TOR-03510,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01657,NOL-TOR-03556,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01658,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01659,NOL-TOR-03587,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01660,NOL-TOR-03506,guasto_meccanico,cambio,bassa,negativo,si,1,it
+COM-TOR-01661,NOL-TOR-03584,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01662,NOL-TOR-03582,danno_carrozzeria,parafango anteriore,bassa,negativo,si,11,it
+COM-TOR-01663,NOL-TOR-03544,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01664,NOL-TOR-03576,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01665,NOL-TOR-03484,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01666,NOL-TOR-03579,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01667,NOL-TOR-03574,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,8,it
+COM-TOR-01668,NOL-TOR-03491,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01669,NOL-TOR-03551,oggetto_dimenticato,,bassa,neutro,no,,it
+COM-TOR-01670,NOL-TOR-03528,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01671,NOL-TOR-03564,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01672,NOL-TOR-03578,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01673,NOL-TOR-03541,guasto_meccanico,freni,bassa,negativo,si,4,it
+COM-TOR-01674,NOL-TOR-03542,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01675,NOL-TOR-03482,assistenza_stradale,assistenza,bassa,negativo,si,1,it
+COM-TOR-01676,NOL-TOR-03563,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01677,NOL-TOR-03589,incidente_sinistro,,media,negativo,si,7,it
+COM-TOR-01678,NOL-TOR-03639,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01679,NOL-TOR-03660,danno_carrozzeria,fanale posteriore,bassa,negativo,no,,it
+COM-TOR-01680,NOL-TOR-03605,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-01681,NOL-TOR-03619,danno_carrozzeria,specchietto destro,media,negativo,si,3,it
+COM-TOR-01682,NOL-TOR-03596,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01683,NOL-TOR-03615,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01684,NOL-TOR-03677,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01685,NOL-TOR-03663,incidente_sinistro,,alta,negativo,si,14,it
+COM-TOR-01686,NOL-TOR-03667,incidente_sinistro,,alta,negativo,si,6,it
+COM-TOR-01687,NOL-TOR-03700,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01688,NOL-TOR-03650,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01689,NOL-TOR-03615,pulizia_igiene,fango,bassa,negativo,si,1,it
+COM-TOR-01690,NOL-TOR-03668,danno_carrozzeria,specchietto destro,media,negativo,si,5,it
+COM-TOR-01691,NOL-TOR-03695,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01692,NOL-TOR-03692,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01693,NOL-TOR-03650,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01694,NOL-TOR-03658,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01695,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01696,NOL-TOR-03638,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01697,NOL-TOR-03637,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01698,NOL-TOR-03696,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01699,NOL-TOR-03660,danno_carrozzeria,parafango anteriore,media,neutro,si,7,it
+COM-TOR-01700,NOL-TOR-03669,foratura,pneumatico,bassa,negativo,si,6,it
+COM-TOR-01701,NOL-TOR-03690,pulizia_igiene,peli animale,bassa,negativo,si,1,it
+COM-TOR-01702,NOL-TOR-03654,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01703,NOL-TOR-03698,guasto_elettrico_batteria,impianto elettrico,bassa,negativo,si,6,it
+COM-TOR-01704,NOL-TOR-03696,foratura,pneumatico,bassa,negativo,si,7,it
+COM-TOR-01705,NOL-TOR-03639,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01706,NOL-TOR-03685,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01707,NOL-TOR-03684,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-01708,NOL-TOR-03776,assistenza_stradale,assistenza,media,negativo,si,6,it
+COM-TOR-01709,NOL-TOR-03729,danno_carrozzeria,specchietto destro,bassa,negativo,no,,it
+COM-TOR-01710,NOL-TOR-03710,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01711,NOL-TOR-03736,guasto_meccanico,climatizzatore,bassa,negativo,si,6,it
+COM-TOR-01712,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01713,NOL-TOR-03722,danno_carrozzeria,cerchio anteriore,bassa,negativo,si,5,it
+COM-TOR-01714,NOL-TOR-03708,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01715,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01716,NOL-TOR-03798,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01717,NOL-TOR-03747,danno_carrozzeria,paraurti posteriore,media,negativo,si,13,it
+COM-TOR-01718,NOL-TOR-03742,guasto_meccanico,meccanica,bassa,negativo,si,6,it
+COM-TOR-01719,NOL-TOR-03729,danno_carrozzeria,parafango anteriore,media,neutro,si,5,it
+COM-TOR-01720,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01721,NOL-TOR-03735,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01722,NOL-TOR-03709,guasto_elettrico_batteria,display,bassa,negativo,si,6,it
+COM-TOR-01723,NOL-TOR-03722,danno_carrozzeria,cerchio anteriore,media,neutro,no,,it
+COM-TOR-01724,NOL-TOR-03768,assistenza_stradale,assistenza,bassa,negativo,si,7,it
+COM-TOR-01725,NOL-TOR-03762,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01726,NOL-TOR-03762,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01727,NOL-TOR-03759,danno_carrozzeria,cerchio anteriore,media,negativo,si,4,it
+COM-TOR-01728,NOL-TOR-03751,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01729,NOL-TOR-03803,assistenza_stradale,assistenza,bassa,negativo,si,3,it
+COM-TOR-01730,NOL-TOR-03806,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01731,NOL-TOR-03751,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01732,NOL-TOR-03757,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01733,NOL-TOR-03774,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01734,NOL-TOR-03731,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01735,NOL-TOR-03743,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-01736,NOL-TOR-03779,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01737,NOL-TOR-03707,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01738,NOL-TOR-03840,danno_carrozzeria,specchietto destro,bassa,negativo,no,,it
+COM-TOR-01739,NOL-TOR-03827,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01740,NOL-TOR-03856,incidente_sinistro,,media,negativo,si,16,it
+COM-TOR-01741,NOL-TOR-03841,danno_carrozzeria,fanale posteriore,media,negativo,no,,it
+COM-TOR-01742,NOL-TOR-03889,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01743,NOL-TOR-03872,pulizia_igiene,odore fumo,bassa,negativo,no,0,it
+COM-TOR-01744,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01745,NOL-TOR-03870,danno_carrozzeria,fanale posteriore,bassa,negativo,si,14,it
+COM-TOR-01746,NOL-TOR-03892,feedback_positivo,,bassa,positivo,no,,it
+COM-TOR-01747,NOL-TOR-03845,danno_carrozzeria,parafango anteriore,bassa,negativo,si,11,it
+COM-TOR-01748,NOL-TOR-03840,danno_carrozzeria,portiera lato guida,bassa,negativo,si,11,it
+COM-TOR-01749,NOL-TOR-03872,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01750,NOL-TOR-03892,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01751,NOL-TOR-03870,danno_carrozzeria,paraurti posteriore,bassa,neutro,si,9,it
+COM-TOR-01752,NOL-TOR-03868,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01753,NOL-TOR-03851,multa_ztl_pedaggio,,bassa,neutro,no,,it
+COM-TOR-01754,NOL-TOR-03872,pulizia_igiene,fango,bassa,negativo,no,0,it
+COM-TOR-01755,NOL-TOR-03808,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01756,NOL-TOR-03816,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01757,NOL-TOR-03818,reclamo_addebito,,media,negativo,no,,it
+COM-TOR-01758,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01759,NOL-TOR-03836,cancellazione,,bassa,neutro,no,,it
+COM-TOR-01760,NOL-TOR-03827,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01761,NOL-TOR-03835,modifica_prenotazione,,bassa,neutro,no,,it
+COM-TOR-01762,NOL-TOR-03811,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01763,NOL-TOR-03841,danno_carrozzeria,paraurti posteriore,bassa,negativo,si,8,it
+COM-TOR-01764,NOL-TOR-03841,danno_carrozzeria,paraurti posteriore,alta,neutro,si,4,it
+COM-TOR-01765,NOL-TOR-03828,pulizia_igiene,peli animale,bassa,negativo,no,0,it
+COM-TOR-01766,NOL-TOR-03860,foratura,pneumatico,alta,negativo,si,7,it
+COM-TOR-01767,,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01768,NOL-TOR-03844,richiesta_info,,bassa,neutro,no,,it
+COM-TOR-01769,NOL-TOR-03811,ritardo_riconsegna,,bassa,neutro,no,,it
+COM-TOR-01770,NOL-TOR-03842,guasto_elettrico_batteria,impianto elettrico,media,negativo,si,7,it
+COM-TOR-01771,NOL-TOR-03844,guasto_meccanico,cambio,bassa,negativo,si,6,it

@@ -1,9 +1,17 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { Calendar, CalendarClock, Car, ChevronLeft, ChevronRight, Filter, Loader2, Search, Truck, Bike, AlertCircle, CheckCircle, Sparkles, type LucideIcon } from "lucide-react";
+import { CalendarClock, Car, ChevronLeft, Loader2, Search, Truck, Bike, AlertCircle, Sparkles, type LucideIcon } from "lucide-react";
 import { getVeicoliDisponibili, getPrevisioneMigliorPrezzo, type VeicoloDisponibile, type PrevisionePrezzo } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
-import { TIPO, STATO_VEICOLO, SEDE_LABELS } from "@/lib/labels";
+import { nomeVeicolo, specificheVeicolo, TIPO, STATO_VEICOLO, SEDE_LABELS } from "@/lib/labels";
+import {
+  ORA_RICONSEGNA_DEFAULT,
+  ORA_RITIRO_DEFAULT,
+  componiIsoPeriodo,
+  dataLocaleOggi,
+  estraiDataOra,
+  validaPeriodoRicerca,
+} from "@/lib/utils";
 import { Logo } from "../index";
 
 export const Route = createFileRoute("/clienti/veicoli")({
@@ -48,9 +56,18 @@ function VeicoliPage() {
   const [session, setSession] = useState<Session | null>(null);
   const [veicoli, setVeicoli] = useState<VeicoloDisponibile[]>([]);
   const [loading, setLoading] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [previsioni, setPrevisioni] = useState<Record<number, PrevisionePrezzo>>({});
-  const [filtroTipo, setFiltroTipo] = useState<string>("");
+  const [previsioniPerTipo, setPrevisioniPerTipo] = useState<Record<string, PrevisionePrezzo>>({});
+  const [filtroTipo, setFiltroTipo] = useState<string>(search.tipo ?? "");
+  const [oraDaFallback, setOraDaFallback] = useState<string>(() => estraiDataOra(search.da, ORA_RITIRO_DEFAULT).ora);
+  const [oraAFallback, setOraAFallback] = useState<string>(() => estraiDataOra(search.a, ORA_RICONSEGNA_DEFAULT).ora);
+  const [searchTick, setSearchTick] = useState(0);
+
+  const daParti = estraiDataOra(search.da, oraDaFallback);
+  const aParti = estraiDataOra(search.a, oraAFallback);
+  const daIso = componiIsoPeriodo(daParti.data, daParti.ora);
+  const aIso = componiIsoPeriodo(aParti.data, aParti.ora);
 
   useEffect(() => {
     const s = readSession();
@@ -58,61 +75,136 @@ function VeicoliPage() {
     else setSession(s);
   }, [navigate]);
 
-  // Load prices for each vehicle when veicoli change
   useEffect(() => {
-    if (!session || veicoli.length === 0) return;
-    const params = search;
-    if (!params.da || !params.a) return;
+    if (search.tipo !== undefined) setFiltroTipo(search.tipo);
+  }, [search.tipo]);
 
-    veicoli.forEach(async (v) => {
-      try {
-        const prev = await getPrevisioneMigliorPrezzo(session!.token, {
-          sede_id: params.sede_id!,
-          veicolo_tipo: v.tipo,
-          data_inizio: params.da!,
-          data_fine: params.a!,
-        });
-        if (prev) setPrevisioni((p) => ({ ...p, [v.id]: prev }));
-      } catch {
-        // Silently fail for individual predictions
-      }
-    });
-  }, [session, veicoli, search]);
-
-  async function handleSearch(e: FormEvent) {
-    e.preventDefault();
+  // Ricerca automatica reattiva al cambio sede, date o orari (e al ritorno con parametri URL)
+  useEffect(() => {
     if (!session) return;
-    if (!search.sede_id || !search.da || !search.a) {
-      setError("Seleziona sede, data ritiro e data riconsegna");
-      return;
-    }
-    const da = new Date(search.da);
-    const a = new Date(search.a);
-    if (a <= da) {
-      setError("La data di riconsegna deve essere successiva al ritiro");
-      return;
-    }
-    if (da < new Date(new Date().setHours(0, 0, 0, 0))) {
-      setError("La data di ritiro non può essere nel passato");
+    if (!search.sede_id || !daIso || !aIso) {
+      setVeicoli([]);
+      setPrevisioniPerTipo({});
+      setHasSearched(false);
+      setLoading(false);
+      setError(null);
       return;
     }
 
+    const errorePeriodo = validaPeriodoRicerca(daIso, aIso);
+    if (errorePeriodo) {
+      setVeicoli([]);
+      setPrevisioniPerTipo({});
+      setHasSearched(false);
+      setLoading(false);
+      setError(errorePeriodo);
+      return;
+    }
+
+    const controller = new AbortController();
     setLoading(true);
     setError(null);
-    try {
-      const data = await getVeicoliDisponibili(session.token, {
-        sede_id: search.sede_id,
-        da: search.da,
-        a: search.a,
-        ...(filtroTipo ? { tipo: filtroTipo } : {}),
+    setVeicoli([]);
+    setPrevisioniPerTipo({});
+
+    getVeicoliDisponibili(
+      session.token,
+      { sede_id: search.sede_id, da: daIso, a: aIso },
+      controller.signal,
+    )
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setVeicoli(data);
+        setHasSearched(true);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (controller.signal.aborted) return;
+        setError(err instanceof Error ? err.message : "Errore durante la ricerca");
+        setVeicoli([]);
+        setHasSearched(true);
+        setLoading(false);
       });
-      setVeicoli(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Errore durante la ricerca");
-      setVeicoli([]);
-    } finally {
-      setLoading(false);
+
+    return () => controller.abort();
+  }, [session, search.sede_id, daIso, aIso, searchTick]);
+
+  // Carica al massimo una previsione per categoria presente nei risultati correnti
+  useEffect(() => {
+    if (!session || !search.sede_id || !daIso || !aIso || veicoli.length === 0) return;
+    const tipiUnici = Array.from(new Set(veicoli.map((v) => v.tipo)));
+    const controller = new AbortController();
+
+    tipiUnici.forEach(async (tipo) => {
+      try {
+        const prev = await getPrevisioneMigliorPrezzo(
+          session.token,
+          {
+            sede_id: search.sede_id!,
+            veicolo_tipo: tipo,
+            data_inizio: daIso,
+            data_fine: aIso,
+          },
+          controller.signal,
+        );
+        if (!controller.signal.aborted && prev) {
+          setPrevisioniPerTipo((correnti) => ({ ...correnti, [tipo]: prev }));
+        }
+      } catch {
+        // Ignora errori o annullamenti sulle singole previsioni
+      }
+    });
+
+    return () => controller.abort();
+  }, [session, search.sede_id, daIso, aIso, veicoli]);
+
+  function aggiornaDataRitiro(nuovaData: string) {
+    navigate({
+      replace: true,
+      search: { ...search, da: componiIsoPeriodo(nuovaData, daParti.ora) },
+    });
+  }
+
+  function aggiornaOraRitiro(nuovaOra: string) {
+    setOraDaFallback(nuovaOra || ORA_RITIRO_DEFAULT);
+    if (daParti.data) {
+      navigate({
+        replace: true,
+        search: { ...search, da: componiIsoPeriodo(daParti.data, nuovaOra || ORA_RITIRO_DEFAULT) },
+      });
     }
+  }
+
+  function aggiornaDataRiconsegna(nuovaData: string) {
+    navigate({
+      replace: true,
+      search: { ...search, a: componiIsoPeriodo(nuovaData, aParti.ora) },
+    });
+  }
+
+  function aggiornaOraRiconsegna(nuovaOra: string) {
+    setOraAFallback(nuovaOra || ORA_RICONSEGNA_DEFAULT);
+    if (aParti.data) {
+      navigate({
+        replace: true,
+        search: { ...search, a: componiIsoPeriodo(aParti.data, nuovaOra || ORA_RICONSEGNA_DEFAULT) },
+      });
+    }
+  }
+
+  function handleSearch(e: FormEvent) {
+    e.preventDefault();
+    if (!session) return;
+    if (!search.sede_id || !daIso || !aIso) {
+      setError("Seleziona sede, data e ora di ritiro e riconsegna");
+      return;
+    }
+    const errorePeriodo = validaPeriodoRicerca(daIso, aIso);
+    if (errorePeriodo) {
+      setError(errorePeriodo);
+      return;
+    }
+    setSearchTick((tick) => tick + 1);
   }
 
   function goToPrenotazione(veicolo: VeicoloDisponibile) {
@@ -121,14 +213,10 @@ function VeicoliPage() {
       search: {
         veicolo_id: veicolo.id,
         sede_id: search.sede_id,
-        da: search.da,
-        a: search.a,
+        da: daIso,
+        a: aIso,
       },
     });
-  }
-
-  function formatDate(d: string) {
-    return new Date(d).toLocaleDateString("it-IT", { weekday: "short", day: "2-digit", month: "short" });
   }
 
   function formatPrice(price?: number) {
@@ -137,14 +225,14 @@ function VeicoliPage() {
   }
 
   function getPriceForVehicle(v: VeicoloDisponibile): number | undefined {
-    const prev = previsioni[v.id];
+    const prev = previsioniPerTipo[v.tipo];
     if (prev?.prezzo_giornaliero_previsto) return prev.prezzo_giornaliero_previsto;
     if (v.prezzo_giornaliero) return v.prezzo_giornaliero;
     return undefined;
   }
 
   function getWeeklyPriceForVehicle(v: VeicoloDisponibile): number | undefined {
-    const prev = previsioni[v.id];
+    const prev = previsioniPerTipo[v.tipo];
     if (prev?.prezzo_settimanale_previsto) return prev.prezzo_settimanale_previsto;
     if (v.prezzo_settimanale) return v.prezzo_settimanale;
     return undefined;
@@ -155,8 +243,8 @@ function VeicoliPage() {
     return veicoli.filter((v) => v.tipo === filtroTipo);
   }, [veicoli, filtroTipo]);
 
-  const today = new Date().toISOString().split("T")[0];
-  const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+  const today = dataLocaleOggi();
+  const badgeDisponibile = STATO_VEICOLO["disponibile"] ?? { label: "Disponibile", tone: "bg-success/12 text-success" };
 
   if (!session) return null;
 
@@ -198,18 +286,19 @@ function VeicoliPage() {
         </header>
 
         {error && (
-          <div className="mb-6 rounded-xl border border-destructive/30 bg-destructive/8 p-4 text-sm text-destructive flex items-center gap-2">
-            <AlertCircle className="h-4 w-4" /> {error}
+          <div role="alert" className="mb-6 rounded-xl border border-destructive/30 bg-destructive/8 p-4 text-sm text-destructive flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0" /> {error}
           </div>
         )}
 
         <section className="mb-8">
-          <form onSubmit={handleSearch} className="rounded-2xl border bg-card p-5 shadow-card space-y-4 md:grid md:grid-cols-[1fr_1fr_1fr_auto] md:items-end md:space-y-0">
+          <form onSubmit={handleSearch} className="rounded-2xl border bg-card p-5 shadow-card grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:items-end">
             <div>
-              <label className="block text-sm font-medium mb-1.5">Sede <span className="text-destructive">*</span></label>
+              <label htmlFor="ricerca-sede" className="block text-sm font-medium mb-1.5">Sede <span className="text-destructive">*</span></label>
               <select
+                id="ricerca-sede"
                 value={search.sede_id ?? ""}
-                onChange={(e) => navigate({ search: { ...search, sede_id: e.target.value ? Number(e.target.value) : undefined } })}
+                onChange={(e) => navigate({ replace: true, search: { ...search, sede_id: e.target.value ? Number(e.target.value) : undefined } })}
                 required
                 className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
               >
@@ -221,57 +310,91 @@ function VeicoliPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1.5">Data ritiro <span className="text-destructive">*</span></label>
-              <input
-                type="date"
-                min={today}
-                value={search.da ?? ""}
-                onChange={(e) => navigate({ search: { ...search, da: e.target.value } })}
-                required
-                className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
-              />
+              <label htmlFor="ricerca-data-ritiro" className="block text-sm font-medium mb-1.5">Ritiro <span className="text-destructive">*</span></label>
+              <div className="grid grid-cols-[1fr_6.5rem] gap-2">
+                <input
+                  id="ricerca-data-ritiro"
+                  type="date"
+                  min={today}
+                  value={daParti.data}
+                  onChange={(e) => aggiornaDataRitiro(e.target.value)}
+                  required
+                  className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+                <input
+                  aria-label="Ora ritiro"
+                  type="time"
+                  value={daParti.ora}
+                  onChange={(e) => aggiornaOraRitiro(e.target.value)}
+                  required
+                  className="h-11 w-full rounded-lg border bg-background px-2.5 py-2 text-sm"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1.5">Data riconsegna <span className="text-destructive">*</span></label>
-              <input
-                type="date"
-                min={search.da || today}
-                value={search.a ?? ""}
-                onChange={(e) => navigate({ search: { ...search, a: e.target.value } })}
-                required
-                className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
-              />
+              <label htmlFor="ricerca-data-riconsegna" className="block text-sm font-medium mb-1.5">Riconsegna <span className="text-destructive">*</span></label>
+              <div className="grid grid-cols-[1fr_6.5rem] gap-2">
+                <input
+                  id="ricerca-data-riconsegna"
+                  type="date"
+                  min={daParti.data || today}
+                  value={aParti.data}
+                  onChange={(e) => aggiornaDataRiconsegna(e.target.value)}
+                  required
+                  className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+                <input
+                  aria-label="Ora riconsegna"
+                  type="time"
+                  value={aParti.ora}
+                  onChange={(e) => aggiornaOraRiconsegna(e.target.value)}
+                  required
+                  className="h-11 w-full rounded-lg border bg-background px-2.5 py-2 text-sm"
+                />
+              </div>
             </div>
 
-            <div className="md:col-span-1">
-              <label className="block text-sm font-medium mb-1.5">Categoria</label>
-              <select
-                value={filtroTipo}
-                onChange={(e) => setFiltroTipo(e.target.value)}
-                className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
-              >
-                <option value="">Tutte le categorie</option>
-                <option value="auto">Auto</option>
-                <option value="furgone">Furgone</option>
-                <option value="ebike">E-bike</option>
-              </select>
-            </div>
+            <div className="grid grid-cols-[1fr_auto] gap-2 items-end">
+              <div>
+                <label htmlFor="ricerca-categoria" className="block text-sm font-medium mb-1.5">Categoria</label>
+                <select
+                  id="ricerca-categoria"
+                  value={filtroTipo}
+                  onChange={(e) => setFiltroTipo(e.target.value)}
+                  className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">Tutte le categorie</option>
+                  <option value="auto">Auto</option>
+                  <option value="furgone">Furgone</option>
+                  <option value="ebike">E-bike</option>
+                </select>
+              </div>
 
-            <button type="submit" disabled={loading} className="h-11 w-full md:w-auto md:col-start-4 md:col-end-5 flex items-center justify-center gap-2 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60">
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <> <Search className="h-4 w-4" /> Cerca veicoli </>}
-            </button>
+              <button type="submit" disabled={loading} className="h-11 px-4 flex items-center justify-center gap-2 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60">
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <> <Search className="h-4 w-4" /> Cerca veicoli </>}
+              </button>
+            </div>
           </form>
         </section>
 
-        {veicoliFiltrati.length > 0 && (
+        {loading && (
+          <div className="rounded-2xl border bg-card p-12 text-center">
+            <Loader2 className="h-10 w-10 mx-auto text-primary animate-spin mb-4" />
+            <h3 className="text-lg font-semibold mb-1">Verifica disponibilità in corso...</h3>
+            <p className="text-sm text-muted-foreground">Controllo dei veicoli liberi nel periodo selezionato.</p>
+          </div>
+        )}
+
+        {!loading && veicoliFiltrati.length > 0 && (
           <section>
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-semibold">{veicoliFiltrati.length} veicol{veicoliFiltrati.length === 1 ? "o" : "i"} disponibil{veicoliFiltrati.length === 1 ? "e" : "i"}</h2>
               <div className="flex gap-2">
                 {["auto", "furgone", "ebike"].map((t) => (
                   <button
                     key={t}
+                    type="button"
                     onClick={() => setFiltroTipo(filtroTipo === t ? "" : t)}
                     className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${filtroTipo === t ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-muted/80"}`}
                   >
@@ -286,24 +409,31 @@ function VeicoliPage() {
                 const dailyPrice = getPriceForVehicle(v);
                 const weeklyPrice = getWeeklyPriceForVehicle(v);
                 const Icon = getTipoIcon(v.tipo);
-                const stato = STATO_VEICOLO[v.stato] ?? { label: v.stato, tone: "bg-muted" };
+                const nome = nomeVeicolo(v);
+                const specs = specificheVeicolo(v);
 
                 return (
                   <article key={v.id} className="relative rounded-2xl border bg-card p-4 shadow-card hover:shadow-lg transition flex flex-col">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <Icon className="h-5 w-5 text-primary" />
-                        <span className="font-display font-semibold text-lg">{v.targa}</span>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex items-start gap-2 min-w-0">
+                        <Icon className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <div className="min-w-0">
+                          <div className="font-display font-semibold text-base truncate">{nome || v.targa}</div>
+                          {nome && <div className="text-xs text-muted-foreground">{v.targa}</div>}
+                        </div>
                       </div>
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${stato.tone}`}>{stato.label}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold shrink-0 ${badgeDisponibile.tone}`}>
+                        {badgeDisponibile.label}
+                      </span>
                     </div>
 
-                    <div className="mb-3 text-sm text-muted-foreground flex items-center gap-2">
-                      <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold text-secondary">{TIPO_LABELS[v.tipo]}</span>
+                    <div className="mb-2 text-sm text-muted-foreground flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold text-secondary">{v.tipologia ?? TIPO_LABELS[v.tipo] ?? TIPO[v.tipo] ?? v.tipo}</span>
                       <span>{SEDE_LABELS[v.sede_id] ?? `Sede ${v.sede_id}`}</span>
                     </div>
 
-                    <div className="mb-4 flex items-center gap-4 text-xs text-muted-foreground">
+                    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      {specs && <span>{specs}</span>}
                       <span className="flex items-center gap-1"><Car className="h-3 w-3" /> {v.km.toLocaleString("it-IT")} km</span>
                     </div>
 
@@ -322,6 +452,7 @@ function VeicoliPage() {
                       </div>
 
                       <button
+                        type="button"
                         onClick={() => goToPrenotazione(v)}
                         className="w-full h-11 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 flex items-center justify-center gap-2"
                       >
@@ -335,22 +466,24 @@ function VeicoliPage() {
           </section>
         )}
 
-        {veicoliFiltrati.length === 0 && !loading && search.sede_id && search.da && search.a && (
+        {!loading && hasSearched && !error && veicoliFiltrati.length === 0 && (
           <div className="rounded-2xl border bg-card p-12 text-center">
             <Search className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
             <h3 className="text-xl font-semibold mb-2">Nessun veicolo disponibile</h3>
-            <p className="text-muted-foreground mb-6">Prova a modificare i filtri: cambia sede, date o categoria.</p>
-            <button onClick={() => setFiltroTipo("")} className="px-4 py-2 rounded-lg border text-sm font-medium hover:bg-accent">
-              Mostra tutte le categorie
-            </button>
+            <p className="text-muted-foreground mb-6">Prova a modificare i filtri: cambia sede, date, orari o categoria.</p>
+            {filtroTipo && (
+              <button type="button" onClick={() => setFiltroTipo("")} className="px-4 py-2 rounded-lg border text-sm font-medium hover:bg-accent">
+                Mostra tutte le categorie
+              </button>
+            )}
           </div>
         )}
 
-        {veicoliFiltrati.length === 0 && !loading && (!search.sede_id || !search.da || !search.a) && (
+        {!loading && !hasSearched && !error && (
           <div className="rounded-2xl border bg-card p-12 text-center">
             <Car className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
             <h3 className="text-xl font-semibold mb-2">Cerca il tuo veicolo</h3>
-            <p className="text-muted-foreground">Compila il modulo sopra per vedere i veicoli disponibili.</p>
+            <p className="text-muted-foreground">Seleziona sede, date e orari sopra per vedere i veicoli disponibili.</p>
           </div>
         )}
       </main>

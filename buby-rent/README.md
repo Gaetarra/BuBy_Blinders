@@ -28,7 +28,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file ../.e
 # In produzione serve un reverse proxy per HTTPS; le porte API non sono esposte.
 ```
 
-### Dati del team DAI (5 sedi, 64 veicoli, 4.905 prenotazioni, KPI e previsioni)
+### Dati del team DAI (5 sedi, 150 veicoli, 11.306 prenotazioni, KPI e previsioni)
 
 ```bash
 ./carica_dati_dai.sh --analytics   # importa anche KPI mensili e previsioni domanda

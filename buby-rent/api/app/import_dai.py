@@ -85,18 +85,33 @@ def importa_cartella(
         righe = leggi_csv(str(file))
         if tipo == "veicoli":
             file_flotta = _trova_file(percorso, "files", "flotta_con_tariffe.csv")
+            if not file_flotta.is_file():
+                file_flotta = _trova_file(percorso, "files", "flotta.csv")
             if file_flotta.is_file():
-                codici_tariffa = {
-                    (riga.get("targa") or riga.get("codice_asset") or "").upper(): (
-                        riga.get("codice_tariffa") or ""
-                    )
-                    for riga in leggi_csv(str(file_flotta))
-                }
+                metadati_flotta: dict[str, dict[str, str]] = {}
+                for riga_f in leggi_csv(str(file_flotta)):
+                    chiave = (riga_f.get("targa") or riga_f.get("codice_asset") or "").upper()
+                    if not chiave:
+                        continue
+                    metadati_flotta[chiave] = {
+                        "codice_tariffa": riga_f.get("codice_tariffa") or "",
+                        "codice_veicolo": riga_f.get("id_veicolo") or riga_f.get("codice_veicolo") or "",
+                        "codice_asset": riga_f.get("codice_asset") or "",
+                        "marca": riga_f.get("marca") or "",
+                        "modello": riga_f.get("modello") or "",
+                        "tipologia": riga_f.get("tipologia") or "",
+                        "alimentazione": riga_f.get("alimentazione") or "",
+                        "posti": riga_f.get("posti") or "",
+                        "anno_immatricolazione": riga_f.get("anno_immatricolazione") or "",
+                        "km_iniziali": riga_f.get("km_iniziali") or "",
+                    }
                 for riga in righe:
-                    if not riga.get("codice_tariffa"):
-                        riga["codice_tariffa"] = codici_tariffa.get(
-                            (riga.get("targa") or "").upper(), ""
-                        )
+                    meta = metadati_flotta.get((riga.get("targa") or "").upper())
+                    if not meta:
+                        continue
+                    for campo, valore in meta.items():
+                        if valore and not riga.get(campo):
+                            riga[campo] = valore
         report = IMPORTATORI[tipo](db, righe)
         esiti.append(EsitoFile(tipo, report.importate, len(report.saltate)))
         if tipo == "veicoli" and esito_tariffe is not None:

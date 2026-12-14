@@ -36,7 +36,7 @@ INT-ALB-0034,ALB-02,2026-02-12,2026-02-18,6.0,elettrico/batteria,guasto elettric
 INT-ALB-0035,ALB-04,2026-02-15,2026-02-18,3.0,meccanica,,Carrozzeria Gallo,116728,548.0,no,NOL-ALB-00177,chiuso
 INT-ALB-0036,ALB-03,2026-02-16,2026-02-17,1.0,pulizia profonda,pulizia straordinaria,Autofficina Langhe,44051,30.0,si,NOL-ALB-00210,chiuso
 INT-ALB-0037,ALB-01,2026-02-23,2026-02-24,1.0,vetri,striscio di ernice,Autofficina Langhe,86631,166.0,si,NOL-ALB-00219,chiuso
-INT-ALB-0038,EB-ALB-003,2026-02-23,2026-03-12,17.0,bici,,Ciclofficina Alba,895,109.4,no,NOL-ALB-00151,chiuso
+INT-ALB-0038,EB-ALB-003,2026-02-23,2026-03-12,17.0,bici,,Ciclofficina Alba,895,1094.0,no,NOL-ALB-00151,chiuso
 INT-ALB-0039,ALB-08,2026-02-27,2026-03-01,2.0,meccanica,guasto meccanico in noleggio,Autofficina Langhe,63735,462.0,,NOL-ALB-00228,chiuso
 INT-ALB-0040,EB-ALB-001,2026-03-06,2026-03-07,1.0,tagliando,tagliando programmato,Bici Service Langhe,2310,98.0,no,,chiuso
 INT-ALB-0041,ALB-06,2026-03-10,2026-03-12,2.0,tagliando,tagliando programmato,Carrozzeria Gallo,52469,305.0,no,,chiuso
@@ -75,13 +75,13 @@ INT-ALB-0073,ALB-04,2026-05-06,2026-05-07,1.0,cambio gomme estive,cambio stagion
 INT-ALB-0074,EB-ALB-002,2026-05-09,2026-05-11,2.0,bici,graffi sul telaio,Bici Service Langhe,3215,58.0,si,NOL-ALB-00386,chiuso
 INT-ALB-0075,EB-ALB-003,2026-05-09,2026-05-10,1.0,elettrico/batteria,guasto elettrico/batteria,Ciclofficina Alba,1561,162.0,no,NOL-ALB-00392,chiuso
 INT-ALB-0076,EB-ALB-003,2026-05-12,2026-05-15,3.0,bici,display rotio,Bici Service Langhe,1584,157.0,no,NOL-ALB-00335,chiuso
-INT-ALB-0077,ALB-07,2026-05-16,2026-06-23,38.0,carrozzeria,deformazione importante,Carrozzeria Gallo,49138,3530.0,si,NOL-ALB-00351,chiuso
+INT-ALB-0077,ALB-07,2026-05-16,2026-06-23,38.0,carrozzeria,deformazione importante,Carrozzeria Gallo,49138,353.0,si,NOL-ALB-00351,chiuso
 INT-ALB-0078,ALB-08,2026-05-16,2026-05-19,3.0,carrozzeria,,Autofficina Langhe,71171,167.0,si,NOL-ALB-00425,chiuso
 INT-ALB-0079,ALB-05,2026-05-17,2026-05-25,8.0,meccanica,guasto meccanico in noleggio,Carrozzeria Gallo,45573,255.0,no,NOL-ALB-00426,chiuso
 INT-ALB-0080,ALB-01,2026-05-19,2026-05-28,9.0,meccanica,guasto meccanico in noleggio,Carrozzeria Gallo,96200,75.0,no,,chiuso
 INT-ALB-0081,ALB-03,2026-05-21,2026-05-22,1.0,tagliando,tagliando programmato,Autofficina Langhe,55516,328.0,no,,chiuso
 INT-ALB-0082,ALB-02,2026-05-21,2026-05-23,2.0,pulizia profonda,pulizia straordinaria,Carrozzeria Gallo,99404,20.0,si,NOL-ALB-00436,chiuso
-INT-ALB-0083,EB-ALB-003,2026-05-22,2026-06-01,10.0,bici,forcella e ruoti da sostituire,Bici Service Langhe,1754,111.9,si,NOL-ALB-00454,chiuso
+INT-ALB-0083,EB-ALB-003,2026-05-22,2026-06-01,10.0,bici,forcella e ruoti da sostituire,Bici Service Langhe,1754,1119.0,si,NOL-ALB-00454,chiuso
 INT-ALB-0084,EB-ALB-002,2026-05-23,2026-05-24,1.0,tagliando,tagliando programmato,Ciclofficina Alba,3394,44.0,no,,chiuso
 INT-ALB-0085,ALB-02,2026-05-23,2026-05-29,6.0,elettrico/batteria,suasto elettrico/batteri,Autofficina Langhe,99465,614.0,no,NOL-ALB-00362,chiuso
 INT-ALB-0086,EB-ALB-003,2026-05-31,2026-06-01,1.0,tagliando,tagliando programmato,Ciclofficina Alba,1754,75.0,no,,chiuso
@@ -111,7 +111,7 @@ INT-ALB-0109,ALB-04,2026-07-20,2026-07-21,1.0,tagliando,tagliando programmato,Au
 INT-ALB-0110,ALB-08,2026-07-23,2026-08-13,21.0,carrozzeria,danni da sinistro stradale,Autofficina Langhe,76965,2540.0,no,NOL-ALB-00593,chiuso
 INT-ALB-0111,EB-ALB-002,2026-07-25,2026-07-29,4.0,bici,cambio posteriore rotto,Ciclofficina Alba,4606,305.0,no,NOL-ALB-00605,chiuso
 INT-ALB-0112,EB-ALB-003,2026-07-26,2026-07-27,1.0,tagliando,tagliando programmato,Ciclofficina Alba,2808,93.0,no,,chiuso
-INT-ALB-0113,ALB-06,2026-07-29,2026-09-04,37.0,carrozzeria,rottura con perdita di liquidi,Autofficina Langhe,64910,3742.0,no,NOL-ALB-00610,chiuso
+INT-ALB-0113,ALB-06,2026-07-29,2026-09-04,37.0,carrozzeria,rottura con perdita di liquidi,Autofficina Langhe,64910,374.2,no,NOL-ALB-00610,chiuso
 INT-ALB-0114,ALB-06,2026-07-29,2026-08-04,6.0,gomme,sostituzione pneumatico [incomprensibile],Carrozzeria Gallo,64910,432.0,,NOL-ALB-00610,chiuso
 INT-ALB-0115,ALB-01,2026-08-02,2026-08-04,2.0,carrozzeria,segni di sfregamento,Carrozzeria Gallo,104444,201.0,si,NOL-ALB-00510,chiuso
 INT-ALB-0116,ALB-05,2026-08-08,2026-08-10,2.0,tagliando,tagliando programmato,Autofficina,52220,170.0,no,,chiuso
@@ -120,7 +120,7 @@ INT-ALB-0118,ALB-03,2026-08-11,2026-08-13,2.0,carrozzeria,segni di sfregamento,C
 INT-ALB-0119,ALB-02,2026-08-12,2026-08-13,1.0,tagliando,tagliando programmato,Autofficina Langhe,106220,167.0,no,,chiuso
 INT-ALB-0120,EB-ALB-001,2026-08-14,2026-08-16,2.0,tagliando,tagliando programmato,Bici Service Langhe,4755,75.0,no,,chiuso
 INT-ALB-0121,ALB-07,2026-08-19,2026-08-21,2.0,pulizia profonda,pulizia straordinaria,Autofficina Langhe,51539,45.0,si,NOL-ALB-00629,chiuso
-INT-ALB-0122,ALB-08,2026-08-21,2026-09-21,31.0,carrozzeria,deformazione importante,Carrozzeria Gallo,77266,3617.0,si,NOL-ALB-00657,chiuso
+INT-ALB-0122,ALB-08,2026-08-21,2026-09-21,31.0,carrozzeria,deformazione importante,Carrozzeria Gallo,77266,361.7,si,NOL-ALB-00657,chiuso
 INT-ALB-0123,EB-ALB-003,2026-08-27,2026-08-30,3.0,elettrico/batteria,guasto elettrico/batteria,Bici Service Langhe,3089,249.0,no,NOL-ALB-00659,chiuso
 INT-ALB-0124,EB-ALB-002,2026-08-29,2026-08-30,1.0,tagliando,tagliando programmato,Ciclofficina Alba,4988,70.0,no,,chiuso
 INT-ALB-0125,ALB-02,2026-08-29,2026-08-31,2.0,gomme,sostituziine pneumatico [incomprensibile],Autofficina Langhe,107848,206.0,no,NOL-ALB-00619,chiuso
@@ -154,3 +154,189 @@ INT-ALB-0152,EB-ALB-002,2026-10-31,2026-11-01,1.0,pulizia profonda,pulizia strao
 INT-ALB-0153,ALB-03,2026-10-31,2026-11-03,3.0,tagliando,tagliando programmato,Carrozzeria Gallo,71263,391.0,no,,chiuso
 INT-ALB-0154,EB-ALB-003,2026-10-31,2026-11-02,2.0,tagliando,tagliando programmato,Bici Service Langhe,4095,62.0,no,,chiuso
 INT-ALB-0155,EB-ALB-001,2026-11-10,2026-11-11,1.0,tagliando,tagliando programmato,Bici Service Langhe,5778,79.0,no,,chiuso
+INT-ALB-0156,ALB-09,2025-11-21,2025-11-26,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,19976,738.81,no,NOL-ALB-00861,chiuso
+INT-ALB-0157,ALB-09,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,30151,63.89,,,chiuso
+INT-ALB-0158,ALB-09,2026-02-16,2026-02-18,2.0,tagliando,tagliando periodico,Autofficina Langhe,20144,384.59,no,,chiuso
+INT-ALB-0159,ALB-09,2026-04-25,2026-04-26,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,23621,72.12,no,,chiuso
+INT-ALB-0160,ALB-09,2026-05-07,2026-05-11,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,26483,829.04,si,NOL-ALB-00883,chiuso
+INT-ALB-0161,ALB-09,2026-06-07,2026-06-14,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,29502,403.72,si,NOL-ALB-00891,chiuso
+INT-ALB-0162,ALB-09,2026-07-03,2026-07-05,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,31495,828.35,no,NOL-ALB-00897,chiuso
+INT-ALB-0163,ALB-09,2026-07-10,2026-07-17,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,32028,168.75,si,NOL-ALB-00899,chiuso
+INT-ALB-0164,ALB-09,2026-09-24,2026-09-30,6.0,assistenza,recupero stradale e ripristino,Autofficina Langhe,35399,457.83,no,NOL-ALB-00915,chiuso
+INT-ALB-0165,ALB-09,2026-10-09,2026-10-13,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,36601,617.52,no,NOL-ALB-00919,chiuso
+INT-ALB-0166,ALB-10,2025-11-06,2025-11-07,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,19397,86.59,no,,chiuso
+INT-ALB-0167,ALB-10,2025-12-04,2025-12-06,2.0,tagliando,tagliando periodico,Autofficina Langhe,20154,167.16,,,chiuso
+INT-ALB-0168,ALB-10,2025-12-04,2025-12-05,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,9518,54.84,si,NOL-ALB-00935,chiuso
+INT-ALB-0169,ALB-10,2026-02-21,2026-02-23,2.0,tagliando,tagliando periodico,Autofficina Langhe,19596,268.63,no,,chiuso
+INT-ALB-0170,ALB-10,2026-03-08,2026-03-11,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,15171,201.09,no,NOL-ALB-00951,chiuso
+INT-ALB-0171,ALB-10,2026-03-26,2026-03-30,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,16010,627.8,si,NOL-ALB-00954,chiuso
+INT-ALB-0172,ALB-10,2026-04-06,2026-04-07,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,17603,64.37,no,,chiuso
+INT-ALB-0173,ALB-10,2026-06-16,2026-06-17,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,20516,44.93,si,NOL-ALB-00972,chiuso
+INT-ALB-0174,ALB-10,2026-07-22,2026-07-27,5.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,22863,798.94,no,NOL-ALB-00979,chiuso
+INT-ALB-0175,ALB-10,2026-09-29,2026-10-03,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,26611,182.45,no,NOL-ALB-00991,chiuso
+INT-ALB-0176,ALB-11,2025-11-20,2025-11-21,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,25385,79.58,no,,chiuso
+INT-ALB-0177,ALB-11,2025-11-29,2025-12-01,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,5904,267.38,si,NOL-ALB-01005,chiuso
+INT-ALB-0178,ALB-11,2026-01-16,2026-01-18,2.0,tagliando,tagliando periodico,Autofficina Langhe,10151,169.27,no,,chiuso
+INT-ALB-0179,ALB-11,2026-02-09,2026-02-13,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,7409,466.17,no,NOL-ALB-01012,chiuso
+INT-ALB-0180,ALB-11,2026-04-11,2026-04-12,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,16094,70.66,no,,chiuso
+INT-ALB-0181,ALB-11,2026-04-20,2026-04-24,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,12468,286.32,no,NOL-ALB-01026,chiuso
+INT-ALB-0182,ALB-11,2026-05-01,2026-05-04,3.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,12957,245.84,no,NOL-ALB-01027,chiuso
+INT-ALB-0183,ALB-11,2026-05-08,2026-05-11,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,13384,233.6,no,NOL-ALB-01028,chiuso
+INT-ALB-0184,ALB-11,2026-07-31,2026-08-03,3.0,assistenza,recupero stradale e ripristino,Autofficina Langhe,18019,181.23,no,NOL-ALB-01042,chiuso
+INT-ALB-0185,ALB-11,2026-08-25,2026-08-29,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,19178,455.23,si,NOL-ALB-01044,chiuso
+INT-ALB-0186,ALB-11,2026-11-04,2026-11-07,3.0,assistenza,recupero stradale e ripristino,Autofficina Langhe,25092,218.7,no,NOL-ALB-01059,chiuso
+INT-ALB-0187,ALB-12,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,42764,58.31,,,chiuso
+INT-ALB-0188,ALB-12,2026-01-17,2026-01-19,2.0,tagliando,tagliando periodico,Autofficina Langhe,36980,194.63,no,,chiuso
+INT-ALB-0189,ALB-12,2026-02-05,2026-02-07,2.0,tagliando,tagliando periodico,Autofficina Langhe,33331,310.15,no,,chiuso
+INT-ALB-0190,ALB-12,2026-03-01,2026-03-07,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,36000,413.05,,NOL-ALB-01082,chiuso
+INT-ALB-0191,ALB-12,2026-04-09,2026-04-10,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,41714,81.01,no,,chiuso
+INT-ALB-0192,ALB-12,2026-05-26,2026-05-30,4.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,41210,654.78,no,NOL-ALB-01100,chiuso
+INT-ALB-0193,ALB-12,2026-07-24,2026-08-01,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,44857,268.93,no,NOL-ALB-01109,chiuso
+INT-ALB-0194,ALB-12,2026-11-10,,7.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,51790,519.0,si,NOL-ALB-01130,in corso
+INT-ALB-0195,ALB-13,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,24149,75.71,no,,chiuso
+INT-ALB-0196,ALB-13,2025-12-09,2025-12-17,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,11223,716.55,no,NOL-ALB-01138,chiuso
+INT-ALB-0197,ALB-13,2026-02-14,2026-02-16,2.0,tagliando,tagliando periodico,Autofficina Langhe,22973,347.76,no,,chiuso
+INT-ALB-0198,ALB-13,2026-03-03,2026-03-09,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,14645,663.48,no,NOL-ALB-01150,chiuso
+INT-ALB-0199,ALB-13,2026-04-19,2026-04-20,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,9707,63.6,no,,chiuso
+INT-ALB-0200,ALB-13,2026-06-19,2026-06-26,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20384,480.71,no,NOL-ALB-01174,chiuso
+INT-ALB-0201,ALB-13,2026-06-21,2026-06-24,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20568,416.4,si,NOL-ALB-01175,chiuso
+INT-ALB-0202,ALB-13,2026-06-29,2026-07-04,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20725,214.76,no,NOL-ALB-01177,chiuso
+INT-ALB-0203,ALB-13,2026-07-28,2026-08-04,7.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,23376,834.17,no,NOL-ALB-01183,chiuso
+INT-ALB-0204,ALB-13,2026-08-09,2026-08-10,1.0,tagliando,tagliando periodico,Autofficina Langhe,16604,379.89,no,,chiuso
+INT-ALB-0205,ALB-13,2026-10-17,2026-10-19,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,27155,426.23,no,NOL-ALB-01199,chiuso
+INT-ALB-0206,ALB-14,2025-11-10,2025-11-11,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,26741,75.82,no,,chiuso
+INT-ALB-0207,ALB-14,2025-11-28,2025-12-03,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,7301,493.62,si,NOL-ALB-01207,chiuso
+INT-ALB-0208,ALB-14,2025-12-09,2025-12-11,2.0,tagliando,tagliando periodico,Autofficina Langhe,11072,272.48,no,,chiuso
+INT-ALB-0209,ALB-14,2025-12-29,2026-01-06,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,8540,327.44,no,NOL-ALB-01213,chiuso
+INT-ALB-0210,ALB-14,2026-01-18,2026-01-19,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,10367,25.99,si,NOL-ALB-01216,chiuso
+INT-ALB-0211,ALB-14,2026-01-22,2026-01-28,6.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,10574,268.33,no,NOL-ALB-01217,chiuso
+INT-ALB-0212,ALB-14,2026-04-17,2026-04-18,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,21212,80.0,no,,chiuso
+INT-ALB-0213,ALB-14,2026-04-23,2026-04-29,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,15351,340.49,,NOL-ALB-01232,chiuso
+INT-ALB-0214,ALB-14,2026-05-15,2026-05-17,2.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,16696,211.73,no,NOL-ALB-01236,chiuso
+INT-ALB-0215,ALB-14,2026-05-29,2026-05-31,2.0,tagliando,tagliando periodico,Autofficina Langhe,13040,199.77,no,,chiuso
+INT-ALB-0216,ALB-14,2026-07-06,2026-07-07,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,20844,63.53,si,NOL-ALB-01242,chiuso
+INT-ALB-0217,ALB-14,2026-09-02,2026-09-06,4.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,22162,208.84,no,NOL-ALB-01251,chiuso
+INT-ALB-0218,ALB-14,2026-10-01,2026-10-07,6.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,23689,202.56,no,NOL-ALB-01257,chiuso
+INT-ALB-0219,ALB-15,2025-11-17,2025-11-18,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,20609,67.9,no,,chiuso
+INT-ALB-0220,ALB-15,2025-12-09,2025-12-10,1.0,tagliando,tagliando periodico,Autofficina Langhe,24050,220.11,no,,chiuso
+INT-ALB-0221,ALB-15,2026-03-20,2026-03-21,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,15695,47.42,si,NOL-ALB-01287,chiuso
+INT-ALB-0222,ALB-15,2026-04-14,2026-04-15,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,12738,59.34,no,,chiuso
+INT-ALB-0223,ALB-15,2026-06-21,2026-06-22,1.0,tagliando,tagliando periodico,Autofficina Langhe,26809,327.71,,,chiuso
+INT-ALB-0224,ALB-15,2026-10-18,2026-10-20,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,27264,497.8,no,NOL-ALB-01325,chiuso
+INT-ALB-0225,ALB-15,2026-11-10,,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,28574,584.88,no,NOL-ALB-01330,in corso
+INT-ALB-0226,ALB-16,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,35687,89.11,no,,chiuso
+INT-ALB-0227,ALB-16,2026-01-11,2026-01-18,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,18738,599.29,no,NOL-ALB-01342,chiuso
+INT-ALB-0228,ALB-16,2026-01-16,2026-01-18,2.0,tagliando,tagliando periodico,Autofficina Langhe,19831,282.42,no,,chiuso
+INT-ALB-0229,ALB-16,2026-02-24,2026-03-04,8.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,20895,112.73,no,NOL-ALB-01348,chiuso
+INT-ALB-0230,ALB-16,2026-04-22,2026-04-23,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,16066,75.86,no,,chiuso
+INT-ALB-0231,ALB-16,2026-05-18,2026-05-22,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,26058,444.51,no,NOL-ALB-01361,chiuso
+INT-ALB-0232,ALB-16,2026-07-20,2026-07-28,8.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Langhe,30841,707.75,no,NOL-ALB-01374,chiuso
+INT-ALB-0233,ALB-16,2026-08-08,2026-08-12,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,32503,621.31,no,NOL-ALB-01376,chiuso
+INT-ALB-0234,ALB-16,2026-08-24,2026-09-01,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,32750,380.66,,NOL-ALB-01377,chiuso
+INT-ALB-0235,ALB-16,2026-10-10,2026-10-11,1.0,tagliando,tagliando periodico,Autofficina Langhe,24233,360.5,no,,chiuso
+INT-ALB-0236,ALB-17,2025-11-11,2025-11-15,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,7651,869.26,no,NOL-ALB-01398,chiuso
+INT-ALB-0237,ALB-17,2025-11-16,2025-11-20,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,7891,582.32,no,NOL-ALB-01399,chiuso
+INT-ALB-0238,ALB-17,2025-11-20,2025-11-21,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,10727,85.76,no,,chiuso
+INT-ALB-0239,ALB-17,2026-02-13,2026-02-20,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,12977,262.47,no,NOL-ALB-01412,chiuso
+INT-ALB-0240,ALB-17,2026-03-26,2026-03-29,3.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,14948,869.66,no,NOL-ALB-01417,chiuso
+INT-ALB-0241,ALB-17,2026-04-10,2026-04-12,2.0,tagliando,tagliando periodico,Autofficina Langhe,24371,386.58,no,,chiuso
+INT-ALB-0242,ALB-17,2026-04-12,2026-04-13,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,16875,72.07,no,,chiuso
+INT-ALB-0243,ALB-17,2026-05-05,2026-05-08,3.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,16456,418.24,no,NOL-ALB-01425,chiuso
+INT-ALB-0244,ALB-17,2026-06-06,2026-06-13,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,18771,683.79,si,NOL-ALB-01429,chiuso
+INT-ALB-0245,ALB-17,2026-06-26,2026-07-04,8.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,20095,863.9,no,NOL-ALB-01434,chiuso
+INT-ALB-0246,ALB-17,2026-08-11,2026-08-12,1.0,tagliando,tagliando periodico,Autofficina Langhe,24901,340.43,no,,chiuso
+INT-ALB-0247,ALB-17,2026-09-20,2026-09-27,7.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,23296,501.94,si,NOL-ALB-01448,chiuso
+INT-ALB-0248,ALB-17,2026-10-02,2026-10-07,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,23983,730.79,no,NOL-ALB-01452,chiuso
+INT-ALB-0249,ALB-17,2026-11-04,2026-11-12,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,27463,669.21,si,NOL-ALB-01456,chiuso
+INT-ALB-0250,ALB-18,2025-11-15,2025-11-16,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,60720,65.14,no,,chiuso
+INT-ALB-0251,ALB-18,2025-11-15,2025-11-22,7.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,44475,393.08,no,NOL-ALB-01461,chiuso
+INT-ALB-0252,ALB-18,2025-11-29,2025-12-03,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,45110,406.54,si,NOL-ALB-01464,chiuso
+INT-ALB-0253,ALB-18,2026-04-09,2026-04-13,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,51635,767.22,no,NOL-ALB-01480,chiuso
+INT-ALB-0254,ALB-18,2026-04-17,2026-04-18,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,59159,78.13,,,chiuso
+INT-ALB-0255,ALB-18,2026-04-30,2026-05-02,2.0,tagliando,tagliando periodico,Autofficina Langhe,49813,203.68,,,chiuso
+INT-ALB-0256,ALB-18,2026-05-16,2026-05-17,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,52677,26.5,si,NOL-ALB-01488,chiuso
+INT-ALB-0257,ALB-18,2026-05-26,2026-05-27,1.0,tagliando,tagliando periodico,Autofficina Langhe,60606,326.89,no,,chiuso
+INT-ALB-0258,ALB-18,2026-09-01,2026-09-09,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,57120,447.14,no,NOL-ALB-01499,chiuso
+INT-ALB-0259,ALB-18,2026-10-13,2026-10-19,6.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,59450,335.37,,NOL-ALB-01509,chiuso
+INT-ALB-0260,ALB-18,2026-10-25,2026-10-27,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,60545,403.75,no,NOL-ALB-01512,chiuso
+INT-ALB-0261,ALB-19,2025-11-14,2025-11-15,1.0,cambio gomme invernali,cambio stagionale,Autofficina Langhe,22938,88.42,no,,chiuso
+INT-ALB-0262,ALB-19,2025-11-23,2025-12-01,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Langhe,12083,495.7,no,NOL-ALB-01517,chiuso
+INT-ALB-0263,ALB-19,2025-12-23,2025-12-28,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,14001,781.42,si,NOL-ALB-01523,chiuso
+INT-ALB-0264,ALB-19,2026-03-02,2026-03-08,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,16176,752.9,no,NOL-ALB-01533,chiuso
+INT-ALB-0265,ALB-19,2026-04-11,2026-04-12,1.0,cambio gomme estive,cambio stagionale,Autofficina Langhe,25161,75.01,no,,chiuso
+INT-ALB-0266,ALB-19,2026-06-16,2026-06-20,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,20814,653.53,,NOL-ALB-01547,chiuso
+INT-ALB-0267,ALB-19,2026-06-20,2026-06-25,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Gallo,20993,683.32,si,NOL-ALB-01549,chiuso
+INT-ALB-0268,ALB-19,2026-06-23,2026-06-26,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,21447,112.53,,NOL-ALB-01550,chiuso
+INT-ALB-0269,ALB-19,2026-06-24,2026-06-25,1.0,tagliando,tagliando periodico,Autofficina Langhe,12836,320.65,,,chiuso
+INT-ALB-0270,ALB-19,2026-08-01,2026-08-04,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Gallo,22773,479.71,,NOL-ALB-01554,chiuso
+INT-ALB-0271,ALB-19,2026-08-13,2026-08-17,4.0,meccanica,intervento meccanico straordinario,Autofficina Langhe,23250,629.09,no,NOL-ALB-01556,chiuso
+INT-ALB-0272,ALB-19,2026-10-19,2026-10-20,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Langhe,26353,41.5,si,NOL-ALB-01567,chiuso
+INT-ALB-0273,EB-ALB-004,2025-12-31,2026-01-01,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1807,79.94,no,,chiuso
+INT-ALB-0274,EB-ALB-004,2026-01-07,2026-01-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,3334,78.8,no,,chiuso
+INT-ALB-0275,EB-ALB-004,2026-03-02,2026-03-03,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1327,88.68,no,,chiuso
+INT-ALB-0276,EB-ALB-004,2026-03-05,2026-03-06,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,2150,96.0,no,,chiuso
+INT-ALB-0277,EB-ALB-004,2026-03-08,2026-03-12,4.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1450,301.9,,NOL-ALB-01598,chiuso
+INT-ALB-0278,EB-ALB-004,2026-04-02,2026-04-04,2.0,assistenza,recupero e-bike,Bici Service Langhe,1606,108.39,no,NOL-ALB-01603,chiuso
+INT-ALB-0279,EB-ALB-004,2026-04-17,2026-04-19,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1757,99.17,no,,chiuso
+INT-ALB-0280,EB-ALB-004,2026-05-20,2026-05-22,2.0,assistenza,recupero e-bike,Bici Service Langhe,1959,79.27,no,NOL-ALB-01617,chiuso
+INT-ALB-0281,EB-ALB-004,2026-05-26,2026-05-27,1.0,meccanica,regolazione cambio/freni,Ciclofficina Alba,2061,293.53,no,NOL-ALB-01619,chiuso
+INT-ALB-0282,EB-ALB-004,2026-06-21,2026-06-23,2.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,2321,153.11,no,NOL-ALB-01628,chiuso
+INT-ALB-0283,EB-ALB-004,2026-07-19,2026-07-20,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,3398,61.46,no,,chiuso
+INT-ALB-0284,EB-ALB-004,2026-09-14,2026-09-16,2.0,assistenza,recupero e-bike,Bici Service Langhe,2924,224.86,no,NOL-ALB-01650,chiuso
+INT-ALB-0285,EB-ALB-004,2026-10-03,2026-10-04,1.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,3022,95.1,no,NOL-ALB-01655,chiuso
+INT-ALB-0286,EB-ALB-004,2026-10-21,2026-10-25,4.0,bici,riparazione componenti e-bike,Bici Service Langhe,3149,271.36,si,NOL-ALB-01662,chiuso
+INT-ALB-0287,EB-ALB-005,2025-11-26,2025-11-27,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1659,63.05,no,,chiuso
+INT-ALB-0288,EB-ALB-005,2025-12-20,2025-12-22,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,800,68.61,,,chiuso
+INT-ALB-0289,EB-ALB-005,2025-12-20,2025-12-23,3.0,assistenza,recupero e-bike,Bici Service Langhe,761,242.43,no,NOL-ALB-01689,chiuso
+INT-ALB-0290,EB-ALB-005,2026-01-03,2026-01-06,3.0,bici,riparazione componenti e-bike,Ciclofficina Alba,859,197.39,,NOL-ALB-01693,chiuso
+INT-ALB-0291,EB-ALB-005,2026-01-21,2026-01-22,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1986,59.3,no,,chiuso
+INT-ALB-0292,EB-ALB-005,2026-01-22,2026-01-24,2.0,bici,riparazione componenti e-bike,Bici Service Langhe,959,189.14,no,NOL-ALB-01696,chiuso
+INT-ALB-0293,EB-ALB-005,2026-04-10,2026-04-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1291,59.61,no,,chiuso
+INT-ALB-0294,EB-ALB-005,2026-04-18,2026-04-20,2.0,bici,riparazione componenti e-bike,Bici Service Langhe,1325,324.04,si,NOL-ALB-01714,chiuso
+INT-ALB-0295,EB-ALB-005,2026-04-27,2026-05-02,5.0,pulizia profonda,lavaggio straordinario,Ciclofficina Alba,1428,165.77,si,NOL-ALB-01719,chiuso
+INT-ALB-0296,EB-ALB-005,2026-05-12,2026-05-13,1.0,assistenza,recupero e-bike,Bici Service Langhe,1687,174.51,no,NOL-ALB-01727,chiuso
+INT-ALB-0297,EB-ALB-005,2026-06-01,2026-06-05,4.0,bici,riparazione componenti e-bike,Bici Service Langhe,1891,134.04,si,NOL-ALB-01734,chiuso
+INT-ALB-0298,EB-ALB-005,2026-07-11,2026-07-13,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,575,79.48,no,,chiuso
+INT-ALB-0299,EB-ALB-005,2026-08-07,2026-08-09,2.0,meccanica,regolazione cambio/freni,Bici Service Langhe,2241,43.36,no,NOL-ALB-01754,chiuso
+INT-ALB-0300,EB-ALB-005,2026-09-08,2026-09-12,4.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,2466,180.85,no,NOL-ALB-01763,chiuso
+INT-ALB-0301,EB-ALB-005,2026-09-11,2026-09-15,4.0,gomme,sostituzione copertone,Ciclofficina Alba,2500,301.24,no,NOL-ALB-01765,chiuso
+INT-ALB-0302,EB-ALB-005,2026-09-13,2026-09-14,1.0,assistenza,recupero e-bike,Ciclofficina Alba,2519,275.28,,NOL-ALB-01766,chiuso
+INT-ALB-0303,EB-ALB-005,2026-10-05,2026-10-07,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1893,92.91,no,,chiuso
+INT-ALB-0304,EB-ALB-005,2026-10-09,2026-10-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1184,80.09,no,,chiuso
+INT-ALB-0305,EB-ALB-005,2026-10-09,2026-10-13,4.0,bici,riparazione componenti e-bike,Bici Service Langhe,2684,81.97,si,NOL-ALB-01774,chiuso
+INT-ALB-0306,EB-ALB-006,2025-11-08,2025-11-12,4.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1125,305.73,si,NOL-ALB-01793,chiuso
+INT-ALB-0307,EB-ALB-006,2026-02-24,2026-02-25,1.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Langhe,1769,178.12,no,NOL-ALB-01820,chiuso
+INT-ALB-0308,EB-ALB-006,2026-03-21,2026-03-26,5.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1946,315.44,si,NOL-ALB-01828,chiuso
+INT-ALB-0309,EB-ALB-006,2026-04-12,2026-04-13,1.0,bici,riparazione componenti e-bike,Bici Service Langhe,2027,121.76,no,NOL-ALB-01833,chiuso
+INT-ALB-0310,EB-ALB-006,2026-04-17,2026-04-21,4.0,pulizia profonda,lavaggio straordinario,Ciclofficina Alba,2062,159.53,si,NOL-ALB-01835,chiuso
+INT-ALB-0311,EB-ALB-006,2026-04-29,2026-04-30,1.0,bici,riparazione componenti e-bike,Ciclofficina Alba,2150,77.61,si,NOL-ALB-01839,chiuso
+INT-ALB-0312,EB-ALB-006,2026-05-26,2026-05-28,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2055,88.88,no,,chiuso
+INT-ALB-0313,EB-ALB-006,2026-05-29,2026-05-31,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2545,52.7,no,,chiuso
+INT-ALB-0314,EB-ALB-006,2026-06-10,2026-06-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1221,68.6,,,chiuso
+INT-ALB-0315,EB-ALB-006,2026-07-28,2026-07-31,3.0,bici,riparazione componenti e-bike,Bici Service Langhe,2808,304.79,no,NOL-ALB-01868,chiuso
+INT-ALB-0316,EB-ALB-006,2026-08-21,2026-08-23,2.0,bici,riparazione componenti e-bike,Bici Service Langhe,2992,96.9,no,NOL-ALB-01876,chiuso
+INT-ALB-0317,EB-ALB-006,2026-08-24,2026-08-26,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2815,58.5,no,,chiuso
+INT-ALB-0318,EB-ALB-006,2026-09-10,2026-09-11,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,2438,98.48,no,,chiuso
+INT-ALB-0319,EB-ALB-006,2026-09-23,2026-09-24,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1821,47.2,no,,chiuso
+INT-ALB-0320,EB-ALB-006,2026-10-17,2026-10-18,1.0,bici,riparazione componenti e-bike,Bici Service Langhe,3342,327.5,si,NOL-ALB-01892,chiuso
+INT-ALB-0321,EB-ALB-007,2025-11-07,2025-11-09,2.0,bici,riparazione componenti e-bike,Ciclofficina Alba,447,200.79,si,NOL-ALB-01900,chiuso
+INT-ALB-0322,EB-ALB-007,2025-11-18,2025-11-19,1.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,1127,88.73,no,,chiuso
+INT-ALB-0323,EB-ALB-007,2025-12-06,2025-12-08,2.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Langhe,580,221.43,no,NOL-ALB-01906,chiuso
+INT-ALB-0324,EB-ALB-007,2026-01-30,2026-02-01,2.0,pulizia profonda,lavaggio straordinario,Bici Service Langhe,702,236.16,si,NOL-ALB-01914,chiuso
+INT-ALB-0325,EB-ALB-007,2026-02-22,2026-02-26,4.0,bici,riparazione componenti e-bike,Ciclofficina Alba,796,335.88,si,NOL-ALB-01917,chiuso
+INT-ALB-0326,EB-ALB-007,2026-02-24,2026-02-25,1.0,meccanica,regolazione cambio/freni,Bici Service Langhe,820,67.81,no,NOL-ALB-01918,chiuso
+INT-ALB-0327,EB-ALB-007,2026-04-11,2026-04-14,3.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Alba,992,202.16,no,NOL-ALB-01928,chiuso
+INT-ALB-0328,EB-ALB-007,2026-04-16,2026-04-18,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Alba,1893,97.92,no,,chiuso
+INT-ALB-0329,EB-ALB-007,2026-04-19,2026-04-21,2.0,meccanica,regolazione cambio/freni,Ciclofficina Alba,1040,185.06,no,NOL-ALB-01932,chiuso
+INT-ALB-0330,EB-ALB-007,2026-04-28,2026-04-30,2.0,bici,riparazione componenti e-bike,Ciclofficina Alba,1096,116.07,si,NOL-ALB-01936,chiuso
+INT-ALB-0331,EB-ALB-007,2026-05-28,2026-05-29,1.0,bici,riparazione componenti e-bike,Bici Service Langhe,1393,253.07,si,NOL-ALB-01946,chiuso
+INT-ALB-0332,EB-ALB-007,2026-06-05,2026-06-08,3.0,bici,riparazione componenti e-bike,Bici Service Langhe,1551,322.83,no,NOL-ALB-01951,chiuso
+INT-ALB-0333,EB-ALB-007,2026-07-01,2026-07-06,5.0,elettrico/batteria,diagnosi motore e batteria,Bici Service Langhe,2013,284.44,no,NOL-ALB-01960,chiuso
+INT-ALB-0334,EB-ALB-007,2026-07-08,2026-07-09,1.0,pulizia profonda,lavaggio straordinario,Ciclofficina Alba,2144,316.05,si,NOL-ALB-01964,chiuso
+INT-ALB-0335,EB-ALB-007,2026-07-22,2026-07-24,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,3251,58.9,no,,chiuso
+INT-ALB-0336,EB-ALB-007,2026-08-10,2026-08-12,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,3223,57.61,no,,chiuso
+INT-ALB-0337,EB-ALB-007,2026-08-27,2026-08-28,1.0,bici,riparazione componenti e-bike,Ciclofficina Alba,2586,256.07,no,NOL-ALB-01985,chiuso
+INT-ALB-0338,EB-ALB-007,2026-09-16,2026-09-18,2.0,tagliando,"controllo freni, trasmissione e batteria",Bici Service Langhe,2892,86.58,no,,chiuso
+INT-ALB-0339,EB-ALB-007,2026-09-23,2026-09-27,4.0,pulizia profonda,lavaggio straordinario,Bici Service Langhe,2825,279.11,si,NOL-ALB-01995,chiuso
+INT-ALB-0340,EB-ALB-007,2026-10-11,2026-10-12,1.0,gomme,sostituzione copertone,Ciclofficina Alba,3010,108.75,no,NOL-ALB-02005,chiuso
+INT-ALB-0341,EB-ALB-007,2026-10-17,2026-10-18,1.0,bici,riparazione componenti e-bike,Ciclofficina Alba,3105,268.99,si,NOL-ALB-02008,chiuso

@@ -72,7 +72,7 @@ INT-STR-0070,EB-STR-003,2026-05-15,2026-05-17,2.0,tagliando,tagliando programmat
 INT-STR-0071,EB-STR-004,2026-05-17,2026-05-19,2.0,tagliando,tagliando programato,Ciclofficina Stresa,2076,,,,chiuso
 INT-STR-0072,STR-07,2026-05-18,2026-05-30,12.0,elettrico/batteria,guasto elettrico/batteria,Carrozzeria Verbano,130259,598.0,,NOL-STR-00298,chiuso
 INT-STR-0073,STR-06,2026-05-21,2026-05-26,5.0,gomme,sostituzione pneumatico,Autofficina Lago Maggiore,51498,386.0,no,NOL-STR-00403,chiuso
-INT-STR-0074,EB-STR-004,2026-05-26,2026-06-15,20.0,bici,telaio incrinato,Bike Service Lago,2207,107.3,si,NOL-STR-00410,chiuso
+INT-STR-0074,EB-STR-004,2026-05-26,2026-06-15,20.0,bici,telaio incrinato,Bike Service Lago,2207,1073.0,si,NOL-STR-00410,chiuso
 INT-STR-0075,STR-06,2026-05-27,2026-06-04,8.0,carrozzeria,danno da urto 20-30 cm,Autofficina,51576,964.0,no,NOL-STR-00432,chiuso
 INT-STR-0076,EB-STR-001,2026-05-28,2026-05-30,2.0,tagliando,tagliando programmato,Ciclofficina Stresa,3750,103.0,no,,chiuso
 INT-STR-0077,EB-STR-003,2026-05-31,2026-06-02,2.0,bici,cerchio storto,Bike Service Lago,4389,244.0,si,,chiuso
@@ -86,7 +86,7 @@ INT-STR-0084,EB-STR-003,2026-06-17,2026-06-18,1.0,tagliando,tagliando programmat
 INT-STR-0085,EB-STR-002,2026-06-18,2026-06-19,1.0,meccanica,guasto meccanico in noleggio,Bike Service Lago,2723,614.0,,NOL-STR-00512,chiuso
 INT-STR-0086,EB-STR-001,2026-06-25,2026-06-27,2.0,tagliando,tagliando programmato,Ciclofficina Stresa,4376,100.0,no,,chiuso
 INT-STR-0087,STR-07,2026-06-26,2026-06-27,1.0,pulizia profonda,pulizia straordinaria,Carrozzeria Verbano,,38.0,si,NOL-STR-00530,chiuso
-INT-STR-0088,STR-01,2026-06-28,2026-07-10,12.0,carrozzeria,danni da sinistro stradale,Carrozzeria Verbano,68555,4161.0,,NOL-STR-00499,chiuso
+INT-STR-0088,STR-01,2026-06-28,2026-07-10,12.0,carrozzeria,danni da sinistro stradale,Carrozzeria Verbano,68555,416.1,,NOL-STR-00499,chiuso
 INT-STR-0089,STR-03,2026-07-01,2026-07-03,2.0,carrozzeria,leggera ammaccatura,Carrozzeria Verbano,,192.0,no,NOL-STR-00427,chiuso
 INT-STR-0090,EB-STR-002,2026-07-02,2026-07-04,2.0,assistenza,intervento dopo assistenza stradale,Ciclofficina Stresa,3036,602.0,,,chiuso
 INT-STR-0091,EB-STR-002,2026-07-03,2026-07-05,2.0,tagliando,tagliando programmato,Ciclofficina Stresa,3036,80.0,,,chiuso
@@ -97,7 +97,7 @@ INT-STR-0095,EB-STR-004,2026-07-11,2026-07-16,5.0,bici,display rotto,Ciclofficin
 INT-STR-0096,EB-STR-003,2026-07-14,2026-07-15,1.0,tagliando,tagliando programmato,,5055,70.0,no,,chiuso
 INT-STR-0097,EB-STR-004,2026-07-17,2026-07-23,6.0,bici,cerchio storto,Bike Service Lago,2736,188.0,si,NOL-STR-00582,chiuso
 INT-STR-0098,EB-STR-002,2026-07-17,2026-07-18,1.0,pulizia profonda,pulizia straordinaria,Ciclofficina Stresa,3172,27.0,si,NOL-STR-00604,chiuso
-INT-STR-0099,STR-07,2026-07-20,2026-08-11,22.0,carrozzeria,deformazione importante,Autofficina Lago Maggiore,134824,3950.0,si,NOL-STR-00551,chiuso
+INT-STR-0099,STR-07,2026-07-20,2026-08-11,22.0,carrozzeria,deformazione importante,Autofficina Lago Maggiore,134824,395.0,si,NOL-STR-00551,chiuso
 INT-STR-0100,EB-STR-002,2026-07-21,2026-07-23,2.0,bici,manubrio leggermnte fuori asse,Bike Service Lago,3191,67.0,si,NOL-STR-00617,chiuso
 INT-STR-0101,EB-STR-002,2026-07-24,2026-07-25,1.0,assistenza,intervento dopo assistenza stradale,Ciclofficina Stresa,3218,452.0,no,NOL-STR-00487,chiuso
 INT-STR-0102,STR-04,2026-07-27,2026-08-04,8.0,vetri,graffio profondo fino alla lamiera,Carrozzeria Verbano,48816,445.0,si,NOL-STR-00612,chiuso
@@ -155,3 +155,176 @@ INT-STR-0153,STR-06,2026-11-05,2026-11-09,4.0,meccanica,guasto meccanico in nole
 INT-STR-0154,STR-04,2026-11-07,,,carrozzeria,,Autofficina Lago Maggiore,58649,2715.0,si,NOL-STR-00919,in corso
 INT-STR-0155,STR-01,2026-11-10,,,tagliando,tagliando programmato,Carrozzeria Verbano,80808,284.0,no,,in corso
 INT-STR-0156,EB-STR-001,2026-11-10,2026-11-12,2.0,meccanica,guasto meccanico in noleggio,Bike Service Lago,6482,251.0,no,NOL-STR-00921,chiuso
+INT-STR-0157,STR-08,2025-11-25,2025-11-26,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,20224,62.21,no,,chiuso
+INT-STR-0158,STR-08,2026-01-06,2026-01-09,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,9005,760.04,no,NOL-STR-00927,chiuso
+INT-STR-0159,STR-08,2026-01-08,2026-01-10,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,9447,296.9,no,,chiuso
+INT-STR-0160,STR-08,2026-01-24,2026-01-27,3.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,9302,143.39,no,NOL-STR-00928,chiuso
+INT-STR-0161,STR-08,2026-02-25,2026-03-02,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,10988,214.7,no,NOL-STR-00931,chiuso
+INT-STR-0162,STR-08,2026-04-06,2026-04-08,2.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,12477,429.67,no,NOL-STR-00939,chiuso
+INT-STR-0163,STR-08,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,14925,61.12,no,,chiuso
+INT-STR-0164,STR-08,2026-06-21,2026-06-22,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,16559,223.14,no,,chiuso
+INT-STR-0165,STR-08,2026-07-24,2026-07-25,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,19332,36.28,si,NOL-STR-00958,chiuso
+INT-STR-0166,STR-08,2026-10-29,2026-11-01,3.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,24073,839.91,no,NOL-STR-00979,chiuso
+INT-STR-0167,STR-09,2025-11-24,2025-11-25,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,22171,87.68,no,,chiuso
+INT-STR-0168,STR-09,2026-02-01,2026-02-05,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,10266,294.92,si,NOL-STR-00995,chiuso
+INT-STR-0169,STR-09,2026-03-03,2026-03-05,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,13362,323.57,si,NOL-STR-00999,chiuso
+INT-STR-0170,STR-09,2026-03-15,2026-03-16,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,14114,339.96,no,,chiuso
+INT-STR-0171,STR-09,2026-03-29,2026-04-01,3.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,15017,385.37,no,NOL-STR-01003,chiuso
+INT-STR-0172,STR-09,2026-04-07,2026-04-08,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,21296,61.72,no,,chiuso
+INT-STR-0173,STR-09,2026-06-22,2026-06-24,2.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Verbano,20346,737.79,no,NOL-STR-01021,chiuso
+INT-STR-0174,STR-09,2026-07-21,2026-07-29,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,22446,664.58,no,NOL-STR-01027,chiuso
+INT-STR-0175,STR-09,2026-09-01,2026-09-03,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,25230,481.88,si,NOL-STR-01037,chiuso
+INT-STR-0176,STR-09,2026-09-04,2026-09-08,4.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,25479,248.96,no,NOL-STR-01039,chiuso
+INT-STR-0177,STR-10,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,27539,79.8,no,,chiuso
+INT-STR-0178,STR-10,2025-12-03,2025-12-09,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,16807,390.14,si,NOL-STR-01054,chiuso
+INT-STR-0179,STR-10,2026-01-22,2026-01-24,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,23324,224.38,no,,chiuso
+INT-STR-0180,STR-10,2026-03-20,2026-03-21,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,29501,363.27,no,,chiuso
+INT-STR-0181,STR-10,2026-04-13,2026-04-14,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,33405,81.54,no,,chiuso
+INT-STR-0182,STR-10,2026-06-29,2026-07-07,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,27542,667.46,si,NOL-STR-01081,chiuso
+INT-STR-0183,STR-10,2026-07-10,2026-07-15,5.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,28418,786.74,no,NOL-STR-01083,chiuso
+INT-STR-0184,STR-10,2026-08-29,2026-08-31,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,31581,671.39,si,NOL-STR-01097,chiuso
+INT-STR-0185,STR-10,2026-09-05,2026-09-08,3.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Lago Maggiore,32125,301.21,,NOL-STR-01098,chiuso
+INT-STR-0186,STR-11,2025-11-07,2025-11-08,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,27723,71.0,no,,chiuso
+INT-STR-0187,STR-11,2025-12-26,2026-01-01,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,10941,786.83,si,NOL-STR-01120,chiuso
+INT-STR-0188,STR-11,2026-01-22,2026-01-24,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,14301,342.79,,,chiuso
+INT-STR-0189,STR-11,2026-02-07,2026-02-08,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,12559,58.15,si,NOL-STR-01124,chiuso
+INT-STR-0190,STR-11,2026-03-13,2026-03-21,8.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,14994,872.25,no,NOL-STR-01130,chiuso
+INT-STR-0191,STR-11,2026-03-16,2026-03-21,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,15221,479.81,si,NOL-STR-01133,chiuso
+INT-STR-0192,STR-11,2026-04-15,2026-04-16,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,15120,73.89,no,,chiuso
+INT-STR-0193,STR-11,2026-05-17,2026-05-19,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,19257,596.2,si,NOL-STR-01146,chiuso
+INT-STR-0194,STR-11,2026-05-23,2026-05-24,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,19961,31.94,si,NOL-STR-01149,chiuso
+INT-STR-0195,STR-11,2026-07-02,2026-07-03,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,22781,25.31,si,NOL-STR-01159,chiuso
+INT-STR-0196,STR-11,2026-08-14,2026-08-16,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,23126,280.12,no,,chiuso
+INT-STR-0197,STR-11,2026-09-23,2026-09-24,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,28325,50.32,si,NOL-STR-01175,chiuso
+INT-STR-0198,STR-11,2026-09-29,2026-10-06,7.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Verbano,28862,848.83,no,NOL-STR-01176,chiuso
+INT-STR-0199,STR-11,2026-10-12,2026-10-14,2.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,29740,679.96,no,NOL-STR-01180,chiuso
+INT-STR-0200,STR-12,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,25665,58.3,no,,chiuso
+INT-STR-0201,STR-12,2026-03-08,2026-03-10,2.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,12461,512.92,no,NOL-STR-01199,chiuso
+INT-STR-0202,STR-12,2026-03-30,2026-04-04,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,14512,680.08,si,NOL-STR-01202,chiuso
+INT-STR-0203,STR-12,2026-04-07,2026-04-08,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,30106,61.26,no,,chiuso
+INT-STR-0204,STR-12,2026-05-17,2026-05-22,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,18743,873.93,no,NOL-STR-01212,chiuso
+INT-STR-0205,STR-12,2026-06-04,2026-06-08,4.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,19942,337.63,no,NOL-STR-01213,chiuso
+INT-STR-0206,STR-12,2026-07-22,2026-07-27,5.0,vetri,sostituzione parabrezza/cristallo,Carrozzeria Verbano,23228,654.74,si,NOL-STR-01223,chiuso
+INT-STR-0207,STR-12,2026-08-06,2026-08-07,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,22671,178.64,,,chiuso
+INT-STR-0208,STR-12,2026-10-08,2026-10-10,2.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,28407,854.38,no,NOL-STR-01237,chiuso
+INT-STR-0209,STR-12,2026-10-09,2026-10-10,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,26381,378.36,no,,chiuso
+INT-STR-0210,STR-13,2025-11-16,2025-11-17,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,40085,75.71,no,,chiuso
+INT-STR-0211,STR-13,2026-02-11,2026-02-12,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,26894,267.0,no,,chiuso
+INT-STR-0212,STR-13,2026-03-17,2026-03-25,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,25619,603.67,si,NOL-STR-01257,chiuso
+INT-STR-0213,STR-13,2026-04-08,2026-04-09,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,38416,73.57,,,chiuso
+INT-STR-0214,STR-13,2026-04-09,2026-04-17,8.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,26751,865.16,no,NOL-STR-01261,chiuso
+INT-STR-0215,STR-13,2026-05-04,2026-05-11,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,28190,662.18,no,NOL-STR-01265,chiuso
+INT-STR-0216,STR-13,2026-06-09,2026-06-14,5.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,29732,162.33,si,NOL-STR-01274,chiuso
+INT-STR-0217,STR-13,2026-06-23,2026-06-25,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,31138,879.41,si,NOL-STR-01276,chiuso
+INT-STR-0218,STR-13,2026-07-19,2026-07-21,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,25095,298.76,no,,chiuso
+INT-STR-0219,STR-13,2026-10-23,2026-10-26,3.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,39069,484.36,no,NOL-STR-01297,chiuso
+INT-STR-0220,STR-14,2025-11-08,2025-11-09,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,27060,63.64,no,,chiuso
+INT-STR-0221,STR-14,2026-01-07,2026-01-14,7.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,12077,308.35,no,NOL-STR-01310,chiuso
+INT-STR-0222,STR-14,2026-02-01,2026-02-05,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,12593,798.64,no,NOL-STR-01314,chiuso
+INT-STR-0223,STR-14,2026-04-10,2026-04-11,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,21412,77.85,no,,chiuso
+INT-STR-0224,STR-14,2026-07-01,2026-07-03,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,29082,183.63,no,,chiuso
+INT-STR-0225,STR-14,2026-09-02,2026-09-03,1.0,pulizia profonda,igienizzazione e lavaggio straordinario,Autofficina Lago Maggiore,25847,57.9,si,NOL-STR-01347,chiuso
+INT-STR-0226,STR-14,2026-09-22,2026-09-24,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,26654,176.52,si,NOL-STR-01352,chiuso
+INT-STR-0227,STR-15,2025-11-11,2025-11-12,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,10767,67.18,no,,chiuso
+INT-STR-0228,STR-15,2025-12-20,2025-12-21,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,8394,184.16,no,,chiuso
+INT-STR-0229,STR-15,2026-01-06,2026-01-09,3.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,9165,440.29,no,NOL-STR-01368,chiuso
+INT-STR-0230,STR-15,2026-03-17,2026-03-23,6.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,12799,594.87,no,NOL-STR-01379,chiuso
+INT-STR-0231,STR-15,2026-04-02,2026-04-08,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,13932,650.41,no,NOL-STR-01381,chiuso
+INT-STR-0232,STR-15,2026-04-23,2026-04-24,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,19236,66.04,,,chiuso
+INT-STR-0233,STR-15,2026-05-19,2026-05-23,4.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,16738,631.92,no,NOL-STR-01387,chiuso
+INT-STR-0234,STR-15,2026-06-27,2026-07-04,7.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Lago Maggiore,19174,876.52,no,NOL-STR-01394,chiuso
+INT-STR-0235,STR-15,2026-10-04,2026-10-12,8.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,26158,207.88,no,NOL-STR-01421,chiuso
+INT-STR-0236,STR-16,2025-11-05,2025-11-06,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,28364,64.76,no,,chiuso
+INT-STR-0237,STR-16,2025-12-03,2025-12-05,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,24329,203.62,no,,chiuso
+INT-STR-0238,STR-16,2026-03-12,2026-03-16,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,24267,772.84,no,NOL-STR-01446,chiuso
+INT-STR-0239,STR-16,2026-04-22,2026-04-23,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,25600,61.24,no,,chiuso
+INT-STR-0240,STR-16,2026-06-02,2026-06-04,2.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,27795,500.67,no,NOL-STR-01464,chiuso
+INT-STR-0241,STR-16,2026-06-07,2026-06-08,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,21620,287.57,no,,chiuso
+INT-STR-0242,STR-16,2026-11-07,,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,36371,187.97,no,NOL-STR-01490,in corso
+INT-STR-0243,STR-17,2025-11-21,2025-11-26,5.0,elettrico/batteria,diagnosi impianto elettrico/batteria,Autofficina Lago Maggiore,10549,567.74,no,NOL-STR-01493,chiuso
+INT-STR-0244,STR-17,2025-11-23,2025-11-24,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,13655,80.12,no,,chiuso
+INT-STR-0245,STR-17,2026-04-06,2026-04-07,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,10403,65.95,no,,chiuso
+INT-STR-0246,STR-17,2026-04-17,2026-04-21,4.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,15068,164.39,no,NOL-STR-01505,chiuso
+INT-STR-0247,STR-17,2026-07-18,2026-07-21,3.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,21479,171.48,no,NOL-STR-01525,chiuso
+INT-STR-0248,STR-17,2026-08-05,2026-08-07,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,24935,315.75,no,,chiuso
+INT-STR-0249,STR-17,2026-09-03,2026-09-09,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,25040,611.63,no,NOL-STR-01538,chiuso
+INT-STR-0250,STR-17,2026-10-01,2026-10-08,7.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,26894,114.13,no,NOL-STR-01543,chiuso
+INT-STR-0251,STR-17,2026-10-25,2026-11-02,8.0,gomme,sostituzione pneumatico danneggiato,Autofficina Lago Maggiore,28469,611.14,no,NOL-STR-01548,chiuso
+INT-STR-0252,STR-18,2025-11-06,2025-11-07,1.0,cambio gomme invernali,cambio stagionale,Autofficina Lago Maggiore,56464,67.51,no,,chiuso
+INT-STR-0253,STR-18,2026-01-05,2026-01-07,2.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,48894,261.76,no,,chiuso
+INT-STR-0254,STR-18,2026-03-25,2026-03-31,6.0,carrozzeria,riparazione graffio/ammaccatura carrozzeria,Carrozzeria Verbano,47946,273.19,si,NOL-STR-01575,chiuso
+INT-STR-0255,STR-18,2026-04-19,2026-04-20,1.0,cambio gomme estive,cambio stagionale,Autofficina Lago Maggiore,55354,63.74,no,,chiuso
+INT-STR-0256,STR-18,2026-06-03,2026-06-04,1.0,tagliando,tagliando periodico,Autofficina Lago Maggiore,49004,384.94,no,,chiuso
+INT-STR-0257,STR-18,2026-09-12,2026-09-17,5.0,meccanica,intervento meccanico straordinario,Autofficina Lago Maggiore,59542,127.19,no,NOL-STR-01611,chiuso
+INT-STR-0258,STR-18,2026-10-16,2026-10-23,7.0,assistenza,recupero stradale e ripristino,Autofficina Lago Maggiore,62130,279.59,no,NOL-STR-01618,chiuso
+INT-STR-0259,EB-STR-005,2025-11-05,2025-11-09,4.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,770,38.5,si,NOL-STR-01625,chiuso
+INT-STR-0260,EB-STR-005,2025-12-31,2026-01-04,4.0,bici,riparazione componenti e-bike,Bike Service Lago,993,247.77,no,NOL-STR-01637,chiuso
+INT-STR-0261,EB-STR-005,2026-01-09,2026-01-10,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,2135,51.95,no,,chiuso
+INT-STR-0262,EB-STR-005,2026-02-18,2026-02-22,4.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1212,243.82,si,NOL-STR-01646,chiuso
+INT-STR-0263,EB-STR-005,2026-02-19,2026-02-24,5.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,1232,260.03,no,NOL-STR-01647,chiuso
+INT-STR-0264,EB-STR-005,2026-03-01,2026-03-03,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1596,87.57,no,,chiuso
+INT-STR-0265,EB-STR-005,2026-03-04,2026-03-09,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1335,230.01,,NOL-STR-01652,chiuso
+INT-STR-0266,EB-STR-005,2026-03-09,2026-03-12,3.0,assistenza,recupero e-bike,Bike Service Lago,1368,155.42,no,NOL-STR-01653,chiuso
+INT-STR-0267,EB-STR-005,2026-03-12,2026-03-15,3.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1403,237.45,si,NOL-STR-01655,chiuso
+INT-STR-0268,EB-STR-005,2026-03-29,2026-04-03,5.0,bici,riparazione componenti e-bike,Bike Service Lago,1559,79.11,no,NOL-STR-01659,chiuso
+INT-STR-0269,EB-STR-005,2026-03-30,2026-04-01,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1502,81.55,no,,chiuso
+INT-STR-0270,EB-STR-005,2026-04-11,2026-04-12,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1781,59.37,no,,chiuso
+INT-STR-0271,EB-STR-005,2026-05-08,2026-05-10,2.0,bici,riparazione componenti e-bike,Bike Service Lago,1937,198.72,si,NOL-STR-01671,chiuso
+INT-STR-0272,EB-STR-005,2026-06-01,2026-06-04,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,2106,334.82,si,NOL-STR-01681,chiuso
+INT-STR-0273,EB-STR-005,2026-06-05,2026-06-06,1.0,assistenza,recupero e-bike,Bike Service Lago,2159,89.58,no,NOL-STR-01684,chiuso
+INT-STR-0274,EB-STR-005,2026-07-16,2026-07-18,2.0,bici,riparazione componenti e-bike,Bike Service Lago,2562,292.47,no,NOL-STR-01700,chiuso
+INT-STR-0275,EB-STR-005,2026-08-22,2026-08-26,4.0,bici,riparazione componenti e-bike,Bike Service Lago,3201,44.38,no,NOL-STR-01714,chiuso
+INT-STR-0276,EB-STR-005,2026-09-07,2026-09-09,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,3832,103.99,no,,chiuso
+INT-STR-0277,EB-STR-005,2026-09-30,2026-10-02,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1940,53.23,no,,chiuso
+INT-STR-0278,EB-STR-005,2026-10-22,2026-10-23,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,2595,93.88,no,,chiuso
+INT-STR-0279,EB-STR-006,2025-11-22,2025-11-23,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,496,80.53,no,,chiuso
+INT-STR-0280,EB-STR-006,2026-01-27,2026-01-28,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1464,53.92,,,chiuso
+INT-STR-0281,EB-STR-006,2026-02-25,2026-02-26,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1706,88.99,no,,chiuso
+INT-STR-0282,EB-STR-006,2026-03-02,2026-03-03,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1220,86.87,no,,chiuso
+INT-STR-0283,EB-STR-006,2026-04-19,2026-04-20,1.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,1152,74.46,si,NOL-STR-01777,chiuso
+INT-STR-0284,EB-STR-006,2026-05-03,2026-05-05,2.0,gomme,sostituzione copertone,Ciclofficina Stresa,1346,249.55,no,NOL-STR-01780,chiuso
+INT-STR-0285,EB-STR-006,2026-05-04,2026-05-06,2.0,bici,riparazione componenti e-bike,Bike Service Lago,1367,240.83,no,NOL-STR-01781,chiuso
+INT-STR-0286,EB-STR-006,2026-05-16,2026-05-17,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,913,83.7,no,,chiuso
+INT-STR-0287,EB-STR-006,2026-05-18,2026-05-19,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1749,62.9,no,,chiuso
+INT-STR-0288,EB-STR-006,2026-06-30,2026-07-02,2.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1711,209.71,si,NOL-STR-01796,chiuso
+INT-STR-0289,EB-STR-006,2026-08-10,2026-08-12,2.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,2015,107.79,no,NOL-STR-01812,chiuso
+INT-STR-0290,EB-STR-007,2025-12-16,2025-12-20,4.0,assistenza,recupero e-bike,Bike Service Lago,393,137.22,no,NOL-STR-01844,chiuso
+INT-STR-0291,EB-STR-007,2025-12-23,2025-12-24,1.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,452,148.09,si,NOL-STR-01846,chiuso
+INT-STR-0292,EB-STR-007,2026-01-14,2026-01-15,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1764,81.23,no,,chiuso
+INT-STR-0293,EB-STR-007,2026-03-01,2026-03-05,4.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,777,252.12,si,NOL-STR-01863,chiuso
+INT-STR-0294,EB-STR-007,2026-03-22,2026-03-23,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1154,45.4,no,,chiuso
+INT-STR-0295,EB-STR-007,2026-04-05,2026-04-07,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,834,97.54,no,,chiuso
+INT-STR-0296,EB-STR-007,2026-05-11,2026-05-12,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,657,56.81,no,,chiuso
+INT-STR-0297,EB-STR-007,2026-06-07,2026-06-11,4.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1153,249.64,si,NOL-STR-01885,chiuso
+INT-STR-0298,EB-STR-007,2026-06-30,2026-07-01,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,663,50.7,no,,chiuso
+INT-STR-0299,EB-STR-007,2026-07-14,2026-07-15,1.0,gomme,sostituzione copertone,Ciclofficina Stresa,1380,118.97,no,NOL-STR-01895,chiuso
+INT-STR-0300,EB-STR-007,2026-07-17,2026-07-19,2.0,assistenza,recupero e-bike,Bike Service Lago,1390,92.48,no,NOL-STR-01896,chiuso
+INT-STR-0301,EB-STR-007,2026-08-01,2026-08-03,2.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1533,58.67,no,NOL-STR-01900,chiuso
+INT-STR-0302,EB-STR-007,2026-08-29,2026-09-03,5.0,gomme,sostituzione copertone,Bike Service Lago,1921,41.39,,NOL-STR-01913,chiuso
+INT-STR-0303,EB-STR-007,2026-09-06,2026-09-09,3.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,1976,212.48,no,NOL-STR-01916,chiuso
+INT-STR-0304,EB-STR-007,2026-09-23,2026-09-24,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1159,82.29,no,,chiuso
+INT-STR-0305,EB-STR-007,2026-10-03,2026-10-06,3.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Stresa,2176,208.16,no,NOL-STR-01927,chiuso
+INT-STR-0306,EB-STR-007,2026-10-06,2026-10-08,2.0,meccanica,regolazione cambio/freni,Bike Service Lago,2256,97.13,no,NOL-STR-01930,chiuso
+INT-STR-0307,EB-STR-007,2026-10-08,2026-10-09,1.0,meccanica,regolazione cambio/freni,Ciclofficina Stresa,2291,260.69,,NOL-STR-01931,chiuso
+INT-STR-0308,EB-STR-007,2026-10-13,2026-10-16,3.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,2324,258.59,no,NOL-STR-01934,chiuso
+INT-STR-0309,EB-STR-007,2026-10-31,2026-11-01,1.0,assistenza,recupero e-bike,Bike Service Lago,2442,118.17,no,NOL-STR-01938,chiuso
+INT-STR-0310,EB-STR-007,2026-11-04,2026-11-07,3.0,bici,riparazione componenti e-bike,Bike Service Lago,2466,114.09,si,NOL-STR-01939,chiuso
+INT-STR-0311,EB-STR-007,2026-11-08,2026-11-10,2.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,2479,287.12,si,NOL-STR-01940,chiuso
+INT-STR-0312,EB-STR-008,2025-12-17,2025-12-21,4.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,621,213.31,no,NOL-STR-01951,chiuso
+INT-STR-0313,EB-STR-008,2025-12-24,2025-12-27,3.0,meccanica,regolazione cambio/freni,Bike Service Lago,654,118.98,no,NOL-STR-01953,chiuso
+INT-STR-0314,EB-STR-008,2025-12-24,2025-12-29,5.0,meccanica,regolazione cambio/freni,Ciclofficina Stresa,678,236.34,no,NOL-STR-01954,chiuso
+INT-STR-0315,EB-STR-008,2026-01-14,2026-01-15,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1571,102.21,no,,chiuso
+INT-STR-0316,EB-STR-008,2026-01-18,2026-01-20,2.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,2286,47.6,no,,chiuso
+INT-STR-0317,EB-STR-008,2026-02-04,2026-02-09,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,791,195.35,si,NOL-STR-01957,chiuso
+INT-STR-0318,EB-STR-008,2026-02-20,2026-02-23,3.0,pulizia profonda,lavaggio straordinario,Ciclofficina Stresa,884,143.72,si,NOL-STR-01963,chiuso
+INT-STR-0319,EB-STR-008,2026-03-03,2026-03-04,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,1097,78.67,no,,chiuso
+INT-STR-0320,EB-STR-008,2026-03-20,2026-03-25,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,984,209.37,no,NOL-STR-01968,chiuso
+INT-STR-0321,EB-STR-008,2026-05-10,2026-05-14,4.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,1397,86.81,si,NOL-STR-01987,chiuso
+INT-STR-0322,EB-STR-008,2026-07-25,2026-07-30,5.0,bici,riparazione componenti e-bike,Ciclofficina Stresa,2218,239.87,no,NOL-STR-02016,chiuso
+INT-STR-0323,EB-STR-008,2026-08-11,2026-08-13,2.0,elettrico/batteria,diagnosi motore e batteria,Ciclofficina Stresa,2401,146.24,no,NOL-STR-02027,chiuso
+INT-STR-0324,EB-STR-008,2026-08-14,2026-08-15,1.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,2292,75.0,no,,chiuso
+INT-STR-0325,EB-STR-008,2026-08-18,2026-08-21,3.0,elettrico/batteria,diagnosi motore e batteria,Bike Service Lago,2440,112.2,no,NOL-STR-02029,chiuso
+INT-STR-0326,EB-STR-008,2026-09-16,2026-09-17,1.0,tagliando,"controllo freni, trasmissione e batteria",Ciclofficina Stresa,1629,64.49,no,,chiuso
+INT-STR-0327,EB-STR-008,2026-09-22,2026-09-24,2.0,tagliando,"controllo freni, trasmissione e batteria",Bike Service Lago,982,64.62,no,,chiuso
+INT-STR-0328,EB-STR-008,2026-09-29,2026-09-30,1.0,pulizia profonda,lavaggio straordinario,Bike Service Lago,2824,49.01,si,NOL-STR-02048,chiuso
+INT-STR-0329,EB-STR-008,2026-10-07,2026-10-12,5.0,gomme,sostituzione copertone,Bike Service Lago,2876,171.24,no,NOL-STR-02050,chiuso
