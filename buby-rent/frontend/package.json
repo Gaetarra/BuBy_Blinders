@@ -12,7 +12,10 @@
     "format": "bunx prettier --write .",
     "test": "bunx vitest run",
     "test:watch": "bunx vitest",
-    "typecheck": "bunx tsc --noEmit"
+    "typecheck": "bunx tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:e2e:demo": "playwright test --grep @demo",
+    "test:e2e:install": "playwright install --with-deps chromium"
   },
   "overrides": {
     "rolldown": "1.2.1"
@@ -75,6 +78,7 @@
   "devDependencies": {
     "@eslint/js": "^9.32.0",
     "@lovable.dev/vite-tanstack-config": "2.26.5",
+    "@playwright/test": "^1.66.0",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
     "@types/node": "^22.16.5",

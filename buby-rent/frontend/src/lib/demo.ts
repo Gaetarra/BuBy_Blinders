@@ -1,4 +1,4 @@
-import type { DashboardFlotta, FermoVeicolo, Utente, Veicolo } from "./api";
+import type { DashboardFlotta, FermoVeicolo, KpiRiepilogoSede, Utente, Veicolo } from "./api";
 
 export const SEDI: Record<number, string> = {
   1: "Torino Lingotto",
@@ -48,6 +48,15 @@ export const demoFermi: FermoVeicolo[] = [
   { veicolo: veicoli[1]!, priorita: 1, giorni_fermo: 8, motivo: "E-bike non si accende dopo la ricarica" },
   { veicolo: veicoli[3]!, priorita: 2, giorni_fermo: 5, motivo: "Tagliando programmato e sostituzione freni" },
   { veicolo: veicoli[8]!, priorita: 3, giorni_fermo: 2, motivo: "Trasferimento Stresa → Torino Lingotto" },
+];
+
+/** KPI mensili per sede (valori demo coerenti con demoFlotta/demoFermi). */
+export const demoKpiRiepilogo: KpiRiepilogoSede[] = [
+  { sede_id: 1, sede_nome: "Torino Lingotto", mese: "2026-11", n_veicoli: 24, noleggi_effettivi: 148, ricavi_eur: 41250, giorni_fermo: 22, tasso_utilizzo: 0.78, tasso_annullamento: 0.06, valutazione_media: 4.6 },
+  { sede_id: 2, sede_nome: "Alba", mese: "2026-11", n_veicoli: 16, noleggi_effettivi: 96, ricavi_eur: 26800, giorni_fermo: 11, tasso_utilizzo: 0.71, tasso_annullamento: 0.05, valutazione_media: 4.5 },
+  { sede_id: 3, sede_nome: "Bardonecchia", mese: "2026-11", n_veicoli: 12, noleggi_effettivi: 74, ricavi_eur: 21400, giorni_fermo: 9, tasso_utilizzo: 0.66, tasso_annullamento: 0.07, valutazione_media: 4.4 },
+  { sede_id: 4, sede_nome: "Stresa", mese: "2026-11", n_veicoli: 10, noleggi_effettivi: 63, ricavi_eur: 18900, giorni_fermo: 7, tasso_utilizzo: 0.62, tasso_annullamento: 0.04, valutazione_media: 4.7 },
+  { sede_id: 5, sede_nome: "Casale Monferrato", mese: "2026-11", n_veicoli: 8, noleggi_effettivi: 41, ricavi_eur: 11300, giorni_fermo: 5, tasso_utilizzo: 0.58, tasso_annullamento: 0.08, valutazione_media: 4.3 },
 ];
 
 /** Weekly demand per site (demo forecast for the 5 DAI sites). */

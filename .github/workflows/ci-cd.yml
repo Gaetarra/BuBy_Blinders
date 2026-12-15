@@ -58,7 +58,7 @@ jobs:
       - name: Run tests with SQLite
         working-directory: ./BuBy_Blinders/buby-rent/api
         env:
-          DATABASE_URL: sqlite:///:memory:
+          DATABASE_URL: "sqlite:///:memory:"
           ENVIRONMENT: development
           SECRET_KEY: test-secret-key-for-testing-only
           ENCRYPTION_KEYS: SO1CdGbeVL8pnbCKdYvREAq1goTcr2vscDg7I5p47uM=
@@ -82,13 +82,38 @@ jobs:
       - name: Run Alembic migration tests
         working-directory: ./BuBy_Blinders/buby-rent/api
         env:
-          DATABASE_URL: sqlite:///:memory:
+          DATABASE_URL: "sqlite:///:memory:"
           ENVIRONMENT: development
           SECRET_KEY: test-secret-key-for-testing-only
           ENCRYPTION_KEYS: SO1CdGbeVL8pnbCKdYvREAq1goTcr2vscDg7I5p47uM=
           BLIND_INDEX_KEY: 5172239f05e803456f613c899b9338487c16c41c169a417d20ebb4777faa8f09c5c56069722761b6e7323efad96f1f4c
         run: |
           pytest tests/test_migrazioni.py -v
+
+  e2e-demo:
+    name: E2E demo (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        working-directory: ./buby-rent/frontend
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        working-directory: ./buby-rent/frontend
+        run: bunx playwright install --with-deps chromium
+
+      - name: "Run demo E2E (senza stack, sessione dimostrativa in memoria)"
+        working-directory: ./buby-rent/frontend
+        run: bunx playwright test --grep @demo
 
   frontend-lint:
     name: Frontend Lint

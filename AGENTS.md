@@ -55,9 +55,10 @@ bun run dev           # sviluppo locale (Vite + hot reload)
 bun run test          # Vitest
 bunx tsc --noEmit     # TypeScript check
 bun run lint          # ESLint
+bun run test:e2e      # Playwright E2E (@demo senza stack, @stack auto-skip)
 ```
 
-Non coperti dai test: PostgreSQL reale, `SELECT ... FOR UPDATE` e concorrenza, Docker Compose, worker con Mailpit reale, Supabase reale. Se tocchi queste parti, fai prova manuale e dichiara nel resoconto cosa non hai verificato.
+Non coperti dai test: PostgreSQL reale, `SELECT ... FOR UPDATE` e concorrenza, Docker Compose, worker con Mailpit reale, Supabase reale. Se tocchi queste parti, fai prova manuale e dichiara nel resoconto cosa non hai verificato. Gli E2E Playwright in CI coprono solo lo smoke `@demo`; le spec `@stack` (login contro API reale) restano prove manuali con stack attivo.
 
 ## 4. Struttura
 

@@ -165,6 +165,21 @@ docker run --rm --volume "$PWD/frontend:/app" --volume /app/node_modules --workd
   oven/bun:1-alpine sh -c 'bun install --frozen-lockfile && bun run test && bunx tsc --noEmit'
 ```
 
+E2E (Playwright, backlog §9.4):
+
+```bash
+cd buby-rent/frontend
+bun run test:e2e:install   # chromium, una sola volta
+bun run test:e2e           # spec disponibili (avvia/riusa il dev server su :5199)
+bun run test:e2e:demo      # solo smoke demo: non richiede backend
+E2E_BASE_URL=http://localhost:3000 bun run test:e2e   # contro il frontend dei container
+```
+
+Le spec `@demo` non toccano backend né database (sessione dimostrativa in
+memoria); le `@stack` si auto-escludono se l'API (`E2E_API_URL`, default
+`http://localhost:8000`) non è raggiungibile. In CI gira `@demo` (job
+`e2e-demo`); le `@stack` sono per prove.manuali con stack attivo.
+
 Copertura: autenticazione e permessi per ruolo, sovrapposizioni prenotazioni (concorrenza con `SELECT … FOR UPDATE`), check-in/check-out con danni, comunicazioni per sede, privacy dei log, **upload foto** (MIME, dimensione, path traversal, permessi), **audit senza dati personali**, **retention** (email, clienti, foto), **migrazioni allineate ai modelli**, **import DAI idempotente**.
 
 ---

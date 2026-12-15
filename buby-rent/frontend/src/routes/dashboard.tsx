@@ -5,7 +5,7 @@ import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContaine
 import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
 import { aggiornaUtente, createUtente, eliminaUtente, getDashboardFlotta, getFermi, getMe, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type MfaSetup, type PrevisioneDomanda, type Sede, type UtenteAdminOut } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
-import { demoDomanda, demoFermi, demoFlotta, SEDI } from "@/lib/demo";
+import { demoDomanda, demoFermi, demoFlotta, demoKpiRiepilogo, SEDI } from "@/lib/demo";
 import { nomeVeicolo, RUOLO, specificheVeicolo, STATO_PREN, STATO_VEICOLO, TIPO } from "@/lib/labels";
 import { Logo } from "./index";
 
@@ -80,7 +80,8 @@ function Dashboard() {
   const kpiRiepilogo = useQuery<KpiRiepilogoSede[]>({
     queryKey: ["kpi-dai-riepilogo", session?.token],
     enabled: puoVedereKpiTutte,
-    queryFn: () => getKpiDaiRiepilogo(session!.token),
+    queryFn: () =>
+      session!.demo ? Promise.resolve(demoKpiRiepilogo) : getKpiDaiRiepilogo(session!.token),
   });
   const previsioni = useQuery<PrevisioneDomanda[]>({
     queryKey: ["previsioni-domanda", session?.token, sedeEffettiva],
