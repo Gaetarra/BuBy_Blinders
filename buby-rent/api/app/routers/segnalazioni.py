@@ -13,11 +13,13 @@ router = APIRouter(prefix="/veicoli/{veicolo_id}/segnalazioni", tags=["segnalazi
 @router.get("", response_model=list[SegnalazioneOut])
 def lista_segnalazioni(
     veicolo_id: int,
+    q: str | None = None,
     db: Session = Depends(get_db),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
+    """Elenco segnalazioni del veicolo; ``q`` filtra sul testo (full-text su PG)."""
     try:
-        return segnalazioni_service.lista_segnalazioni(db, utente, veicolo_id)
+        return segnalazioni_service.lista_segnalazioni(db, utente, veicolo_id, ricerca=q)
     except ValueError as e:
         raise HTTPException(404 if "non trovato" in str(e) else 403, str(e))
 

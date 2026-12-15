@@ -18,6 +18,7 @@ from sqlalchemy import select
 from .config import settings
 from .database import SessionLocal
 from .models import EmailDaInviare
+from .services import partizioni
 from .services.retention import esegui_retention
 
 log = logging.getLogger("buby.worker")
@@ -86,6 +87,26 @@ def esegui_retention_se_scaduta() -> None:
             log.warning("retention fallita: %s", type(errore).__name__)
 
 
+_ultima_giornata_partizioni = ""
+
+
+def assicurapartizioni_se_scadute() -> None:
+    """Crea le partizioni mensili di access_log una volta al giorno (Sprint 2)."""
+    global _ultima_giornata_partizioni
+    oggi = _adesso().strftime("%Y-%m-%d")
+    if oggi == _ultima_giornata_partizioni:
+        return
+    _ultima_giornata_partizioni = oggi
+    with SessionLocal() as db:
+        try:
+            create = partizioni.assecura_partizioni_access_log(db)
+            if create:
+                log.info("partizioni access_log create: %s", create)
+        except Exception as errore:  # noqa: BLE001
+            db.rollback()
+            log.warning("errore ciclo partizioni: %s", type(errore).__name__)
+
+
 def main() -> None:
     log.info("worker avviato")
     while True:
@@ -94,6 +115,10 @@ def main() -> None:
             esegui_retention_se_scaduta()
         except Exception as errore:  # noqa: BLE001
             log.warning("errore ciclo retention: %s", type(errore).__name__)
+        try:
+            assicurapartizioni_se_scadute()
+        except Exception as errore:  # noqa: BLE001
+            log.warning("errore ciclo partizioni: %s", type(errore).__name__)
         time.sleep(settings.poll_seconds)
 
 

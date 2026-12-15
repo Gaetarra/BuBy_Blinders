@@ -4,7 +4,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from ..database import get_db
+from ..database import get_db, get_db_read
 from ..deps import richiedi_ruoli
 from ..models import Utente
 from ..schemas import (
@@ -51,7 +51,7 @@ def get_kpi_sede(
     periodo_inizio: Optional[datetime] = None,
     periodo_fine: Optional[datetime] = None,
     limit: int = Query(default=10, le=50),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     """Recupera KPI per una sede specifica.
@@ -69,7 +69,7 @@ def get_kpi_sede(
 def get_kpi_tutte_sedi(
     periodo_inizio: Optional[datetime] = None,
     periodo_fine: Optional[datetime] = None,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("admin", "ceo")),
 ):
     """Recupera KPI più recenti per tutte le sedi (solo admin/CEO)."""
@@ -81,7 +81,7 @@ def get_kpi_tutte_sedi(
 
 @router.get("/kpi/overview", response_model=AnalyticsOverviewOut)
 def get_analytics_overview(
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("admin", "ceo")),
 ):
     """Panoramica analytics per dashboard CEO/Admin."""
@@ -170,7 +170,7 @@ def crea_previsione(
 @router.get("/previsioni", response_model=list[PrevisionePrezzoOut])
 def get_previsioni(
     query: PrevisionePrezzoQuery = Depends(),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     """Recupera previsioni prezzo con filtri.
@@ -203,7 +203,7 @@ def get_miglior_prezzo(
     veicolo_tipo: str,
     data_inizio: datetime,
     data_fine: datetime,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo", "cliente")),
 ):
     """Ottiene la previsione con confidence più alta per un periodo/sede/tipo.
@@ -268,7 +268,7 @@ def crea_classificazione(
 @router.get("/classificazioni/{segnalazione_id}", response_model=ClassificazioneSegnalazioneOut)
 def get_classificazione(
     segnalazione_id: int,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     """Recupera classificazione per una segnalazione."""
@@ -286,7 +286,7 @@ def get_classificazione(
 @router.get("/classificazioni/pending", response_model=list[ClassificazioneSegnalazioneOut])
 def get_classificazioni_pending(
     limit: int = Query(default=50, le=200),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     """Elenco classificazioni in attesa di validazione operatore."""
@@ -338,7 +338,7 @@ def importa_classificazioni(
 def get_kpi_dai_sede(
     sede_id: int,
     limit: int = Query(default=24, le=120),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     """KPI mensili del team DAI per una sede (serie storica mese per mese)."""
@@ -353,7 +353,7 @@ def get_kpi_dai_sede(
 
 @router.get("/kpi-dai/riepilogo")
 def get_kpi_dai_riepilogo(
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("admin", "ceo")),
 ):
     """Per ogni sede, il KPI del mese più recente importato dal DAI."""
@@ -367,7 +367,7 @@ def get_kpi_dai_riepilogo(
 def get_previsioni_domanda(
     sede_id: int | None = None,
     settimane: int = Query(default=8, le=26),
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     """Previsioni di domanda (noleggi previsti per settimana) dal modello DAI.

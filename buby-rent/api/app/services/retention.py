@@ -85,18 +85,22 @@ def anonimizza_clienti_inattivi(db: Session, giorni: int) -> int:
 
 
 def pulisci_foto_orfane(db: Session, giorni: int) -> int:
-    """Rimuove foto senza file su disco (e file senza metadati) più vecchie di `giorni`."""
+    """Rimuove foto senza file (S3 o disco) e file senza metadati più vecchie di `giorni`."""
     limite = _adesso() - timedelta(days=giorni)
     rimosse = 0
     foto_vecchie = list(db.scalars(select(Foto).where(Foto.creato_il < limite)))
     for foto in foto_vecchie:
-        if uploads.percorso_foto(foto.nome_file) is None:
+        if not uploads.file_disponibile(foto.nome_file):
             db.delete(foto)  # metadato senza file
             rimosse += 1
     db.commit()
 
-    # File su disco senza metadati (scartati da upload interrotti)
-    if uploads.cartella_upload.is_dir():
+    if uploads.storage_s3():
+        # Oggetti nel bucket senza metadato (upload interrotti, residui)
+        nomi_db = {f.nome_file for f in db.scalars(select(Foto)).all()}
+        rimosse += uploads.purga_oggetti_orfani(nomi_db, limite)
+    elif uploads.cartella_upload.is_dir():
+        # File su disco senza metadati (scartati da upload interrotti)
         nomi_db = {f.nome_file for f in db.scalars(select(Foto)).all()}
         for file in uploads.cartella_upload.iterdir():
             if file.is_file() and file.name not in nomi_db:

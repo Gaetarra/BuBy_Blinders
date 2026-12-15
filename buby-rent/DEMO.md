@@ -1,6 +1,6 @@
 # Demo finale · Buby Rent
 
-Guida alla presentazione finale del Project Work (ITS Academy ICT Piemonte · **11 gennaio 2027**).
+Guida alla presentazione finale del Project Work (ITS Academy ICT Piemonte · **22 gennaio 2027**).
 Durata suggerita: **15–20 minuti** + Q&A. Il backend deve essere avviato e popolato con i dati DAI.
 
 ---
@@ -91,7 +91,7 @@ Su http://localhost:8000/docs (Authorize con il token CEO/admin):
 
 ## 4. Chiusura (slide 4) · ~2 min
 
-- **Numeri**: 46 endpoint, 21 tabelle, 10 migrazioni Alembic, 40 test automatici, 11 servizi Compose (con Redis), CI/CD completa.
+- **Numeri**: 46 endpoint, 21 tabelle, 13 migrazioni Alembic, test automatici completi, 12 servizi Compose (con Redis e MinIO opzionale), CI/CD completa.
 - **Metodo**: branch per fase (0→7), tag `pre-rewrite` come rete di sicurezza, sempre un ramo funzionante, contratto dati congelato al SAL rispettato.
 - **Sviluppi futuri**: notifiche email reali (provider SMTP), verifica email al registro, MFA per gli operatori, deploy su cloud con reverse proxy HTTPS, integrazione diretta modello DAI in-process.
 

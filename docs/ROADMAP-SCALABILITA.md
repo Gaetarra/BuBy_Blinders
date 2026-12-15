@@ -2,7 +2,7 @@
 
 Valutazione architetturale e roadmap di miglioramento. Stato: **PostgreSQL + Redis + filesystem** coprono il dominio attuale; il focus è ottimizzare prima di introdurre nuove tecnologie.
 
-> Aggiornata: 2026-12-13 · Presentazione finale: 11 gennaio 2027
+> Aggiornata: 2026-12-15 · Presentazione finale: 22 gennaio 2027
 
 ---
 
@@ -58,11 +58,19 @@ PostgreSQL copre nativamente i pattern per cui di solito si introduce NoSQL:
 
 ## 4. File storage: decisione presa — MinIO per la demo
 
+> **Blocco externo (2026-12-15)**: le immagini pubbliche `minio/minio`,
+> `bitnami/minio` e `ghcr.io/minio/minio` non sono più distribuite (pull negato).
+> Il codice storage è già S3-generico (`services/storage.py`, bucket creato al
+> primo uso): per la demo servono un mirror privato dell'immagine o un'alternativa
+> S3-compatible (variabile `S3_IMAGE` nel compose, es. SeaweedFS con gateway S3).
+> Scelta temporanea accettabile: filesystem in demo, R2 in produzione. Decisione
+> da confermare con il team prima del 22 gennaio.
+
 > **Decisione (2026-12-13)**: **MinIO self-hosted per la demo**, **Cloudflare R2 proposto al cliente** per la produzione.
 
 | Ambiente | Soluzione | Motivazione |
 |----------|-----------|-------------|
-| **Demo (11 gennaio 2027)** | **MinIO self-hosted** nel docker-compose | Nessuna dipendenza esterna, S3-compatible, costi zero, controllo totale, demo riproducibile offline |
+| **Demo (22 gennaio 2027)** | **MinIO self-hosted** nel docker-compose | Nessuna dipendenza esterna, S3-compatible, costi zero, controllo totale, demo riproducibile offline |
 | **Produzione (proposta cliente)** | **Cloudflare R2** | Gratis fino a 10 GB/mese, **zero egress fees**, CDN globale integrato, versioning e lifecycle policy incluse |
 
 ### Cambi tecnici richiesti (identici per entrambi)
@@ -75,6 +83,16 @@ PostgreSQL copre nativamente i pattern per cui di solito si introduce NoSQL:
 ---
 
 ## 5. Roadmap per sprint
+
+> Stato 2026-12-15: **Sprint 1, 2, 3 e 4 completati** e verificati su PostgreSQL reale.
+> Sprint 1: PgBouncer (profile `scale`, transaction pooling, auth scram) + read replica;
+> letture dashboard/analytics via `get_db_read`, scritture e `FOR UPDATE` sul primario.
+> Sprint 2: `access_log` partizionata per mese (migrazione `d4e5`, solo PG) + job worker
+> per le partizioni future. **Materialized view rinviata** secondo i criteri di trigger §6:
+> nessuna query misurata oltre soglia (con 11k prenotazioni le aggregate live restano < 100 ms);
+> si riprende se in produzione si supera il trigger "dashboard > 500 ms ripetuto".
+> Sprint 3: MinIO + signed URL (profile `s3`). Sprint 4: full-text `?q=` segnalazioni.
+> Sprint 5 (TimescaleDB) resta condizionale all'arrivo di GPS/telemetria.
 
 | Sprint | Focus | Deliverable |
 |--------|-------|-------------|

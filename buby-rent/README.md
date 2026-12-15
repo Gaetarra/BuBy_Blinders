@@ -1,6 +1,6 @@
 # Buby Rent
 
-Applicazione web per noleggio di auto, furgoni ed e-bike su 5 sedi (Laboratorio Integrato ITS · Caso 3 · **presentazione finale 11 gennaio 2027**).
+Applicazione web per noleggio di auto, furgoni ed e-bike su 5 sedi (Laboratorio Integrato ITS · Caso 3 · **presentazione finale 22 gennaio 2027**).
 
 **Stack:** FastAPI · PostgreSQL 16 · Redis (refresh token JWT) · Alembic · React 19 + TanStack · Docker Compose (profili dev/prod) · GitHub Actions CI/CD.
 
@@ -28,13 +28,26 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file ../.e
 # In produzione serve un reverse proxy per HTTPS; le porte API non sono esposte.
 ```
 
+### Scalabilità (profile `scale`, roadmap docs/ROADMAP-SCALABILITA.md)
+
+```bash
+# PgBouncer (transaction pooling) + read replica in sola lettura
+docker compose --profile scale -f docker-compose.yml -f docker-compose.dev.yml --env-file ../.env up -d
+# in ../.env:
+#   DATABASE_URL=postgresql+psycopg2://<user>:<pass>@pgbouncer:5432/<db>
+#   DATABASE_READ_URL=postgresql+psycopg2://<user>:<pass>@db-replica:5432/<db>
+```
+
+Senza profile `scale` lo stack usa il solo `db` (comportamento storico). Letture e scritture
+restano separate anche in dev: `get_db_read` degrada sul primario se `DATABASE_READ_URL` è vuota.
+
 ### Dati del team DAI (5 sedi, 150 veicoli, 11.306 prenotazioni, KPI e previsioni)
 
 ```bash
 ./carica_dati_dai.sh --analytics   # importa anche KPI mensili e previsioni domanda
 ```
 
-Le migrazioni Alembic (10 revisioni, 0001→b7e09) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
+Le migrazioni Alembic (15 revisioni, 0001→d4e5) sono applicate automaticamente all'avvio dell'API; il worker parte solo quando l'API è sana.
 
 ---
 
@@ -52,6 +65,8 @@ Le migrazioni Alembic (10 revisioni, 0001→b7e09) sono applicate automaticament
 | `SMTP_*`, `MAIL_FROM` | Prod | Email reali (in dev si usa Mailpit) |
 | `RETENTION_HOUR` | No | Ora del job giornaliero di retention (default 3) |
 | `REDIS_URL` | Sì | URL Redis per refresh token e blacklist JWT (es. `redis://redis:6379`) |
+| `DATABASE_URL` / `DATABASE_READ_URL` | No | Con profile `scale`: scritture via PgBouncer e letture via read replica; vuoto = db unico (default, sviluppo e test) |
+| `S3_ENDPOINT/S3_BUCKET/S3_ACCESS_KEY/S3_SECRET_KEY` | No | Storage foto S3-compatible: MinIO demo (`--profile s3`) o Cloudflare R2 in produzione; vuoto = filesystem locale |
 | `PGADMIN_*` | Solo dev | Console pgAdmin (solo nel profilo dev) |
 
 ⚠️ In produzione non usare mai i default: `.env.example` non contiene password precompilate.
@@ -95,7 +110,7 @@ docker compose exec api alembic downgrade -1                              # annu
 
 - Il test `tests/test_migrazioni.py` fallisce se modelli e migrazioni non coincidono.
 - DB creato col vecchio `create_all()`: allineare una volta con `alembic stamp 0001`, poi `upgrade head`.
-- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log → `0006` tariffe e opzioni prenotazione → `ecfd7` schema completo DAI → `e76d7` assistenza stradale → `5b8f0` opzioni extra → `b7e09` relazione veicolo-prenotazioni.
+- Catena: `0001` baseline → `0002` rimozione Supabase → `0003` analytics → `0004` kpi_sede_mese + previsioni_domanda (DAI) → `0005` foto + access_log → `0006` tariffe e opzioni prenotazione → `ecfd7` schema completo DAI → `e76d7` assistenza stradale → `5b8f0` opzioni extra → `b7e09` relazione veicolo-prenotazioni → `4bec` default assistenza stradale → `93395` foto tipologia URL tariffe → `c3f8` full-text search segnalazioni (solo PostgreSQL).
 
 ---
 
@@ -106,7 +121,7 @@ docker compose exec api alembic downgrade -1                              # annu
 | **Auth & GDPR** | `POST /auth/register`, `POST /auth/login`, `GET/PATCH/DELETE /auth/me`, `GET /auth/me/dati` | Pubblico / Autenticato |
 | **Veicoli** | `GET /veicoli/disponibili`, `PATCH /{id}/stato`, `POST /{id}/rientro-servizio` | Pubblico / Operatore,Admin |
 | **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/annulla` (solo prenotazione propria cliente), `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
-| **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` | Autenticato (cliente per le proprie) |
+| **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` (GET con `?q=` full-text) | Autenticato (cliente per le proprie) |
 | **Manutenzioni** | `GET/POST /veicoli/{id}/manutenzioni` | Operatore,Admin,CEO (lettura) |
 | **Trasferimenti** | `GET/POST /veicoli/{id}/trasferimenti`, `PATCH /trasferimenti/{id}/stato` | Operatore,Admin |
 | **Dashboard** | `/dashboard/flotta`, `/dashboard/fermi`, `/dashboard/sedi`, `/dashboard/operatori`, `/dashboard/comunicazioni` (+ assegnazione), `/dashboard/clienti` | Operatore (solo sede) / Admin / CEO (lettura) |
@@ -129,7 +144,7 @@ Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conf
 - **Audit nominativo** (`AccessLog`): traccia chi accede ai dati personali — export/rettifica/cancellazione GDPR, lettura clienti, foto — **senza mai scrivere i dati nei log**; consultazione admin-only.
 - **Retention automatica** (art. 5): job giornaliero nel worker — email inviate 90gg, clienti inattivi 2 anni anonimizzati, foto orfane 3 anni, audit 5 anni; CLI `python -m app.retention`.
 - **Diritti interessati**: export (artt. 15/20), rettifica (16), cancellazione con anonimizzazione (17) via API; le prenotazioni restano per obbligo contabile (17.3.b).
-- **Foto**: file con nome random su disco, mai serviti come static files, sempre via API autorizzata.
+- **Foto**: file con nome random, mai serviti come static files, sempre via API autorizzata. Con backend S3 configurato (MinIO demo / R2 produzione) il download passa da un URL firmato a scadenza emesso dopo audit e controllo permessi.
 - In `ENVIRONMENT=production` l'API **non parte** se usa chiavi di sviluppo.
 
 ---
@@ -138,7 +153,7 @@ Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conf
 
 ```bash
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                      # 40 test (19 API + 4 migrazioni + 6 import + 11 upload/audit/retention)
+docker run --rm buby-rent-api-tests                      # 58 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni)
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 ```
 
@@ -177,7 +192,7 @@ buby-rent/
 ├── db/init/10-admin-readonly.sh  ruolo PostgreSQL read-only per pgAdmin
 ├── api/
 │   ├── Dockerfile                multi-stage: builder → development | production (non-root)
-│   ├── alembic/                  10 migrazioni versionate
+│   ├── alembic/                  15 migrazioni versionate
 │   └── app/
 │       ├── main.py               FastAPI, CORS, logging richieste, 13 router
 │       ├── models.py             21 tabelle (cifratura Fernet + blind index, schema DAI)

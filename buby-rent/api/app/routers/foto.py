@@ -9,7 +9,7 @@ verifica identità, sede e registra l'accesso nell'audit log.
 """
 
 from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from sqlalchemy.orm import Session
 
 from ..database import get_db
@@ -91,13 +91,20 @@ def scarica_foto(
     if not autorizzato:
         raise HTTPException(403, "Non hai accesso a questa foto")
 
-    percorso = uploads.percorso_foto(foto.nome_file)
-    if percorso is None:
-        raise HTTPException(404, "File della foto non disponibile")
-
+    # Audit prima di ogni esposizione del file (firmato o diretto)
     audit.registra_accesso(
         db, utente, LETTURA_FOTO, oggetto=f"foto:{foto.id}", request=request,
     )
+
+    # Con backend S3 si espone un URL firmato a scadenza; il file non passa mai
+    # dal processo API in questo percorso.
+    url = uploads.url_lettura(foto.nome_file)
+    if url is not None:
+        return RedirectResponse(url)
+
+    percorso = uploads.percorso_foto(foto.nome_file)
+    if percorso is None:
+        raise HTTPException(404, "File della foto non disponibile")
     return FileResponse(percorso, media_type=foto.mime_type, filename=foto.nome_originale)
 
 

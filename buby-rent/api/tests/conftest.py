@@ -20,7 +20,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.database import Base, get_db
+from app.database import Base, get_db, get_db_read
 from app.main import app
 from app.models import Cliente, Sede, Tariffa, Utente, Veicolo
 from app.security import hash_password, _redis, close_redis
@@ -56,6 +56,9 @@ def client() -> Iterator[TestClient]:
     original_lifespan = app.router.lifespan_context
     app.router.lifespan_context = no_app_lifespan
     app.dependency_overrides[get_db] = override_get_db
+    # Le letture (get_db_read) usano la stessa sessione di test: senza replica
+    # configurata database.SessionLocalRead coincide con SessionLocal.
+    app.dependency_overrides[get_db_read] = override_get_db
 
     with test_sessions() as db:
         db.add_all(

@@ -8,6 +8,7 @@ static files.
 """
 
 import uuid
+from io import BytesIO
 from pathlib import Path
 
 from fastapi import UploadFile
@@ -15,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..models import Foto, Utente
+from . import storage
 
 # Limiti di sicurezza
 DIMENSIONE_MASSIMA = 5 * 1024 * 1024  # 5 MB
@@ -54,26 +56,28 @@ def salva_foto(
     file: UploadFile,
     sede_id: int | None = None,
 ) -> Foto:
-    """Salva la foto su disco con nome random e registra i metadati nel DB."""
+    """Salva la foto (S3 o filesystem) con nome random e registra i metadati nel DB."""
     estensione = valida_upload(file)
-
-    cartella_upload.mkdir(parents=True, exist_ok=True)
     nome_file = f"{uuid.uuid4().hex}{estensione}"
-    percorso = cartella_upload / nome_file
 
     dimensione = 0
-    with percorso.open("wb") as destinazione:
-        while blocco := file.file.read(1024 * 1024):
-            dimensione += len(blocco)
-            if dimensione > DIMENSIONE_MASSIMA:
-                destinazione.close()
-                percorso.unlink(missing_ok=True)
-                raise ErroreUpload(f"La foto supera la dimensione massima di {DIMENSIONE_MASSIMA // (1024 * 1024)} MB")
-            destinazione.write(blocco)
+    buffer = BytesIO()
+    while blocco := file.file.read(1024 * 1024):
+        dimensione += len(blocco)
+        if dimensione > DIMENSIONE_MASSIMA:
+            raise ErroreUpload(f"La foto supera la dimensione massima di {DIMENSIONE_MASSIMA // (1024 * 1024)} MB")
+        buffer.write(blocco)
 
     if dimensione == 0:
-        percorso.unlink(missing_ok=True)
         raise ErroreUpload("File vuoto")
+
+    if storage.s3_configured():
+        buffer.seek(0)
+        storage.salva_oggetto(nome_file, buffer, file.content_type or "application/octet-stream")
+    else:
+        cartella_upload.mkdir(parents=True, exist_ok=True)
+        percorso = cartella_upload / nome_file
+        percorso.write_bytes(buffer.getvalue())
 
     foto = Foto(
         nome_file=nome_file,
@@ -101,10 +105,35 @@ def percorso_foto(nome_file: str) -> Path | None:
     return percorso if percorso.is_file() else None
 
 
+def storage_s3() -> bool:
+    """True se le foto stanno su un bucket S3-compatible (MinIO/R2)."""
+    return storage.s3_configured()
+
+
+def file_disponibile(nome_file: str) -> bool:
+    """Il file esiste nel backend configurato (S3 o filesystem)?"""
+    if storage.s3_configured():
+        return storage.oggetto_esiste(nome_file)
+    return percorso_foto(nome_file) is not None
+
+
+def url_lettura(nome_file: str) -> str | None:
+    """URL firmato a scadenza (solo S3); None con filesystem locale."""
+    return storage.url_lettura(nome_file)
+
+
+def purga_oggetti_orfani(nomi_db: set[str], limite) -> int:
+    """Rimuove dal bucket gli oggetti orfani più vecchi di ``limite`` (naive UTC)."""
+    return storage.purga_oggetti_orfani(nomi_db, limite)
+
+
 def elimina_foto(db: Session, foto: Foto) -> None:
-    """Elimina file e metadati."""
-    percorso = percorso_foto(foto.nome_file)
-    if percorso:
-        percorso.unlink(missing_ok=True)
+    """Elimina file (S3 o disco) e metadati."""
+    if storage.s3_configured():
+        storage.elimina_oggetto(foto.nome_file)
+    else:
+        percorso = percorso_foto(foto.nome_file)
+        if percorso:
+            percorso.unlink(missing_ok=True)
     db.delete(foto)
     db.commit()

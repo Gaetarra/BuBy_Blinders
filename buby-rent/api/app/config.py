@@ -15,6 +15,12 @@ def parse_cors_origins(value: str | None) -> list[str]:
 class Settings:
     environment: str = os.getenv("ENVIRONMENT") or "development"
     database_url: str = os.getenv("DATABASE_URL") or "sqlite:///./dev.db"
+    # Sprint 1 roadmap scalabilità: replica in sola lettura per dashboard/analytics.
+    # Vuota = le letture usano lo stesso engine delle scritture (default e test).
+    database_read_url: str = os.getenv("DATABASE_READ_URL") or ""
+    # URL diretto al primario: migrazioni e seed non passano da PgBouncer.
+    # Vuota = database_url.
+    database_url_direct: str = os.getenv("DATABASE_URL_DIRECT") or ""
     cors_origins: list[str] = parse_cors_origins(os.getenv("CORS_ORIGINS"))
     api_log_file: str = os.getenv("API_LOG_FILE") or "logs/api.log"
 
@@ -53,6 +59,16 @@ class Settings:
     # Upload foto (cartella su disco) e ora del job giornaliero di retention
     upload_dir: str = os.getenv("UPLOAD_DIR") or "uploads"
     retention_hour: int = int(os.getenv("RETENTION_HOUR") or "3")
+
+    # Storage foto S3-compatible (MinIO in demo, Cloudflare R2 in produzione).
+    # Con queste variabili vuote si usa il filesystem locale (UPLOAD_DIR):
+    # è il comportamento dei test; la demo usa MinIO via compose (profile s3).
+    s3_endpoint: str = os.getenv("S3_ENDPOINT") or ""
+    s3_bucket: str = os.getenv("S3_BUCKET") or ""
+    s3_access_key: str = os.getenv("S3_ACCESS_KEY") or ""
+    s3_secret_key: str = os.getenv("S3_SECRET_KEY") or ""
+    s3_region: str = os.getenv("S3_REGION") or "us-east-1"
+    s3_url_scadenza_secondi: int = int(os.getenv("S3_URL_SCADENZA_SECONDS") or "600")
 
     # Redis per refresh token e blacklist JWT
     redis_url: str = os.getenv("REDIS_URL") or "redis://redis:6379"

@@ -19,7 +19,10 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # Le password nell'URL contengono spesso '%': vanno raddoppiate per ConfigParser.
-config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
+# DATABASE_URL_DIRECT (primario) ha la precedenza: le migrazioni non devono
+# passare da PgBouncer (DDL in transaction pooling è fonte di problemi).
+_url_migrazioni = settings.database_url_direct or settings.database_url
+config.set_main_option("sqlalchemy.url", _url_migrazioni.replace("%", "%%"))
 target_metadata = Base.metadata
 
 

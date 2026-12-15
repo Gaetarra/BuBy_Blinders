@@ -37,7 +37,6 @@ services:
       sh -c "alembic upgrade head &&
       uvicorn app.main:app --host 0.0.0.0 --port 8000"
     environment:
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       ENVIRONMENT: ${ENVIRONMENT:-production}
       CORS_ORIGINS: ${CORS_ORIGINS}
       SECRET_KEY: ${SECRET_KEY}
@@ -61,6 +60,18 @@ services:
       UPLOAD_DIR: /code/uploads
       RETENTION_HOUR: ${RETENTION_HOUR:-3}
       REDIS_URL: redis://redis:6379
+      # Database: con profile "scale" DATABASE_URL/DATABASE_READ_URL puntano
+      # rispettivamente a PgBouncer e alla replica (vedi ../.env).
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}}
+      DATABASE_READ_URL: ${DATABASE_READ_URL:-}
+      # Migrazioni e seed sempre sul primario, mai attraverso PgBouncer.
+      DATABASE_URL_DIRECT: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      # Storage foto S3-compatible: vuoto = filesystem locale (comportamento default).
+      # Con MinIO demo: S3_ENDPOINT=http://minio:9000 + profile "s3".
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
     volumes:
       - ./api/alembic:/code/alembic:ro
       - ./data:/data:ro
@@ -87,7 +98,6 @@ services:
         BUILDKIT_INLINE_CACHE: 1
     command: ["python", "-m", "app.worker"]
     environment:
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       ENVIRONMENT: ${ENVIRONMENT:-production}
       SECRET_KEY: ${SECRET_KEY}
       ENCRYPTION_KEYS: ${ENCRYPTION_KEYS}
@@ -102,6 +112,13 @@ services:
       UPLOAD_DIR: /code/uploads
       RETENTION_HOUR: ${RETENTION_HOUR:-3}
       REDIS_URL: redis://redis:6379
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}}
+      DATABASE_READ_URL: ${DATABASE_READ_URL:-}
+      DATABASE_URL_DIRECT: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-}
     depends_on:
       db:
         condition: service_healthy
@@ -122,7 +139,85 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # === Sprint 1 roadmap scalabilità: pooling + replica in sola lettura ===
+  # Profile "scale": in sviluppo e demo si usa il solo db (comportamento storico).
+  # Attivazione: docker compose --profile scale ... up, e in ../.env:
+  #   DATABASE_URL=postgresql+psycopg2://<user>:<pass>@pgbouncer:5432/<db>
+  #   DATABASE_READ_URL=postgresql+psycopg2://<user>:<pass>@db-replica:5432/<db>
+  # Le scritture e SELECT ... FOR UPDATE restano sul primario (DATABASE_URL_DIRECT).
+  pgbouncer:
+    image: edoburu/pgbouncer:latest
+    profiles: ["scale"]
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_NAME: ${POSTGRES_DB}
+      POOL_MODE: transaction
+      # PG16 memorizza gli hash in scram-sha-256: pgbouncer deve usare lo
+      # stesso metodo verso client e server (con md5 il backend rifiuta).
+      AUTH_TYPE: scram-sha-256
+      MAX_CLIENT_CONN: "200"
+      DEFAULT_POOL_SIZE: "10"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db-replica:
+    image: postgres:16-alpine
+    profiles: ["scale"]
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      REPL_PASSWORD: ${POSTGRES_PASSWORD}
+    command:
+      - sh
+      - -c
+      - |
+        if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          # Slot fisico sul primario (idempotente): la replica lo riusa anche ai riavvii
+          PGPASSWORD="$$REPL_PASSWORD" psql -h db -U replicator -d postgres \
+            -c "SELECT pg_create_physical_replication_slot('standby_slot_name')" || true
+          PGPASSWORD="$$REPL_PASSWORD" pg_basebackup -h db -U replicator -D "$$PGDATA" -X stream -R -S standby_slot_name
+          chown -R postgres:postgres "$$PGDATA"
+        fi
+        exec docker-entrypoint.sh postgres
+    volumes:
+      - pgreplicadata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Storage foto S3-compatible per la demo (profile "s3"): offline e con
+  # S3-API identica a Cloudflare R2 usata in produzione.
+  # ATTENZIONE (2026-12): le immagini pubbliche minio/minio e bitnami/minio
+  # non sono più distribuite (pull negato su Docker Hub e ghcr). Impostare
+  # S3_IMAGE su un mirror privato o su un'alternativa S3-compatible (es.
+  # chrislusf/seaweedfs con gateway S3). Nel frattempo la demo può girare
+  # con il filesystem locale (default) e R2 solo in produzione.
+  # Attivazione: valorizza S3_* in ../.env e usa `docker compose --profile s3 up`.
+  minio:
+    image: ${S3_IMAGE:-minio/minio:latest}
+    profiles: ["s3"]
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
+    volumes:
+      - miniodata:/data
+    restart: unless-stopped
+
 volumes:
   pgdata:
   pgadmin_data:
   redisdata:
+  miniodata:
+  pgreplicadata:

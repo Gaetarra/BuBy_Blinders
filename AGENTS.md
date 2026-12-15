@@ -9,7 +9,7 @@ Fonti di verità, in ordine: questo file per i vincoli operativi, il codice in `
 - Applicazione di noleggio auto, furgoni ed e-bike su 5 sedi (caso 3 Laboratorio Integrato ITS Academy ICT Piemonte).
 - Ruoli: `cliente`, `operatore` (sola la propria sede), `ceo` (vista globale sola lettura), `admin`.
 - Dati sintetici, ma trattati come reali: cifratura, GDPR, permessi per ruolo.
-- **20 novembre 2026** schema dati e contratto API congelati; **demo finale 11 gennaio 2027**. Dopo il congelamento solo modifiche additive, salvo richiesta esplicita.
+- **20 novembre 2026** SAL 1 (analisi, schema dati, contratto API); **demo finale 22 gennaio 2027** (proroga rispetto all'11 gennaio). Il congelamento di schema/contratto non è stato applicato: modifiche possibili su richiesta esplicita, tenendo allineati modelli, migrazioni e documenti.
 - Team: WSA (web app in `buby-rent/`) + DAI (analisi dati in `dai/`). WSA non modifica `dai/`.
 
 ## 2. Avvio e comandi
@@ -42,7 +42,7 @@ docker compose --env-file ../.env logs -f worker
 ```bash
 # API: pytest con SQLite in memoria (senza PostgreSQL né Mailpit)
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                    # 42 test totali
+docker run --rm buby-rent-api-tests                    # 58 test totali
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 
 # In alternativa, senza Docker (da buby-rent/api/)
@@ -73,12 +73,14 @@ buby-rent/api/app/
   import_csv.py      import CSV standard; import_dai.py import DAI + analytics; seed.py dati demo/utenti
   retention.py       CLI retention; logica in services/retention.py
   services/          logica di business: admin, analytics, audit, dashboard,
-                     ispezioni, manutenzioni, segnalazioni, trasferimenti, uploads, retention
+                     ispezioni, manutenzioni, segnalazioni, trasferimenti, uploads,
+                     storage (S3/filesystem), partizioni, retention
   routers/           auth, veicoli, prenotazioni, segnalazioni, manutenzioni,
                      trasferimenti, trasferimenti_stato, ispezioni, admin,
                      analytics, foto, dashboard, audit  (13 router, 43 endpoint)
-  tests/             42 test (conftest.py, test_api.py, test_migrazioni.py,
-                     test_import_dai.py, test_upload_audit_retention.py)
+  tests/             58 test (conftest.py, test_api.py, test_migrazioni.py,
+                     test_import_dai.py, test_upload_audit_retention.py,
+                     test_storage_s3.py, test_ricerca_segnalazioni.py, test_partizioni.py)
 buby-rent/frontend/  React 19 + TanStack Start (file-based routes in src/routes/)
   src/lib/api.ts     client API tipizzato
   src/lib/session.ts JWT in memoria (non localStorage)
@@ -131,6 +133,9 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 - Worker non crea dati demo: seed avviene all'avvio API.
 - `operazioni.py` **non esiste più**: logica spostata in `services/` (dashboard, ispezioni, manutenzioni, segnalazioni, trasferimenti, uploads, retention, admin, analytics, audit).
 - E-bike non hanno targa: usano `codice_asset` come `targa` nell'import.
+- La full-text search (`?q=` sulle segnalazioni, migrazione `c3f8`) dipende da `Segnalazione.testo` in chiaro: se un giorno il campo venisse cifrato con `StringaCifrata`, indice GIN e ricerca si rompono (anche il fallback ILIKE). Ricontattare la decisione prima di cifrarlo.
+- Sprint 1 (roadmap scalabilità): gli endpoint di sola lettura usano `get_db_read` (replica se `DATABASE_READ_URL` è impostata). **Non** spostare su `get_db_read` `availability.py` né endpoint che scrivono o usano `SELECT ... FOR UPDATE`: su una replica il lock è un no-op e riaprirebbe le doppie prenotazioni. Le migrazioni usano `DATABASE_URL_DIRECT` (primario), mai PgBouncer.
+- Sprint 2: su PostgreSQL `access_log` è partizionata per mese con PK `(id, creato_il)` (migrazione `d4e5`, solo PG); i modelli tengono `id` come PK singola per l'autoincremento su SQLite: divergenza voluta e documentata. Le migrazioni su `access_log` sono no-op su SQLite.
 - `package-lock.json` non esiste nel frontend: usa `bun.lock` (Bun).
 
 ## 9. Backlog (priorità)

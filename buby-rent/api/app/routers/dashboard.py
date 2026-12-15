@@ -3,7 +3,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from sqlalchemy.orm import Session
 
-from ..database import get_db
+from ..database import get_db, get_db_read
 from ..deps import richiedi_ruoli, utente_corrente
 from ..models import Utente
 from ..services import audit
@@ -23,7 +23,7 @@ router = APIRouter(prefix="/dashboard", tags=["dashboard"])
 
 @router.get("/operatori", response_model=list[OperatoreOut])
 def elenco_operatori(
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("admin", "ceo")),
 ):
     try:
@@ -34,7 +34,7 @@ def elenco_operatori(
 
 @router.get("/sedi", response_model=list[SedeOut])
 def elenco_sedi(
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     try:
@@ -45,7 +45,7 @@ def elenco_sedi(
 
 @router.get("/comunicazioni", response_model=list[ComunicazioneInternaOut])
 def dashboard_comunicazioni(
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     try:
@@ -98,7 +98,7 @@ def assegna_comunicazione(
 @router.get("/fermi", response_model=list[FermoOut])
 def dashboard_fermi(
     sede_id: int | None = None,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     try:
@@ -121,7 +121,7 @@ def dashboard_flotta(
     sede_id: int | None = None,
     stato_veicolo: str | None = None,
     stato_prenotazione: str | None = None,
-    db: Session = Depends(get_db),
+    db: Session = Depends(get_db_read),
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     try:
