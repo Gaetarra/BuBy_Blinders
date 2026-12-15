@@ -34,6 +34,7 @@ def checkin_prenotazione(
     except ValueError as e:
         raise HTTPException(
             404 if "non trovato" in str(e)
+            else 403 if "autorizzata" in str(e)
             else 409 if "gia" in str(e) or "disponibile" in str(e) or "idoneo" in str(e)
             else 422,
             str(e),
@@ -52,6 +53,7 @@ def checkout_prenotazione(
     except ValueError as e:
         raise HTTPException(
             404 if "non trovato" in str(e)
+            else 403 if "autorizzata" in str(e)
             else 409 if "gia" in str(e) or "in corso" in str(e) or "diminuire" in str(e)
             else 422,
             str(e),

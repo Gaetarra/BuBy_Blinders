@@ -83,7 +83,7 @@ Le migrazioni Alembic (15 revisioni, 0001→d4e5) sono applicate automaticamente
 | `/clienti/prenotazioni` | Prenotazioni attive e storico |
 | `/clienti/segnalazioni` | Wizard segnalazione danno con upload foto (MIME validato, 5 MB) |
 
-Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi) e grafico **previsioni domanda** per sede. La percentuale di utilizzo non viene mostrata.
+Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi), grafico **previsioni domanda** per sede, **operatività sede** (check-in/check-out con ispezione, foto e danni), gestione utenti (admin) e sicurezza account (MFA). La percentuale di utilizzo non viene mostrata.
 
 L'import DAI (`python -m app.import_dai /dai`) carica le tariffe da `dai/export_app/tariffe.csv` (assegnando di default `foto_tipologia_url = /foto-tipologie/<slug>.webp` se assente dal CSV) e le associa ai veicoli tramite `dai/files/flotta_con_tariffe.csv` (anche per le e-bike identificate da `codice_asset`). Nell'area clienti (`/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`) è possibile aggiungere foto specifiche per ciascuno dei 48 modelli base in `frontend/src/assets/foto-modelli/` (`.webp`, `.png`, `.jpg`, `.jpeg`; guida nel `README.md` della cartella), con fallback automatico alla foto di tipologia e al placeholder Buby Rent. Il supplemento per km illimitati e l'assistenza stradale sono mostrati e confermabili quando la tariffa valida ne definisce il prezzo (campi `supplemento_km_illimitati_giorno_eur` e `assistenza_stradale_giorno_eur`).
 
@@ -154,7 +154,7 @@ Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conf
 
 ```bash
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                      # 81 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout, export DAI, verifica email, MFA)
+docker run --rm buby-rent-api-tests                      # 85 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout, export DAI, verifica email, MFA, ispezioni-foto)
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 ```
 
@@ -235,11 +235,11 @@ buby-rent/
 ## Da fare (sviluppi futuri)
 
 - [x] Componenti React di upload foto nel wizard segnalazioni (upload via `POST /foto`, allegato con `foto_ids`, tabella `segnalazione_foto`)
-- [ ] Notifiche email reali (SMTP provider) e verifica email al registro
-- [ ] MFA per operatori/admin, refresh token, blocco dopo tentativi falliti
-- [ ] Disponibilità temporale con manutenzioni/trasferimenti pianificati
+- [x] Verifica email al registro (link via coda email, token Redis 24h); resta da fare il provider SMTP reale al posto di Mailpit
+- [x] MFA per operatori/admin (TOTP + recovery), refresh token, blocco dopo tentativi falliti
+- [x] Disponibilità temporale con manutenzioni/trasferimenti pianificati
 - [ ] Deploy cloud con reverse proxy HTTPS e monitoraggio (Prometheus/Grafana)
-- [ ] Test end-to-end browser (Playwright)
+- [x] Test end-to-end browser (Playwright: smoke `@demo` in CI, spec `@stack` manuali)
 
 ---
 

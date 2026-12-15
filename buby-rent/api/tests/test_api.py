@@ -376,7 +376,7 @@ def test_checkin_checkout_updates_vehicle_and_records_damage(client: TestClient)
     checkin = client.post(
         f"/prenotazioni/{booking_id}/checkin",
         headers=headers,
-        json={"km": 101, "carburante": 80, "foto_url": "https://example.test/ritiro.jpg"},
+        json={"km": 101, "carburante": 80},
     )
     assert checkin.status_code == 200
     assert checkin.json()["stato"] == "in_corso"

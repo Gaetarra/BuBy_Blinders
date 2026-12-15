@@ -98,7 +98,7 @@ class IspezioneIn(BaseModel):
     km: int | None = Field(default=None, ge=0)
     carburante: int | None = Field(default=None, ge=0, le=100)
     batteria: int | None = Field(default=None, ge=0, le=100)
-    foto_url: str | None = Field(default=None, max_length=255)
+    foto_id: int | None = None
     note: str | None = Field(default=None, max_length=500)
     danni_rilevati: bool = False
 
@@ -236,13 +236,7 @@ class ClienteRiferimento(BaseModel):
     id: int
 
 
-class CheckInOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-    id: int
-    stato: str
-    veicolo_id: int
-    foto_url: str | None = None
-    note: str | None = None
+
 
 
 class RegistrazioneIn(BaseModel):
@@ -518,7 +512,8 @@ class PrevisioneDomandaOut(BaseModel):
 
 
 class FotoOut(BaseModel):
-    """Metadati di una foto caricata. L'url serve come valore di foto_url nelle ispezioni."""
+    """Metadati di una foto caricata. Nelle ispezioni si passa ``foto_id``;
+    ``url`` (``/foto/{id}``) serve per scaricare il file dopo autorizzazione."""
     model_config = ConfigDict(from_attributes=True)
     id: int
     nome_originale: str

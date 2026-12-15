@@ -499,7 +499,7 @@ buby-rent/
 │       ├── routers/              13 moduli: auth, veicoli, prenotazioni, dashboard,
 │       │                         segnalazioni, manutenzioni, trasferimenti (+stato),
 │       │                         ispezioni, admin, analytics, foto, audit
-│       └── tests/                81 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout, export DAI, verifica email, MFA)
+│       └── tests/                85 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout, export DAI, verifica email, MFA)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node non-root)
     └── src/
@@ -564,6 +564,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - **Modulo Analytics**: KPI per sede/periodo, previsioni prezzo ML, classificazioni automatiche segnalazioni
 - Endpoint analytics: 11 route per KPI, previsioni, classificazioni con import DAI (`--analytics`)
 - **Frontend area Clienti**: 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con login/registrazione, ricerca per sede/date/categoria, prezzi da modelli predittivi, immagini veicolo a cascata (foto modello in `frontend/src/assets/foto-modelli/` → foto tipologia `/foto-tipologie/<slug>.webp` popolata di default in `import_csv.py` e `GET /veicoli/disponibili` → `placeholder.svg`), wizard segnalazioni con foto
+- **Check-in/check-out operativo con ispezioni** (backlog §9.5): la dashboard per operatore/admin espone le prenotazioni della sede in attesa di ritiro o riconsegna; il modale raccoglie km, carburante/batteria, foto (upload `POST /foto`, persistita come `foto_id`), note e danni. Fix collegato: prima il contratto accettava `foto_url` ma il servizio la scartava, ora le ispezioni conservano `foto_id` con validazione di proprietà/sede
 - **Dashboard operatore/CEO con KPI DAI**: tabelle `kpi_sede_mese` e `previsioni_domanda` (migrazione 0004) popolate dagli export DAI (`--analytics`); grafico domanda prevista con serie per sede e sezione KPI economici (ricavi, utilizzo, giorni fermo, valutazione media)
 - **Upload foto sicuro** (migrazione 0005): `POST/GET/DELETE /foto` con validazione MIME e 5 MB, nome random, autorizzazione per sede/proprietà, download sempre via API autenticata. Backend di storage intercambiabile (`services/storage.py`): filesystem locale (default, anche nei test) oppure S3-compatible — MinIO self-hosted in demo (profile compose `s3`), Cloudflare R2 in produzione — con `GET /foto/{id}` che reindirizza a un URL firmato a scadenza dopo audit. Migrazione one-off `python -m app.migra_foto_s3`; la retention purga gli oggetti orfani del bucket
 - **Audit accessi ai dati personali** (`AccessLog`): traccia export/rettifica/cancellazione GDPR, lettura clienti, upload/lettura foto; consultabile con `GET /admin/audit`; mai dati personali nei log
@@ -587,7 +588,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
 - [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
-- [x] Test automatici: 81 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente, storage S3, ricerca segnalazioni, job partizioni)
+- [x] Test automatici: 85 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente, storage S3, ricerca segnalazioni, job partizioni, ispezioni con foto)
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
 - [x] Area cliente nel frontend React (login, ricerca, prenotazione, storico, segnalazioni)
 - [ ] Completare area operatore con KPI analytics nel frontend React

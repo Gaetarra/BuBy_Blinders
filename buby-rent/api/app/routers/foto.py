@@ -37,7 +37,10 @@ def carica_foto(
 ):
     """Carica una foto (max 5 MB, JPG/PNG/WebP). Restituisce id e URL da usare in foto_url."""
     try:
-        foto = uploads.salva_foto(db, utente, file)
+        # Le foto del personale portano la sede: l'elenco filtrato per sede
+        # (e la validazione delle ispezioni) le rende visibili a chi le carica
+        sede_id = utente.sede_id if utente.ruolo == "operatore" else None
+        foto = uploads.salva_foto(db, utente, file, sede_id=sede_id)
     except uploads.ErroreUpload as errore:
         raise HTTPException(422, str(errore)) from errore
     audit.registra_accesso(

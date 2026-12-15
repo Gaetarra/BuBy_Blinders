@@ -42,7 +42,7 @@ docker compose --env-file ../.env logs -f worker
 ```bash
 # API: pytest con SQLite in memoria (senza PostgreSQL né Mailpit)
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                    # 81 test totali
+docker run --rm buby-rent-api-tests                    # 85 test totali
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 
 # In alternativa, senza Docker (da buby-rent/api/)
@@ -79,12 +79,13 @@ buby-rent/api/app/
   routers/           auth, veicoli, prenotazioni, segnalazioni, manutenzioni,
                      trasferimenti, trasferimenti_stato, ispezioni, admin,
                      analytics, foto, dashboard, audit  (14 include router, 44 endpoint)
-  tests/             69 test (conftest.py, test_api.py, test_migrazioni.py,
+  tests/             85 test (conftest.py, test_api.py, test_migrazioni.py,
                      test_import_dai.py, test_upload_audit_retention.py,
                      test_storage_s3.py, test_ricerca_segnalazioni.py, test_partizioni.py,
                      test_segnalazioni_foto.py, test_disponibilita_impegni.py,
                      test_lockout_login.py, test_export_dai.py,
-                     test_verifica_email.py, test_mfa.py)
+                     test_verifica_email.py, test_mfa.py,
+                     test_ispezioni_foto.py)
 buby-rent/frontend/  React 19 + TanStack Start (file-based routes in src/routes/)
   src/lib/api.ts     client API tipizzato
   src/lib/session.ts JWT in memoria (non localStorage)
@@ -148,7 +149,7 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 2. ~~Includere manutenzioni e trasferimenti pianificati nel calcolo disponibilità~~ Fatto (2026-12-15, `availability.ha_impegni_pianificati`); upload/conservazione sicura foto già fatto (Sprint 3).
 3. Import previsioni/KPI team DAI secondo contratto dati; pseudonimizzazione dati consegnati.
 4. Ampliare copertura test (PostgreSQL reale, concorrenza, worker/Mailpit, E2E Playwright).
-5. Completare area cliente e flussi operatore nel frontend React.
+5. ~~Completare area cliente e flussi operatore nel frontend React~~ Fatto (2026-12-15): area cliente completa (login/registrazione, veicoli, prenotazione, storico con annullamento, wizard segnalazioni con foto); operatività sede in dashboard (check-in/check-out con ispezione, foto, danni).
 6. Retention, audit nominativo accessi, verifica email, lettore IMAP/provider al posto di Mailpit.
 7. ~~MFA per operatori/admin, refresh token, blocco dopo tentativi falliti~~ Fatto (2026-12-15): TOTP + recovery code monouso per operatore/admin/CEO (segreto cifrato, in `CAMPI_CIFRATI`), refresh token in Redis, blocco 5 tentativi → 423 per 15 min.
 8. Deploy cloud con reverse proxy HTTPS e monitoraggio (Prometheus/Grafana).

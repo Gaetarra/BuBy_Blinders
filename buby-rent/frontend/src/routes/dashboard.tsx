@@ -2,8 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
-import { aggiornaUtente, createUtente, eliminaUtente, getDashboardFlotta, getFermi, getMe, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type MfaSetup, type PrevisioneDomanda, type Sede, type UtenteAdminOut } from "@/lib/api";
+import { AlertTriangle, CalendarClock, Car, ClipboardCheck, Euro, LayoutDashboard, LogOut, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
+import { aggiornaUtente, checkinPrenotazione, checkoutPrenotazione, createUtente, eliminaUtente, getDashboardFlotta, getFermi, getMe, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, setStatoVeicolo, uploadFoto, type DashboardFlotta, type FermoVeicolo, type IspezioneIn, type KpiRiepilogoSede, type MfaSetup, type PrenotazioneOut, type PrevisioneDomanda, type Sede, type UtenteAdminOut } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
 import { demoDomanda, demoFermi, demoFlotta, demoKpiRiepilogo, SEDI } from "@/lib/demo";
 import { nomeVeicolo, RUOLO, specificheVeicolo, STATO_PREN, STATO_VEICOLO, TIPO } from "@/lib/labels";
@@ -137,6 +137,61 @@ function Dashboard() {
     mutationFn: (password: string) => mfaDisable(session!.token, password),
     onSuccess: () => { setMfaPassword(""); setMfaError(null); qc.invalidateQueries({ queryKey: ["security"] }); },
     onError: (e: Error) => setMfaError(e.message),
+  });
+
+  // --- Operatività sede: check-in/check-out con ispezione (backlog §9.5) ---
+  const puoOperativita = !!session && ["operatore", "admin"].includes(session.user.ruolo);
+  const prenotazioniOperative = (flotta.data?.prenotazioni ?? []).filter((p) =>
+    ["richiesta", "confermata", "in_corso"].includes(p.stato));
+  const [azione, setAzione] = useState<{ p: PrenotazioneOut; fase: "ritiro" | "riconsegna" } | null>(null);
+  const [formIspezione, setFormIspezione] = useState({
+    km: "", livello: "", fotoId: null as number | null, fotoNome: "", note: "", danni: false,
+  });
+  const [erroreIspezione, setErroreIspezione] = useState<string | null>(null);
+  const veicoloAzione = azione ? flotta.data?.veicoli.find((v) => v.id === azione.p.veicolo_id) : undefined;
+  const isEbikeAzione = veicoloAzione?.tipo === "ebike";
+
+  function apriAzione(p: PrenotazioneOut, fase: "ritiro" | "riconsegna") {
+    const v = flotta.data?.veicoli.find((x) => x.id === p.veicolo_id);
+    setErroreIspezione(null);
+    setFormIspezione({
+      km: v ? String(v.km) : "", livello: "", fotoId: null, fotoNome: "", note: "", danni: false,
+    });
+    setAzione({ p, fase });
+  }
+
+  async function handleFotoIspezione(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file || !session) return;
+    setErroreIspezione(null);
+    try {
+      const caricata = await uploadFoto(session.token, file);
+      setFormIspezione((prev) => ({ ...prev, fotoId: caricata.id, fotoNome: caricata.nome_originale }));
+    } catch (err) {
+      setErroreIspezione(err instanceof Error ? err.message : "Upload foto non riuscito");
+    }
+  }
+
+  const ispezioneMut = useMutation({
+    mutationFn: async () => {
+      if (!azione || !session) throw new Error("Azione non valida");
+      const livello = formIspezione.livello === "" ? null : Number(formIspezione.livello);
+      const payload: IspezioneIn = {
+        km: formIspezione.km === "" ? null : Number(formIspezione.km),
+        ...(isEbikeAzione ? { batteria: livello } : { carburante: livello }),
+        foto_id: formIspezione.fotoId,
+        note: formIspezione.note || null,
+        danni_rilevati: azione.fase === "riconsegna" ? formIspezione.danni : false,
+      };
+      return azione.fase === "ritiro"
+        ? checkinPrenotazione(session.token, azione.p.id, payload)
+        : checkoutPrenotazione(session.token, azione.p.id, payload);
+    },
+    onSuccess: () => {
+      setAzione(null);
+      qc.invalidateQueries({ queryKey: ["flotta"] });
+    },
+    onError: (e: Error) => setErroreIspezione(e.message),
   });
 
   // --- Gestione utenti (solo admin): elenco, creazione operatori, cambio ruolo ---
@@ -542,6 +597,122 @@ function Dashboard() {
               )}
             </Card>
           </section>
+        )}
+
+        {puoOperativita && (
+          <section id="operativita" className="mt-6">
+            <Card title="Operatività sede" subtitle="Check-in e check-out con ispezione e foto" icon={ClipboardCheck}>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                    <tr><th className="pb-3">Veicolo</th><th className="pb-3">Periodo</th><th className="pb-3">Stato</th><th className="pb-3 text-right">Azione</th></tr>
+                  </thead>
+                  <tbody>
+                    {prenotazioniOperative.map((p) => {
+                      const v = data?.veicoli.find((x) => x.id === p.veicolo_id);
+                      const inArrivo = p.stato === "richiesta" || p.stato === "confermata";
+                      return (
+                        <tr key={p.id} className="border-t">
+                          <td className="py-3 font-semibold">{v?.targa ?? `#${p.veicolo_id}`}</td>
+                          <td className="py-3 text-muted-foreground">{fmt(p.inizio)} → {fmt(p.fine)}</td>
+                          <td className="py-3"><span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">{STATO_PREN[p.stato] ?? p.stato}</span></td>
+                          <td className="py-3 text-right">
+                            <button type="button" onClick={() => apriAzione(p, inArrivo ? "ritiro" : "riconsegna")}
+                              className="rounded-lg bg-gradient-brand px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-glow transition hover:brightness-110">
+                              {inArrivo ? "Check-in" : "Check-out"}
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                {prenotazioniOperative.length === 0 && (
+                  <p className="py-4 text-center text-sm text-muted-foreground">Nessuna prenotazione in attesa di check-in o check-out per questa sede.</p>
+                )}
+              </div>
+            </Card>
+          </section>
+        )}
+
+        {azione && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label={azione.fase === "ritiro" ? "Check-in prenotazione" : "Check-out prenotazione"}
+          >
+            <form
+              onSubmit={(e) => { e.preventDefault(); ispezioneMut.mutate(); }}
+              className="w-full max-w-md space-y-4 rounded-2xl border bg-card p-5 shadow-card"
+            >
+              <div>
+                <h3 className="font-semibold">{azione.fase === "ritiro" ? "Check-in (ritiro)" : "Check-out (riconsegna)"}</h3>
+                <p className="text-xs text-muted-foreground">
+                  {veicoloAzione?.targa ?? `#${azione.p.veicolo_id}`} · {fmt(azione.p.inizio)} → {fmt(azione.p.fine)}
+                </p>
+              </div>
+              <label className="block text-sm">
+                <span className="mb-1 block text-xs font-medium text-muted-foreground">Chilometri</span>
+                <input
+                  type="number" min={0} required value={formIspezione.km}
+                  onChange={(e) => setFormIspezione((prev) => ({ ...prev, km: e.target.value }))}
+                  aria-label="Chilometri" className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+              </label>
+              <label className="block text-sm">
+                <span className="mb-1 block text-xs font-medium text-muted-foreground">
+                  {isEbikeAzione ? "Batteria (%)" : "Carburante (%)"}
+                </span>
+                <input
+                  type="number" min={0} max={100} value={formIspezione.livello}
+                  onChange={(e) => setFormIspezione((prev) => ({ ...prev, livello: e.target.value }))}
+                  aria-label={isEbikeAzione ? "Batteria" : "Carburante"} className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+              </label>
+              <div className="text-sm">
+                <span className="mb-1 block text-xs font-medium text-muted-foreground">Foto ispezione (facoltativa)</span>
+                <input
+                  type="file" accept="image/*" onChange={handleFotoIspezione}
+                  aria-label="Foto ispezione" className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+                {formIspezione.fotoNome && (
+                  <p className="mt-1 text-xs text-muted-foreground">Allegata: {formIspezione.fotoNome}</p>
+                )}
+              </div>
+              <label className="block text-sm">
+                <span className="mb-1 block text-xs font-medium text-muted-foreground">Note</span>
+                <textarea
+                  rows={2} value={formIspezione.note}
+                  onChange={(e) => setFormIspezione((prev) => ({ ...prev, note: e.target.value }))}
+                  aria-label="Note ispezione" className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+              </label>
+              {azione.fase === "riconsegna" && (
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox" checked={formIspezione.danni}
+                    onChange={(e) => setFormIspezione((prev) => ({ ...prev, danni: e.target.checked }))}
+                    aria-label="Danni rilevati"
+                  />
+                  Danni rilevati alla riconsegna
+                </label>
+              )}
+              {erroreIspezione && (
+                <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">{erroreIspezione}</p>
+              )}
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setAzione(null)}
+                  className="flex-1 rounded-lg border px-3 py-2 text-sm font-semibold transition hover:bg-accent">
+                  Annulla
+                </button>
+                <button type="submit" disabled={ispezioneMut.isPending}
+                  className="flex-1 rounded-lg bg-gradient-brand px-3 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-50">
+                  {ispezioneMut.isPending ? "Invio…" : azione.fase === "ritiro" ? "Conferma check-in" : "Conferma check-out"}
+                </button>
+              </div>
+            </form>
+          </div>
         )}
 
         {session.user.ruolo === "admin" && (

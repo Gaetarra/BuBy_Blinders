@@ -214,6 +214,41 @@ export const createPrenotazione = (
 
 export const getMyPrenotazioni = (t: string) => request<PrenotazioneOut[]>("/prenotazioni", t);
 
+// --- Ispezioni di check-in/check-out (backlog §9.5) ---
+export type IspezioneIn = {
+  km?: number | null;
+  carburante?: number | null;
+  batteria?: number | null;
+  foto_id?: number | null;
+  note?: string | null;
+  danni_rilevati?: boolean;
+};
+export type IspezioneOut = {
+  id: number;
+  prenotazione_id: number;
+  fase: string;
+  km: number | null;
+  carburante: number | null;
+  batteria: number | null;
+  foto_id: number | null;
+  note: string | null;
+  creato_il: string;
+};
+export const checkinPrenotazione = (t: string, id: number, dati: IspezioneIn) =>
+  request<PrenotazioneOut>(`/prenotazioni/${id}/checkin`, t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+export const checkoutPrenotazione = (t: string, id: number, dati: IspezioneIn) =>
+  request<PrenotazioneOut>(`/prenotazioni/${id}/checkout`, t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+export const getIspezioni = (t: string, id: number) =>
+  request<IspezioneOut[]>(`/prenotazioni/${id}/ispezioni`, t);
+
 export const annullaPrenotazione = (t: string, id: number) =>
   request<PrenotazioneOut>(`/prenotazioni/${id}/annulla`, t, { method: "POST" });
 

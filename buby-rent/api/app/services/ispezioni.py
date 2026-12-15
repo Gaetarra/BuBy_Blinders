@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..models import (
+    Foto,
     Ispezione,
     Prenotazione,
     Segnalazione,
@@ -12,6 +13,30 @@ from ..models import (
     STATI_ATTIVI,
 )
 from ..schemas import IspezioneIn
+
+
+def _risolvi_foto(
+    db: Session, utente: Utente, foto_id: int | None, veicolo: Veicolo
+) -> int | None:
+    """Valida la foto allegata all'ispezione (backlog §9.5: prima foto_url
+    era accettata dal contratto e scartata dal servizio).
+
+    Regole: la foto deve esistere; chi la allega deve essere l'uploadante,
+    un admin, oppure la foto deve essere della sede del veicolo. Le foto
+    caricate dai clienti (sede NULL) non sono allegabili da operatori.
+    """
+    if foto_id is None:
+        return None
+    foto = db.get(Foto, foto_id)
+    if foto is None:
+        raise ValueError("Foto non trovata")
+    if foto.caricata_da_id == utente.id:
+        return foto.id
+    if utente.ruolo == "admin":
+        return foto.id
+    if foto.sede_id is not None and foto.sede_id == veicolo.sede_id:
+        return foto.id
+    raise ValueError("Foto non autorizzata per questa sede")
 
 
 def _adesso() -> datetime:
@@ -76,6 +101,7 @@ def checkin_prenotazione(
             km=dati.km,
             carburante=dati.carburante,
             batteria=dati.batteria,
+            foto_id=_risolvi_foto(db, utente, dati.foto_id, veicolo),
             note=dati.note,
         )
     )
@@ -126,6 +152,7 @@ def checkout_prenotazione(
             km=dati.km,
             carburante=dati.carburante,
             batteria=dati.batteria,
+            foto_id=_risolvi_foto(db, utente, dati.foto_id, veicolo),
             note=dati.note,
         )
     )
