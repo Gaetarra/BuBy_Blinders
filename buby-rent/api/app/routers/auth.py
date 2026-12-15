@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import json
 import secrets
 
 import jwt
@@ -15,8 +16,9 @@ from ..config import settings
 from ..crypto import blind_index
 from ..database import get_db
 from ..email_uscita import accoda_email
-from ..deps import utente_corrente
+from ..deps import richiedi_ruoli, utente_corrente
 from ..services import audit
+from ..services import mfa as mfa_service
 from ..services.audit import CANCELLAZIONE_GDPR, EXPORT_GDPR, RETTIFICA_GDPR
 from ..models import STATI_ATTIVI, Cliente, Prenotazione, Utente
 from ..schemas import (
@@ -24,6 +26,11 @@ from ..schemas import (
     ClienteDati,
     EsportazioneDati,
     LogoutOut,
+    MfaDisableIn,
+    MfaEnableIn,
+    MfaEnableOut,
+    MfaLoginIn,
+    MfaSetupOut,
     PrenotazioneOut,
     RefreshTokenIn,
     RegistrazioneIn,
@@ -51,6 +58,8 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 # la chiave vive in Redis con TTL, mai l'email in chiaro (usa il blind index).
 LIMITE_TENTATIVI_LOGIN = 5
 BLOCCO_LOGIN_SECONDS = 15 * 60
+# Validità della challenge MFA tra login e secondo fattore
+MFA_CHALLENGE_SECONDS = 5 * 60
 
 
 def _chiave_login(username: str) -> str:
@@ -162,7 +171,9 @@ async def resend_verification(
     db.commit()
 
 
-@router.post("/login", response_model=Token)
+# Senza response_model: con MFA attivo la risposta è {mfa_required, challenge},
+# altrimenti il Token ordinario (il frontend distingue per presenza di access_token).
+@router.post("/login")
 async def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     redis = await get_redis()
     chiave = _chiave_login(form.username)
@@ -183,11 +194,99 @@ async def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depen
             401, "Email o password errate", headers={"WWW-Authenticate": "Bearer"}
         )
     await redis.delete(chiave)  # accesso riuscito: azzera il contatore
+
+    # MFA attivo (backlog §9.7): il login si ferma qui e restituisce una
+    # challenge monouso; i token arrivano solo da POST /auth/login/mfa.
+    if utente.mfa_attiva and utente.mfa_secret:
+        challenge = secrets.token_urlsafe(32)
+        await redis.setex(f"buby:mfa:{challenge}", MFA_CHALLENGE_SECONDS, str(utente.id))
+        return {"mfa_required": True, "challenge": challenge}
+
     refresh_token = await genera_refresh_token()
     await salva_refresh_token(utente.id, refresh_token)
     # Restituisce sia access token che refresh token
     # Il frontend deve salvare il refresh_token in memoria (non localStorage)
     return Token(access_token=crea_token(utente.id, utente.ruolo), refresh_token=refresh_token)
+
+
+@router.post("/login/mfa", response_model=Token)
+async def login_mfa(dati: MfaLoginIn, db: Session = Depends(get_db)):
+    """Secondo fattore: verifica la challenge del login e il codice TOTP/recovery."""
+    redis = await get_redis()
+    chiave = f"buby:mfa:{dati.challenge}"
+    utente_id = await redis.get(chiave)
+    if utente_id is None:
+        raise HTTPException(401, "Sessione di verifica MFA scaduta o non valida")
+    await redis.delete(chiave)  # one-shot
+    utente = db.get(Utente, int(utente_id))
+    if utente is None or not utente.mfa_attiva or not utente.mfa_secret:
+        raise HTTPException(401, "MFA non attivo per questo utente")
+
+    if not mfa_service.codice_valido(utente.mfa_secret, dati.code):
+        nuovo_json = None
+        ok, nuovo_json = mfa_service.verifica_recovery(utente.mfa_recovery, dati.code)
+        if not ok:
+            raise HTTPException(401, "Codice non valido")
+        utente.mfa_recovery = nuovo_json  # recovery code consumato
+        db.commit()
+
+    refresh_token = await genera_refresh_token()
+    await salva_refresh_token(utente.id, refresh_token)
+    return Token(access_token=crea_token(utente.id, utente.ruolo), refresh_token=refresh_token)
+
+
+# --- MFA: configurazione per operatori/admin/CEO (backlog §9.7) ---
+RUOLI_MFA = ("operatore", "admin", "ceo")
+
+
+@router.post("/mfa/setup", response_model=MfaSetupOut)
+def mfa_setup(
+    utente: Utente = Depends(richiedi_ruoli(*RUOLI_MFA)),
+    db: Session = Depends(get_db),
+):
+    """Genera il segreto TOTP e la URI otpauth per l'app authenticator."""
+    secret = mfa_service.nuovo_secret()
+    utente.mfa_secret = secret
+    utente.mfa_attiva = False
+    utente.mfa_recovery = None
+    db.commit()
+    return MfaSetupOut(
+        secret=secret,
+        otpauth_uri=mfa_service.otpauth_uri(secret, f"id-{utente.id}"),
+    )
+
+
+@router.post("/mfa/enable", response_model=MfaEnableOut)
+def mfa_enable(
+    dati: MfaEnableIn,
+    utente: Utente = Depends(richiedi_ruoli(*RUOLI_MFA)),
+    db: Session = Depends(get_db),
+):
+    """Conferma con un codice TOTP e attiva il MFA; restituisce i recovery code."""
+    if not utente.mfa_secret:
+        raise HTTPException(409, "Eseguire prima POST /auth/mfa/setup")
+    if not mfa_service.codice_valido(utente.mfa_secret, dati.code):
+        raise HTTPException(422, "Codice non valido")
+    codici, hash_ = mfa_service.nuovi_recovery_codici()
+    utente.mfa_attiva = True
+    utente.mfa_recovery = json.dumps(hash_)
+    db.commit()
+    return MfaEnableOut(recovery_codes=codici)
+
+
+@router.post("/mfa/disable", status_code=204)
+def mfa_disable(
+    dati: MfaDisableIn,
+    utente: Utente = Depends(richiedi_ruoli(*RUOLI_MFA)),
+    db: Session = Depends(get_db),
+):
+    """Disattiva il MFA; richiede la password corrente."""
+    if not verify_password(dati.password, utente.password_hash):
+        raise HTTPException(401, "Password non corretta")
+    utente.mfa_attiva = False
+    utente.mfa_secret = None
+    utente.mfa_recovery = None
+    db.commit()
 
 
 @router.post("/refresh", response_model=Token)

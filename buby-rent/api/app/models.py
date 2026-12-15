@@ -457,6 +457,15 @@ class Utente(Base):
     privacy_accettata_il: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     email_verificata_il: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
 
+    # MFA TOTP per operatori/admin/CEO (backlog §9.7): il segreto è materiale di
+    # credenziale → cifrato (StringaCifrata) e incluso in rotate_keys.CAMPI_CIFRATI.
+    # mfa_recovery conserva gli hash bcrypt dei recovery code monouso (JSON).
+    mfa_secret: Mapped[Optional[str]] = mapped_column(StringaCifrata, nullable=True)
+    mfa_attiva: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("false"), nullable=False
+    )
+    mfa_recovery: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+
     @property
     def email_verificata(self) -> bool:
         """True se l'indirizzo email è stato confermato via link (backlog §9.6)."""

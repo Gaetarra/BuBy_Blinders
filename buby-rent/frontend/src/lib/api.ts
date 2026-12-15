@@ -26,7 +26,7 @@ export type Prenotazione = {
   assistenza_stradale?: boolean;
   km_illimitati?: boolean;
 };
-export type Utente = { id: number; email: string; ruolo: string; cliente_id: number | null; sede_id: number | null };
+export type Utente = { id: number; email: string; ruolo: string; cliente_id: number | null; sede_id: number | null; mfa_attiva?: boolean };
 export type DashboardFlotta = {
   sede_id: number | null;
   veicoli_totali: number;
@@ -91,16 +91,55 @@ async function request<T>(path: string, token: string | null, init: RequestInit 
   return res.json();
 }
 
-/** OAuth2 password flow: returns a JWT access token. */
-export async function loginApi(email: string, password: string): Promise<string> {
+export type LoginResponse = {
+  access_token?: string;
+  refresh_token?: string;
+  /** Presente quando l'utente ha il MFA attivo: serve il secondo fattore. */
+  mfa_required?: boolean;
+  challenge?: string;
+};
+
+/** OAuth2 password flow completo (gestisce anche il passo MFA). */
+export async function loginRaw(email: string, password: string): Promise<LoginResponse> {
   const form = new URLSearchParams({ username: email, password });
-  const data = await request<{ access_token: string }>("/auth/login", null, {
+  return request<LoginResponse>("/auth/login", null, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: form,
   });
+}
+
+/** OAuth2 password flow: returns a JWT access token. */
+export async function loginApi(email: string, password: string): Promise<string> {
+  const data = await loginRaw(email, password);
+  if (data.mfa_required || !data.access_token) {
+    throw new ApiError(428, "MFA richiesto: usa il flusso a due fattori");
+  }
   return data.access_token;
 }
+
+/** Secondo fattore MFA: challenge del login + codice TOTP o recovery. */
+export const loginMfa = (challenge: string, code: string) =>
+  request<{ access_token: string; refresh_token: string }>("/auth/login/mfa", null, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ challenge, code }),
+  });
+
+export type MfaSetup = { secret: string; otpauth_uri: string };
+export const mfaSetup = (t: string) => request<MfaSetup>("/auth/mfa/setup", t, { method: "POST" });
+export const mfaEnable = (t: string, code: string) =>
+  request<{ recovery_codes: string[] }>("/auth/mfa/enable", t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code }),
+  });
+export const mfaDisable = (t: string, password: string) =>
+  request<void>("/auth/mfa/disable", t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
 
 /** Register a new client. */
 export async function registerApi(nome: string, email: string, password: string, tipo: string = "privato"): Promise<Utente> {

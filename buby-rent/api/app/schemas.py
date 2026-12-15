@@ -268,12 +268,46 @@ class UtenteOut(BaseModel):
     cliente_id: int | None
     sede_id: int | None
     email_verificata: bool = False
+    mfa_attiva: bool = False
 
 
 class TokenVerificaIn(BaseModel):
     """Token del link di verifica email ricevuto dal cliente."""
 
     token: str = Field(min_length=16, max_length=128)
+
+
+class MfaSetupOut(BaseModel):
+    """Segreto TOTP da configurare nell'app authenticator."""
+
+    secret: str
+    otpauth_uri: str
+
+
+class MfaEnableIn(BaseModel):
+    """Codice TOTP per attivare il MFA."""
+
+    code: str = Field(min_length=6, max_length=6)
+
+
+class MfaDisableIn(BaseModel):
+    """Password corrente per disattivare il MFA."""
+
+    password: str = Field(min_length=1, max_length=128)
+
+
+class MfaLoginIn(BaseModel):
+    """Challenge del login + codice TOTP o recovery."""
+
+    challenge: str = Field(min_length=16, max_length=128)
+    # 6 cifre per il TOTP; i recovery code sono "xxxxxxxx-xxxxxxxx" (17 caratteri)
+    code: str = Field(min_length=6, max_length=24)
+
+
+class MfaEnableOut(BaseModel):
+    """Recovery code in chiaro: mostrati una sola volta, poi mai più."""
+
+    recovery_codes: list[str]
 
 
 class Token(BaseModel):

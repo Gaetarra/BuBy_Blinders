@@ -2,8 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Search, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
-import { aggiornaUtente, createUtente, eliminaUtente, getDashboardFlotta, getFermi, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type PrevisioneDomanda, type Sede, type UtenteAdminOut } from "@/lib/api";
+import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
+import { aggiornaUtente, createUtente, eliminaUtente, getDashboardFlotta, getFermi, getMe, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type MfaSetup, type PrevisioneDomanda, type Sede, type UtenteAdminOut } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
 import { demoDomanda, demoFermi, demoFlotta, SEDI } from "@/lib/demo";
 import { nomeVeicolo, RUOLO, specificheVeicolo, STATO_PREN, STATO_VEICOLO, TIPO } from "@/lib/labels";
@@ -103,6 +103,40 @@ function Dashboard() {
     const err = flotta.error as { status?: number } | null;
     if (err?.status === 401) { clearSession(); navigate({ to: "/" }); }
   }, [flotta.error, navigate]);
+
+  // --- Sicurezza account: MFA TOTP per personale (backlog §9.7) ---
+  const isStaffMfa = !!session && ["operatore", "admin", "ceo"].includes(session.user.ruolo);
+  const security = useQuery({
+    queryKey: ["security", session?.token],
+    enabled: isStaffMfa && !session?.demo,
+    queryFn: () => getMe(session!.token),
+  });
+  const [mfaSetupData, setMfaSetupData] = useState<MfaSetup | null>(null);
+  const [mfaCode, setMfaCode] = useState("");
+  const [mfaPassword, setMfaPassword] = useState("");
+  const [mfaRecovery, setMfaRecovery] = useState<string[] | null>(null);
+  const [mfaError, setMfaError] = useState<string | null>(null);
+  const setupMut = useMutation({
+    mutationFn: () => mfaSetup(session!.token),
+    onSuccess: (d) => { setMfaSetupData(d); setMfaError(null); },
+    onError: (e: Error) => setMfaError(e.message),
+  });
+  const enableMut = useMutation({
+    mutationFn: (code: string) => mfaEnable(session!.token, code),
+    onSuccess: (d) => {
+      setMfaRecovery(d.recovery_codes);
+      setMfaSetupData(null);
+      setMfaCode("");
+      setMfaError(null);
+      qc.invalidateQueries({ queryKey: ["security"] });
+    },
+    onError: (e: Error) => setMfaError(e.message),
+  });
+  const disableMut = useMutation({
+    mutationFn: (password: string) => mfaDisable(session!.token, password),
+    onSuccess: () => { setMfaPassword(""); setMfaError(null); qc.invalidateQueries({ queryKey: ["security"] }); },
+    onError: (e: Error) => setMfaError(e.message),
+  });
 
   // --- Gestione utenti (solo admin): elenco, creazione operatori, cambio ruolo ---
   const daAdmin = session?.user.ruolo === "admin";
@@ -436,6 +470,78 @@ function Dashboard() {
             </div>
           </Card>
         </section>
+
+        {isStaffMfa && (
+          <section id="sicurezza" className="mt-6">
+            <Card title="Sicurezza account" subtitle="Autenticazione a due fattori (TOTP) per il personale" icon={ShieldCheck}>
+              {security.data?.mfa_attiva ? (
+                <div className="space-y-4">
+                  <p className="text-sm">
+                    MFA <strong>attivo</strong>: al login è richiesto il codice della tua app authenticator.
+                  </p>
+                  {mfaRecovery && (
+                    <div className="rounded-lg border border-warning/30 bg-warning/8 p-3 text-sm">
+                      <p className="font-semibold">Recovery code monouso: salvali ora, non saranno mostrati di nuovo.</p>
+                      <pre className="mt-2 overflow-x-auto text-xs">{mfaRecovery.join("\n")}</pre>
+                      <button type="button" onClick={() => setMfaRecovery(null)} className="mt-2 text-xs underline">
+                        Ho salvato i codici
+                      </button>
+                    </div>
+                  )}
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      type="password" value={mfaPassword} onChange={(e) => setMfaPassword(e.target.value)}
+                      aria-label="Password corrente per disattivare il MFA" placeholder="Password corrente"
+                      className="rounded-lg border bg-background px-3 py-2 text-sm"
+                    />
+                    <button
+                      type="button" onClick={() => disableMut.mutate(mfaPassword)}
+                      disabled={disableMut.isPending || !mfaPassword}
+                      className="rounded-lg border px-3 py-2 text-sm font-semibold text-destructive transition hover:bg-destructive/10 disabled:opacity-50"
+                    >
+                      Disattiva MFA
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <p className="text-sm">
+                    MFA non attivo. Attivalo con un'app authenticator: al login verrà richiesto il codice a 6 cifre.
+                  </p>
+                  {mfaError && <p className="rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">{mfaError}</p>}
+                  {mfaSetupData ? (
+                    <div className="space-y-3">
+                      <p className="text-xs text-muted-foreground">1. Aggiungi l'account alla tua app authenticator (URI otpauth):</p>
+                      <pre className="overflow-x-auto rounded-lg bg-muted p-3 text-xs">{mfaSetupData.otpauth_uri}</pre>
+                      <p className="text-xs text-muted-foreground">2. Conferma con un codice a 6 cifre generato dall'app:</p>
+                      <div className="flex flex-wrap gap-2">
+                        <input
+                          type="text" inputMode="numeric" maxLength={6} value={mfaCode}
+                          onChange={(e) => setMfaCode(e.target.value)} aria-label="Codice MFA di conferma" placeholder="123456"
+                          className="rounded-lg border bg-background px-3 py-2 text-sm"
+                        />
+                        <button
+                          type="button" onClick={() => enableMut.mutate(mfaCode)}
+                          disabled={enableMut.isPending || mfaCode.length !== 6}
+                          className="rounded-lg bg-gradient-brand px-3 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-50"
+                        >
+                          Conferma e attiva
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type="button" onClick={() => setupMut.mutate()} disabled={setupMut.isPending}
+                      className="rounded-lg bg-gradient-brand px-3 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-50"
+                    >
+                      Attiva MFA
+                    </button>
+                  )}
+                </div>
+              )}
+            </Card>
+          </section>
+        )}
 
         {session.user.ruolo === "admin" && (
           <section id="utenti" className="mt-6">

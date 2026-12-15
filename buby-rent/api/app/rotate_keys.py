@@ -13,7 +13,10 @@ from sqlalchemy.orm.attributes import flag_modified
 from .database import SessionLocal
 from .models import Cliente, Utente
 
-CAMPI_CIFRATI = ((Cliente, ("nome", "email")), (Utente, ("email",)))
+CAMPI_CIFRATI = (
+    (Cliente, ("nome", "email")),
+    (Utente, ("email", "mfa_secret")),
+)
 
 
 def ruota(db: Session) -> int:

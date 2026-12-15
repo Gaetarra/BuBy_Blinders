@@ -89,7 +89,7 @@ def test_resend_genera_un_token_nuovo(client: TestClient):
             "accetta_privacy": True,
         },
     )
-    primo = asyncio.run(_token_corrente())
+    prima = set(asyncio.run(_chiavi()))
     token_login = client.post(
         "/auth/login",
         data={"username": "resend@example.test", "password": "password123"},
@@ -100,8 +100,11 @@ def test_resend_genera_un_token_nuovo(client: TestClient):
         headers={"Authorization": f"Bearer {token_login}"},
     )
     assert resend.status_code == 204
-    secondo = asyncio.run(_token_corrente())
-    assert secondo != primo
+    dopo = set(asyncio.run(_chiavi()))
+    nuovi = dopo - prima
+    assert len(nuovi) == 1
+    secondo = nuovi.pop()[len(PREFIX):]
+    assert secondo != prima.pop()[len(PREFIX):]
 
     # il vecchio token è ancora valido fino alla scadenza (non revocato dal resend)
     assert client.post("/auth/verifica-email", json={"token": secondo}).status_code == 204

@@ -14,7 +14,7 @@ Fonti di verità, in ordine: questo file per i vincoli operativi, il codice in `
 
 ## 2. Avvio e comandi
 
-Tutti i comandi Docker si eseguono da `buby-rent/`. **Il file `.env` è nella root del repository, non in `buby-rent/`.**
+I comandi del runtime container si eseguono da `buby-rent/`. **In questo ambiente lo stack gira su podman** (`podman compose` / `podman-compose`, build con `podman build`): i comandi `docker` equivalents funzionano solo con il daemon docker attivo e isolato dallo stack podman (daemon e volumi separati). **Il file `.env` è nella root del repository, non in `buby-rent/`.**
 
 ```bash
 cd buby-rent
@@ -42,7 +42,7 @@ docker compose --env-file ../.env logs -f worker
 ```bash
 # API: pytest con SQLite in memoria (senza PostgreSQL né Mailpit)
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                    # 69 test totali
+docker run --rm buby-rent-api-tests                    # 81 test totali
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 
 # In alternativa, senza Docker (da buby-rent/api/)
@@ -82,7 +82,8 @@ buby-rent/api/app/
                      test_import_dai.py, test_upload_audit_retention.py,
                      test_storage_s3.py, test_ricerca_segnalazioni.py, test_partizioni.py,
                      test_segnalazioni_foto.py, test_disponibilita_impegni.py,
-                     test_lockout_login.py)
+                     test_lockout_login.py, test_export_dai.py,
+                     test_verifica_email.py, test_mfa.py)
 buby-rent/frontend/  React 19 + TanStack Start (file-based routes in src/routes/)
   src/lib/api.ts     client API tipizzato
   src/lib/session.ts JWT in memoria (non localStorage)
@@ -148,7 +149,7 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 4. Ampliare copertura test (PostgreSQL reale, concorrenza, worker/Mailpit, E2E Playwright).
 5. Completare area cliente e flussi operatore nel frontend React.
 6. Retention, audit nominativo accessi, verifica email, lettore IMAP/provider al posto di Mailpit.
-7. MFA per operatori/admin (resta da fare); refresh token fatto; blocco dopo tentativi falliti fatto (2026-12-15, Redis, 5 tentativi → 423 per 15 min).
+7. ~~MFA per operatori/admin, refresh token, blocco dopo tentativi falliti~~ Fatto (2026-12-15): TOTP + recovery code monouso per operatore/admin/CEO (segreto cifrato, in `CAMPI_CIFRATI`), refresh token in Redis, blocco 5 tentativi → 423 per 15 min.
 8. Deploy cloud con reverse proxy HTTPS e monitoraggio (Prometheus/Grafana).
 
 ## 10. Definition of done

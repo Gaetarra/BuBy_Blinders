@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, ShieldCheck } from "lucide-react";
-import { getMe, loginApi, API_URL } from "@/lib/api";
+import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, ShieldCheck, Smartphone } from "lucide-react";
+import { getMe, loginMfa, loginRaw, API_URL } from "@/lib/api";
 import { readSession, saveSession } from "@/lib/session";
 import { demoUser } from "@/lib/demo";
 
@@ -26,6 +26,8 @@ function LoginPage() {
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [challenge, setChallenge] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState("");
 
   useEffect(() => {
     if (readSession()) navigate({ to: "/dashboard" });
@@ -36,12 +38,33 @@ function LoginPage() {
     setError(null);
     setLoading(true);
     try {
-      const token = await loginApi(email.trim(), password);
-      const user = await getMe(token);
-      saveSession({ token, user });
+      const body = await loginRaw(email.trim(), password);
+      if (body.mfa_required && body.challenge) {
+        setChallenge(body.challenge);
+        return;
+      }
+      if (!body.access_token) throw new Error("Risposta di accesso non valida");
+      const user = await getMe(body.access_token);
+      saveSession({ token: body.access_token, user });
       navigate({ to: "/dashboard" });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Accesso non riuscito");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function onSubmitMfa(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    try {
+      const body = await loginMfa(challenge!, mfaCode.trim());
+      const user = await getMe(body.access_token);
+      saveSession({ token: body.access_token, user });
+      navigate({ to: "/dashboard" });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Codice non valido");
     } finally {
       setLoading(false);
     }
@@ -82,8 +105,39 @@ function LoginPage() {
             <span className="font-display text-xl font-semibold">Buby Rent</span>
           </div>
           <h2 className="text-3xl font-semibold">Accedi</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Usa le credenziali aziendali fornite dall'amministratore.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {challenge
+              ? "Inserisci il codice a 6 cifre dalla tua app authenticator (o un recovery code)."
+              : "Usa le credenziali aziendali fornite dall'amministratore."}
+          </p>
 
+          {challenge ? (
+            <form onSubmit={onSubmitMfa} className="mt-8 space-y-5">
+              <Field label="Codice MFA" icon={<Smartphone className="h-4 w-4" />}>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  required
+                  minLength={6}
+                  maxLength={24}
+                  value={mfaCode}
+                  onChange={(e) => setMfaCode(e.target.value)}
+                  placeholder="123456"
+                  className="h-full w-full bg-transparent outline-none placeholder:text-muted-foreground/60"
+                />
+              </Field>
+              {error && <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2.5 text-sm text-destructive">{error}</div>}
+              <button type="submit" disabled={loading}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60">
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Verifica <ArrowRight className="h-4 w-4" /></>}
+              </button>
+              <button type="button" onClick={() => { setChallenge(null); setMfaCode(""); setError(null); }}
+                className="h-11 w-full rounded-lg border font-semibold text-sm transition hover:bg-accent">
+                Torna alle credenziali
+              </button>
+            </form>
+          ) : (
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <Field label="Email aziendale" icon={<Mail className="h-4 w-4" />}>
               <input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)}
@@ -106,6 +160,7 @@ function LoginPage() {
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Accedi <ArrowRight className="h-4 w-4" /></>}
             </button>
           </form>
+          )}
 
           <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
             <span className="h-px flex-1 bg-border" /> oppure <span className="h-px flex-1 bg-border" />
