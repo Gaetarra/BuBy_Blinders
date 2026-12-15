@@ -21,6 +21,10 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file ../.en
 - API: http://localhost:8000 — OpenAPI interattiva su `/docs`
 - Health: http://localhost:8000/health · Mailpit: http://localhost:8025 · pgAdmin (sola lettura): http://localhost:8080
 
+**Email**: in dev/demo la coda finisce su **Mailpit** (UI su `:8025`, offline e riproducibile).
+In produzione valorizza `SMTP_*`/`MAIL_FROM` verso un provider reale (SPF/DKIM/DMARC, DPA):
+stesso codice, nessuna modifica. Il lettore IMAP in entrata è fuori scope salvo requisito esplicito.
+
 ### Produzione
 
 ```bash
@@ -235,7 +239,7 @@ buby-rent/
 ## Da fare (sviluppi futuri)
 
 - [x] Componenti React di upload foto nel wizard segnalazioni (upload via `POST /foto`, allegato con `foto_ids`, tabella `segnalazione_foto`)
-- [x] Verifica email al registro (link via coda email, token Redis 24h); resta da fare il provider SMTP reale al posto di Mailpit
+- [x] Verifica email al registro (link via coda email, token Redis 24h); provider SMTP in produzione = solo configurazione (`SMTP_*`, free tier + DPA), Mailpit resta strumento dev/demo
 - [x] MFA per operatori/admin (TOTP + recovery), refresh token, blocco dopo tentativi falliti
 - [x] Disponibilità temporale con manutenzioni/trasferimenti pianificati
 - [ ] Deploy cloud con reverse proxy HTTPS e monitoraggio (Prometheus/Grafana)

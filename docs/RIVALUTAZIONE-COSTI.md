@@ -47,10 +47,16 @@ foto > 10 GB), supporto utenti.
 | Lavoro | Stima |
 |---|---|
 | Deploy cloud + reverse proxy HTTPS + monitoraggio (§9.8) | €4k – 8k |
-| Provider SMTP/IMAP reale al posto di Mailpit (§9.6) | €2k – 4k |
+| Provider SMTP in produzione al posto di Mailpit (§9.6): configurazione + DPA, free tier | €0 – 0.5k |
+| Lettore IMAP in entrata (solo se requisito di prodotto; fuori scope attuale) | €2k – 4k, **non** incluso nell'involucro |
 | Test concorrenza PostgreSQL reale + worker/Mailpit + CI spec `@stack` (§9.4) | €3k – 5k |
 | TimescaleDB (solo se arrivano GPS/telemetria) | €3k – 6k |
-| **Involucro evolutivo consigliato** | **€9k – 18k** oppure retainer €1.500–2.500/mese |
+| **Involucro evolutivo consigliato** | **€7k – 14k** oppure retainer €1.500–2.500/mese |
+
+> Mailpit resta lo strumento di dev/demo (offline, riproducibile, UI su `:8025`); la consegna in
+> produzione passa da un provider SMTP con SPF/DKIM/DMARC e DPA: stesso codice, solo configurazione
+> (`SMTP_*`/`MAIL_FROM`). La variante IMAP in entrata entra nell'involucro solo se il cliente la
+> rende requisito di prodotto.
 
 ## 5. Infrastruttura (costi terzi, annui)
 

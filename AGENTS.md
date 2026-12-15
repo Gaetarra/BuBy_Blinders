@@ -150,7 +150,7 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 3. Import previsioni/KPI team DAI secondo contratto dati; pseudonimizzazione dati consegnati.
 4. Ampliare copertura test (PostgreSQL reale, concorrenza, worker/Mailpit, E2E Playwright).
 5. ~~Completare area cliente e flussi operatore nel frontend React~~ Fatto (2026-12-15): area cliente completa (login/registrazione, veicoli, prenotazione, storico con annullamento, wizard segnalazioni con foto); operatività sede in dashboard (check-in/check-out con ispezione, foto, danni).
-6. Retention, audit nominativo accessi, verifica email, lettore IMAP/provider al posto di Mailpit.
+6. ~~Retention, audit nominativo accessi, verifica email, lettore IMAP/provider al posto di Mailpit~~ Retention, audit e verifica email fatti (2026-12-15). Provider SMTP in produzione = solo configurazione (`SMTP_*`/`MAIL_FROM` già wired nel worker, free tier + DPA): Mailpit resta lo strumento di dev/demo (offline e riproducibile, UI `:8025`). Il lettore IMAP in entrata è fuori scope salvo requisito di prodotto esplicito.
 7. ~~MFA per operatori/admin, refresh token, blocco dopo tentativi falliti~~ Fatto (2026-12-15): TOTP + recovery code monouso per operatore/admin/CEO (segreto cifrato, in `CAMPI_CIFRATI`), refresh token in Redis, blocco 5 tentativi → 423 per 15 min.
 8. Deploy cloud con reverse proxy HTTPS e monitoraggio (Prometheus/Grafana).
 

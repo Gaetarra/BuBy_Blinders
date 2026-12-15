@@ -104,6 +104,7 @@ Su http://localhost:8000/docs (Authorize con il token CEO/admin):
 | Frontend non parte | Mostra `/docs` (OpenAPI) e guida la demo via curl con i comandi in `README.md` |
 | Dati DAI non caricati | `SEED_DATI_MOCK=true` in `.env` + `docker compose up -d` → dati demo coerenti |
 | Rete assente per login | Tutto gira in locale: nessuna dipendenza esterna se SMTP resta su Mailpit |
+| Dove finiscono le email di conferma? | Demo: Mailpit (UI `:8025`). In produzione lo stesso codice punta a un provider SMTP con SPF/DKIM/DMARC e DPA (config `SMTP_*`, zero modifiche) |
 | Utenti non accettano credenziali | Cambia password con `docker compose exec api python -c` o ricrea il DB (`down -v`) |
 
 **Regola d'oro**: la demo usa solo dati fittizi/DAI — nessun dato personale reale.
