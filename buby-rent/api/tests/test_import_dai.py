@@ -210,3 +210,28 @@ def test_importa_veicoli_arricchisce_metadati_da_flotta_e_aggiorna_esistenti(db,
     assert ebike.marca == "Thok"
     assert ebike.modello == "E-K2"
     assert ebike.posti == 1
+
+
+def test_importa_tariffe_assegna_foto_tipologia_default_e_rispetta_valore_esplicito(
+    db, tmp_path
+):
+    export_app = tmp_path / "export_app"
+    export_app.mkdir()
+    _scrivi_cartella(export_app)
+    (export_app / "tariffe.csv").write_text(
+        "codice_tariffa,tipo_veicolo,categoria_tariffaria,sede,"
+        "tariffa_giorno_eur,valido_dal,valido_al,attiva,foto_tipologia_url\n"
+        "UTI,auto,Utilitaria,,35.00,2026-01-01,2027-12-31,true,\n"
+        "BTR,ebike,E-bike city/trekking,,40.00,2026-01-01,2027-12-31,true,\n"
+        "SUV,auto,SUV 4x4,,95.00,2026-01-01,2027-12-31,true,/custom/suv.webp\n",
+        encoding="utf-8",
+    )
+
+    importa_cartella(db, tmp_path)
+    per_codice = {
+        t.codice_tariffa: t.foto_tipologia_url
+        for t in db.scalars(select(Tariffa)).all()
+    }
+    assert per_codice["UTI"] == "/foto-tipologie/utilitaria.webp"
+    assert per_codice["BTR"] == "/foto-tipologie/e-bike-city-trekking.webp"
+    assert per_codice["SUV"] == "/custom/suv.webp"

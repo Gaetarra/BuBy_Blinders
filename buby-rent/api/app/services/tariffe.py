@@ -1,10 +1,26 @@
 from collections.abc import Sequence
 from datetime import datetime, timedelta
+import re
+import unicodedata
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
 from ..models import Tariffa, Veicolo
+
+
+def foto_tipologia_default(categoria_tariffaria: str | None) -> str | None:
+    """Deriva il percorso statico `/foto-tipologie/<slug>.webp` dalla categoria tariffaria."""
+    if not categoria_tariffaria:
+        return None
+    normalizzata = (
+        unicodedata.normalize("NFKD", categoria_tariffaria)
+        .encode("ascii", "ignore")
+        .decode("ascii")
+        .lower()
+    )
+    slug = re.sub(r"[^a-z0-9]+", "-", normalizzata).strip("-")
+    return f"/foto-tipologie/{slug}.webp" if slug else None
 
 
 def tariffe_veicoli_per_periodo(

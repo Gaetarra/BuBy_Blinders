@@ -24,6 +24,7 @@ from .models import (
     Tariffa,
     Veicolo,
 )
+from .services.tariffe import foto_tipologia_default
 
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 FORMATO_DATE = ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%d/%m/%Y %H:%M")
@@ -279,7 +280,10 @@ def importa_tariffe(db, righe) -> Report:
             tariffa.costo_extra_km_eur = costo_extra_km_eur
             tariffa.supplemento_km_illimitati_giorno_eur = supplemento_km_illimitati_giorno_eur
             tariffa.assistenza_stradale_giorno_eur = assistenza_stradale_giorno_eur
-            tariffa.foto_tipologia_url = riga.get("foto_tipologia_url") or None
+            tariffa.foto_tipologia_url = (
+                (riga.get("foto_tipologia_url") or "").strip()
+                or foto_tipologia_default(categoria)
+            )
             tariffa.cauzione_eur = cauzione_eur
             tariffa.franchigia_danni_eur = franchigia_danni_eur
             tariffa.franchigia_furto_eur = franchigia_furto_eur

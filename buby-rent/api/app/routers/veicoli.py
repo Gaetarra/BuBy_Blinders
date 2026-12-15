@@ -8,7 +8,7 @@ from ..database import get_db
 from ..deps import richiedi_ruoli
 from ..models import Manutenzione, Utente, Veicolo
 from ..schemas import StatoIn, VeicoloDisponibileOut, VeicoloOut
-from ..services.tariffe import tariffe_veicoli_per_periodo
+from ..services.tariffe import foto_tipologia_default, tariffe_veicoli_per_periodo
 
 router = APIRouter(prefix="/veicoli", tags=["veicoli"])
 
@@ -52,7 +52,12 @@ def disponibili(
                 "prezzo_settimanale": prezzo_settimanale,
                 "sconto": sconto,
                 "foto_tipologia_url": (
-                    tariffa.foto_tipologia_url if tariffa else None
+                    (
+                        tariffa.foto_tipologia_url
+                        or foto_tipologia_default(tariffa.categoria_tariffaria)
+                    )
+                    if tariffa
+                    else None
                 ),
             }
         )

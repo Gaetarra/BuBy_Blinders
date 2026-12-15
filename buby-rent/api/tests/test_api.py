@@ -851,3 +851,32 @@ def test_disponibili_valida_intervallo_e_giorni_extra_ceil_con_orari(client: Tes
         assert float(pren.extra_servizi_eur) == 20.0
     finally:
         db_gen.close()
+
+
+def test_disponibili_restituisce_foto_tipologia_default_anche_se_null_in_db(
+    client: TestClient,
+):
+    from app.database import get_db
+    from app.models import Tariffa
+
+    db_gen = app.dependency_overrides[get_db]()
+    db = next(db_gen)
+    try:
+        tariffa = db.query(Tariffa).filter(Tariffa.codice_tariffa == "UTI").first()
+        assert tariffa is not None
+        tariffa.foto_tipologia_url = None
+        db.commit()
+    finally:
+        db_gen.close()
+
+    resp = client.get(
+        "/veicoli/disponibili",
+        params={
+            "sede_id": 1,
+            "da": "2026-12-20T09:00:00",
+            "a": "2026-12-21T18:00:00",
+        },
+    )
+    assert resp.status_code == 200
+    veicolo = next(v for v in resp.json() if v["id"] == 1)
+    assert veicolo["foto_tipologia_url"] == "/foto-tipologie/utilitaria.webp"
