@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Fragment, useEffect, useState, type FormEvent } from "react";
 import { AlertCircle, ChevronLeft, Loader2, Mail, MapPin, MessageSquare, Send, ShieldCheck, Truck, Bike, Car, Camera, Image, X, Settings, Sparkles, FileText, Wrench, Car as CarIcon, Calendar, Check, ArrowLeft, Search, History, type LucideIcon } from "lucide-react";
-import { createSegnalazione, getMyPrenotazioni, type SegnalazioneOut } from "@/lib/api";
+import { createSegnalazione, getMyPrenotazioni, getMieSegnalazioni, uploadFoto, type SegnalazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
 import { TIPO, SEDE_LABELS } from "@/lib/labels";
 import { Logo } from "../index";
@@ -123,10 +123,7 @@ function SegnalazioniPage() {
 
   async function loadStorico() {
     try {
-      const prenotazioni = await getMyPrenotazioni(session!.token);
-      const veicoliIds = [...new Set(prenotazioni.map((p) => p.veicolo_id).filter(Boolean))];
-      // We don't have a direct endpoint for client segnalazioni, so we'll skip for now
-      setSegnalazioniStorico([]);
+      setSegnalazioniStorico(await getMieSegnalazioni(session!.token));
     } catch {
       setSegnalazioniStorico([]);
     }
@@ -172,12 +169,20 @@ function SegnalazioniPage() {
     setSubmitting(true);
     setError(null);
     try {
+      // Upload prima delle foto, poi le allega alla segnalazione (max 5)
+      const fotoIds: number[] = [];
+      for (const file of formData.foto) {
+        const caricata = await uploadFoto(session!.token, file);
+        fotoIds.push(caricata.id);
+      }
       await createSegnalazione(session!.token, {
         veicolo_id: veicoloSelezionato,
         categoria: formData.categoria,
         testo: formData.testo.trim(),
+        foto_ids: fotoIds,
       });
       setSuccess(true);
+      void loadStorico();
       setFormData({ categoria: "danno", urgenza: "media", testo: "", foto: [] });
       setVeicoloSelezionato(null);
       setStep("veicolo");
@@ -522,10 +527,14 @@ function SegnalazioniPage() {
                 <tbody>
                   {segnalazioniStorico.map((s) => (
                     <tr key={s.id} className="border-t">
-                      <td className="py-3 px-4 font-semibold">#{s.veicolo_id}</td>
+                      <td className="py-3 px-4 font-semibold">{veicoli.find((v) => v.id === s.veicolo_id)?.targa ?? `#${s.veicolo_id}`}</td>
                       <td className="py-3 px-4">{s.categoria}</td>
-                      <td className="py-3 px-4 text-muted-foreground">{new Date(s.creato_il).toLocaleDateString("it-IT")}</td>
-                      <td className="py-3 px-4"><span className="rounded-full px-2 py-1 text-xs font-semibold bg-info/12 text-info">Inviata</span></td>
+                      <td className="py-3 px-4 text-muted-foreground">{s.creato_il ? new Date(s.creato_il).toLocaleDateString("it-IT") : "—"}</td>
+                      <td className="py-3 px-4">
+                        <span className="rounded-full px-2 py-1 text-xs font-semibold bg-info/12 text-info">
+                          Inviata{(s.foto_ids?.length ?? 0) > 0 ? ` · ${s.foto_ids!.length} foto` : ""}
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

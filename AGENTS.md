@@ -42,7 +42,7 @@ docker compose --env-file ../.env logs -f worker
 ```bash
 # API: pytest con SQLite in memoria (senza PostgreSQL né Mailpit)
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                    # 58 test totali
+docker run --rm buby-rent-api-tests                    # 62 test totali
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 
 # In alternativa, senza Docker (da buby-rent/api/)
@@ -77,10 +77,11 @@ buby-rent/api/app/
                      storage (S3/filesystem), partizioni, retention
   routers/           auth, veicoli, prenotazioni, segnalazioni, manutenzioni,
                      trasferimenti, trasferimenti_stato, ispezioni, admin,
-                     analytics, foto, dashboard, audit  (13 router, 43 endpoint)
-  tests/             58 test (conftest.py, test_api.py, test_migrazioni.py,
+                     analytics, foto, dashboard, audit  (14 include router, 44 endpoint)
+  tests/             62 test (conftest.py, test_api.py, test_migrazioni.py,
                      test_import_dai.py, test_upload_audit_retention.py,
-                     test_storage_s3.py, test_ricerca_segnalazioni.py, test_partizioni.py)
+                     test_storage_s3.py, test_ricerca_segnalazioni.py, test_partizioni.py,
+                     test_segnalazioni_foto.py)
 buby-rent/frontend/  React 19 + TanStack Start (file-based routes in src/routes/)
   src/lib/api.ts     client API tipizzato
   src/lib/session.ts JWT in memoria (non localStorage)
@@ -140,7 +141,7 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 
 ## 9. Backlog (priorità)
 
-1. Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli).
+1. ~~Gestione utenti da parte dell'admin~~ Fatta (2026-12-15): UI in dashboard (creazione operatori, cambio ruolo senza reset password, sede, eliminazione) + PUT con password opzionale.
 2. Includere manutenzioni e trasferimenti pianificati nel calcolo disponibilità; upload/conservazione sicura foto.
 3. Import previsioni/KPI team DAI secondo contratto dati; pseudonimizzazione dati consegnati.
 4. Ampliare copertura test (PostgreSQL reale, concorrenza, worker/Mailpit, E2E Playwright).

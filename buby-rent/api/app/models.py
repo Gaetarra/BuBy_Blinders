@@ -4,12 +4,14 @@ from typing import Optional
 
 from sqlalchemy import (
     Boolean,
+    Column,
     Date,
     DateTime,
     ForeignKey,
     Integer,
     Numeric,
     String,
+    Table,
     Text,
     UniqueConstraint,
     CheckConstraint,
@@ -349,6 +351,22 @@ class Segnalazione(Base):
 
     veicolo: Mapped[Optional["Veicolo"]] = relationship(back_populates="segnalazioni")
     cliente: Mapped[Optional["Cliente"]] = relationship(back_populates="segnalazioni")
+    foto: Mapped[list["Foto"]] = relationship("Foto", secondary="segnalazione_foto")
+
+    @property
+    def foto_ids(self) -> list[int]:
+        """Id delle foto allegate (esposto via SegnalazioneOut, sola lettura)."""
+        return [f.id for f in self.foto]
+
+
+# Link molti-a-molti segnalazione ↔ foto: il wizard cliente allega fino a 5 foto
+# al danno (upload via POST /foto, poi foto_ids in POST /veicoli/{id}/segnalazioni).
+segnalazione_foto = Table(
+    "segnalazione_foto",
+    Base.metadata,
+    Column("segnalazione_id", ForeignKey("segnalazioni.id", ondelete="CASCADE"), primary_key=True),
+    Column("foto_id", ForeignKey("foto.id", ondelete="CASCADE"), primary_key=True, index=True),
+)
 
 
 class ComunicazioneInterna(Base):

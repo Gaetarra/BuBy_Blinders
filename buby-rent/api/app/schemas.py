@@ -126,6 +126,7 @@ class IspezioneOut(BaseModel):
 class SegnalazioneIn(BaseModel):
     categoria: str = Field(default="guasto", min_length=1, max_length=30)
     testo: str = Field(min_length=1, max_length=1000)
+    foto_ids: list[int] = Field(default_factory=list, max_length=5)
 
 
 class SegnalazioneOut(BaseModel):
@@ -136,6 +137,7 @@ class SegnalazioneOut(BaseModel):
     categoria: str
     testo: str
     creato_il: datetime | None
+    foto_ids: list[int] = Field(default_factory=list)
 
 
 class ComunicazioneInternaIn(BaseModel):
@@ -304,9 +306,13 @@ class EsportazioneDati(BaseModel):
 
 
 class UtenteAdminIn(BaseModel):
-    """Input per creazione/modifica utente da parte dell'admin."""
+    """Input per creazione/modifica utente da parte dell'admin.
+
+    ``password`` è obbligatoria in creazione; in modifica se omessa la password
+    corrente resta invariata (cambio ruolo/sede senza reset credenziali).
+    """
     email: str = Field(pattern=EMAIL_PATTERN, max_length=150)
-    password: str = Field(min_length=8, max_length=72)
+    password: str | None = Field(default=None, min_length=8, max_length=72)
     ruolo: str = Field(pattern="^(cliente|operatore|ceo|admin)$")
     sede_id: int | None = None
     cliente_id: int | None = None

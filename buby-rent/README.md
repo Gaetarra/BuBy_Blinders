@@ -114,14 +114,15 @@ docker compose exec api alembic downgrade -1                              # annu
 
 ---
 
-## Endpoint API (43)
+## Endpoint API (44)
 
 | Area | Endpoint | Accesso |
 |------|----------|---------|
 | **Auth & GDPR** | `POST /auth/register`, `POST /auth/login`, `GET/PATCH/DELETE /auth/me`, `GET /auth/me/dati` | Pubblico / Autenticato |
 | **Veicoli** | `GET /veicoli/disponibili`, `PATCH /{id}/stato`, `POST /{id}/rientro-servizio` | Pubblico / Operatore,Admin |
 | **Prenotazioni** | `GET/POST /prenotazioni`, `POST /{id}/annulla` (solo prenotazione propria cliente), `POST /{id}/checkin`, `POST /{id}/checkout`, `GET /{id}/ispezioni` | Autenticato / Operatore,Admin |
-| **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` (GET con `?q=` full-text) | Autenticato (cliente per le proprie) |
+| **Segnalazioni** | `GET/POST /veicoli/{id}/segnalazioni` (GET con `?q=` full-text; POST con `foto_ids`, max 5 foto) | Autenticato (cliente per le proprie) |
+| **Segnalazioni cliente** | `GET /clienti/segnalazioni` | Cliente (storico proprio con foto allegate) |
 | **Manutenzioni** | `GET/POST /veicoli/{id}/manutenzioni` | Operatore,Admin,CEO (lettura) |
 | **Trasferimenti** | `GET/POST /veicoli/{id}/trasferimenti`, `PATCH /trasferimenti/{id}/stato` | Operatore,Admin |
 | **Dashboard** | `/dashboard/flotta`, `/dashboard/fermi`, `/dashboard/sedi`, `/dashboard/operatori`, `/dashboard/comunicazioni` (+ assegnazione), `/dashboard/clienti` | Operatore (solo sede) / Admin / CEO (lettura) |
@@ -153,7 +154,7 @@ Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conf
 
 ```bash
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                      # 58 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni)
+docker run --rm buby-rent-api-tests                      # 62 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni)
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 ```
 
@@ -203,7 +204,7 @@ buby-rent/
 │       ├── services/             logica di business: admin, analytics, audit,
 │       │                         dashboard, ispezioni, manutenzioni, segnalazioni,
 │       │                         tariffe, trasferimenti, uploads, retention
-│       ├── routers/              13 moduli endpoint (46 rotte)
+│       ├── routers/              13 moduli endpoint (47 rotte)
 │       └── tests/                40 test (19 API + 4 migrazioni + 6 import DAI + 11 upload/audit/retention)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node, non-root)
@@ -218,7 +219,7 @@ buby-rent/
 
 ## Da fare (sviluppi futuri)
 
-- [ ] Componenti React di upload foto nel wizard segnalazioni (backend già pronto)
+- [x] Componenti React di upload foto nel wizard segnalazioni (upload via `POST /foto`, allegato con `foto_ids`, tabella `segnalazione_foto`)
 - [ ] Notifiche email reali (SMTP provider) e verifica email al registro
 - [ ] MFA per operatori/admin, refresh token, blocco dopo tentativi falliti
 - [ ] Disponibilità temporale con manutenzioni/trasferimenti pianificati

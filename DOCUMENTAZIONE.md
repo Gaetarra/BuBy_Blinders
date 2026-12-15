@@ -441,7 +441,8 @@ Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e a
 
 | Metodo | Endpoint | Accesso | Descrizione |
 | --- | --- | --- | --- |
-| GET/POST | `/veicoli/{id}/segnalazioni` | staff; creazione anche cliente | Consultazione/inserimento segnalazioni; GET con `?q=` full-text (tsvector 'italian' + GIN, migrazione `c3f8`) |
+| GET/POST | `/veicoli/{id}/segnalazioni` | staff; creazione anche cliente | Consultazione/inserimento segnalazioni; GET con `?q=` full-text (tsvector 'italian' + GIN, migrazione `c3f8`); POST con `foto_ids` (max 5, link in `segnalazione_foto`) |
+| GET | `/clienti/segnalazioni` | cliente | Storico delle proprie segnalazioni con foto allegate |
 | GET/POST | `/veicoli/{id}/manutenzioni` | operatore, admin | Registrazione manutenzioni |
 | GET/POST | `/veicoli/{id}/trasferimenti` | operatore, admin | Programma trasferimenti tra sedi |
 | PATCH | `/trasferimenti/{id}/stato` | operatore, admin | Completa/annulla trasferimento (sposta il veicolo) |
@@ -460,7 +461,7 @@ Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e a
 
 - Cliente: proroga prenotazioni (l'annullamento è disponibile con `POST /prenotazioni/{id}/annulla`)
 - Refresh token: blocco dopo tentativi di login falliti, MFA
-- Componenti React di upload foto nel wizard segnalazioni (endpoint backend pronto)
+- [x] Componenti React di upload foto nel wizard segnalazioni (upload `POST /foto` + `foto_ids` in creazione, 2026-12-15)
 
 L'elenco completo e sempre aggiornato (46 endpoint) è generato dall'API su `/docs` (OpenAPI 3.1).
 
@@ -498,7 +499,7 @@ buby-rent/
 │       ├── routers/              13 moduli: auth, veicoli, prenotazioni, dashboard,
 │       │                         segnalazioni, manutenzioni, trasferimenti (+stato),
 │       │                         ispezioni, admin, analytics, foto, audit
-│       └── tests/                58 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni)
+│       └── tests/                62 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node non-root)
     └── src/
@@ -584,7 +585,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
 - [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
-- [x] Test automatici: 58 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente, storage S3, ricerca segnalazioni, job partizioni)
+- [x] Test automatici: 62 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente, storage S3, ricerca segnalazioni, job partizioni)
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
 - [x] Area cliente nel frontend React (login, ricerca, prenotazione, storico, segnalazioni)
 - [ ] Completare area operatore con KPI analytics nel frontend React

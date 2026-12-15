@@ -18,13 +18,13 @@ def crea_utente(db: Session, dati: UtenteAdminIn) -> Utente:
     )
     if esiste:
         raise ValueError("Email gia registrata")
+    if not dati.password:
+        raise ValueError("Password obbligatoria in creazione")
 
     cliente_id = dati.cliente_id
     if dati.ruolo == "cliente":
         if cliente_id is None:
             # Crea un nuovo cliente se non esiste
-            if not dati.email or not dati.password:
-                raise ValueError("Email e password obbligatori per creare un cliente")
             cliente = Cliente(tipo="privato", nome="Da completare", email=dati.email)
             db.add(cliente)
             db.flush()
@@ -57,7 +57,8 @@ def aggiorna_utente(db: Session, utente_id: int, dati: UtenteAdminIn) -> Utente:
         raise ValueError("Email gia registrata")
 
     utente.email = dati.email
-    utente.password_hash = hash_password(dati.password)
+    if dati.password:
+        utente.password_hash = hash_password(dati.password)
     utente.ruolo = dati.ruolo
     utente.sede_id = dati.sede_id if dati.ruolo == "operatore" else None
     utente.cliente_id = dati.cliente_id if dati.ruolo == "cliente" else None

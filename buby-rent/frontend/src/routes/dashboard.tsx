@@ -2,8 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Search, Star, Truck, Wrench } from "lucide-react";
-import { getDashboardFlotta, getFermi, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type PrevisioneDomanda, type Sede } from "@/lib/api";
+import { AlertTriangle, CalendarClock, Car, Euro, LayoutDashboard, LogOut, Search, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
+import { aggiornaUtente, createUtente, eliminaUtente, getDashboardFlotta, getFermi, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, setStatoVeicolo, type DashboardFlotta, type FermoVeicolo, type KpiRiepilogoSede, type PrevisioneDomanda, type Sede, type UtenteAdminOut } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
 import { demoDomanda, demoFermi, demoFlotta, SEDI } from "@/lib/demo";
 import { nomeVeicolo, RUOLO, specificheVeicolo, STATO_PREN, STATO_VEICOLO, TIPO } from "@/lib/labels";
@@ -104,6 +104,40 @@ function Dashboard() {
     if (err?.status === 401) { clearSession(); navigate({ to: "/" }); }
   }, [flotta.error, navigate]);
 
+  // --- Gestione utenti (solo admin): elenco, creazione operatori, cambio ruolo ---
+  const daAdmin = session?.user.ruolo === "admin";
+  const utenti = useQuery<UtenteAdminOut[]>({
+    queryKey: ["utenti", session?.token],
+    enabled: daAdmin && !session?.demo,
+    queryFn: () => getUtenti(session!.token),
+  });
+  const [nuovoUtente, setNuovoUtente] = useState({ email: "", password: "", ruolo: "operatore", sede_id: "" as string });
+  const [erroreUtente, setErroreUtente] = useState<string | null>(null);
+  const invalidaUtenti = () => qc.invalidateQueries({ queryKey: ["utenti"] });
+  const creaUtenteMut = useMutation({
+    mutationFn: () => createUtente(session!.token, {
+      email: nuovoUtente.email.trim(),
+      password: nuovoUtente.password,
+      ruolo: nuovoUtente.ruolo,
+      sede_id: nuovoUtente.ruolo === "operatore" && nuovoUtente.sede_id ? Number(nuovoUtente.sede_id) : null,
+    }),
+    onSuccess: () => {
+      setNuovoUtente({ email: "", password: "", ruolo: "operatore", sede_id: "" });
+      setErroreUtente(null);
+      invalidaUtenti();
+    },
+    onError: (e: Error) => setErroreUtente(e.message),
+  });
+  const cambiaRuoloMut = useMutation({
+    mutationFn: ({ row, ruolo, sedeId }: { row: UtenteAdminOut; ruolo: string; sedeId: number | null }) =>
+      aggiornaUtente(session!.token, row.id, { email: row.email, password: null, ruolo, sede_id: sedeId }),
+    onSuccess: invalidaUtenti,
+  });
+  const eliminaMut = useMutation({
+    mutationFn: (row: UtenteAdminOut) => eliminaUtente(session!.token, row.id),
+    onSuccess: invalidaUtenti,
+  });
+
   const data = flotta.data;
   const perStato = useMemo(() => {
     const c: Record<string, number> = {};
@@ -150,7 +184,9 @@ function Dashboard() {
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-brand-deep p-5 text-brand-deep-foreground md:flex">
         <div className="flex items-center gap-3 px-2"><Logo /><span className="font-display text-lg font-semibold">Buby Rent</span></div>
         <nav className="mt-10 space-y-1 text-sm">
-          {[[LayoutDashboard, "Panoramica", true], [Car, "Flotta"], [CalendarClock, "Prenotazioni"], [Wrench, "Manutenzioni"], [Truck, "Trasferimenti"]].map(([Icon, l, a]) => {
+          {[...(session.user.ruolo === "admin"
+            ? ([[LayoutDashboard, "Panoramica", true], [Car, "Flotta"], [Users, "Utenti"], [CalendarClock, "Prenotazioni"], [Wrench, "Manutenzioni"], [Truck, "Trasferimenti"]] as const)
+            : ([[LayoutDashboard, "Panoramica", true], [Car, "Flotta"], [CalendarClock, "Prenotazioni"], [Wrench, "Manutenzioni"], [Truck, "Trasferimenti"]] as const))].map(([Icon, l, a]) => {
             const I = Icon as typeof Car;
             return (
               <a key={l as string} href={a ? "#" : `#${(l as string).toLowerCase()}`}
@@ -400,6 +436,105 @@ function Dashboard() {
             </div>
           </Card>
         </section>
+
+        {session.user.ruolo === "admin" && (
+          <section id="utenti" className="mt-6">
+            <Card title="Gestione utenti" subtitle="Crea operatori, cambia ruolo e assegna la sede" icon={Users}>
+              <form
+                className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5"
+                onSubmit={(e) => { e.preventDefault(); creaUtenteMut.mutate(); }}
+              >
+                <input
+                  type="email" required placeholder="email@buby.it" value={nuovoUtente.email}
+                  onChange={(e) => setNuovoUtente((p) => ({ ...p, email: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm" aria-label="Email nuovo utente"
+                />
+                <input
+                  type="password" required minLength={8} placeholder="Password (min 8)" value={nuovoUtente.password}
+                  onChange={(e) => setNuovoUtente((p) => ({ ...p, password: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm" aria-label="Password nuovo utente"
+                />
+                <select
+                  value={nuovoUtente.ruolo} onChange={(e) => setNuovoUtente((p) => ({ ...p, ruolo: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm" aria-label="Ruolo nuovo utente"
+                >
+                  <option value="operatore">Operatore</option>
+                  <option value="cliente">Cliente</option>
+                  <option value="ceo">CEO</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <select
+                  value={nuovoUtente.sede_id} onChange={(e) => setNuovoUtente((p) => ({ ...p, sede_id: e.target.value }))}
+                  disabled={nuovoUtente.ruolo !== "operatore"}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm disabled:opacity-50" aria-label="Sede nuovo operatore"
+                >
+                  <option value="">Sede (operatori)</option>
+                  {(sedi.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
+                </select>
+                <button
+                  type="submit" disabled={creaUtenteMut.isPending}
+                  className="flex items-center justify-center gap-2 rounded-lg bg-gradient-brand px-3 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60"
+                >
+                  <UserPlus className="h-4 w-4" /> Crea utente
+                </button>
+              </form>
+              {erroreUtente && (
+                <p className="mb-4 rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">{erroreUtente}</p>
+              )}
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                    <tr><th className="pb-3">Email</th><th className="pb-3">Ruolo</th><th className="pb-3">Sede</th><th className="pb-3 text-right">Azioni</th></tr>
+                  </thead>
+                  <tbody>
+                    {(utenti.data ?? []).map((u) => (
+                      <tr key={u.id} className="border-t">
+                        <td className="py-3 font-semibold">{u.email}{u.email === session.user.email && <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-xs">tu</span>}</td>
+                        <td className="py-3">
+                          <select
+                            aria-label={`Ruolo ${u.email}`} value={u.ruolo} disabled={cambiaRuoloMut.isPending || u.email === session.user.email}
+                            onChange={(e) => cambiaRuoloMut.mutate({ row: u, ruolo: e.target.value, sedeId: e.target.value === "operatore" ? u.sede_id : null })}
+                            className="rounded-md border bg-background px-2 py-1 text-sm"
+                          >
+                            <option value="cliente">Cliente</option>
+                            <option value="operatore">Operatore</option>
+                            <option value="ceo">CEO</option>
+                            <option value="admin">Admin</option>
+                          </select>
+                        </td>
+                        <td className="py-3 text-muted-foreground">
+                          {u.ruolo === "operatore"
+                            ? (
+                              <select
+                                aria-label={`Sede ${u.email}`} value={u.sede_id ?? ""} disabled={cambiaRuoloMut.isPending}
+                                onChange={(e) => cambiaRuoloMut.mutate({ row: u, ruolo: u.ruolo, sedeId: e.target.value ? Number(e.target.value) : null })}
+                                className="rounded-md border bg-background px-2 py-1 text-sm"
+                              >
+                                <option value="">—</option>
+                                {(sedi.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.nome}</option>)}
+                              </select>
+                            )
+                            : sede(u.sede_id)}
+                        </td>
+                        <td className="py-3 text-right">
+                          <button
+                            type="button" disabled={eliminaMut.isPending || u.email === session.user.email}
+                            onClick={() => { if (window.confirm(`Eliminare l'utente ${u.email}?`)) eliminaMut.mutate(u); }}
+                            className="rounded-md border p-2 text-destructive transition hover:bg-destructive/10 disabled:opacity-40"
+                            aria-label={`Elimina ${u.email}`}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {utenti.isLoading && <p className="py-6 text-center text-sm text-muted-foreground">Caricamento…</p>}
+              </div>
+            </Card>
+          </section>
+        )}
       </main>
     </div>
   );

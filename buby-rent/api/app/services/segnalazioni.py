@@ -1,7 +1,7 @@
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from ..models import Segnalazione, Utente, Veicolo
+from ..models import Foto, Segnalazione, Utente, Veicolo
 from ..schemas import SegnalazioneIn
 
 
@@ -46,11 +46,23 @@ def crea_segnalazione(
     elif utente.ruolo == "cliente" and utente.cliente_id is None:
         raise ValueError("Solo i clienti possono aprire segnalazioni")
 
+    foto: list[Foto] = []
+    for foto_id in dati.foto_ids:
+        foto_obj = db.get(Foto, foto_id)
+        if foto_obj is None:
+            raise ValueError("Foto non trovata")
+        # Un cliente può allegare solo le foto che ha caricato lui stesso
+        if utente.ruolo == "cliente" and foto_obj.caricata_da_id != utente.id:
+            raise ValueError("Foto non autorizzata")
+        if foto_obj not in foto:
+            foto.append(foto_obj)
+
     segnalazione = Segnalazione(
         veicolo_id=veicolo_id,
         cliente_id=utente.cliente_id if utente.ruolo == "cliente" else None,
         categoria=dati.categoria.strip(),
         testo=dati.testo.strip(),
+        foto=foto,
     )
     db.add(segnalazione)
     db.commit()

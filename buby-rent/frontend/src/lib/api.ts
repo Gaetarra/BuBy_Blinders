@@ -54,8 +54,16 @@ export type PrenotazioneIn = {
   km_illimitati: boolean;
 };
 export type PrenotazioneOut = Prenotazione & { veicolo?: Veicolo; prezzo_totale?: number };
-export type SegnalazioneIn = { veicolo_id: number; categoria: string; testo: string };
-export type SegnalazioneOut = { id: number; veicolo_id: number; cliente_id: number | null; categoria: string; testo: string; creato_il: string };
+export type FotoOut = {
+  id: number;
+  nome_file: string;
+  nome_originale: string;
+  mime_type: string;
+  dimensione: number;
+  url: string;
+};
+export type SegnalazioneIn = { veicolo_id: number; categoria: string; testo: string; foto_ids?: number[] };
+export type SegnalazioneOut = { id: number; veicolo_id: number; cliente_id: number | null; categoria: string; testo: string; creato_il: string; foto_ids?: number[] };
 export type ClienteDati = { id: number; tipo: string; nome: string; email: string };
 export type EsportazioneDati = { utente: Utente; privacy_versione: string | null; privacy_accettata_il: string | null; cliente: ClienteDati | null; prenotazioni: PrenotazioneOut[] };
 export type PrevisionePrezzo = { id: number; sede_id: number; veicolo_tipo: string; data_inizio: string; data_fine: string; prezzo_giornaliero_previsto: number; prezzo_settimanale_previsto: number; confidence_score: number; modello_utilizzato: string; features_input: string | null; creato_il: string; aggiornato_il: string };
@@ -176,8 +184,18 @@ export const createSegnalazione = (
 ) => request<SegnalazioneOut>(`/veicoli/${data.veicolo_id}/segnalazioni`, t, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ categoria: data.categoria, testo: data.testo }),
+  body: JSON.stringify({ categoria: data.categoria, testo: data.testo, foto_ids: data.foto_ids ?? [] }),
 });
+
+/** Carica una foto (max 5 MB, JPG/PNG/WebP) e restituisce i metadati. */
+export const uploadFoto = (t: string, file: File) => {
+  const form = new FormData();
+  form.append("file", file);
+  return request<FotoOut>("/foto", t, { method: "POST", body: form });
+};
+
+/** Storico delle segnalazioni del cliente autenticato. */
+export const getMieSegnalazioni = (t: string) => request<SegnalazioneOut[]>("/clienti/segnalazioni", t);
 
 export const getPrevisioneMigliorPrezzo = (
   t: string,
@@ -223,6 +241,29 @@ export const getPrevisioniDomanda = (t: string, sedeId?: number | null, settiman
       : `/analytics/previsioni-domanda?sede_id=${sedeId}&settimane=${settimane}`,
     t
   );
+
+// --- Admin: gestione utenti (creazione operatori, cambio ruolo) ---
+export type UtenteAdminOut = { id: number; email: string; ruolo: string; cliente_id: number | null; sede_id: number | null };
+export type UtenteAdminIn = { email: string; password?: string | null; ruolo: string; sede_id?: number | null; cliente_id?: number | null };
+
+export const getUtenti = (t: string) => request<UtenteAdminOut[]>("/admin/utenti", t);
+
+export const createUtente = (t: string, dati: UtenteAdminIn) =>
+  request<UtenteAdminOut>("/admin/utenti", t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+
+export const aggiornaUtente = (t: string, id: number, dati: UtenteAdminIn) =>
+  request<UtenteAdminOut>(`/admin/utenti/${id}`, t, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+
+export const eliminaUtente = (t: string, id: number) =>
+  request<void>(`/admin/utenti/${id}`, t, { method: "DELETE" });
 
 /** Decode JWT payload (display only — the server is the authority). */
 export function decodeJwt(token: string): Record<string, unknown> | null {
