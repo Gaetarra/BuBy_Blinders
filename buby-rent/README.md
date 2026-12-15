@@ -154,7 +154,7 @@ Errore standard: `401` senza token valido, `403` ruolo insufficiente, `409` conf
 
 ```bash
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                      # 62 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni)
+docker run --rm buby-rent-api-tests                      # 69 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout)
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 ```
 

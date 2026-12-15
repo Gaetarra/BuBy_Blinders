@@ -4,7 +4,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from ..availability import ha_sovrapposizioni, veicolo_bloccato_per_stato
+from ..availability import (
+    ha_impegni_pianificati,
+    ha_sovrapposizioni,
+    veicolo_bloccato_per_stato,
+)
 from ..database import get_db
 from ..deps import utente_corrente
 from ..email_uscita import accoda_email
@@ -52,6 +56,8 @@ def crea(
         raise HTTPException(409, "Veicolo non noleggiabile")
     if db.scalar(select(ha_sovrapposizioni(veicolo.id, dati.inizio, dati.fine))):
         raise HTTPException(409, "Veicolo gia prenotato nel periodo richiesto")
+    if db.scalar(select(ha_impegni_pianificati(veicolo.id, dati.inizio, dati.fine))):
+        raise HTTPException(409, "Veicolo in manutenzione o in trasferimento nel periodo richiesto")
 
     tariffa = tariffa_veicolo_per_periodo(db, veicolo, dati.inizio, dati.fine)
     if dati.km_illimitati and (

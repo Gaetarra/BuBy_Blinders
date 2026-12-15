@@ -499,7 +499,7 @@ buby-rent/
 │       ├── routers/              13 moduli: auth, veicoli, prenotazioni, dashboard,
 │       │                         segnalazioni, manutenzioni, trasferimenti (+stato),
 │       │                         ispezioni, admin, analytics, foto, audit
-│       └── tests/                62 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni)
+│       └── tests/                69 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node non-root)
     └── src/
@@ -570,6 +570,8 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - **Retention GDPR** (limitazione conservazione): job giornaliero nel worker (email inviate 90gg, clienti inattivi 2 anni anonimizzati, foto orfane 3 anni, audit 5 anni); CLI `python -m app.retention`
 - **Pooling e replica di lettura** (Sprint 1 roadmap scalabilità): profile compose `scale` con PgBouncer (transaction pooling) e read replica PostgreSQL; dashboard e analytics leggono via `get_db_read` (`DATABASE_READ_URL`), scritture e `SELECT ... FOR UPDATE` restano sul primario; migrazioni via `DATABASE_URL_DIRECT`. Verificato su PG reale: streaming replication, insert via PgBouncer visibile sulla replica, `FOR UPDATE` attraverso il pool
 - **Partizionamento `access_log`** (Sprint 2): range mensile su `creato_il` (solo PostgreSQL, migrazione `d4e5`) con partizione `access_log_default` di sicurezza; il worker crea le partizioni future una volta al giorno (`services/partizioni.py`); su SQLite la migrazione è un no-op
+- **Disponibilità con impegni pianificati** (backlog §9.2, 2026-12-15): `availability.ha_impegni_pianificati` esclude dai `GET /veicoli/disponibili` e dal `POST /prenotazioni` (409) i periodi che si sovrappongono a manutenzioni `programmata/in_corso` o trasferimenti `programmato/in_corso`; finestre a scadenza aperta (`fine` NULL) bloccano dall'inizio in poi. Valido anche per veicoli importati dal DAI o rientrati in servizio con intervento futuro ancora aperto
+- **Blocco login dopo tentativi falliti** (backlog §9.7, 2026-12-15): 5 errori consecutivi → HTTP 423 per 15 minuti; contatore in Redis (`buby:login_fail:<blind_index>`, TTL 15 min, nessuna email in chiaro), azzerato all'accesso riuscito
 
 **Da fare**
 
@@ -585,7 +587,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
 - [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
 - [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
-- [x] Test automatici: 62 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente, storage S3, ricerca segnalazioni, job partizioni)
+- [x] Test automatici: 69 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente, storage S3, ricerca segnalazioni, job partizioni)
 - [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
 - [x] Area cliente nel frontend React (login, ricerca, prenotazione, storico, segnalazioni)
 - [ ] Completare area operatore con KPI analytics nel frontend React

@@ -42,7 +42,7 @@ docker compose --env-file ../.env logs -f worker
 ```bash
 # API: pytest con SQLite in memoria (senza PostgreSQL né Mailpit)
 docker build -f api/Dockerfile.test -t buby-rent-api-tests ./api
-docker run --rm buby-rent-api-tests                    # 62 test totali
+docker run --rm buby-rent-api-tests                    # 69 test totali
 docker run --rm buby-rent-api-tests python -m pytest -q tests/test_api.py::test_booking_overlap_returns_conflict
 
 # In alternativa, senza Docker (da buby-rent/api/)
@@ -78,10 +78,11 @@ buby-rent/api/app/
   routers/           auth, veicoli, prenotazioni, segnalazioni, manutenzioni,
                      trasferimenti, trasferimenti_stato, ispezioni, admin,
                      analytics, foto, dashboard, audit  (14 include router, 44 endpoint)
-  tests/             62 test (conftest.py, test_api.py, test_migrazioni.py,
+  tests/             69 test (conftest.py, test_api.py, test_migrazioni.py,
                      test_import_dai.py, test_upload_audit_retention.py,
                      test_storage_s3.py, test_ricerca_segnalazioni.py, test_partizioni.py,
-                     test_segnalazioni_foto.py)
+                     test_segnalazioni_foto.py, test_disponibilita_impegni.py,
+                     test_lockout_login.py)
 buby-rent/frontend/  React 19 + TanStack Start (file-based routes in src/routes/)
   src/lib/api.ts     client API tipizzato
   src/lib/session.ts JWT in memoria (non localStorage)
@@ -142,12 +143,12 @@ buby-rent/db/        init ruolo DB sola lettura + config pgAdmin
 ## 9. Backlog (priorità)
 
 1. ~~Gestione utenti da parte dell'admin~~ Fatta (2026-12-15): UI in dashboard (creazione operatori, cambio ruolo senza reset password, sede, eliminazione) + PUT con password opzionale.
-2. Includere manutenzioni e trasferimenti pianificati nel calcolo disponibilità; upload/conservazione sicura foto.
+2. ~~Includere manutenzioni e trasferimenti pianificati nel calcolo disponibilità~~ Fatto (2026-12-15, `availability.ha_impegni_pianificati`); upload/conservazione sicura foto già fatto (Sprint 3).
 3. Import previsioni/KPI team DAI secondo contratto dati; pseudonimizzazione dati consegnati.
 4. Ampliare copertura test (PostgreSQL reale, concorrenza, worker/Mailpit, E2E Playwright).
 5. Completare area cliente e flussi operatore nel frontend React.
 6. Retention, audit nominativo accessi, verifica email, lettore IMAP/provider al posto di Mailpit.
-7. MFA per operatori/admin, refresh token, blocco dopo tentativi falliti.
+7. MFA per operatori/admin (resta da fare); refresh token fatto; blocco dopo tentativi falliti fatto (2026-12-15, Redis, 5 tentativi → 423 per 15 min).
 8. Deploy cloud con reverse proxy HTTPS e monitoraggio (Prometheus/Grafana).
 
 ## 10. Definition of done

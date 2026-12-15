@@ -3,7 +3,18 @@ from datetime import datetime, timezone
 from sqlalchemy import and_, exists, or_, select
 from sqlalchemy.orm import Session
 
-from .models import STATI_ATTIVI, STATI_NON_NOLEGGIABILI, Prenotazione, Veicolo
+from .models import (
+    STATI_ATTIVI,
+    STATI_NON_NOLEGGIABILI,
+    Manutenzione,
+    Prenotazione,
+    Trasferimento,
+    Veicolo,
+)
+
+# Interventi/trasferimenti che bloccano il veicolo nel periodo pianificato
+STATI_MANUTENZIONE_BLOCCANTI = ("programmata", "in_corso")
+STATI_TRASFERIMENTO_BLOCCANTI = ("programmato", "in_corso")
 
 
 def _adesso_utc_senza_fuso() -> datetime:
@@ -28,6 +39,35 @@ def ha_sovrapposizioni(veicolo_id, inizio: datetime, fine: datetime):
         Prenotazione.inizio < fine,
         Prenotazione.fine > inizio,
     )
+
+
+def ha_impegni_pianificati(veicolo_id, inizio: datetime, fine: datetime):
+    """True se il veicolo ha manutenzione o trasferimento pianificato nel periodo.
+
+    Backlog §9.2: un veicolo con un intervento ``programmata``/``in_corso`` o un
+    trasferimento ``programmato``/``in_corso`` non è noleggiabile in quel periodo
+    anche se il suo stato anagrafico è ``disponibile``.
+
+    Finestre a scadenza aperta (``fine`` NULL) bloccano dall'inizio in poi;
+    righe senza data di inizio sono ignorate (periodo non calcolabile).
+    """
+    inizio = normalizza_utc_senza_fuso(inizio)
+    fine = normalizza_utc_senza_fuso(fine)
+    manutenzione = exists().where(
+        Manutenzione.veicolo_id == veicolo_id,
+        Manutenzione.stato.in_(STATI_MANUTENZIONE_BLOCCANTI),
+        Manutenzione.inizio.is_not(None),
+        Manutenzione.inizio < fine,
+        or_(Manutenzione.fine.is_(None), Manutenzione.fine > inizio),
+    )
+    trasferimento = exists().where(
+        Trasferimento.veicolo_id == veicolo_id,
+        Trasferimento.stato.in_(STATI_TRASFERIMENTO_BLOCCANTI),
+        Trasferimento.inizio.is_not(None),
+        Trasferimento.inizio < fine,
+        or_(Trasferimento.fine.is_(None), Trasferimento.fine > inizio),
+    )
+    return or_(manutenzione, trasferimento)
 
 
 def stato_veicolo_bloccante(adesso: datetime | None = None):
@@ -96,6 +136,7 @@ def veicoli_disponibili(
         Veicolo.sede_id == sede_id,
         ~stato_veicolo_bloccante(adesso),
         ~ha_sovrapposizioni(Veicolo.id, inizio, fine),
+        ~ha_impegni_pianificati(Veicolo.id, inizio, fine),
     )
     if tipo:
         query = query.where(Veicolo.tipo == tipo)

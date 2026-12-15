@@ -33,6 +33,7 @@ from ..security import (
     aggiungi_blacklist,
     crea_token,
     genera_refresh_token,
+    get_redis,
     hash_password,
     revoca_refresh_token,
     revoca_tutti_refresh_token,
@@ -42,6 +43,15 @@ from ..security import (
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+# Blocco provvisorio dopo tentativi di accesso falliti (backlog §9.7):
+# la chiave vive in Redis con TTL, mai l'email in chiaro (usa il blind index).
+LIMITE_TENTATIVI_LOGIN = 5
+BLOCCO_LOGIN_SECONDS = 15 * 60
+
+
+def _chiave_login(username: str) -> str:
+    return f"buby:login_fail:{blind_index(username)}"
 
 
 def _adesso() -> datetime:
@@ -75,13 +85,25 @@ def registrazione(dati: RegistrazioneIn, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=Token)
 async def login(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    redis = await get_redis()
+    chiave = _chiave_login(form.username)
+    tentativi = await redis.get(chiave)
+    if tentativi is not None and int(tentativi) >= LIMITE_TENTATIVI_LOGIN:
+        raise HTTPException(
+            423,
+            "Troppi tentativi di accesso falliti: riprova tra qualche minuto",
+        )
     utente = db.scalar(select(Utente).where(Utente.email_idx == blind_index(form.username)))
     hash_da_controllare = utente.password_hash if utente else HASH_FINTO
     password_ok = verify_password(form.password, hash_da_controllare)
     if utente is None or not password_ok:
+        nuovi = await redis.incr(chiave)
+        if nuovi == 1:
+            await redis.expire(chiave, BLOCCO_LOGIN_SECONDS)
         raise HTTPException(
             401, "Email o password errate", headers={"WWW-Authenticate": "Bearer"}
         )
+    await redis.delete(chiave)  # accesso riuscito: azzera il contatore
     refresh_token = await genera_refresh_token()
     await salva_refresh_token(utente.id, refresh_token)
     # Restituisce sia access token che refresh token
