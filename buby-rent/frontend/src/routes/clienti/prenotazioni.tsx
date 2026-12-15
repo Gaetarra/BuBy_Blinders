@@ -5,6 +5,7 @@ import { annullaPrenotazione, getMyPrenotazioni, type PrenotazioneOut } from "@/
 import { readSession, clearSession, type Session } from "@/lib/session";
 import { nomeVeicolo, specificheVeicolo, TIPO, STATO_PREN, SEDE_LABELS } from "@/lib/labels";
 import { Logo } from "../index";
+import { FotoVeicolo } from "@/components/FotoVeicolo";
 
 export const Route = createFileRoute("/clienti/prenotazioni")({
   head: () => ({
@@ -176,6 +177,11 @@ function PrenotazioniPage() {
 
                 return (
                   <article key={p.id} className="rounded-2xl border bg-card p-5 shadow-card hover:shadow-lg transition">
+                    <FotoVeicolo
+                      veicolo={p.veicolo}
+                      alt={nomeVeicolo(p.veicolo) || p.veicolo?.targa || `Veicolo #${p.veicolo_id}`}
+                      className="mb-3 aspect-[16/10] w-full"
+                    />
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <TipoIcon className="h-6 w-6 text-primary" />
@@ -310,12 +316,16 @@ function PrenotazioniPage() {
                     {pastPrenotazioni.slice().reverse().map((p) => {
                       const statoConfig = getStatoConfig(p.stato);
                       const Icon = statoConfig.icon;
-                      const TipoIcon = (p.veicolo?.tipo && TIPO_ICONS[p.veicolo.tipo]) || Car;
                       return (
                         <tr key={p.id} className="border-t hover:bg-muted/30">
                           <td className="py-3 px-4">
-                            <div className="flex items-center gap-2">
-                              <TipoIcon className="h-4 w-4 text-primary shrink-0" />
+                            <div className="flex items-center gap-3">
+                              <FotoVeicolo
+                                veicolo={p.veicolo}
+                                alt={nomeVeicolo(p.veicolo) || p.veicolo?.targa || `Veicolo #${p.veicolo_id}`}
+                                className="h-10 w-16 shrink-0 rounded-lg"
+                                hoverZoom={false}
+                              />
                               <div>
                                 <div className="font-semibold">{nomeVeicolo(p.veicolo) || p.veicolo?.targa || `#${p.veicolo_id}`}</div>
                                 {nomeVeicolo(p.veicolo) && p.veicolo?.targa && (

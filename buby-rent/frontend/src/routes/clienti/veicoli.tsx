@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { CalendarClock, Car, ChevronLeft, Loader2, Search, Truck, Bike, AlertCircle, Sparkles, type LucideIcon } from "lucide-react";
 import { getVeicoliDisponibili, getPrevisioneMigliorPrezzo, type VeicoloDisponibile, type PrevisionePrezzo } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
-import { nomeVeicolo, specificheVeicolo, TIPO, STATO_VEICOLO, SEDE_LABELS } from "@/lib/labels";
+import { nomeVeicolo, specificheVeicolo, TIPO, TIPI_VEICOLO, STATO_VEICOLO, SEDE_LABELS } from "@/lib/labels";
 import {
   ORA_RICONSEGNA_DEFAULT,
   ORA_RITIRO_DEFAULT,
@@ -13,6 +13,7 @@ import {
   validaPeriodoRicerca,
 } from "@/lib/utils";
 import { Logo } from "../index";
+import { FotoVeicolo } from "@/components/FotoVeicolo";
 
 export const Route = createFileRoute("/clienti/veicoli")({
   head: () => ({
@@ -25,12 +26,15 @@ export const Route = createFileRoute("/clienti/veicoli")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>) => ({
-    sede_id: search["sede_id"] ? Number(search["sede_id"]) : undefined,
-    da: search["da"] ? String(search["da"]) : undefined,
-    a: search["a"] ? String(search["a"]) : undefined,
-    tipo: search["tipo"] ? String(search["tipo"]) : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>) => {
+    const tipo = search["tipo"] ? String(search["tipo"]) : undefined;
+    return {
+      sede_id: search["sede_id"] ? Number(search["sede_id"]) : undefined,
+      da: search["da"] ? String(search["da"]) : undefined,
+      a: search["a"] ? String(search["a"]) : undefined,
+      tipo: tipo && (TIPI_VEICOLO as readonly string[]).includes(tipo) ? tipo : undefined,
+    };
+  },
   component: VeicoliPage,
 });
 
@@ -44,30 +48,16 @@ function getTipoIcon(tipo: string): LucideIcon {
   return TIPO_ICONS[tipo] || Car;
 }
 
-const PLACEHOLDER_FOTO = "/foto-tipologie/placeholder.svg";
-
-/** Foto della tipologia con fallback al placeholder Buby Rent su errore/assenza. */
-function FotoVeicolo({ url, alt }: { url?: string | null; alt: string }) {
-  const [failed, setFailed] = useState(false);
-  const src = !url || failed ? PLACEHOLDER_FOTO : url;
-  return (
-    <div className="relative mb-3 h-32 w-full overflow-hidden rounded-xl bg-muted">
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        onError={() => setFailed(true)}
-        className="h-full w-full object-cover transition duration-300 hover:scale-105"
-      />
-    </div>
-  );
-}
-
 const TIPO_LABELS: Record<string, string> = {
   auto: "Auto",
   furgone: "Furgone",
   ebike: "E-bike",
 };
+
+const OPZIONI_FILTRO_TIPO = [
+  { valore: "", label: "Tutte" },
+  ...TIPI_VEICOLO.map((t) => ({ valore: t, label: TIPO_LABELS[t] ?? t })),
+];
 
 function VeicoliPage() {
   const navigate = useNavigate({ from: "/clienti/veicoli" });
@@ -78,11 +68,11 @@ function VeicoliPage() {
   const [hasSearched, setHasSearched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [previsioniPerTipo, setPrevisioniPerTipo] = useState<Record<string, PrevisionePrezzo>>({});
-  const [filtroTipo, setFiltroTipo] = useState<string>(search.tipo ?? "");
   const [oraDaFallback, setOraDaFallback] = useState<string>(() => estraiDataOra(search.da, ORA_RITIRO_DEFAULT).ora);
   const [oraAFallback, setOraAFallback] = useState<string>(() => estraiDataOra(search.a, ORA_RICONSEGNA_DEFAULT).ora);
   const [searchTick, setSearchTick] = useState(0);
 
+  const filtroTipo = search.tipo ?? "";
   const daParti = estraiDataOra(search.da, oraDaFallback);
   const aParti = estraiDataOra(search.a, oraAFallback);
   const daIso = componiIsoPeriodo(daParti.data, daParti.ora);
@@ -93,10 +83,6 @@ function VeicoliPage() {
     if (!s) navigate({ to: "/clienti/login" });
     else setSession(s);
   }, [navigate]);
-
-  useEffect(() => {
-    if (search.tipo !== undefined) setFiltroTipo(search.tipo);
-  }, [search.tipo]);
 
   // Ricerca automatica reattiva al cambio sede, date o orari (e al ritorno con parametri URL)
   useEffect(() => {
@@ -209,6 +195,14 @@ function VeicoliPage() {
         search: { ...search, a: componiIsoPeriodo(aParti.data, nuovaOra || ORA_RICONSEGNA_DEFAULT) },
       });
     }
+  }
+
+  function aggiornaCategoria(nuovoTipo: string) {
+    if (nuovoTipo === filtroTipo) return;
+    navigate({
+      replace: true,
+      search: { ...search, tipo: nuovoTipo || undefined },
+    });
   }
 
   function handleSearch(e: FormEvent) {
@@ -380,7 +374,7 @@ function VeicoliPage() {
                 <select
                   id="ricerca-categoria"
                   value={filtroTipo}
-                  onChange={(e) => setFiltroTipo(e.target.value)}
+                  onChange={(e) => aggiornaCategoria(e.target.value)}
                   className="h-11 w-full rounded-lg border bg-background px-3 py-2 text-sm"
                 >
                   <option value="">Tutte le categorie</option>
@@ -405,97 +399,107 @@ function VeicoliPage() {
           </div>
         )}
 
-        {!loading && veicoliFiltrati.length > 0 && (
+        {!loading && veicoli.length > 0 && (
           <section>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-semibold">{veicoliFiltrati.length} veicol{veicoliFiltrati.length === 1 ? "o" : "i"} disponibil{veicoliFiltrati.length === 1 ? "e" : "i"}</h2>
-              <div className="flex gap-2">
-                {["auto", "furgone", "ebike"].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setFiltroTipo(filtroTipo === t ? "" : t)}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${filtroTipo === t ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-muted/80"}`}
-                  >
-                    {TIPO_LABELS[t]}
-                  </button>
-                ))}
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Filtra per categoria">
+                {OPZIONI_FILTRO_TIPO.map(({ valore, label }) => {
+                  const attivo = filtroTipo === valore;
+                  return (
+                    <button
+                      key={valore || "tutte"}
+                      type="button"
+                      aria-pressed={attivo}
+                      onClick={() => aggiornaCategoria(valore)}
+                      className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${attivo ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-muted/80"}`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {veicoliFiltrati.map((v) => {
-                const dailyPrice = getPriceForVehicle(v);
-                const weeklyPrice = getWeeklyPriceForVehicle(v);
-                const Icon = getTipoIcon(v.tipo);
-                const nome = nomeVeicolo(v);
-                const specs = specificheVeicolo(v);
+            {veicoliFiltrati.length > 0 ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {veicoliFiltrati.map((v) => {
+                  const dailyPrice = getPriceForVehicle(v);
+                  const weeklyPrice = getWeeklyPriceForVehicle(v);
+                  const Icon = getTipoIcon(v.tipo);
+                  const nome = nomeVeicolo(v);
+                  const specs = specificheVeicolo(v);
 
-                return (
-                  <article key={v.id} className="relative rounded-2xl border bg-card p-4 shadow-card hover:shadow-lg transition flex flex-col">
-                    <FotoVeicolo url={v.foto_tipologia_url} alt={nome || v.targa} />
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div className="flex items-start gap-2 min-w-0">
-                        <Icon className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <div className="min-w-0">
-                          <div className="font-display font-semibold text-base truncate">{nome || v.targa}</div>
-                          {nome && <div className="text-xs text-muted-foreground">{v.targa}</div>}
+                  return (
+                    <article key={v.id} className="relative rounded-2xl border bg-card p-4 shadow-card hover:shadow-lg transition flex flex-col">
+                      <FotoVeicolo veicolo={v} alt={nome || v.targa} />
+                      <div className="flex items-start justify-between gap-2 mb-2">
+                        <div className="flex items-start gap-2 min-w-0">
+                          <Icon className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <div className="min-w-0">
+                            <div className="font-display font-semibold text-base truncate">{nome || v.targa}</div>
+                            {nome && <div className="text-xs text-muted-foreground">{v.targa}</div>}
+                          </div>
                         </div>
-                      </div>
-                      <span className={`rounded-full px-2 py-0.5 text-xs font-semibold shrink-0 ${badgeDisponibile.tone}`}>
-                        {badgeDisponibile.label}
-                      </span>
-                    </div>
-
-                    <div className="mb-2 text-sm text-muted-foreground flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold text-secondary">{v.tipologia ?? TIPO_LABELS[v.tipo] ?? TIPO[v.tipo] ?? v.tipo}</span>
-                      <span>{SEDE_LABELS[v.sede_id] ?? `Sede ${v.sede_id}`}</span>
-                    </div>
-
-                    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                      {specs && <span>{specs}</span>}
-                      <span className="flex items-center gap-1"><Car className="h-3 w-3" /> {v.km.toLocaleString("it-IT")} km</span>
-                    </div>
-
-                    <div className="mt-auto pt-3 border-t flex flex-col gap-2">
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="rounded-lg bg-muted/50 p-3 text-center">
-                          <div className="text-xs text-muted-foreground">Giornaliero</div>
-                          <div className="font-display font-semibold text-lg">{formatPrice(dailyPrice)}</div>
-                          <div className="text-xs text-muted-foreground">/ giorno</div>
-                        </div>
-                        <div className="rounded-lg bg-muted/50 p-3 text-center">
-                          <div className="text-xs text-muted-foreground">Settimanale</div>
-                          <div className="font-display font-semibold text-lg">{formatPrice(weeklyPrice)}</div>
-                          <div className="text-xs text-muted-foreground">/ 7 giorni</div>
-                        </div>
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold shrink-0 ${badgeDisponibile.tone}`}>
+                          {badgeDisponibile.label}
+                        </span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => goToPrenotazione(v)}
-                        className="w-full h-11 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 flex items-center justify-center gap-2"
-                      >
-                        <Sparkles className="h-4 w-4" /> Prenota ora
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+                      <div className="mb-2 text-sm text-muted-foreground flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-secondary/10 px-2 py-0.5 text-xs font-semibold text-secondary">{v.tipologia ?? TIPO_LABELS[v.tipo] ?? TIPO[v.tipo] ?? v.tipo}</span>
+                        <span>{SEDE_LABELS[v.sede_id] ?? `Sede ${v.sede_id}`}</span>
+                      </div>
+
+                      <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                        {specs && <span>{specs}</span>}
+                        <span className="flex items-center gap-1"><Car className="h-3 w-3" /> {v.km.toLocaleString("it-IT")} km</span>
+                      </div>
+
+                      <div className="mt-auto pt-3 border-t flex flex-col gap-2">
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="rounded-lg bg-muted/50 p-3 text-center">
+                            <div className="text-xs text-muted-foreground">Giornaliero</div>
+                            <div className="font-display font-semibold text-lg">{formatPrice(dailyPrice)}</div>
+                            <div className="text-xs text-muted-foreground">/ giorno</div>
+                          </div>
+                          <div className="rounded-lg bg-muted/50 p-3 text-center">
+                            <div className="text-xs text-muted-foreground">Settimanale</div>
+                            <div className="font-display font-semibold text-lg">{formatPrice(weeklyPrice)}</div>
+                            <div className="text-xs text-muted-foreground">/ 7 giorni</div>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => goToPrenotazione(v)}
+                          className="w-full h-11 rounded-lg bg-gradient-brand font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 flex items-center justify-center gap-2"
+                        >
+                          <Sparkles className="h-4 w-4" /> Prenota ora
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="rounded-2xl border bg-card p-12 text-center">
+                <Search className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
+                <h3 className="text-xl font-semibold mb-2">Nessun veicolo disponibile</h3>
+                <p className="text-muted-foreground mb-6">Nessun veicolo disponibile per la categoria selezionata nel periodo scelto.</p>
+                <button type="button" onClick={() => aggiornaCategoria("")} className="px-4 py-2 rounded-lg border text-sm font-medium hover:bg-accent">
+                  Mostra tutte le categorie
+                </button>
+              </div>
+            )}
           </section>
         )}
 
-        {!loading && hasSearched && !error && veicoliFiltrati.length === 0 && (
+        {!loading && hasSearched && !error && veicoli.length === 0 && (
           <div className="rounded-2xl border bg-card p-12 text-center">
             <Search className="h-12 w-12 mx-auto text-muted-foreground/50 mb-4" />
             <h3 className="text-xl font-semibold mb-2">Nessun veicolo disponibile</h3>
             <p className="text-muted-foreground mb-6">Prova a modificare i filtri: cambia sede, date, orari o categoria.</p>
-            {filtroTipo && (
-              <button type="button" onClick={() => setFiltroTipo("")} className="px-4 py-2 rounded-lg border text-sm font-medium hover:bg-accent">
-                Mostra tutte le categorie
-              </button>
-            )}
           </div>
         )}
 

@@ -70,7 +70,7 @@ Le migrazioni Alembic (10 revisioni, 0001→b7e09) sono applicate automaticament
 
 Dashboard operatore/CEO (`/dashboard`): flotta per sede, prenotazioni, fermi prioritari, **KPI DAI** (ricavi, valutazioni, giorni di fermo e noleggi) e grafico **previsioni domanda** per sede. La percentuale di utilizzo non viene mostrata.
 
-L'import DAI (`python -m app.import_dai /dai`) carica le tariffe da `dai/export_app/tariffe.csv` e le associa ai veicoli tramite `dai/files/flotta_con_tariffe.csv` (anche per le e-bike identificate da `codice_asset`). Il supplemento per km illimitati e l'assistenza stradale sono mostrati e confermabili quando la tariffa valida ne definisce il prezzo (campi `supplemento_km_illimitati_giorno_eur` e `assistenza_stradale_giorno_eur`).
+L'import DAI (`python -m app.import_dai /dai`) carica le tariffe da `dai/export_app/tariffe.csv` (assegnando di default `foto_tipologia_url = /foto-tipologie/<slug>.webp` se assente dal CSV) e le associa ai veicoli tramite `dai/files/flotta_con_tariffe.csv` (anche per le e-bike identificate da `codice_asset`). Nell'area clienti (`/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`) è possibile aggiungere foto specifiche per ciascuno dei 48 modelli base in `frontend/src/assets/foto-modelli/` (`.webp`, `.png`, `.jpg`, `.jpeg`; guida nel `README.md` della cartella), con fallback automatico alla foto di tipologia e al placeholder Buby Rent. Il supplemento per km illimitati e l'assistenza stradale sono mostrati e confermabili quando la tariffa valida ne definisce il prezzo (campi `supplemento_km_illimitati_giorno_eur` e `assistenza_stradale_giorno_eur`).
 
 ## Utenti demo (cambia le password in `.env`)
 

@@ -7,7 +7,7 @@ import {
   createRouter,
   RouterProvider,
 } from "@tanstack/react-router";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Route as VeicoliRoute } from "@/routes/clienti/veicoli";
@@ -139,5 +139,137 @@ describe("Ricerca veicoli area clienti", () => {
       { sede_id: 1, da: "2027-01-10T09:00:00", a: "2027-01-11T18:00:00" },
       expect.any(AbortSignal),
     );
+  });
+
+  it("gestisce i 4 pulsanti categoria (Tutte, Auto, Furgone, E-bike) in gruppo esclusivo sincronizzati con tendina e URL", async () => {
+    const getVeicoliSpy = vi.spyOn(api, "getVeicoliDisponibili").mockResolvedValue([
+      {
+        id: 1,
+        sede_id: 1,
+        tipo: "auto",
+        targa: "TO001AA",
+        marca: "Fiat",
+        modello: "Panda",
+        stato: "disponibile",
+        km: 12000,
+        prezzo_giornaliero: 35,
+        prezzo_settimanale: 210,
+      },
+      {
+        id: 2,
+        sede_id: 1,
+        tipo: "ebike",
+        targa: "EB001TOR",
+        marca: "Bianchi",
+        modello: "E-Omnia C-Type",
+        stato: "disponibile",
+        km: 400,
+        prezzo_giornaliero: 25,
+        prezzo_settimanale: 140,
+      },
+    ]);
+    vi.spyOn(api, "getPrevisioneMigliorPrezzo").mockResolvedValue(null);
+
+    const VeicoliComponent = VeicoliRoute.options.component;
+    if (!VeicoliComponent) throw new Error("VeicoliRoute component non definito");
+
+    const rootTestRoute = createRootRoute({ component: () => <Outlet /> });
+    const veicoliTestRoute = createRoute({
+      getParentRoute: () => rootTestRoute,
+      path: "/clienti/veicoli",
+      ...(VeicoliRoute.options.validateSearch
+        ? { validateSearch: VeicoliRoute.options.validateSearch }
+        : {}),
+      component: VeicoliComponent,
+    });
+    const testRouteTree = rootTestRoute.addChildren([veicoliTestRoute]);
+
+    const router = createRouter({
+      routeTree: testRouteTree,
+      history: createMemoryHistory({
+        initialEntries: [
+          "/clienti/veicoli?sede_id=1&da=2027-01-10T09:00:00&a=2027-01-10T18:00:00",
+        ],
+      }),
+    });
+
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText("Fiat Panda")).toBeInTheDocument();
+      expect(screen.getByText("Bianchi E-Omnia C-Type")).toBeInTheDocument();
+    });
+
+    const gruppo = screen.getByRole("group", { name: "Filtra per categoria" });
+    const pulsanti = within(gruppo).getAllByRole("button");
+    expect(pulsanti.map((b) => b.textContent)).toEqual(["Tutte", "Auto", "Furgone", "E-bike"]);
+
+    const btnTutte = within(gruppo).getByRole("button", { name: "Tutte" });
+    const btnAuto = within(gruppo).getByRole("button", { name: "Auto" });
+    const btnFurgone = within(gruppo).getByRole("button", { name: "Furgone" });
+    const btnEbike = within(gruppo).getByRole("button", { name: "E-bike" });
+    const selectCategoria = screen.getByLabelText("Categoria") as HTMLSelectElement;
+
+    expect(btnTutte).toHaveAttribute("aria-pressed", "true");
+    expect(selectCategoria.value).toBe("");
+
+    // Click su Auto: filtra, sincronizza tendina e URL senza rifare fetch
+    await act(async () => {
+      fireEvent.click(btnAuto);
+    });
+    await waitFor(() => {
+      expect(btnAuto).toHaveAttribute("aria-pressed", "true");
+    });
+    expect(btnTutte).toHaveAttribute("aria-pressed", "false");
+    expect(selectCategoria.value).toBe("auto");
+    expect(router.state.location.searchStr).toContain("tipo=auto");
+    expect(screen.getByText("Fiat Panda")).toBeInTheDocument();
+    expect(screen.queryByText("Bianchi E-Omnia C-Type")).not.toBeInTheDocument();
+
+    // Ricliccare Auto la mantiene selezionata (gruppo esclusivo, non toggle)
+    await act(async () => {
+      fireEvent.click(btnAuto);
+    });
+    expect(btnAuto).toHaveAttribute("aria-pressed", "true");
+    expect(router.state.location.searchStr).toContain("tipo=auto");
+
+    // Click su Furgone (0 risultati): la barra resta visibile sopra lo stato vuoto
+    await act(async () => {
+      fireEvent.click(btnFurgone);
+    });
+    await waitFor(() => {
+      expect(btnFurgone).toHaveAttribute("aria-pressed", "true");
+    });
+    expect(screen.getByRole("group", { name: "Filtra per categoria" })).toBeInTheDocument();
+    expect(screen.getByText("0 veicoli disponibili")).toBeInTheDocument();
+    expect(screen.getByText("Nessun veicolo disponibile")).toBeInTheDocument();
+
+    // Click su Tutte: ripristina tutti i veicoli e rimuove ?tipo= dall'URL
+    await act(async () => {
+      fireEvent.click(btnTutte);
+    });
+    await waitFor(() => {
+      expect(btnTutte).toHaveAttribute("aria-pressed", "true");
+    });
+    expect(selectCategoria.value).toBe("");
+    expect(router.state.location.searchStr).not.toContain("tipo=");
+    expect(screen.getByText("Fiat Panda")).toBeInTheDocument();
+    expect(screen.getByText("Bianchi E-Omnia C-Type")).toBeInTheDocument();
+
+    // Cambio dal menu a tendina sincronizza i pulsanti e l'URL
+    await act(async () => {
+      fireEvent.change(selectCategoria, { target: { value: "ebike" } });
+    });
+    await waitFor(() => {
+      expect(btnEbike).toHaveAttribute("aria-pressed", "true");
+    });
+    expect(router.state.location.searchStr).toContain("tipo=ebike");
+    expect(screen.getByText("Bianchi E-Omnia C-Type")).toBeInTheDocument();
+    expect(screen.queryByText("Fiat Panda")).not.toBeInTheDocument();
+    expect(getVeicoliSpy).toHaveBeenCalledTimes(1);
   });
 });

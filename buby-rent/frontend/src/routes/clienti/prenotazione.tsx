@@ -12,6 +12,7 @@ import {
   normalizzaIsoPeriodo,
 } from "@/lib/utils";
 import { Logo } from "../index";
+import { FotoVeicolo } from "@/components/FotoVeicolo";
 
 export const Route = createFileRoute("/clienti/prenotazione")({
   head: () => ({
@@ -310,11 +311,14 @@ function PrenotazionePage() {
           <section className="space-y-6">
             {/* Vehicle Summary Card */}
             <div className="rounded-2xl border bg-card p-5 shadow-card">
-              <div className="flex items-start gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-primary/10">
-                  <Icon className="h-8 w-8 text-primary" />
-                </div>
-                <div className="flex-1">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <FotoVeicolo
+                  veicolo={veicolo}
+                  alt={nomeVeicolo(veicolo) || veicolo.targa}
+                  className="aspect-[16/10] w-full sm:w-48 shrink-0"
+                  hoverZoom={false}
+                />
+                <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex items-center gap-1.5">
                       <Icon className="h-5 w-5 text-primary" />
