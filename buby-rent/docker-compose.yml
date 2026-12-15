@@ -60,6 +60,8 @@ services:
       UPLOAD_DIR: /code/uploads
       RETENTION_HOUR: ${RETENTION_HOUR:-3}
       REDIS_URL: redis://redis:6379
+      # URL pubblico dell'API: base dei link di verifica email in uscita
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
       # Database: con profile "scale" DATABASE_URL/DATABASE_READ_URL puntano
       # rispettivamente a PgBouncer e alla replica (vedi ../.env).
       DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}}

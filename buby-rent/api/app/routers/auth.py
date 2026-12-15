@@ -4,6 +4,7 @@ import secrets
 import jwt
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi.responses import HTMLResponse
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -13,6 +14,7 @@ from fastapi import Request
 from ..config import settings
 from ..crypto import blind_index
 from ..database import get_db
+from ..email_uscita import accoda_email
 from ..deps import utente_corrente
 from ..services import audit
 from ..services.audit import CANCELLAZIONE_GDPR, EXPORT_GDPR, RETTIFICA_GDPR
@@ -26,6 +28,7 @@ from ..schemas import (
     RefreshTokenIn,
     RegistrazioneIn,
     Token,
+    TokenVerificaIn,
     UtenteOut,
 )
 from ..security import (
@@ -58,8 +61,34 @@ def _adesso() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+# Verifica email alla registrazione (backlog §9.6): token opaco in Redis con
+# TTL, link via coda email esistente. Mai loggare il token né l'email.
+VERIFICA_TOKEN_SECONDS = 24 * 60 * 60
+
+
+def _chiave_verifica(token: str) -> str:
+    return f"buby:verify:{token}"
+
+
+async def _invia_email_verifica(db: Session, utente: Utente) -> None:
+    """Genera un token nuovo, lo conserva in Redis e lo manda via coda email."""
+    token = secrets.token_urlsafe(32)
+    redis = await get_redis()
+    await redis.setex(_chiave_verifica(token), VERIFICA_TOKEN_SECONDS, str(utente.id))
+    link = f"{settings.public_url}/auth/verifica-email/{token}"
+    accoda_email(
+        db,
+        destinatario=utente.email,
+        oggetto="Verifica il tuo indirizzo email · Buby Rent",
+        corpo=(
+            f"Benvenuto su Buby Rent!\n\nConferma il tuo indirizzo email aprendo questo link "
+            f"(valido 24 ore):\n{link}\n\nSe non hai richiesto tu la registrazione, ignora questo messaggio."
+        ),
+    )
+
+
 @router.post("/register", response_model=UtenteOut, status_code=201)
-def registrazione(dati: RegistrazioneIn, db: Session = Depends(get_db)):
+async def registrazione(dati: RegistrazioneIn, db: Session = Depends(get_db)):
     indice = blind_index(dati.email)
     esiste = db.scalar(select(Utente.id).where(Utente.email_idx == indice)) or db.scalar(
         select(Cliente.id).where(Cliente.email_idx == indice)
@@ -80,7 +109,57 @@ def registrazione(dati: RegistrazioneIn, db: Session = Depends(get_db)):
     db.add(utente)
     db.commit()
     db.refresh(utente)
+    await _invia_email_verifica(db, utente)
+    db.commit()
     return utente
+
+
+@router.get("/verifica-email/{token}", response_class=HTMLResponse)
+async def verifica_email_link(token: str, db: Session = Depends(get_db)):
+    """Link cliccabile nella mail: verifica one-shot e pagina di conferme."""
+    redis = await get_redis()
+    chiave = _chiave_verifica(token)
+    utente_id = await redis.get(chiave)
+    if utente_id is None:
+        raise HTTPException(404, "Link di verifica non valido o scaduto")
+    await redis.delete(chiave)
+    utente = db.get(Utente, int(utente_id))
+    if utente is not None and utente.email_verificata_il is None:
+        utente.email_verificata_il = _adesso()
+        db.commit()
+    return HTMLResponse(
+        "<html><body style=\"font-family:sans-serif;padding:2rem\">"
+        "<h1>Email verificata</h1>"
+        "<p>Puoi tornare all'applicazione e accedere con le tue credenziali.</p>"
+        "</body></html>"
+    )
+
+
+@router.post("/verifica-email", status_code=204)
+async def verifica_email(dati: TokenVerificaIn, db: Session = Depends(get_db)):
+    """Stessa verifica del link, ma invocata dal frontend (JSON)."""
+    redis = await get_redis()
+    chiave = _chiave_verifica(dati.token)
+    utente_id = await redis.get(chiave)
+    if utente_id is None:
+        raise HTTPException(404, "Link di verifica non valido o scaduto")
+    await redis.delete(chiave)
+    utente = db.get(Utente, int(utente_id))
+    if utente is not None and utente.email_verificata_il is None:
+        utente.email_verificata_il = _adesso()
+        db.commit()
+
+
+@router.post("/resend-verification", status_code=204)
+async def resend_verification(
+    utente: Utente = Depends(utente_corrente),
+    db: Session = Depends(get_db),
+):
+    """Rinvia il link di verifica (idempotente se già verificata)."""
+    if utente.email_verificata_il is not None:
+        return None
+    await _invia_email_verifica(db, utente)
+    db.commit()
 
 
 @router.post("/login", response_model=Token)

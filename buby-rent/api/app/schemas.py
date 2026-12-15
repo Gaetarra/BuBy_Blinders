@@ -267,6 +267,13 @@ class UtenteOut(BaseModel):
     ruolo: str
     cliente_id: int | None
     sede_id: int | None
+    email_verificata: bool = False
+
+
+class TokenVerificaIn(BaseModel):
+    """Token del link di verifica email ricevuto dal cliente."""
+
+    token: str = Field(min_length=16, max_length=128)
 
 
 class Token(BaseModel):

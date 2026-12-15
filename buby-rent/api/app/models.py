@@ -455,6 +455,12 @@ class Utente(Base):
     sede_id: Mapped[Optional[int]] = mapped_column(ForeignKey("sedi.id"), nullable=True)
     privacy_versione: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
     privacy_accettata_il: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    email_verificata_il: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+
+    @property
+    def email_verificata(self) -> bool:
+        """True se l'indirizzo email è stato confermato via link (backlog §9.6)."""
+        return self.email_verificata_il is not None
 
     @validates("email")
     def _aggiorna_indice(self, key, value):

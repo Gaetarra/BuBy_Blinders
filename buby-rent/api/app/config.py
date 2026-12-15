@@ -73,5 +73,8 @@ class Settings:
     # Redis per refresh token e blacklist JWT
     redis_url: str = os.getenv("REDIS_URL") or "redis://redis:6379"
 
+    # URL pubblico dell'API: base dei link di verifica email nelle mail in uscita
+    public_url: str = os.getenv("PUBLIC_URL") or "http://localhost:8000"
+
 
 settings = Settings()
