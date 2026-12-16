@@ -179,11 +179,22 @@ class ManutenzioneIn(BaseModel):
             raise ValueError(f"stato non valido, usa uno tra: {', '.join(STATI_MANUTENZIONE)}")
         return v
 
+    @model_validator(mode="after")
+    def controlla_date(self):
+        if self.inizio is not None and self.inizio.tzinfo is not None:
+            self.inizio = self.inizio.astimezone(timezone.utc).replace(tzinfo=None)
+        if self.fine is not None and self.fine.tzinfo is not None:
+            self.fine = self.fine.astimezone(timezone.utc).replace(tzinfo=None)
+        if self.inizio is not None and self.fine is not None and self.fine < self.inizio:
+            raise ValueError("fine deve essere successiva o uguale a inizio")
+        return self
+
 
 class ManutenzioneOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     veicolo_id: int
+    veicolo: VeicoloOut | None = None
     descrizione: str
     stato: str
     inizio: datetime | None
@@ -204,11 +215,22 @@ class TrasferimentoIn(BaseModel):
             raise ValueError(f"stato non valido, usa uno tra: {', '.join(STATI_TRASFERIMENTO)}")
         return v
 
+    @model_validator(mode="after")
+    def controlla_date(self):
+        if self.inizio is not None and self.inizio.tzinfo is not None:
+            self.inizio = self.inizio.astimezone(timezone.utc).replace(tzinfo=None)
+        if self.fine is not None and self.fine.tzinfo is not None:
+            self.fine = self.fine.astimezone(timezone.utc).replace(tzinfo=None)
+        if self.inizio is not None and self.fine is not None and self.fine < self.inizio:
+            raise ValueError("fine deve essere successiva o uguale a inizio")
+        return self
+
 
 class TrasferimentoOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     veicolo_id: int
+    veicolo: VeicoloOut | None = None
     sede_origine_id: int
     sede_destinazione_id: int
     inizio: datetime | None

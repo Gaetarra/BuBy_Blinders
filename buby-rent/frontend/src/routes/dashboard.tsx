@@ -1,12 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AlertTriangle, CalendarClock, Car, ClipboardCheck, Euro, LayoutDashboard, LogOut, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
-import { aggiornaUtente, checkinPrenotazione, checkoutPrenotazione, createUtente, eliminaUtente, getDashboardFlotta, getFermi, getMe, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, setStatoVeicolo, uploadFoto, type DashboardFlotta, type FermoVeicolo, type IspezioneIn, type KpiRiepilogoSede, type MfaSetup, type PrenotazioneOut, type PrevisioneDomanda, type Sede, type UtenteAdminOut } from "@/lib/api";
+import { AlertTriangle, CalendarClock, Car, CheckCircle2, ClipboardCheck, Euro, LayoutDashboard, LogOut, Plus, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
+import { aggiornaStatoTrasferimento, aggiornaUtente, checkinPrenotazione, checkoutPrenotazione, createManutenzione, createTrasferimento, createUtente, eliminaUtente, getDashboardFlotta, getDashboardManutenzioni, getDashboardPrenotazioni, getDashboardTrasferimenti, getFermi, getMe, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, rientroServizioVeicolo, setStatoVeicolo, uploadFoto, type DashboardFlotta, type FermoVeicolo, type IspezioneIn, type KpiRiepilogoSede, type Manutenzione, type MfaSetup, type PrenotazioneOut, type PrevisioneDomanda, type Sede, type Trasferimento, type UtenteAdminOut } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
-import { demoDomanda, demoFermi, demoFlotta, demoKpiRiepilogo, SEDI } from "@/lib/demo";
-import { nomeVeicolo, RUOLO, specificheVeicolo, STATO_PREN, STATO_VEICOLO, TIPO } from "@/lib/labels";
+import { demoDomanda, demoFermi, demoFlotta, demoKpiRiepilogo, demoManutenzioni, demoTrasferimenti, SEDI } from "@/lib/demo";
+import { nomeVeicolo, RUOLO, SEDE_LABELS, specificheVeicolo, STATO_MANUTENZIONE, STATO_PREN, STATO_TRASFERIMENTO, STATO_VEICOLO, TIPO } from "@/lib/labels";
 import { Logo } from "./index";
 
 export const Route = createFileRoute("/dashboard")({
@@ -24,14 +24,20 @@ export const Route = createFileRoute("/dashboard")({
 });
 
 const CHART = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--chart-6)"];
-const fmt = (d: string) => new Date(d).toLocaleString("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+const fmt = (d: string | null | undefined) =>
+  d ? new Date(d).toLocaleString("it-IT", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
 
 function Dashboard() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const [session, setSession] = useState<Session | null>(null);
+  const [sezioneAttiva, setSezioneAttiva] = useState("panoramica");
   const [filtro, setFiltro] = useState("");
   const [sedeSelezionata, setSedeSelezionata] = useState<number | null>(null);
+  const [filtroStatoPren, setFiltroStatoPren] = useState<string>("attive");
+  const [filtroPren, setFiltroPren] = useState("");
+  const [filtroStatoManut, setFiltroStatoManut] = useState<string>("");
+  const [filtroStatoTrasf, setFiltroStatoTrasf] = useState<string>("");
 
   useEffect(() => {
     const s = readSession();
@@ -61,6 +67,10 @@ function Dashboard() {
     sedi.data?.forEach((s) => mappa.set(s.id, s.nome));
     return mappa;
   }, [sedi.data]);
+  const tutteLeSedi = useMemo<Sede[]>(() => {
+    if (sedi.data && sedi.data.length > 1) return sedi.data;
+    return Object.entries(SEDE_LABELS).map(([id, nome]) => ({ id: Number(id), nome, citta: nome }));
+  }, [sedi.data]);
   const sede = (id: number | null) =>
     id == null ? "Tutte le sedi" : nomiSedi.get(id) ?? SEDI[id] ?? `Sede ${id}`;
 
@@ -73,6 +83,49 @@ function Dashboard() {
     queryKey: ["fermi", session?.token, sedeEffettiva],
     enabled: !!session && !adminAttendeSede,
     queryFn: () => (session!.demo ? Promise.resolve(demoFermi) : getFermi(session!.token, sedeEffettiva)),
+  });
+  const prenotazioniExtra = useQuery<PrenotazioneOut[]>({
+    queryKey: ["prenotazioni-dashboard", session?.token, sedeEffettiva, filtroStatoPren],
+    enabled: !!session && !adminAttendeSede && filtroStatoPren !== "attive",
+    queryFn: () => {
+      if (session!.demo) {
+        return Promise.resolve(
+          filtroStatoPren === "tutte"
+            ? demoFlotta.prenotazioni
+            : demoFlotta.prenotazioni.filter((p) => p.stato === filtroStatoPren),
+        );
+      }
+      return getDashboardPrenotazioni(
+        session!.token,
+        sedeEffettiva,
+        filtroStatoPren === "tutte" ? null : filtroStatoPren,
+        50,
+      );
+    },
+  });
+  const manutenzioni = useQuery<Manutenzione[]>({
+    queryKey: ["manutenzioni-dashboard", session?.token, sedeEffettiva, filtroStatoManut],
+    enabled: !!session && !adminAttendeSede,
+    queryFn: () => {
+      if (session!.demo) {
+        return Promise.resolve(
+          filtroStatoManut ? demoManutenzioni.filter((m) => m.stato === filtroStatoManut) : demoManutenzioni,
+        );
+      }
+      return getDashboardManutenzioni(session!.token, sedeEffettiva, filtroStatoManut || null);
+    },
+  });
+  const trasferimenti = useQuery<Trasferimento[]>({
+    queryKey: ["trasferimenti-dashboard", session?.token, sedeEffettiva, filtroStatoTrasf],
+    enabled: !!session && !adminAttendeSede,
+    queryFn: () => {
+      if (session!.demo) {
+        return Promise.resolve(
+          filtroStatoTrasf ? demoTrasferimenti.filter((t) => t.stato === filtroStatoTrasf) : demoTrasferimenti,
+        );
+      }
+      return getDashboardTrasferimenti(session!.token, sedeEffettiva, filtroStatoTrasf || null);
+    },
   });
 
   // Analytics DAI: KPI mensili per sede + previsioni di domanda
@@ -141,8 +194,6 @@ function Dashboard() {
 
   // --- Operatività sede: check-in/check-out con ispezione (backlog §9.5) ---
   const puoOperativita = !!session && ["operatore", "admin"].includes(session.user.ruolo);
-  const prenotazioniOperative = (flotta.data?.prenotazioni ?? []).filter((p) =>
-    ["richiesta", "confermata", "in_corso"].includes(p.stato));
   const [azione, setAzione] = useState<{ p: PrenotazioneOut; fase: "ritiro" | "riconsegna" } | null>(null);
   const [formIspezione, setFormIspezione] = useState({
     km: "", livello: "", fotoId: null as number | null, fotoNome: "", note: "", danni: false,
@@ -190,9 +241,154 @@ function Dashboard() {
     onSuccess: () => {
       setAzione(null);
       qc.invalidateQueries({ queryKey: ["flotta"] });
+      qc.invalidateQueries({ queryKey: ["prenotazioni-dashboard"] });
     },
     onError: (e: Error) => setErroreIspezione(e.message),
   });
+
+  // --- Manutenzioni operative ---
+  const [nuovaManut, setNuovaManut] = useState({
+    veicolo_id: "",
+    descrizione: "",
+    stato: "programmata",
+    inizio: "",
+  });
+  const [erroreManut, setErroreManut] = useState<string | null>(null);
+  const creaManutMut = useMutation({
+    mutationFn: () => {
+      const veicoloId = Number(nuovaManut.veicolo_id);
+      if (!veicoloId) throw new Error("Seleziona un veicolo");
+      if (session!.demo) {
+        const v = demoFlotta.veicoli.find((x) => x.id === veicoloId) ?? null;
+        const m: Manutenzione = {
+          id: Date.now(),
+          veicolo_id: veicoloId,
+          veicolo: v,
+          descrizione: nuovaManut.descrizione.trim(),
+          stato: nuovaManut.stato,
+          inizio: nuovaManut.inizio || new Date().toISOString(),
+          fine: null,
+        };
+        demoManutenzioni.unshift(m);
+        if (v && (nuovaManut.stato === "programmata" || nuovaManut.stato === "in_corso")) v.stato = "in_manutenzione";
+        return Promise.resolve(m);
+      }
+      return createManutenzione(session!.token, veicoloId, {
+        descrizione: nuovaManut.descrizione.trim(),
+        stato: nuovaManut.stato,
+        inizio: nuovaManut.inizio || null,
+      });
+    },
+    onSuccess: () => {
+      setNuovaManut({ veicolo_id: "", descrizione: "", stato: "programmata", inizio: "" });
+      setErroreManut(null);
+      qc.invalidateQueries({ queryKey: ["manutenzioni-dashboard"] });
+      qc.invalidateQueries({ queryKey: ["flotta"] });
+      qc.invalidateQueries({ queryKey: ["fermi"] });
+    },
+    onError: (e: Error) => setErroreManut(e.message),
+  });
+  const rientroServizioMut = useMutation({
+    mutationFn: (veicoloId: number) => {
+      if (session!.demo) {
+        const v = demoFlotta.veicoli.find((x) => x.id === veicoloId);
+        if (v) v.stato = "disponibile";
+        demoManutenzioni.forEach((m) => {
+          if (m.veicolo_id === veicoloId && (m.stato === "programmata" || m.stato === "in_corso")) {
+            m.stato = "completata";
+            m.fine = new Date().toISOString();
+          }
+        });
+        return Promise.resolve(v!);
+      }
+      return rientroServizioVeicolo(session!.token, veicoloId);
+    },
+    onSuccess: () => {
+      setErroreManut(null);
+      qc.invalidateQueries({ queryKey: ["manutenzioni-dashboard"] });
+      qc.invalidateQueries({ queryKey: ["flotta"] });
+      qc.invalidateQueries({ queryKey: ["fermi"] });
+    },
+    onError: (e: Error) => setErroreManut(e.message),
+  });
+
+  // --- Trasferimenti operativi ---
+  const [nuovoTrasf, setNuovoTrasf] = useState({
+    veicolo_id: "",
+    sede_destinazione_id: "",
+    stato: "programmato",
+    note: "",
+  });
+  const [erroreTrasf, setErroreTrasf] = useState<string | null>(null);
+  const veicoloTrasfSelezionato = flotta.data?.veicoli.find((v) => v.id === Number(nuovoTrasf.veicolo_id));
+  const creaTrasfMut = useMutation({
+    mutationFn: () => {
+      const veicoloId = Number(nuovoTrasf.veicolo_id);
+      const destId = Number(nuovoTrasf.sede_destinazione_id);
+      if (!veicoloId) throw new Error("Seleziona un veicolo");
+      if (!destId) throw new Error("Seleziona la sede di destinazione");
+      if (session!.demo) {
+        const v = demoFlotta.veicoli.find((x) => x.id === veicoloId) ?? null;
+        const t: Trasferimento = {
+          id: Date.now(),
+          veicolo_id: veicoloId,
+          veicolo: v,
+          sede_origine_id: v?.sede_id ?? 1,
+          sede_destinazione_id: destId,
+          inizio: new Date().toISOString(),
+          fine: null,
+          stato: nuovoTrasf.stato,
+          note: nuovoTrasf.note.trim() || null,
+        };
+        demoTrasferimenti.unshift(t);
+        if (v) v.stato = "in_trasferimento";
+        return Promise.resolve(t);
+      }
+      return createTrasferimento(session!.token, veicoloId, {
+        sede_destinazione_id: destId,
+        stato: nuovoTrasf.stato,
+        note: nuovoTrasf.note.trim() || null,
+      });
+    },
+    onSuccess: () => {
+      setNuovoTrasf({ veicolo_id: "", sede_destinazione_id: "", stato: "programmato", note: "" });
+      setErroreTrasf(null);
+      qc.invalidateQueries({ queryKey: ["trasferimenti-dashboard"] });
+      qc.invalidateQueries({ queryKey: ["flotta"] });
+      qc.invalidateQueries({ queryKey: ["fermi"] });
+    },
+    onError: (e: Error) => setErroreTrasf(e.message),
+  });
+  const statoTrasfMut = useMutation({
+    mutationFn: ({ id, stato }: { id: number; stato: string }) => {
+      if (session!.demo) {
+        const t = demoTrasferimenti.find((x) => x.id === id);
+        if (t) {
+          t.stato = stato;
+          const v = demoFlotta.veicoli.find((x) => x.id === t.veicolo_id);
+          if (v && stato === "completato") { v.sede_id = t.sede_destinazione_id; v.stato = "disponibile"; }
+          else if (v && stato === "annullato") { v.stato = "disponibile"; }
+        }
+        return Promise.resolve(t!);
+      }
+      return aggiornaStatoTrasferimento(session!.token, id, stato);
+    },
+    onSuccess: () => {
+      setErroreTrasf(null);
+      qc.invalidateQueries({ queryKey: ["trasferimenti-dashboard"] });
+      qc.invalidateQueries({ queryKey: ["flotta"] });
+      qc.invalidateQueries({ queryKey: ["fermi"] });
+    },
+    onError: (e: Error) => setErroreTrasf(e.message),
+  });
+
+  // Azzera i veicoli selezionati nei form quando cambia la sede attiva
+  useEffect(() => {
+    setNuovaManut((prev) => ({ ...prev, veicolo_id: "" }));
+    setNuovoTrasf((prev) => ({ ...prev, veicolo_id: "", sede_destinazione_id: "" }));
+    setErroreManut(null);
+    setErroreTrasf(null);
+  }, [sedeEffettiva]);
 
   // --- Gestione utenti (solo admin): elenco, creazione operatori, cambio ruolo ---
   const daAdmin = session?.user.ruolo === "admin";
@@ -236,7 +432,17 @@ function Dashboard() {
   }, [data]);
   const veicoli = (data?.veicoli ?? []).filter((v) =>
     `${v.targa} ${nomeVeicolo(v)} ${v.tipologia ?? ""} ${v.alimentazione ?? ""} ${TIPO[v.tipo] ?? v.tipo} ${sede(v.sede_id)}`.toLowerCase().includes(filtro.toLowerCase()));
-  const targa = (id: number) => data?.veicoli.find((v) => v.id === id)?.targa ?? `#${id}`;
+  const targa = (id: number, v?: { targa?: string | null } | null) =>
+    v?.targa ?? data?.veicoli.find((x) => x.id === id)?.targa ?? `#${id}`;
+
+  const prenotazioniBase: PrenotazioneOut[] =
+    filtroStatoPren === "attive" ? (data?.prenotazioni ?? []) : (prenotazioniExtra.data ?? []);
+  const prenotazioniVisibili = prenotazioniBase.filter((p) => {
+    if (!filtroPren.trim()) return true;
+    const q = filtroPren.trim().toLowerCase();
+    const v = p.veicolo ?? data?.veicoli.find((x) => x.id === p.veicolo_id);
+    return `${p.id} ${targa(p.veicolo_id, v)} ${nomeVeicolo(v)} ${STATO_PREN[p.stato] ?? p.stato}`.toLowerCase().includes(q);
+  });
 
   const tot = data?.veicoli.length ?? 0;
   const fermiCount = (perStato["in_manutenzione"] ?? 0) + (perStato["danneggiato"] ?? 0);
@@ -267,21 +473,157 @@ function Dashboard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [previsioni.data, nomiSedi]);
 
+  const vociNav = useMemo(
+    () => [
+      { icon: LayoutDashboard, label: "Panoramica", href: "#panoramica", id: "panoramica" },
+      { icon: Car, label: "Flotta", href: "#flotta", id: "flotta" },
+      { icon: CalendarClock, label: "Prenotazioni", href: "#prenotazioni", id: "prenotazioni" },
+      { icon: Wrench, label: "Manutenzioni", href: "#manutenzioni", id: "manutenzioni" },
+      { icon: Truck, label: "Trasferimenti", href: "#trasferimenti", id: "trasferimenti" },
+      ...(session?.user.ruolo === "admin"
+        ? [{ icon: Users, label: "Utenti", href: "#utenti", id: "utenti" }]
+        : []),
+    ],
+    [session?.user.ruolo],
+  );
+  const navRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicatore, setIndicatore] = useState<{ top: number; height: number } | null>(null);
+  const scrollLockUntil = useRef(0);
+
+  const aggiornaIndicatore = useCallback(() => {
+    const el = navRefs.current[sezioneAttiva];
+    if (!el || el.offsetHeight <= 0) return;
+    const top = el.offsetTop;
+    const height = el.offsetHeight;
+    setIndicatore((prev) =>
+      prev && prev.top === top && prev.height === height ? prev : { top, height },
+    );
+  }, [sezioneAttiva]);
+
+  useEffect(() => {
+    if (!session) return;
+    aggiornaIndicatore();
+    window.addEventListener("resize", aggiornaIndicatore, { passive: true });
+    return () => window.removeEventListener("resize", aggiornaIndicatore);
+  }, [session, vociNav, aggiornaIndicatore]);
+
+  useEffect(() => {
+    if (!session) return;
+    const ids = vociNav.map((v) => v.id);
+    let rafId = 0;
+    let scheduled = false;
+
+    const aggiornaSezione = () => {
+      if (performance.now() < scrollLockUntil.current) return;
+      const scrollY = window.scrollY;
+      if (scrollY <= 8) {
+        setSezioneAttiva(ids[0] ?? "panoramica");
+        return;
+      }
+      const doc = document.documentElement;
+      const inFondo =
+        doc.scrollHeight > window.innerHeight + 8 &&
+        scrollY + window.innerHeight >= doc.scrollHeight - 4;
+      if (inFondo) {
+        for (let i = ids.length - 1; i >= 0; i--) {
+          const id = ids[i]!;
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top < window.innerHeight) {
+            setSezioneAttiva(id);
+            return;
+          }
+        }
+      }
+      const soglia = Math.min(window.innerHeight * 0.25, 160);
+      let attiva = ids[0] ?? "panoramica";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= soglia) {
+          attiva = id;
+        }
+      }
+      setSezioneAttiva(attiva);
+    };
+
+    const onScroll = () => {
+      if (scheduled) return;
+      scheduled = true;
+      rafId = window.requestAnimationFrame(() => {
+        scheduled = false;
+        rafId = 0;
+        aggiornaSezione();
+      });
+    };
+    const sblocca = () => {
+      scrollLockUntil.current = 0;
+    };
+
+    aggiornaSezione();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("wheel", sblocca, { passive: true });
+    window.addEventListener("touchstart", sblocca, { passive: true });
+    window.addEventListener("scrollend", sblocca, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("wheel", sblocca);
+      window.removeEventListener("touchstart", sblocca);
+      window.removeEventListener("scrollend", sblocca);
+    };
+  }, [session, vociNav]);
+
+  function vaiASezione(e: React.MouseEvent<HTMLAnchorElement>, id: string, href: string) {
+    e.preventDefault();
+    setSezioneAttiva(id);
+    const riduciMoto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const behavior: ScrollBehavior = riduciMoto ? "auto" : "smooth";
+    scrollLockUntil.current = riduciMoto ? 0 : performance.now() + 850;
+    if (id === "panoramica") {
+      window.scrollTo?.({ top: 0, behavior });
+    } else {
+      document.getElementById(id)?.scrollIntoView?.({ behavior, block: "start" });
+    }
+    window.history.replaceState?.(null, "", href);
+  }
+
   if (!session) return null;
 
   return (
     <div className="flex min-h-screen">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-brand-deep p-5 text-brand-deep-foreground md:flex">
         <div className="flex items-center gap-3 px-2"><Logo /><span className="font-display text-lg font-semibold">Buby Rent</span></div>
-        <nav className="mt-10 space-y-1 text-sm">
-          {[...(session.user.ruolo === "admin"
-            ? ([[LayoutDashboard, "Panoramica", true], [Car, "Flotta"], [Users, "Utenti"], [CalendarClock, "Prenotazioni"], [Wrench, "Manutenzioni"], [Truck, "Trasferimenti"]] as const)
-            : ([[LayoutDashboard, "Panoramica", true], [Car, "Flotta"], [CalendarClock, "Prenotazioni"], [Wrench, "Manutenzioni"], [Truck, "Trasferimenti"]] as const))].map(([Icon, l, a]) => {
-            const I = Icon as typeof Car;
+        <nav className="relative mt-10 flex flex-col gap-1 text-sm">
+          {indicatore && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 overflow-hidden rounded-lg bg-gradient-brand shadow-glow transition-[transform,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{
+                transform: `translateY(${indicatore.top}px)`,
+                height: `${indicatore.height}px`,
+              }}
+            >
+              <span className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-primary-foreground/85" />
+            </span>
+          )}
+          {vociNav.map(({ icon: Icon, label, href, id }) => {
+            const active = sezioneAttiva === id;
             return (
-              <a key={l as string} href={a ? "#" : `#${(l as string).toLowerCase()}`}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${a ? "bg-gradient-brand font-semibold shadow-glow" : "opacity-70 hover:bg-brand-deep-foreground/10 hover:opacity-100"}`}>
-                <I className="h-4 w-4" /> {l as string}
+              <a
+                key={id}
+                ref={(el) => { navRefs.current[id] = el; }}
+                href={href}
+                aria-current={active ? "location" : undefined}
+                onClick={(e) => vaiASezione(e, id, href)}
+                className={`relative z-10 flex items-center gap-3 rounded-lg px-3 py-2.5 transition-[opacity,background-color,color] duration-200 motion-reduce:transition-none ${
+                  active
+                    ? `${indicatore ? "" : "bg-gradient-brand shadow-glow "}font-semibold text-brand-deep-foreground opacity-100`
+                    : "opacity-70 hover:bg-brand-deep-foreground/10 hover:opacity-100"
+                }`}
+              >
+                <Icon className={`h-4 w-4 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${active ? "scale-110" : ""}`} />
+                {label}
               </a>
             );
           })}
@@ -295,7 +637,7 @@ function Dashboard() {
       </aside>
 
       <main className="min-w-0 flex-1 px-6 py-8 lg:px-10">
-        <header className="flex flex-wrap items-end justify-between gap-4">
+        <header id="panoramica" className="scroll-mt-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm text-muted-foreground">{new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })}</p>
             <h1 className="text-3xl font-semibold">Panoramica flotta</h1>
@@ -438,48 +780,31 @@ function Dashboard() {
           </Card>
         </section>
 
-        <section className="mt-6 grid gap-4 xl:grid-cols-3">
+        <section className="mt-6">
           <Card title="Fermi prioritari" subtitle="Veicoli da rimettere in servizio" icon={AlertTriangle}>
-            <ul className="space-y-3">
-              {(fermi.data ?? []).map((f) => (
-                <li key={f.veicolo.id} className="rounded-lg border p-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-display font-semibold">{f.veicolo.targa}</span>
-                    <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{f.giorni_fermo} gg</span>
-                  </div>
-                  {nomeVeicolo(f.veicolo) && (
-                    <p className="mt-0.5 text-xs font-medium">{nomeVeicolo(f.veicolo)}</p>
-                  )}
-                  <p className="mt-1 text-sm text-muted-foreground">{f.motivo}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{f.veicolo.tipologia ?? TIPO[f.veicolo.tipo] ?? f.veicolo.tipo} · {sede(f.veicolo.sede_id)}</p>
-                </li>
-              ))}
-              {fermi.data?.length === 0 && <p className="text-sm text-muted-foreground">Nessun veicolo fermo.</p>}
-            </ul>
-          </Card>
-          <Card className="xl:col-span-2" title="Prenotazioni" subtitle="Ultime e prossime">
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
-                  <tr><th className="pb-3">#</th><th className="pb-3">Veicolo</th><th className="pb-3">Ritiro</th><th className="pb-3">Riconsegna</th><th className="pb-3">Stato</th></tr>
-                </thead>
-                <tbody>
-                  {(data?.prenotazioni ?? []).slice(0, 8).map((p) => (
-                    <tr key={p.id} className="border-t">
-                      <td className="py-3 text-muted-foreground">{p.id}</td>
-                      <td className="py-3 font-semibold">{targa(p.veicolo_id)}</td>
-                      <td className="py-3">{fmt(p.inizio)}</td>
-                      <td className="py-3">{fmt(p.fine)}</td>
-                      <td className="py-3"><span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">{STATO_PREN[p.stato] ?? p.stato}</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            {(fermi.data?.length ?? 0) > 0 ? (
+              <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {(fermi.data ?? []).map((f) => (
+                  <li key={f.veicolo.id} className="rounded-lg border p-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-display font-semibold">{f.veicolo.targa}</span>
+                      <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold text-destructive">{f.giorni_fermo} gg</span>
+                    </div>
+                    {nomeVeicolo(f.veicolo) && (
+                      <p className="mt-0.5 text-xs font-medium">{nomeVeicolo(f.veicolo)}</p>
+                    )}
+                    <p className="mt-1 text-sm text-muted-foreground">{f.motivo}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{f.veicolo.tipologia ?? TIPO[f.veicolo.tipo] ?? f.veicolo.tipo} · {sede(f.veicolo.sede_id)}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted-foreground">Nessun veicolo fermo.</p>
+            )}
           </Card>
         </section>
 
-        <section id="flotta" className="mt-6">
+        <section id="flotta" className="mt-6 scroll-mt-6">
           <Card title="Flotta" subtitle="Aggiorna lo stato dei veicoli"
             action={
               <label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm">
@@ -511,9 +836,9 @@ function Dashboard() {
                         <td className="py-3 text-right tabular-nums">{v.km.toLocaleString("it-IT")}</td>
                         <td className="py-3 pl-6"><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${s?.tone ?? "bg-muted"}`}>{s?.label ?? v.stato}</span></td>
                         <td className="py-3">
-                          <select aria-label={`Stato ${v.targa}`} value={v.stato} disabled={cambiaStato.isPending}
+                          <select aria-label={`Stato ${v.targa}`} value={v.stato} disabled={cambiaStato.isPending || !puoOperativita}
                             onChange={(e) => cambiaStato.mutate({ id: v.id, stato: e.target.value })}
-                            className="rounded-md border bg-background px-2 py-1 text-sm">
+                            className="rounded-md border bg-background px-2 py-1 text-sm disabled:opacity-50">
                             {Object.entries(STATO_VEICOLO).map(([k, o]) => <option key={k} value={k}>{o.label}</option>)}
                           </select>
                         </td>
@@ -527,8 +852,430 @@ function Dashboard() {
           </Card>
         </section>
 
+        <section id="prenotazioni" className="mt-6 scroll-mt-6">
+          <Card
+            title="Prenotazioni"
+            subtitle={puoOperativita ? "Elenco per sede, check-in e check-out con ispezione" : "Elenco prenotazioni per sede (sola lettura)"}
+            icon={puoOperativita ? ClipboardCheck : CalendarClock}
+            action={
+              <div className="flex flex-wrap items-center gap-2">
+                {puoOperativita && (
+                  <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">
+                    Operatività sede
+                  </span>
+                )}
+                <label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm">
+                  <Search className="h-4 w-4 text-muted-foreground" />
+                  <input
+                    value={filtroPren}
+                    onChange={(e) => setFiltroPren(e.target.value)}
+                    placeholder="Cerca targa, #, stato"
+                    aria-label="Cerca prenotazioni"
+                    className="w-40 bg-transparent outline-none"
+                  />
+                </label>
+                <select
+                  aria-label="Filtra stato prenotazioni"
+                  value={filtroStatoPren}
+                  onChange={(e) => setFiltroStatoPren(e.target.value)}
+                  className="h-9 rounded-lg border bg-background px-3 text-sm font-medium"
+                >
+                  <option value="attive">Attive</option>
+                  <option value="tutte">Tutte (ultime 50)</option>
+                  {Object.entries(STATO_PREN).map(([k, label]) => (
+                    <option key={k} value={k}>{label}</option>
+                  ))}
+                </select>
+              </div>
+            }
+          >
+            {prenotazioniExtra.isError && filtroStatoPren !== "attive" && (
+              <p className="mb-4 rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">
+                {(prenotazioniExtra.error as Error).message}
+              </p>
+            )}
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr>
+                    <th className="pb-3">#</th>
+                    <th className="pb-3">Veicolo</th>
+                    <th className="pb-3">Ritiro</th>
+                    <th className="pb-3">Riconsegna</th>
+                    <th className="pb-3">Stato</th>
+                    {puoOperativita && <th className="pb-3 text-right">Azione</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {prenotazioniVisibili.map((p) => {
+                    const v = p.veicolo ?? data?.veicoli.find((x) => x.id === p.veicolo_id);
+                    const nome = nomeVeicolo(v);
+                    const inArrivo = p.stato === "richiesta" || p.stato === "confermata";
+                    const inCorso = p.stato === "in_corso";
+                    return (
+                      <tr key={p.id} className="border-t">
+                        <td className="py-3 text-muted-foreground">#{p.id}</td>
+                        <td className="py-3">
+                          <div className="font-display font-semibold">{targa(p.veicolo_id, v)}</div>
+                          {nome && <div className="text-xs text-muted-foreground">{nome}</div>}
+                        </td>
+                        <td className="py-3 text-muted-foreground">{fmt(p.inizio)}</td>
+                        <td className="py-3 text-muted-foreground">{fmt(p.fine)}</td>
+                        <td className="py-3">
+                          <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">
+                            {STATO_PREN[p.stato] ?? p.stato}
+                          </span>
+                        </td>
+                        {puoOperativita && (
+                          <td className="py-3 text-right">
+                            {inArrivo || inCorso ? (
+                              <button
+                                type="button"
+                                onClick={() => apriAzione(p, inArrivo ? "ritiro" : "riconsegna")}
+                                className="rounded-lg bg-gradient-brand px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-glow transition hover:brightness-110"
+                              >
+                                {inArrivo ? "Check-in" : "Check-out"}
+                              </button>
+                            ) : (
+                              <span className="text-xs text-muted-foreground">—</span>
+                            )}
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {(filtroStatoPren === "attive" ? flotta.isLoading : prenotazioniExtra.isLoading) && (
+                <p className="py-6 text-center text-sm text-muted-foreground">Caricamento…</p>
+              )}
+              {!(filtroStatoPren === "attive" ? flotta.isLoading : prenotazioniExtra.isLoading) && prenotazioniVisibili.length === 0 && (
+                <div className="py-6 text-center text-sm text-muted-foreground">
+                  <p>Nessuna prenotazione trovata per i filtri selezionati.</p>
+                  {filtroStatoPren === "attive" && (
+                    <button
+                      type="button"
+                      onClick={() => setFiltroStatoPren("tutte")}
+                      className="mt-2 text-xs font-semibold text-primary underline"
+                    >
+                      Mostra anche concluse e annullate
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          </Card>
+        </section>
+
+        <section id="manutenzioni" className="mt-6 scroll-mt-6">
+          <Card
+            title="Manutenzioni"
+            subtitle="Interventi programmati, in corso e completati per sede"
+            icon={Wrench}
+            action={
+              <select
+                aria-label="Filtra stato manutenzioni"
+                value={filtroStatoManut}
+                onChange={(e) => setFiltroStatoManut(e.target.value)}
+                className="h-9 rounded-lg border bg-background px-3 text-sm font-medium"
+              >
+                <option value="">Tutti gli stati</option>
+                {Object.entries(STATO_MANUTENZIONE).map(([k, o]) => (
+                  <option key={k} value={k}>{o.label}</option>
+                ))}
+              </select>
+            }
+          >
+            {puoOperativita && (
+              <form
+                className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-6"
+                onSubmit={(e) => { e.preventDefault(); creaManutMut.mutate(); }}
+              >
+                <select
+                  required
+                  aria-label="Veicolo manutenzione"
+                  value={nuovaManut.veicolo_id}
+                  onChange={(e) => setNuovaManut((p) => ({ ...p, veicolo_id: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">Seleziona veicolo…</option>
+                  {(data?.veicoli ?? []).map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.targa}{nomeVeicolo(v) ? ` · ${nomeVeicolo(v)}` : ""}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="text"
+                  required
+                  maxLength={500}
+                  placeholder="Descrizione intervento"
+                  aria-label="Descrizione manutenzione"
+                  value={nuovaManut.descrizione}
+                  onChange={(e) => setNuovaManut((p) => ({ ...p, descrizione: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm xl:col-span-2"
+                />
+                <select
+                  aria-label="Stato manutenzione"
+                  value={nuovaManut.stato}
+                  onChange={(e) => setNuovaManut((p) => ({ ...p, stato: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="programmata">Programmata</option>
+                  <option value="in_corso">In corso</option>
+                </select>
+                <input
+                  type="datetime-local"
+                  aria-label="Inizio manutenzione"
+                  value={nuovaManut.inizio}
+                  onChange={(e) => setNuovaManut((p) => ({ ...p, inizio: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+                <button
+                  type="submit"
+                  disabled={creaManutMut.isPending}
+                  className="flex items-center justify-center gap-2 rounded-lg bg-gradient-brand px-3 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60"
+                >
+                  <Plus className="h-4 w-4" /> Registra
+                </button>
+              </form>
+            )}
+            {(erroreManut || manutenzioni.isError) && (
+              <p role="alert" className="mb-4 rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">
+                {erroreManut ?? (manutenzioni.error as Error).message}
+              </p>
+            )}
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr>
+                    <th className="pb-3">Veicolo</th>
+                    <th className="pb-3">Descrizione</th>
+                    <th className="pb-3">Inizio</th>
+                    <th className="pb-3">Fine</th>
+                    <th className="pb-3">Stato</th>
+                    {puoOperativita && <th className="pb-3 text-right">Azione</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {(manutenzioni.data ?? []).map((m) => {
+                    const s = STATO_MANUTENZIONE[m.stato];
+                    const v = m.veicolo ?? data?.veicoli.find((x) => x.id === m.veicolo_id);
+                    const aperta = m.stato === "programmata" || m.stato === "in_corso";
+                    return (
+                      <tr key={m.id} className="border-t">
+                        <td className="py-3">
+                          <div className="font-display font-semibold">{targa(m.veicolo_id, v)}</div>
+                          {nomeVeicolo(v) && <div className="text-xs text-muted-foreground">{nomeVeicolo(v)}</div>}
+                        </td>
+                        <td className="py-3">{m.descrizione}</td>
+                        <td className="py-3 text-muted-foreground">{fmt(m.inizio)}</td>
+                        <td className="py-3 text-muted-foreground">{fmt(m.fine)}</td>
+                        <td className="py-3">
+                          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${s?.tone ?? "bg-muted"}`}>
+                            {s?.label ?? m.stato}
+                          </span>
+                        </td>
+                        {puoOperativita && (
+                          <td className="py-3 text-right">
+                            {aperta ? (
+                              <button
+                                type="button"
+                                disabled={rientroServizioMut.isPending}
+                                onClick={() => rientroServizioMut.mutate(m.veicolo_id)}
+                                className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition hover:bg-accent disabled:opacity-50"
+                              >
+                                <CheckCircle2 className="h-3.5 w-3.5 text-success" /> Rientro in servizio
+                              </button>
+                            ) : (
+                              <span className="text-xs text-muted-foreground">—</span>
+                            )}
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {manutenzioni.isLoading && <p className="py-6 text-center text-sm text-muted-foreground">Caricamento…</p>}
+              {!manutenzioni.isLoading && (manutenzioni.data?.length ?? 0) === 0 && (
+                <p className="py-6 text-center text-sm text-muted-foreground">Nessuna manutenzione trovata per questa sede.</p>
+              )}
+            </div>
+          </Card>
+        </section>
+
+        <section id="trasferimenti" className="mt-6 scroll-mt-6">
+          <Card
+            title="Trasferimenti"
+            subtitle="Spostamenti veicoli tra sedi in uscita e in arrivo"
+            icon={Truck}
+            action={
+              <select
+                aria-label="Filtra stato trasferimenti"
+                value={filtroStatoTrasf}
+                onChange={(e) => setFiltroStatoTrasf(e.target.value)}
+                className="h-9 rounded-lg border bg-background px-3 text-sm font-medium"
+              >
+                <option value="">Tutti gli stati</option>
+                {Object.entries(STATO_TRASFERIMENTO).map(([k, o]) => (
+                  <option key={k} value={k}>{o.label}</option>
+                ))}
+              </select>
+            }
+          >
+            {puoOperativita && (
+              <form
+                className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-6"
+                onSubmit={(e) => { e.preventDefault(); creaTrasfMut.mutate(); }}
+              >
+                <select
+                  required
+                  aria-label="Veicolo trasferimento"
+                  value={nuovoTrasf.veicolo_id}
+                  onChange={(e) => setNuovoTrasf((p) => ({ ...p, veicolo_id: e.target.value, sede_destinazione_id: "" }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">Seleziona veicolo…</option>
+                  {(data?.veicoli ?? []).map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.targa}{nomeVeicolo(v) ? ` · ${nomeVeicolo(v)}` : ""}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  required
+                  aria-label="Sede destinazione trasferimento"
+                  value={nuovoTrasf.sede_destinazione_id}
+                  onChange={(e) => setNuovoTrasf((p) => ({ ...p, sede_destinazione_id: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">Sede destinazione…</option>
+                  {tutteLeSedi
+                    .filter((s) => s.id !== (veicoloTrasfSelezionato?.sede_id ?? sedeEffettiva))
+                    .map((s) => (
+                      <option key={s.id} value={s.id}>{s.nome}</option>
+                    ))}
+                </select>
+                <select
+                  aria-label="Stato trasferimento"
+                  value={nuovoTrasf.stato}
+                  onChange={(e) => setNuovoTrasf((p) => ({ ...p, stato: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="programmato">Programmato</option>
+                  <option value="in_corso">In corso</option>
+                </select>
+                <input
+                  type="text"
+                  maxLength={500}
+                  placeholder="Note (facoltative)"
+                  aria-label="Note trasferimento"
+                  value={nuovoTrasf.note}
+                  onChange={(e) => setNuovoTrasf((p) => ({ ...p, note: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm xl:col-span-2"
+                />
+                <button
+                  type="submit"
+                  disabled={creaTrasfMut.isPending}
+                  className="flex items-center justify-center gap-2 rounded-lg bg-gradient-brand px-3 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60"
+                >
+                  <Plus className="h-4 w-4" /> Programma
+                </button>
+              </form>
+            )}
+            {(erroreTrasf || trasferimenti.isError) && (
+              <p role="alert" className="mb-4 rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">
+                {erroreTrasf ?? (trasferimenti.error as Error).message}
+              </p>
+            )}
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr>
+                    <th className="pb-3">Veicolo</th>
+                    <th className="pb-3">Tratta</th>
+                    <th className="pb-3">Inizio</th>
+                    <th className="pb-3">Note</th>
+                    <th className="pb-3">Stato</th>
+                    {puoOperativita && <th className="pb-3 text-right">Azioni</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {(trasferimenti.data ?? []).map((t) => {
+                    const s = STATO_TRASFERIMENTO[t.stato];
+                    const v = t.veicolo ?? data?.veicoli.find((x) => x.id === t.veicolo_id);
+                    const gestibile =
+                      puoOperativita &&
+                      (t.stato === "programmato" || t.stato === "in_corso") &&
+                      (session.user.ruolo === "admin" || t.sede_origine_id === session.user.sede_id);
+                    return (
+                      <tr key={t.id} className="border-t">
+                        <td className="py-3">
+                          <div className="font-display font-semibold">{targa(t.veicolo_id, v)}</div>
+                          {nomeVeicolo(v) && <div className="text-xs text-muted-foreground">{nomeVeicolo(v)}</div>}
+                        </td>
+                        <td className="py-3 font-medium">
+                          {sede(t.sede_origine_id)} → {sede(t.sede_destinazione_id)}
+                        </td>
+                        <td className="py-3 text-muted-foreground">{fmt(t.inizio)}</td>
+                        <td className="py-3 text-muted-foreground">{t.note ?? "—"}</td>
+                        <td className="py-3">
+                          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${s?.tone ?? "bg-muted"}`}>
+                            {s?.label ?? t.stato}
+                          </span>
+                        </td>
+                        {puoOperativita && (
+                          <td className="py-3 text-right">
+                            {gestibile ? (
+                              <div className="flex justify-end gap-1.5">
+                                {t.stato === "programmato" && (
+                                  <button
+                                    type="button"
+                                    disabled={statoTrasfMut.isPending}
+                                    onClick={() => statoTrasfMut.mutate({ id: t.id, stato: "in_corso" })}
+                                    className="rounded-md border px-2 py-1 text-xs font-semibold transition hover:bg-accent disabled:opacity-50"
+                                  >
+                                    Avvia
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  disabled={statoTrasfMut.isPending}
+                                  onClick={() => statoTrasfMut.mutate({ id: t.id, stato: "completato" })}
+                                  className="rounded-md bg-gradient-brand px-2.5 py-1 text-xs font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-50"
+                                >
+                                  Completa
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={statoTrasfMut.isPending}
+                                  onClick={() => statoTrasfMut.mutate({ id: t.id, stato: "annullato" })}
+                                  className="rounded-md border px-2 py-1 text-xs font-semibold text-destructive transition hover:bg-destructive/10 disabled:opacity-50"
+                                >
+                                  Annulla
+                                </button>
+                              </div>
+                            ) : (
+                              <span className="text-xs text-muted-foreground">—</span>
+                            )}
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {trasferimenti.isLoading && <p className="py-6 text-center text-sm text-muted-foreground">Caricamento…</p>}
+              {!trasferimenti.isLoading && (trasferimenti.data?.length ?? 0) === 0 && (
+                <p className="py-6 text-center text-sm text-muted-foreground">Nessun trasferimento trovato per questa sede.</p>
+              )}
+            </div>
+          </Card>
+        </section>
+
         {isStaffMfa && (
-          <section id="sicurezza" className="mt-6">
+          <section id="sicurezza" className="mt-6 scroll-mt-6">
             <Card title="Sicurezza account" subtitle="Autenticazione a due fattori (TOTP) per il personale" icon={ShieldCheck}>
               {security.data?.mfa_attiva ? (
                 <div className="space-y-4">
@@ -595,42 +1342,6 @@ function Dashboard() {
                   )}
                 </div>
               )}
-            </Card>
-          </section>
-        )}
-
-        {puoOperativita && (
-          <section id="operativita" className="mt-6">
-            <Card title="Operatività sede" subtitle="Check-in e check-out con ispezione e foto" icon={ClipboardCheck}>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
-                    <tr><th className="pb-3">Veicolo</th><th className="pb-3">Periodo</th><th className="pb-3">Stato</th><th className="pb-3 text-right">Azione</th></tr>
-                  </thead>
-                  <tbody>
-                    {prenotazioniOperative.map((p) => {
-                      const v = data?.veicoli.find((x) => x.id === p.veicolo_id);
-                      const inArrivo = p.stato === "richiesta" || p.stato === "confermata";
-                      return (
-                        <tr key={p.id} className="border-t">
-                          <td className="py-3 font-semibold">{v?.targa ?? `#${p.veicolo_id}`}</td>
-                          <td className="py-3 text-muted-foreground">{fmt(p.inizio)} → {fmt(p.fine)}</td>
-                          <td className="py-3"><span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground">{STATO_PREN[p.stato] ?? p.stato}</span></td>
-                          <td className="py-3 text-right">
-                            <button type="button" onClick={() => apriAzione(p, inArrivo ? "ritiro" : "riconsegna")}
-                              className="rounded-lg bg-gradient-brand px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-glow transition hover:brightness-110">
-                              {inArrivo ? "Check-in" : "Check-out"}
-                            </button>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-                {prenotazioniOperative.length === 0 && (
-                  <p className="py-4 text-center text-sm text-muted-foreground">Nessuna prenotazione in attesa di check-in o check-out per questa sede.</p>
-                )}
-              </div>
             </Card>
           </section>
         )}
@@ -716,7 +1427,7 @@ function Dashboard() {
         )}
 
         {session.user.ruolo === "admin" && (
-          <section id="utenti" className="mt-6">
+          <section id="utenti" className="mt-6 scroll-mt-6">
             <Card title="Gestione utenti" subtitle="Crea operatori, cambia ruolo e assegna la sede" icon={Users}>
               <form
                 className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5"

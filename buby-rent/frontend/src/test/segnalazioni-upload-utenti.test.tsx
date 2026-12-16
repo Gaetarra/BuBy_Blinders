@@ -176,6 +176,8 @@ describe("Dashboard admin: gestione utenti", () => {
       prenotazioni: [],
     });
     vi.spyOn(api, "getFermi").mockResolvedValue([]);
+    vi.spyOn(api, "getDashboardManutenzioni").mockResolvedValue([]);
+    vi.spyOn(api, "getDashboardTrasferimenti").mockResolvedValue([]);
     vi.spyOn(api, "getKpiDaiRiepilogo").mockResolvedValue([]);
     vi.spyOn(api, "getPrevisioniDomanda").mockResolvedValue([]);
   });

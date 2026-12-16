@@ -399,6 +399,9 @@ Regole:
 | GET | `/dashboard/operatori` | admin, ceo | Elenco degli operatori per l'assegnazione |
 | GET | `/dashboard/sedi` | operatore (solo la propria), admin, ceo | Elenco delle sedi con gli ID effettivi del database, per i filtri e i nomi in dashboard |
 | GET | `/dashboard/fermi` | operatore, admin, ceo | Veicoli in manutenzione o danneggiati con priorità e giorni di fermo; stesso filtro per sede di `/dashboard/flotta` |
+| GET | `/dashboard/prenotazioni?sede_id=&stato=&limit=` | operatore, admin, ceo | Elenco prenotazioni della sede (anche storiche: `conclusa`, `annullata`), con filtro stato opzionale e dati del veicolo; stesso perimetro di sede di `/dashboard/flotta` |
+| GET | `/dashboard/manutenzioni?sede_id=&stato=&limit=` | operatore, admin, ceo | Elenco manutenzioni dei veicoli della sede con filtro stato opzionale e dati del veicolo; stesso perimetro di sede di `/dashboard/flotta` |
+| GET | `/dashboard/trasferimenti?sede_id=&stato=&limit=` | operatore, admin, ceo | Elenco trasferimenti in uscita e in arrivo per la sede con filtro stato opzionale e dati del veicolo; stesso perimetro di sede di `/dashboard/flotta` |
 | GET | `/clienti` | operatore, admin, ceo | Elenco degli ID cliente per creare prenotazioni per conto terzi; non restituisce nome o email |
 | POST | `/prenotazioni/{id}/checkin` | operatore, admin | Registra ispezione di ritiro (km, carburante/batteria, URL foto e note), avvia il noleggio |
 | POST | `/prenotazioni/{id}/checkout` | operatore, admin | Registra ispezione di riconsegna e chiude il noleggio; se `danni_rilevati` è true, crea una segnalazione e blocca il veicolo |

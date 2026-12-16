@@ -58,6 +58,8 @@ describe("Operatività sede: check-in/check-out operatore", () => {
       ],
     });
     vi.spyOn(api, "getFermi").mockResolvedValue([]);
+    vi.spyOn(api, "getDashboardManutenzioni").mockResolvedValue([]);
+    vi.spyOn(api, "getDashboardTrasferimenti").mockResolvedValue([]);
     vi.spyOn(api, "getKpiDaiRiepilogo").mockResolvedValue([]);
     vi.spyOn(api, "getPrevisioniDomanda").mockResolvedValue([]);
     vi.spyOn(api, "getMe").mockResolvedValue({

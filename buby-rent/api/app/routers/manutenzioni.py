@@ -32,4 +32,10 @@ def crea_manutenzione(
     try:
         return manutenzioni_service.crea_manutenzione(db, utente, veicolo_id, dati)
     except ValueError as e:
-        raise HTTPException(404 if "non trovato" in str(e) else 403, str(e))
+        msg = str(e)
+        raise HTTPException(
+            404 if "non trovato" in msg
+            else 403 if "Permessi" in msg or "sede" in msg
+            else 422,
+            msg,
+        )

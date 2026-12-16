@@ -2,11 +2,13 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from sqlalchemy import func, or_, select, true
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from ..models import (
     STATI_ATTIVI,
+    STATI_MANUTENZIONE,
     STATI_PRENOTAZIONE,
+    STATI_TRASFERIMENTO,
     STATI_VEICOLO,
     Cliente,
     ComunicazioneInterna,
@@ -28,6 +30,25 @@ def _adesso() -> datetime:
 def _controlla_sede(utente: Utente, veicolo: Veicolo):
     if utente.ruolo == "operatore" and utente.sede_id != veicolo.sede_id:
         raise ValueError("Puoi gestire solo i veicoli della tua sede")
+
+
+def _risolvi_sede_dashboard(utente: Utente, sede_id: int | None) -> int | None:
+    """Applica il perimetro di sede per le viste dashboard:
+    - operatore: solo la propria sede (403 se ne chiede un'altra)
+    - admin: sede_id obbligatorio
+    - ceo: sede_id facoltativo (None = tutte le sedi)
+    """
+    if utente.ruolo not in ("operatore", "admin", "ceo"):
+        raise ValueError("Permessi insufficienti")
+    if utente.ruolo == "operatore":
+        if utente.sede_id is None:
+            raise ValueError("Operatore senza sede assegnata")
+        if sede_id is not None and sede_id != utente.sede_id:
+            raise ValueError("Puoi consultare solo i dati della tua sede")
+        return utente.sede_id
+    if utente.ruolo == "admin" and sede_id is None:
+        raise ValueError("sede_id obbligatorio per admin")
+    return sede_id
 
 
 def elenco_operatori(db: Session, utente: Utente) -> list[Utente]:
@@ -144,17 +165,7 @@ def assegna_comunicazione(
 
 
 def dashboard_fermi(db: Session, utente: Utente, sede_id: int | None = None) -> list[dict]:
-    if utente.ruolo not in ("operatore", "admin", "ceo"):
-        raise ValueError("Permessi insufficienti")
-
-    if utente.ruolo == "operatore":
-        if utente.sede_id is None:
-            raise ValueError("Operatore senza sede assegnata")
-        if sede_id is not None and sede_id != utente.sede_id:
-            raise ValueError("Puoi consultare solo i mezzi della tua sede")
-        sede_id = utente.sede_id
-    elif utente.ruolo == "admin" and sede_id is None:
-        raise ValueError("sede_id obbligatorio per admin")
+    sede_id = _risolvi_sede_dashboard(utente, sede_id)
 
     veicoli = list(
         db.scalars(
@@ -217,17 +228,7 @@ def dashboard_flotta(
     stato_veicolo: str | None = None,
     stato_prenotazione: str | None = None,
 ) -> dict:
-    if utente.ruolo not in ("operatore", "admin", "ceo"):
-        raise ValueError("Permessi insufficienti")
-
-    if utente.ruolo == "operatore":
-        if utente.sede_id is None:
-            raise ValueError("Operatore senza sede assegnata")
-        if sede_id is not None and sede_id != utente.sede_id:
-            raise ValueError("Puoi consultare solo la flotta della tua sede")
-        sede_id = utente.sede_id
-    elif utente.ruolo == "admin" and sede_id is None:
-        raise ValueError("sede_id obbligatorio per admin")
+    sede_id = _risolvi_sede_dashboard(utente, sede_id)
 
     if stato_veicolo is not None and stato_veicolo not in STATI_VEICOLO:
         raise ValueError("stato_veicolo non valido")
@@ -248,6 +249,7 @@ def dashboard_flotta(
 
     prenotazioni_query = (
         select(Prenotazione)
+        .options(selectinload(Prenotazione.veicolo))
         .join(Veicolo, Veicolo.id == Prenotazione.veicolo_id)
         .where(true() if sede_id is None else Veicolo.sede_id == sede_id)
     )
@@ -263,3 +265,83 @@ def dashboard_flotta(
         "veicoli": list(db.scalars(veicoli_query.order_by(Veicolo.id))),
         "prenotazioni": list(db.scalars(prenotazioni_query.order_by(Prenotazione.inizio.desc()))),
     }
+
+
+def dashboard_prenotazioni(
+    db: Session,
+    utente: Utente,
+    sede_id: int | None = None,
+    stato: str | None = None,
+    limit: int = 50,
+) -> list[Prenotazione]:
+    sede_id = _risolvi_sede_dashboard(utente, sede_id)
+    if stato is not None and stato not in STATI_PRENOTAZIONE:
+        raise ValueError("stato non valido")
+
+    query = (
+        select(Prenotazione)
+        .options(selectinload(Prenotazione.veicolo))
+        .join(Veicolo, Veicolo.id == Prenotazione.veicolo_id)
+        .where(true() if sede_id is None else Veicolo.sede_id == sede_id)
+    )
+    if stato is not None:
+        query = query.where(Prenotazione.stato == stato)
+    return list(
+        db.scalars(
+            query.order_by(Prenotazione.inizio.desc(), Prenotazione.id.desc()).limit(limit)
+        )
+    )
+
+
+def dashboard_manutenzioni(
+    db: Session,
+    utente: Utente,
+    sede_id: int | None = None,
+    stato: str | None = None,
+    limit: int = 100,
+) -> list[Manutenzione]:
+    sede_id = _risolvi_sede_dashboard(utente, sede_id)
+    if stato is not None and stato not in STATI_MANUTENZIONE:
+        raise ValueError("stato non valido")
+
+    query = (
+        select(Manutenzione)
+        .options(selectinload(Manutenzione.veicolo))
+        .join(Veicolo, Veicolo.id == Manutenzione.veicolo_id)
+        .where(true() if sede_id is None else Veicolo.sede_id == sede_id)
+    )
+    if stato is not None:
+        query = query.where(Manutenzione.stato == stato)
+    return list(
+        db.scalars(
+            query.order_by(Manutenzione.inizio.desc().nullslast(), Manutenzione.id.desc()).limit(limit)
+        )
+    )
+
+
+def dashboard_trasferimenti(
+    db: Session,
+    utente: Utente,
+    sede_id: int | None = None,
+    stato: str | None = None,
+    limit: int = 100,
+) -> list[Trasferimento]:
+    sede_id = _risolvi_sede_dashboard(utente, sede_id)
+    if stato is not None and stato not in STATI_TRASFERIMENTO:
+        raise ValueError("stato non valido")
+
+    query = select(Trasferimento).options(selectinload(Trasferimento.veicolo))
+    if sede_id is not None:
+        query = query.where(
+            or_(
+                Trasferimento.sede_origine_id == sede_id,
+                Trasferimento.sede_destinazione_id == sede_id,
+            )
+        )
+    if stato is not None:
+        query = query.where(Trasferimento.stato == stato)
+    return list(
+        db.scalars(
+            query.order_by(Trasferimento.inizio.desc().nullslast(), Trasferimento.id.desc()).limit(limit)
+        )
+    )

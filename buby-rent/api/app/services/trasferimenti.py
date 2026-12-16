@@ -40,11 +40,15 @@ def crea_trasferimento(
     if veicolo.sede_id == dati.sede_destinazione_id:
         raise ValueError("La sede di destinazione deve essere diversa da quella di origine")
 
+    inizio = dati.inizio or _adesso()
+    if dati.fine is not None and dati.fine < inizio:
+        raise ValueError("La data di fine deve essere successiva all'inizio")
+
     trasferimento = Trasferimento(
         veicolo_id=veicolo_id,
         sede_origine_id=veicolo.sede_id,
         sede_destinazione_id=dati.sede_destinazione_id,
-        inizio=dati.inizio or _adesso(),
+        inizio=inizio,
         fine=dati.fine,
         stato=dati.stato,
         note=dati.note.strip() if dati.note else None,

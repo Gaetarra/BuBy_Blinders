@@ -35,6 +35,39 @@ export type DashboardFlotta = {
   prenotazioni: Prenotazione[];
 };
 export type FermoVeicolo = { veicolo: Veicolo; priorita: number; giorni_fermo: number; motivo: string };
+export type Manutenzione = {
+  id: number;
+  veicolo_id: number;
+  veicolo?: Veicolo | null;
+  descrizione: string;
+  stato: string;
+  inizio: string | null;
+  fine: string | null;
+};
+export type ManutenzioneIn = {
+  descrizione: string;
+  stato?: string;
+  inizio?: string | null;
+  fine?: string | null;
+};
+export type Trasferimento = {
+  id: number;
+  veicolo_id: number;
+  veicolo?: Veicolo | null;
+  sede_origine_id: number;
+  sede_destinazione_id: number;
+  inizio: string | null;
+  fine: string | null;
+  stato: string;
+  note: string | null;
+};
+export type TrasferimentoIn = {
+  sede_destinazione_id: number;
+  stato?: string;
+  inizio?: string | null;
+  fine?: string | null;
+  note?: string | null;
+};
 export type Sede = { id: number; nome: string; citta: string };
 
 // --- Client-facing types ---
@@ -190,6 +223,67 @@ export const setStatoVeicolo = (t: string, id: number, stato: string) =>
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ stato }),
+  });
+
+export const rientroServizioVeicolo = (t: string, id: number) =>
+  request<Veicolo>(`/veicoli/${id}/rientro-servizio`, t, { method: "POST" });
+
+export async function getDashboardPrenotazioni(
+  t: string,
+  sedeIdParam?: number | null,
+  stato?: string | null,
+  limit = 50,
+): Promise<PrenotazioneOut[]> {
+  const sedeId = sedeIdParam !== undefined ? (sedeIdParam ?? undefined) : await sedeDashboard(t);
+  const qs = new URLSearchParams({ limit: String(limit) });
+  if (sedeId !== undefined) qs.set("sede_id", String(sedeId));
+  if (stato) qs.set("stato", stato);
+  return request<PrenotazioneOut[]>(`/dashboard/prenotazioni?${qs.toString()}`, t);
+}
+
+export async function getDashboardManutenzioni(
+  t: string,
+  sedeIdParam?: number | null,
+  stato?: string | null,
+): Promise<Manutenzione[]> {
+  const sedeId = sedeIdParam !== undefined ? (sedeIdParam ?? undefined) : await sedeDashboard(t);
+  const qs = new URLSearchParams();
+  if (sedeId !== undefined) qs.set("sede_id", String(sedeId));
+  if (stato) qs.set("stato", stato);
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return request<Manutenzione[]>(`/dashboard/manutenzioni${suffix}`, t);
+}
+
+export const createManutenzione = (t: string, veicoloId: number, dati: ManutenzioneIn) =>
+  request<Manutenzione>(`/veicoli/${veicoloId}/manutenzioni`, t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+
+export async function getDashboardTrasferimenti(
+  t: string,
+  sedeIdParam?: number | null,
+  stato?: string | null,
+): Promise<Trasferimento[]> {
+  const sedeId = sedeIdParam !== undefined ? (sedeIdParam ?? undefined) : await sedeDashboard(t);
+  const qs = new URLSearchParams();
+  if (sedeId !== undefined) qs.set("sede_id", String(sedeId));
+  if (stato) qs.set("stato", stato);
+  const suffix = qs.toString() ? `?${qs.toString()}` : "";
+  return request<Trasferimento[]>(`/dashboard/trasferimenti${suffix}`, t);
+}
+
+export const createTrasferimento = (t: string, veicoloId: number, dati: TrasferimentoIn) =>
+  request<Trasferimento>(`/veicoli/${veicoloId}/trasferimenti`, t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+
+export const aggiornaStatoTrasferimento = (t: string, trasferimentoId: number, stato: string) =>
+  request<Trasferimento>(`/trasferimenti/${trasferimentoId}/stato?stato=${encodeURIComponent(stato)}`, t, {
+    method: "PATCH",
   });
 
 // --- Client-facing API ---

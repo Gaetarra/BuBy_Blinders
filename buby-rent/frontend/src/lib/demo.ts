@@ -1,4 +1,4 @@
-import type { DashboardFlotta, FermoVeicolo, KpiRiepilogoSede, Utente, Veicolo } from "./api";
+import type { DashboardFlotta, FermoVeicolo, KpiRiepilogoSede, Manutenzione, Trasferimento, Utente, Veicolo } from "./api";
 
 export const SEDI: Record<number, string> = {
   1: "Torino Lingotto",
@@ -48,6 +48,15 @@ export const demoFermi: FermoVeicolo[] = [
   { veicolo: veicoli[1]!, priorita: 1, giorni_fermo: 8, motivo: "E-bike non si accende dopo la ricarica" },
   { veicolo: veicoli[3]!, priorita: 2, giorni_fermo: 5, motivo: "Tagliando programmato e sostituzione freni" },
   { veicolo: veicoli[8]!, priorita: 3, giorni_fermo: 2, motivo: "Trasferimento Stresa → Torino Lingotto" },
+];
+
+export const demoManutenzioni: Manutenzione[] = [
+  { id: 1, veicolo_id: 4, veicolo: veicoli[3]!, descrizione: "Tagliando programmato e sostituzione freni", stato: "in_corso", inizio: "2026-11-16T08:30:00", fine: null },
+  { id: 2, veicolo_id: 2, veicolo: veicoli[1]!, descrizione: "Controllo batteria e caricabatterie e-bike", stato: "programmata", inizio: "2026-11-22T09:00:00", fine: "2026-11-23T18:00:00" },
+];
+
+export const demoTrasferimenti: Trasferimento[] = [
+  { id: 1, veicolo_id: 9, veicolo: veicoli[8]!, sede_origine_id: 4, sede_destinazione_id: 1, inizio: "2026-11-19T10:00:00", fine: null, stato: "in_corso", note: "Ribilanciamento weekend" },
 ];
 
 /** KPI mensili per sede (valori demo coerenti con demoFlotta/demoFermi). */

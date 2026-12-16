@@ -880,3 +880,109 @@ def test_disponibili_restituisce_foto_tipologia_default_anche_se_null_in_db(
     assert resp.status_code == 200
     veicolo = next(v for v in resp.json() if v["id"] == 1)
     assert veicolo["foto_tipologia_url"] == "/foto-tipologie/utilitaria.webp"
+
+
+def test_dashboard_prenotazioni_manutenzioni_trasferimenti_permessi_e_filtri(
+    client: TestClient,
+):
+    cliente_headers = {
+        "Authorization": f"Bearer {login(client, 'cliente@example.test', 'customer-test-password')}"
+    }
+    operatore_headers = {
+        "Authorization": f"Bearer {login(client, 'operatore@example.test', 'operator-test-password')}"
+    }
+    admin_headers = {
+        "Authorization": f"Bearer {login(client, 'admin@example.test', 'admin-test-password')}"
+    }
+    ceo_headers = {
+        "Authorization": f"Bearer {login(client, 'ceo@example.test', 'ceo-test-password')}"
+    }
+
+    endpoints = (
+        "/dashboard/prenotazioni",
+        "/dashboard/manutenzioni",
+        "/dashboard/trasferimenti",
+    )
+    for ep in endpoints:
+        assert client.get(ep, headers=cliente_headers).status_code == 403
+        assert client.get(ep, headers=admin_headers).status_code == 403
+        assert client.get(f"{ep}?sede_id=2", headers=operatore_headers).status_code == 403
+        assert client.get(f"{ep}?sede_id=1&stato=stato_inesistente", headers=admin_headers).status_code == 422
+
+    # Validazione fine < inizio in creazione manutenzione e trasferimento
+    assert (
+        client.post(
+            "/veicoli/1/manutenzioni",
+            headers=admin_headers,
+            json={
+                "descrizione": "Controllo freni",
+                "inizio": "2026-12-22T10:00:00",
+                "fine": "2026-12-21T10:00:00",
+            },
+        ).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            "/veicoli/1/trasferimenti",
+            headers=admin_headers,
+            json={
+                "sede_destinazione_id": 2,
+                "inizio": "2026-12-22T10:00:00",
+                "fine": "2026-12-21T10:00:00",
+            },
+        ).status_code
+        == 422
+    )
+
+    # Crea prenotazione, manutenzione e trasferimento nella sede 1
+    inizio, fine = _periodo()
+    pren = client.post(
+        "/prenotazioni",
+        headers=cliente_headers,
+        json={"veicolo_id": 1, "inizio": inizio, "fine": fine},
+    )
+    assert pren.status_code == 201
+    pren_id = pren.json()["id"]
+    assert client.post(f"/prenotazioni/{pren_id}/annulla", headers=cliente_headers).status_code == 200
+
+    manut = client.post(
+        "/veicoli/1/manutenzioni",
+        headers=admin_headers,
+        json={"descrizione": "Cambio gomme", "stato": "programmata"},
+    )
+    assert manut.status_code == 201
+
+    trasf = client.post(
+        "/veicoli/2/trasferimenti",
+        headers=admin_headers,
+        json={"sede_destinazione_id": 2, "stato": "programmato", "note": "Picco weekend"},
+    )
+    assert trasf.status_code == 201
+
+    # Admin con sede_id=1 vede prenotazione annullata (con filtro e senza), manutenzione e trasferimento
+    pren_tutte = client.get("/dashboard/prenotazioni?sede_id=1", headers=admin_headers)
+    assert pren_tutte.status_code == 200
+    assert any(p["id"] == pren_id and p["veicolo"]["targa"] == "TEST001" for p in pren_tutte.json())
+
+    pren_annullate = client.get("/dashboard/prenotazioni?sede_id=1&stato=annullata", headers=admin_headers)
+    assert pren_annullate.status_code == 200
+    assert [p["id"] for p in pren_annullate.json()] == [pren_id]
+
+    manut_sede1 = client.get("/dashboard/manutenzioni?sede_id=1", headers=admin_headers)
+    assert manut_sede1.status_code == 200
+    assert len(manut_sede1.json()) == 1
+    assert manut_sede1.json()[0]["descrizione"] == "Cambio gomme"
+    assert manut_sede1.json()[0]["veicolo"]["targa"] == "TEST001"
+
+    # Il trasferimento 1 -> 2 è visibile sia dalla sede di origine (1) che da quella di destinazione (2)
+    trasf_sede1 = client.get("/dashboard/trasferimenti?sede_id=1", headers=admin_headers)
+    trasf_sede2 = client.get("/dashboard/trasferimenti?sede_id=2", headers=admin_headers)
+    assert trasf_sede1.status_code == 200 and len(trasf_sede1.json()) == 1
+    assert trasf_sede2.status_code == 200 and len(trasf_sede2.json()) == 1
+    assert trasf_sede2.json()[0]["veicolo"]["id"] == 2
+
+    # Operatore vede automaticamente la propria sede, CEO vede globalmente senza sede_id
+    assert len(client.get("/dashboard/manutenzioni", headers=operatore_headers).json()) == 1
+    assert len(client.get("/dashboard/trasferimenti", headers=ceo_headers).json()) == 1
+    assert any(p["id"] == pren_id for p in client.get("/dashboard/prenotazioni", headers=ceo_headers).json())

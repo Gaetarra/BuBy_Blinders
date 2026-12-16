@@ -11,6 +11,18 @@ export const STATO_VEICOLO: Record<string, { label: string; tone: string }> = {
 export const STATO_PREN: Record<string, string> = {
   richiesta: "Richiesta", confermata: "Confermata", in_corso: "In corso", conclusa: "Conclusa", annullata: "Annullata",
 };
+export const STATO_MANUTENZIONE: Record<string, { label: string; tone: string }> = {
+  programmata: { label: "Programmata", tone: "bg-info/12 text-info" },
+  in_corso: { label: "In corso", tone: "bg-warning/15 text-accent-foreground" },
+  completata: { label: "Completata", tone: "bg-success/12 text-success" },
+  annullata: { label: "Annullata", tone: "bg-muted text-muted-foreground" },
+};
+export const STATO_TRASFERIMENTO: Record<string, { label: string; tone: string }> = {
+  programmato: { label: "Programmato", tone: "bg-info/12 text-info" },
+  in_corso: { label: "In corso", tone: "bg-secondary/12 text-secondary" },
+  completato: { label: "Completato", tone: "bg-success/12 text-success" },
+  annullato: { label: "Annullato", tone: "bg-muted text-muted-foreground" },
+};
 export const TIPO: Record<string, string> = { auto: "Auto", furgone: "Furgone", ebike: "E-bike", moto: "Moto" };
 export const RUOLO: Record<string, string> = { cliente: "Cliente", operatore: "Operatore", ceo: "Direzione", admin: "Amministratore" };
 

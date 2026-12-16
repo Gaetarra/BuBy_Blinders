@@ -13,8 +13,11 @@ from ..schemas import (
     ComunicazioneInternaOut,
     DashboardFlottaOut,
     FermoOut,
+    ManutenzioneOut,
     OperatoreOut,
+    PrenotazioneOut,
     SedeOut,
+    TrasferimentoOut,
 )
 from ..services import dashboard as dashboard_service
 
@@ -137,6 +140,60 @@ def dashboard_flotta(
             or "sede" in msg
             or "non valido" in msg
             else 422,
+            msg,
+        )
+
+
+@router.get("/prenotazioni", response_model=list[PrenotazioneOut])
+def dashboard_prenotazioni(
+    sede_id: int | None = None,
+    stato: str | None = None,
+    limit: int = Query(50, ge=1, le=200),
+    db: Session = Depends(get_db_read),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+):
+    try:
+        return dashboard_service.dashboard_prenotazioni(db, utente, sede_id, stato, limit)
+    except ValueError as e:
+        msg = str(e)
+        raise HTTPException(
+            403 if "Permessi" in msg or "obbligatorio" in msg or "sede" in msg else 422,
+            msg,
+        )
+
+
+@router.get("/manutenzioni", response_model=list[ManutenzioneOut])
+def dashboard_manutenzioni(
+    sede_id: int | None = None,
+    stato: str | None = None,
+    limit: int = Query(100, ge=1, le=200),
+    db: Session = Depends(get_db_read),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+):
+    try:
+        return dashboard_service.dashboard_manutenzioni(db, utente, sede_id, stato, limit)
+    except ValueError as e:
+        msg = str(e)
+        raise HTTPException(
+            403 if "Permessi" in msg or "obbligatorio" in msg or "sede" in msg else 422,
+            msg,
+        )
+
+
+@router.get("/trasferimenti", response_model=list[TrasferimentoOut])
+def dashboard_trasferimenti(
+    sede_id: int | None = None,
+    stato: str | None = None,
+    limit: int = Query(100, ge=1, le=200),
+    db: Session = Depends(get_db_read),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+):
+    try:
+        return dashboard_service.dashboard_trasferimenti(db, utente, sede_id, stato, limit)
+    except ValueError as e:
+        msg = str(e)
+        raise HTTPException(
+            403 if "Permessi" in msg or "obbligatorio" in msg or "sede" in msg else 422,
             msg,
         )
 

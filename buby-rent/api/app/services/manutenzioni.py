@@ -38,11 +38,15 @@ def crea_manutenzione(
     if utente.ruolo == "operatore" and utente.sede_id != veicolo.sede_id:
         raise ValueError("Puoi gestire solo i veicoli della tua sede")
 
+    inizio = dati.inizio or _adesso()
+    if dati.fine is not None and dati.fine < inizio:
+        raise ValueError("La data di fine deve essere successiva all'inizio")
+
     manutenzione = Manutenzione(
         veicolo_id=veicolo_id,
         descrizione=dati.descrizione.strip(),
         stato=dati.stato,
-        inizio=dati.inizio or _adesso(),
+        inizio=inizio,
         fine=dati.fine,
     )
     if dati.stato in {"programmata", "in_corso"}:
