@@ -45,3 +45,11 @@ ANNOTARE QUI IDEE AVUTE O PROBLEMI RILEVATI, COSI DA AVERE UN ELENCO DELLE COSE 
 - al momento il menù laterale non è completamente funzionante, le voci prenotazioni, trasferimenti e manutenzioni non portano ad alcuna destinazione ( stefano)
 
 - sistemare la gerarchia colori anche solo per una questione di priorità
+
+- autocompilazione dati nelle prenotazioni (giada)
+
+- prefissi del numero a tendina o fissi (giada)
+
+- aggiornare form per inserire dati per pagare , scegliere come si vuole pagare (giada)
+
+
