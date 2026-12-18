@@ -62,9 +62,11 @@ services:
       REDIS_URL: redis://redis:6379
       # URL pubblico dell'API: base dei link di verifica email in uscita
       PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8000}
-      # Database: con profile "scale" DATABASE_URL/DATABASE_READ_URL puntano
-      # rispettivamente a PgBouncer e alla replica (vedi ../.env).
-      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}}
+      # Database: le letture passano da DATABASE_READ_URL (profile "scale",
+      # replica); per puntare le scritture altrove (es. PgBouncer) modificare
+      # host/porta qui sotto. Nota: niente default annidati ${VAR:-${X}}:
+      # podman-compose non li interpola (bug noto, docker compose sì).
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       DATABASE_READ_URL: ${DATABASE_READ_URL:-}
       # Migrazioni e seed sempre sul primario, mai attraverso PgBouncer.
       DATABASE_URL_DIRECT: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
@@ -114,7 +116,7 @@ services:
       UPLOAD_DIR: /code/uploads
       RETENTION_HOUR: ${RETENTION_HOUR:-3}
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       DATABASE_READ_URL: ${DATABASE_READ_URL:-}
       DATABASE_URL_DIRECT: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       S3_ENDPOINT: ${S3_ENDPOINT:-}
