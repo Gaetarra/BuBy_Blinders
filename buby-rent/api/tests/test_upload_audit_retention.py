@@ -313,3 +313,143 @@ def test_audit_non_blocca_le_richieste_in_caso_di_errore(cartella_test):
     utente_finto = SimpleNamespace(id=1, ruolo="cliente")
     # Non solleva: l'audit fallisce in silenzio
     audit_service.registra_accesso(RottamatoreDB(), utente_finto, "export_gdpr", oggetto="utente:1")
+
+
+def test_worker_retention_eseguita_una_sola_volta_al_giorno(monkeypatch, cartella_test):
+    """esegui_retention_se_scaduta non deve rieseguirsi più volte nella stessa giornata."""
+    from sqlalchemy import create_engine, select
+    from sqlalchemy.orm import sessionmaker
+    from sqlalchemy.pool import StaticPool
+
+    from app import worker
+
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    sessione = sessionmaker(bind=engine)
+    with sessione() as db:
+        db.add(
+            Utente(
+                email="admin@worker.test",
+                email_idx="admin@worker.test",
+                password_hash="x",
+                ruolo="admin",
+            )
+        )
+        db.commit()
+
+    chiamate = 0
+
+    def finta_retention(_db):
+        nonlocal chiamate
+        chiamate += 1
+        return {"email_inviate_cancellate": 0}
+
+    monkeypatch.setattr(worker, "SessionLocal", sessione)
+    monkeypatch.setattr(worker, "RETENTION_HOUR", 3)
+    monkeypatch.setattr(worker, "_adesso", lambda: datetime(2026, 12, 17, 3, 10, 0))
+    monkeypatch.setattr(worker, "esegui_retention", finta_retention)
+    monkeypatch.setattr(worker, "_ultima_giornata_retention", "")
+
+    worker.esegui_retention_se_scaduta()
+    # Simula un riavvio del container worker nella stessa giornata: il controllo su DB deve bloccare la riesecuzione
+    monkeypatch.setattr(worker, "_ultima_giornata_retention", "")
+    worker.esegui_retention_se_scaduta()
+
+    assert chiamate == 1
+    with sessione() as db:
+        voci = list(db.scalars(select(AccessLog).where(AccessLog.azione == "job_retention")))
+        assert len(voci) == 1
+        assert voci[0].utente_id is None
+    engine.dispose()
+
+
+def test_cancellazione_gdpr_con_audit_e_foto_sotto_fk_attive(cartella_test):
+    """Con chiavi esterne attive (come su PostgreSQL), DELETE /auth/me non fallisce
+    anche se l'utente ha righe in access_log e foto caricate."""
+    from contextlib import asynccontextmanager
+
+    import fakeredis.aioredis
+    from sqlalchemy import create_engine, event, select
+    from sqlalchemy.orm import sessionmaker
+    from sqlalchemy.pool import StaticPool
+
+    from app.database import get_db, get_db_read
+    from app.main import app
+    import app.security as security_module
+
+    engine = create_engine(
+        "sqlite://",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+
+    @event.listens_for(engine, "connect")
+    def _abilita_fk(dbapi_conn, _record):
+        cur = dbapi_conn.cursor()
+        cur.execute("PRAGMA foreign_keys=ON")
+        cur.close()
+
+    Base.metadata.create_all(engine)
+    sessione = sessionmaker(bind=engine, autoflush=False)
+
+    def override_db():
+        with sessione() as db:
+            yield db
+
+    fake_redis = fakeredis.aioredis.FakeRedis(decode_responses=True)
+    orig_redis = security_module._redis
+    orig_lifespan = app.router.lifespan_context
+    security_module._redis = fake_redis
+
+    @asynccontextmanager
+    async def no_lifespan(_app):
+        yield
+
+    app.router.lifespan_context = no_lifespan
+    app.dependency_overrides[get_db] = override_db
+    app.dependency_overrides[get_db_read] = override_db
+
+    try:
+        with TestClient(app, raise_server_exceptions=False) as tc:
+            reg = tc.post(
+                "/auth/register",
+                json={
+                    "tipo": "privato",
+                    "nome": "Mario FK",
+                    "email": "mario.fk@example.test",
+                    "password": "PasswordFK123!",
+                    "accetta_privacy": True,
+                },
+            )
+            assert reg.status_code == 201, reg.text
+            token = login(tc, "mario.fk@example.test", "PasswordFK123!")
+            hdr = {"Authorization": f"Bearer {token}"}
+
+            up = tc.post(
+                "/foto",
+                headers=hdr,
+                files={"file": ("danno.jpg", io.BytesIO(_jpeg_bytes()), "image/jpeg")},
+            )
+            assert up.status_code == 201, up.text
+            foto_id = up.json()["id"]
+
+            cancellazione = tc.delete("/auth/me", headers=hdr)
+            assert cancellazione.status_code == 204, cancellazione.text
+
+        with sessione() as db:
+            voci = list(db.scalars(select(AccessLog).where(AccessLog.azione == "cancellazione_gdpr")))
+            assert len(voci) == 1
+            assert voci[0].utente_id is None
+            foto_db = db.get(Foto, foto_id)
+            assert foto_db is not None
+            assert foto_db.caricata_da_id is None
+    finally:
+        app.dependency_overrides.clear()
+        app.router.lifespan_context = orig_lifespan
+        security_module._redis = orig_redis
+        Base.metadata.drop_all(engine)
+        engine.dispose()

@@ -327,34 +327,97 @@ def importa_previsioni_da_csv(
     csv_rows: list[dict],
     modello: str = "dai_v1",
 ) -> tuple[int, int]:
-    """Importa previsioni da righe CSV (formato DAI).
+    """Importa previsioni prezzo da righe CSV (formato DAI), in modo idempotente.
+
+    Accetta `sede_id` numerico oppure `sede` (nome) / `id_sede` (codice TOR/ALB/...).
     Ritorna (importate, saltate).
     """
+    codici = {
+        "TOR": "Torino Lingotto",
+        "ALB": "Alba",
+        "BAR": "Bardonecchia",
+        "STR": "Stresa",
+        "CAS": "Casale Monferrato",
+    }
+    sedi_db = list(db.scalars(select(Sede)).all())
+    nomi_sedi = {s.nome.lower(): s.id for s in sedi_db}
+    codici_sedi = {s.codice.upper(): s.id for s in sedi_db if s.codice}
+    id_sedi = {s.id for s in sedi_db}
+
+    def _risolvi_sede_id(row: dict) -> int | None:
+        raw_id = str(row.get("sede_id") or "").strip()
+        if raw_id:
+            sid = int(raw_id)
+            return sid if not id_sedi or sid in id_sedi else None
+        nome = str(row.get("sede") or "").strip().lower()
+        if nome and nome in nomi_sedi:
+            return nomi_sedi[nome]
+        codice = str(row.get("id_sede") or "").strip().upper()
+        if codice in codici_sedi:
+            return codici_sedi[codice]
+        if codice in codici and codici[codice].lower() in nomi_sedi:
+            return nomi_sedi[codici[codice].lower()]
+        return None
+
     importate = 0
     saltate = 0
+    chiavi_note = {
+        "sede_id", "sede", "id_sede", "veicolo_tipo", "data_inizio", "data_fine",
+        "prezzo_giornaliero", "prezzo_settimanale", "confidence", "modello", "modello_versione",
+    }
     for row in csv_rows:
         try:
-            # Attesi: sede_id, veicolo_tipo, data_inizio, data_fine, prezzo_giornaliero, prezzo_settimanale, confidence
-            previsione = PrevisionePrezzo(
-                sede_id=int(row["sede_id"]),
-                veicolo_tipo=row["veicolo_tipo"],
-                data_inizio=datetime.fromisoformat(row["data_inizio"]),
-                data_fine=datetime.fromisoformat(row["data_fine"]),
-                prezzo_giornaliero_previsto=float(row["prezzo_giornaliero"]),
-                prezzo_settimanale_previsto=float(row["prezzo_settimanale"]),
-                confidence_score=float(row.get("confidence", 0.8)),
-                modello_utilizzato=modello,
-                features_input=json.dumps({k: v for k, v in row.items() if k not in [
-                    "sede_id", "veicolo_tipo", "data_inizio", "data_fine",
-                    "prezzo_giornaliero", "prezzo_settimanale", "confidence"
-                ]}),
+            sede_id = _risolvi_sede_id(row)
+            veicolo_tipo = str(row.get("veicolo_tipo") or "").strip().lower()
+            if sede_id is None or veicolo_tipo not in TIPI_VEICOLO:
+                saltate += 1
+                continue
+            data_inizio = datetime.fromisoformat(str(row["data_inizio"]).strip())
+            data_fine = datetime.fromisoformat(str(row["data_fine"]).strip())
+            if data_fine <= data_inizio:
+                saltate += 1
+                continue
+            prezzo_g = float(str(row["prezzo_giornaliero"]).replace(",", "."))
+            prezzo_s = float(str(row["prezzo_settimanale"]).replace(",", "."))
+            confidence = float(str(row.get("confidence") or 0.8).replace(",", "."))
+            modello_riga = (
+                str(row.get("modello") or row.get("modello_versione") or modello).strip() or modello
             )
-            db.add(previsione)
+            features = {k: v for k, v in row.items() if k not in chiavi_note and v not in (None, "")}
+            features_json = json.dumps(features, ensure_ascii=False) if features else None
+
+            esistente = db.scalar(
+                select(PrevisionePrezzo).where(
+                    PrevisionePrezzo.sede_id == sede_id,
+                    PrevisionePrezzo.veicolo_tipo == veicolo_tipo,
+                    PrevisionePrezzo.data_inizio == data_inizio,
+                    PrevisionePrezzo.data_fine == data_fine,
+                    PrevisionePrezzo.modello_utilizzato == modello_riga,
+                )
+            )
+            if esistente:
+                esistente.prezzo_giornaliero_previsto = prezzo_g
+                esistente.prezzo_settimanale_previsto = prezzo_s
+                esistente.confidence_score = confidence
+                esistente.features_input = features_json
+                esistente.aggiornato_il = _adesso()
+            else:
+                db.add(
+                    PrevisionePrezzo(
+                        sede_id=sede_id,
+                        veicolo_tipo=veicolo_tipo,
+                        data_inizio=data_inizio,
+                        data_fine=data_fine,
+                        prezzo_giornaliero_previsto=prezzo_g,
+                        prezzo_settimanale_previsto=prezzo_s,
+                        confidence_score=confidence,
+                        modello_utilizzato=modello_riga,
+                        features_input=features_json,
+                    )
+                )
             importate += 1
-        except Exception as e:
+        except (KeyError, TypeError, ValueError):
             saltate += 1
-            # Log error
-            print(f"Errore import previsione: {e}, row: {row}")
     db.commit()
     return importate, saltate
 
@@ -373,13 +436,17 @@ def crea_classificazione(
     features: dict | None = None,
 ) -> ClassificazioneSegnalazione:
     """Crea o aggiorna classificazione per una segnalazione."""
-    existing = db.get(ClassificazioneSegnalazione, segnalazione_id)
+    existing = db.scalar(
+        select(ClassificazioneSegnalazione).where(
+            ClassificazioneSegnalazione.segnalazione_id == segnalazione_id
+        )
+    )
     if existing:
         existing.categoria_prevista = categoria
         existing.urgenza_prevista = urgenza
         existing.confidence_score = confidence
         existing.modello_utilizzato = modello
-        existing.features_estratte = json.dumps(features) if features else None
+        existing.features_estratte = json.dumps(features, ensure_ascii=False) if features else None
         existing.creato_il = _adesso()
     else:
         existing = ClassificazioneSegnalazione(
@@ -388,7 +455,7 @@ def crea_classificazione(
             urgenza_prevista=urgenza,
             confidence_score=confidence,
             modello_utilizzato=modello,
-            features_estratte=json.dumps(features) if features else None,
+            features_estratte=json.dumps(features, ensure_ascii=False) if features else None,
         )
         db.add(existing)
     db.commit()
@@ -397,20 +464,31 @@ def crea_classificazione(
 
 
 def get_classificazione(db: Session, segnalazione_id: int) -> Optional[ClassificazioneSegnalazione]:
-    return db.get(ClassificazioneSegnalazione, segnalazione_id)
+    return db.scalar(
+        select(ClassificazioneSegnalazione).where(
+            ClassificazioneSegnalazione.segnalazione_id == segnalazione_id
+        )
+    )
 
 
 def get_classificazioni_da_validare(
     db: Session,
     limit: int = 50,
+    sede_id: int | None = None,
 ) -> list[ClassificazioneSegnalazione]:
-    """Classificazioni non ancora validate da operatore."""
+    """Classificazioni non ancora validate da operatore (opzionalmente filtrate per sede)."""
+    query = select(ClassificazioneSegnalazione).where(
+        ClassificazioneSegnalazione.validato_il.is_(None)
+    )
+    if sede_id is not None:
+        query = (
+            query.join(Segnalazione, Segnalazione.id == ClassificazioneSegnalazione.segnalazione_id)
+            .join(Veicolo, Veicolo.id == Segnalazione.veicolo_id)
+            .where(Veicolo.sede_id == sede_id)
+        )
     return list(
         db.scalars(
-            select(ClassificazioneSegnalazione)
-            .where(ClassificazioneSegnalazione.validato_da.is_(None))
-            .order_by(ClassificazioneSegnalazione.confidence_score.asc())  # Priorità bassa confidence
-            .limit(limit)
+            query.order_by(ClassificazioneSegnalazione.confidence_score.asc()).limit(limit)
         )
     )
 
@@ -422,8 +500,8 @@ def valida_classificazione(
     categoria_reale: str,
     urgenza_reale: str | None = None,
 ) -> ClassificazioneSegnalazione:
-    """Operatore valida la classificazione automatica."""
-    classif = db.get(ClassificazioneSegnalazione, segnalazione_id)
+    """Operatore valida la classificazione automatica e aggiorna la categoria sulla segnalazione."""
+    classif = get_classificazione(db, segnalazione_id)
     if not classif:
         raise ValueError("Classificazione non trovata")
     classif.validato_da = utente_id
@@ -431,6 +509,9 @@ def valida_classificazione(
     classif.categoria_reale = categoria_reale
     if urgenza_reale:
         classif.urgenza_prevista = urgenza_reale
+    seg = db.get(Segnalazione, segnalazione_id)
+    if seg is not None:
+        seg.categoria = categoria_reale
     db.commit()
     db.refresh(classif)
     return classif
@@ -441,28 +522,75 @@ def importa_classificazioni_da_csv(
     csv_rows: list[dict],
     modello: str = "dai_v1",
 ) -> tuple[int, int]:
-    """Importa classificazioni da righe CSV (formato DAI).
-    Attesi: segnalazione_id, categoria, urgenza, confidence, features...
+    """Importa classificazioni da righe CSV (formato DAI), in modo idempotente.
+
+    Accetta `segnalazione_id` numerico oppure `codice_esterno` / `id_comunicazione`
+    risolto contro `Segnalazione.codice_esterno`.
     """
+    codici_seg = {
+        codice: sid
+        for codice, sid in db.execute(
+            select(Segnalazione.codice_esterno, Segnalazione.id).where(
+                Segnalazione.codice_esterno.is_not(None)
+            )
+        ).all()
+    }
+    esistenti = {
+        c.segnalazione_id: c for c in db.scalars(select(ClassificazioneSegnalazione)).all()
+    }
+    chiavi_note = {
+        "segnalazione_id", "codice_esterno", "id_comunicazione",
+        "categoria", "urgenza", "confidence", "modello", "modello_versione",
+    }
+
     importate = 0
     saltate = 0
     for row in csv_rows:
         try:
-            classif = ClassificazioneSegnalazione(
-                segnalazione_id=int(row["segnalazione_id"]),
-                categoria_prevista=row["categoria"],
-                urgenza_prevista=row.get("urgenza", "media"),
-                confidence_score=float(row.get("confidence", 0.8)),
-                modello_utilizzato=modello,
-                features_estratte=json.dumps({k: v for k, v in row.items() if k not in [
-                    "segnalazione_id", "categoria", "urgenza", "confidence"
-                ]}),
+            raw_id = str(row.get("segnalazione_id") or "").strip()
+            if raw_id:
+                seg_id = int(raw_id)
+            else:
+                codice = str(row.get("codice_esterno") or row.get("id_comunicazione") or "").strip()
+                seg_id = codici_seg.get(codice)
+                if seg_id is None:
+                    saltate += 1
+                    continue
+
+            categoria = str(row.get("categoria") or "").strip()[:30]
+            if not categoria:
+                saltate += 1
+                continue
+            urgenza = (str(row.get("urgenza") or "media").strip().lower() or "media")[:20]
+            confidence = float(str(row.get("confidence") or 0.8).replace(",", "."))
+            modello_riga = (
+                str(row.get("modello") or row.get("modello_versione") or modello).strip() or modello
             )
-            db.add(classif)
+            features = {k: v for k, v in row.items() if k not in chiavi_note and v not in (None, "")}
+            features_json = json.dumps(features, ensure_ascii=False)[:2000] if features else None
+
+            esistente = esistenti.get(seg_id)
+            if esistente:
+                esistente.categoria_prevista = categoria
+                esistente.urgenza_prevista = urgenza
+                esistente.confidence_score = confidence
+                esistente.modello_utilizzato = modello_riga
+                esistente.features_estratte = features_json
+                esistente.creato_il = _adesso()
+            else:
+                nuova = ClassificazioneSegnalazione(
+                    segnalazione_id=seg_id,
+                    categoria_prevista=categoria,
+                    urgenza_prevista=urgenza,
+                    confidence_score=confidence,
+                    modello_utilizzato=modello_riga,
+                    features_estratte=features_json,
+                )
+                db.add(nuova)
+                esistenti[seg_id] = nuova
             importate += 1
-        except Exception as e:
+        except (KeyError, TypeError, ValueError):
             saltate += 1
-            print(f"Errore import classificazione: {e}, row: {row}")
     db.commit()
     return importate, saltate
 

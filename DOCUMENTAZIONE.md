@@ -108,7 +108,7 @@ flowchart LR
 
 | Servizio | Tecnologia | Porta | Note |
 | --- | --- | --- | --- |
-| `frontend` | React/TanStack (Nitro su Node.js) | 3000 | Login, dashboard e gestione flotta; area cliente da completare |
+| `frontend` | React/TanStack (Nitro su Node.js) | 3000 | Login, dashboard staff/CEO e area cliente completa (5 rotte) |
 | `api` | FastAPI | 8000 | Documentazione OpenAPI su `/docs` |
 | `db` | PostgreSQL 16 | 5432 (interna) | Dati su volume persistente `pgdata` |
 | `pgadmin` | pgAdmin 4 | 8080 | Console DB per l'admin, ruolo di sola lettura |
@@ -192,7 +192,7 @@ Per evitare doppie prenotazioni simultanee, `POST /prenotazioni` blocca la riga 
 
 Nel form cliente l'RC Auto è obbligatoria e inclusa nel prezzo base. Assistenza stradale e km illimitati sono selezionabili singolarmente; il supplemento km giornaliero viene letto dalla tariffa DAI valida per veicolo, sede e intero periodo. Se un extra è selezionato ma la relativa tariffa non è disponibile, la conferma è bloccata anche lato API. Il CSV attuale non definisce una tariffa per l'assistenza stradale; per le e-bike il supplemento km illimitati è vuoto.
 
-La creazione di una manutenzione attiva o di un trasferimento imposta lo stato bloccante del veicolo. La disponibilità temporale basata su intervalli di manutenzione e trasferimento resta da integrare nel controllo condiviso.
+La creazione di una manutenzione attiva o di un trasferimento imposta lo stato bloccante del veicolo. Anche la disponibilità temporale su manutenzioni e trasferimenti pianificati è integrata nel controllo condiviso (`availability.ha_impegni_pianificati`), usato da `GET /veicoli/disponibili`, `POST /prenotazioni` e `POST /prenotazioni/{id}/proroga`.
 
 ## 7. Autenticazione e autorizzazione
 
@@ -351,14 +351,14 @@ Regole:
 | Minimizzazione (art. 5): raccogliere solo il necessario | Fatto per ora | Raccolti nome, email e tipo cliente. Per patente e documenti, valutare se serve davvero conservarli dopo il ritiro |
 | Cifratura e pseudonimizzazione (art. 32) | In parte | Nome ed email cifrati. Da aggiungere ai nuovi campi personali (telefono, patente, testo delle segnalazioni) quando si implementano |
 | Diritti degli interessati (artt. 15-17, 20) | Fatto | Mancano limitazione e opposizione (artt. 18 e 21), da gestire anche in via organizzativa |
-| Limitazione della conservazione (art. 5) | Da fare | Definire i periodi con il cliente e prevedere una cancellazione o anonimizzazione automatica |
+| Limitazione della conservazione (art. 5) | Fatto (tecnico) | Job giornaliero nel worker (`services/retention.py`) + CLI `python -m app.retention`; i periodi definitivi vanno confermati con il cliente |
 | Privacy by design e by default (art. 25) | In parte | Ruoli e permessi minimi già presenti; verificare ogni nuovo endpoint |
 | Informativa privacy (art. 13) | Da fare | Testo dal cliente, da mostrare in registrazione |
 | Registro dei trattamenti (art. 30) | Da fare | Documento a cura del titolare, con il supporto del team |
 | Responsabili e riservatezza (art. 28, NDA) | Da fare | Richiesto dal documento di progetto: accordo con il cliente prima di ricevere dati reali |
 | Violazioni dei dati (artt. 33-34) | Da fare | Scrivere una procedura: la notifica al Garante va fatta entro 72 ore dalla scoperta, se c'è rischio per gli interessati |
-| Log degli accessi ai dati personali | Da fare | Registrare chi legge o esporta dati personali, senza scrivere i dati nei log |
-| Dati verso il team DAI | Da fare | Dare loro `cliente_id` al posto di nome ed email; il testo libero (segnalazioni, email) va privato dei dati personali prima di passarlo, perché cifrato non è leggibile da modelli e analisi |
+| Log degli accessi ai dati personali | Fatto | `AccessLog` partizionato per mese su PostgreSQL + `GET /admin/audit` senza dati personali nei log |
+| Dati verso il team DAI | Fatto | Export inverso pseudonimizzato (`python -m app.export_dai`: `cliente_id` al posto di nome/email) + scrubber PII verificato a 0 residui nel notebook `05` |
 | Test | Fatto | Usare solo dati fittizi in sviluppo e nella demo |
 
 **Riferimenti**
@@ -368,7 +368,7 @@ Regole:
 
 ### 8.5 Effetti sul database e sui dati esistenti
 
-- Lo schema è cambiato (colonne cifrate, `email_idx`, campi privacy): non essendoci ancora migrazioni, vanno ricreate le tabelle con `docker compose down -v` e poi `docker compose up --build`. I dati di prova si ricaricano da soli.
+- Lo schema è gestito con migrazioni versionate **Alembic** (`alembic upgrade head`, 18 revisioni, eseguito automaticamente all'avvio container); usare `docker compose down -v` solo per reset completi o dopo rotazione delle password di seed.
 - Un database creato con una chiave non si legge con un'altra: tieni stabile `ENCRYPTION_KEYS` tra un avvio e l'altro.
 
 ## 9. API REST
@@ -392,6 +392,7 @@ Regole:
 | POST | `/prenotazioni` | autenticato | Crea una prenotazione e restituisce i dati veicolo e le opzioni `assistenza_stradale` e `km_illimitati`. `422` se l'extra selezionato non ha una tariffa configurata |
 | GET | `/prenotazioni?cliente_id=` | autenticato | Il cliente vede le proprie, operatore e admin tutte, con i dati del veicolo. Dalla più recente |
 | POST | `/prenotazioni/{id}/annulla` | cliente | Annulla una propria prenotazione `richiesta` o `confermata`. `404` se non propria/non trovata, `409` se lo stato non è annullabile |
+| POST | `/prenotazioni/{id}/proroga` | cliente (proprie), operatore (sede), admin | Proroga la data di riconsegna (`nuova_fine > fine`) su prenotazione `confermata` o `in_corso` con lock `FOR UPDATE`, controllo sovrapposizioni/impegni in `availability.py`, ricalcolo supplementi e email in coda. `403` CEO, `404` non propria, `409` conflitto/stato, `422` data non valida |
 | GET | `/dashboard/flotta?sede_id=&stato_veicolo=&stato_prenotazione=` | operatore, admin, ceo | Riepilogo e lista flotta con filtri; l'operatore è limitato alla propria sede, l'admin deve indicare la sede, il CEO vede tutto |
 | GET | `/dashboard/comunicazioni` | operatore, admin, ceo | Coda delle comunicazioni interne; l'operatore vede la propria sede e le note non smistate |
 | POST | `/dashboard/comunicazioni` | operatore, admin | Crea una nota interna, collegabile a veicolo/sede e assegnabile a un operatore |
@@ -402,11 +403,12 @@ Regole:
 | GET | `/dashboard/prenotazioni?sede_id=&stato=&limit=` | operatore, admin, ceo | Elenco prenotazioni della sede (anche storiche: `conclusa`, `annullata`), con filtro stato opzionale e dati del veicolo; stesso perimetro di sede di `/dashboard/flotta` |
 | GET | `/dashboard/manutenzioni?sede_id=&stato=&limit=` | operatore, admin, ceo | Elenco manutenzioni dei veicoli della sede con filtro stato opzionale e dati del veicolo; stesso perimetro di sede di `/dashboard/flotta` |
 | GET | `/dashboard/trasferimenti?sede_id=&stato=&limit=` | operatore, admin, ceo | Elenco trasferimenti in uscita e in arrivo per la sede con filtro stato opzionale e dati del veicolo; stesso perimetro di sede di `/dashboard/flotta` |
-| GET | `/clienti` | operatore, admin, ceo | Elenco degli ID cliente per creare prenotazioni per conto terzi; non restituisce nome o email |
+| GET | `/dashboard/segnalazioni?sede_id=&q=&categoria=&solo_pending=&limit=` | operatore, admin, ceo | Elenco segnalazioni per sede con ricerca testuale (`?q=` full-text PostgreSQL GIN), filtro categoria, filtro classificazioni ML da validare (`solo_pending`) e classificazione ML allegata; stesso perimetro di sede di `/dashboard/flotta` |
+| GET | `/dashboard/clienti` | operatore, admin, ceo | Elenco degli ID cliente per creare prenotazioni per conto terzi; non restituisce nome o email |
 | POST | `/prenotazioni/{id}/checkin` | operatore, admin | Registra ispezione di ritiro (km, carburante/batteria, URL foto e note), avvia il noleggio |
 | POST | `/prenotazioni/{id}/checkout` | operatore, admin | Registra ispezione di riconsegna e chiude il noleggio; se `danni_rilevati` è true, crea una segnalazione e blocca il veicolo |
 | GET | `/prenotazioni/{id}/ispezioni` | operatore, admin | Elenca le ispezioni; l'operatore deve appartenere alla sede del veicolo |
-| GET, POST | `/veicoli/{id}/segnalazioni` | operatore, admin; creazione anche cliente autenticato | Consultazione per la sede (GET ammette `?q=` ricerca full-text su PostgreSQL) o inserimento di una segnalazione |
+| GET, POST | `/veicoli/{id}/segnalazioni` | operatore, admin; creazione anche cliente autenticato | Consultazione per la sede (GET ammette `?q=` ricerca full-text su PostgreSQL) o inserimento di una segnalazione con classificazione ML live (`tfidf_logreg_rag_knn_v1`) |
 | GET, POST | `/veicoli/{id}/manutenzioni` | operatore, admin | Consulta o registra manutenzioni e aggiorna lo stato del veicolo |
 | GET, POST | `/veicoli/{id}/trasferimenti` | operatore, admin | Consulta o programma un trasferimento tra sedi |
 | PATCH | `/trasferimenti/{id}/stato?stato=` | operatore, admin | Aggiorna il trasferimento; al completamento sposta il veicolo alla sede di destinazione |
@@ -460,13 +462,15 @@ Per un cliente, `cliente_id` si ricava dal token e non va inviato. Operatori e a
 | GET | `/analytics/previsioni/miglior-prezzo` | cliente, operatore, admin, CEO | Prezzo previsto per sede, categoria e periodo; `null` se non è disponibile una previsione |
 | POST/GET/PATCH | `/analytics/classificazioni*` | staff | Classificazioni ML segnalazioni |
 
-**Non ancora implementati**
+**Implementati dopo il SAL 1 / recenti:**
 
-- Cliente: proroga prenotazioni (l'annullamento è disponibile con `POST /prenotazioni/{id}/annulla`)
-- Refresh token: blocco dopo tentativi di login falliti, MFA
+- [x] Cliente: proroga prenotazioni (`POST /prenotazioni/{id}/proroga` + UI in `/clienti/prenotazioni`, 2026-12-17)
+- [x] Refresh token, blocco dopo tentativi di login falliti (423 via Redis), MFA TOTP (2026-12-15)
 - [x] Componenti React di upload foto nel wizard segnalazioni (upload `POST /foto` + `foto_ids` in creazione, 2026-12-15)
+- [x] Dashboard staff: `tasso_utilizzo` (%) nelle KPI card, sezione Segnalazioni con ricerca `?q=` + validazione ML e sezione Comunicazioni interne (2026-12-17)
+- [x] Inferenza live del classificatore segnalazioni DAI (`services/classificatore.py` + `dai/modelli/classificatore_v1.json.gz`, TF-IDF+LogReg + RAG k-NN in Python puro): classifica automaticamente le nuove segnalazioni (`POST /veicoli/{id}/segnalazioni` e danni da check-out) in coda pending senza azioni automatiche sul testo libero (2026-12-18)
 
-L'elenco completo e sempre aggiornato (46 endpoint) è generato dall'API su `/docs` (OpenAPI 3.1).
+L'elenco completo e sempre aggiornato (71 operazioni HTTP) è generato dall'API su `/docs` (OpenAPI 3.1).
 
 ## 10. Struttura del repository
 
@@ -482,27 +486,28 @@ buby-rent/
 ├── api/
 │   ├── Dockerfile                multi-stage: builder → development | production (non-root)
 │   ├── Dockerfile.test           immagine test con pytest + Pillow
-│   ├── alembic/                  15 migrazioni: 0001 baseline, 0002 rimuove Supabase,
-│   │                             0003 analytics, 0004 KPI DAI, 0005 foto+audit,
-│   │                             0006 tariffe/opzioni, ecfd7 schema DAI,
-│   │                             e76d7 assistenza, 5b8f0 opzioni extra,
-│   │                             b7e09 relazione veicolo-prenotazioni
+│   ├── alembic/                  18 migrazioni: 0001 baseline → d8e9f0a1b2c3 FK utenti SET NULL
+│   │                             (0002 rimuove Supabase, 0003 analytics, 0004 KPI DAI,
+│   │                             0005 foto+audit, 0006..93395 tariffe/schema DAI,
+│   │                             c3f8 FTS GIN, d4e5 partizioni, e5f6 foto-segnalazioni,
+│   │                             f6a7 verifica email, c7d8 MFA, d8e9 FK SET NULL)
 │   └── app/
-│       ├── main.py               FastAPI, CORS, log richieste, 13 router (46 endpoint)
+│       ├── main.py               FastAPI, CORS, log richieste, 13 moduli router (71 operazioni)
 │       ├── config.py             variabili d'ambiente (UPLOAD_DIR, RETENTION_HOUR)
-│       ├── database.py, models.py (21 tabelle), schemas.py
-│       ├── availability.py       sovrapposizioni con SELECT … FOR UPDATE
+│       ├── database.py, models.py (22 tabelle), schemas.py
+│       ├── availability.py       sovrapposizioni + impegni pianificati + SELECT … FOR UPDATE
 │       ├── security.py           bcrypt + JWT + refresh token Redis;
-    │                         crypto.py, encrypted_types.py, rotate_keys.py
+│       │                         crypto.py, encrypted_types.py, rotate_keys.py
 │       ├── deps.py               utente_corrente e richiedi_ruoli (ruolo dal DB)
 │       ├── retention.py          CLI retention (logica in services/)
-│       ├── import_csv.py, import_dai.py, seed.py
-│       ├── services/             admin, analytics, audit, dashboard, ispezioni,
-│       │                         manutenzioni, segnalazioni, trasferimenti, uploads, retention
+│       ├── import_csv.py, import_dai.py, export_dai.py, seed.py
+│       ├── services/             admin, analytics, audit, classificatore, dashboard,
+│       │                         ispezioni, manutenzioni, mfa, partizioni, retention,
+│       │                         segnalazioni, storage, tariffe, trasferimenti, uploads
 │       ├── routers/              13 moduli: auth, veicoli, prenotazioni, dashboard,
 │       │                         segnalazioni, manutenzioni, trasferimenti (+stato),
 │       │                         ispezioni, admin, analytics, foto, audit
-│       └── tests/                85 test (API, migrazioni, import DAI, upload/audit/retention, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout, export DAI, verifica email, MFA)
+│       └── tests/                100 test API pytest (16 file: API, migrazioni, import DAI, upload/audit/retention/FK GDPR, storage S3, ricerca, partizioni, foto-segnalazioni, disponibilità-impegni, lockout, export DAI, verifica email, MFA, ispezioni-foto, proroga, classificatore live)
 └── frontend/
     ├── Dockerfile                multi-stage: builder → development (bun) | production (node non-root)
     └── src/
@@ -549,7 +554,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 **Fatto**
 
 - Scheletro del repository con Docker Compose, FastAPI e PostgreSQL
-- Modelli `Sede`, `Veicolo`, `Cliente`, `Prenotazione`, `Tariffa` con schema completo allineato al contratto DAI (21 tabelle)
+- Modelli `Sede`, `Veicolo`, `Cliente`, `Prenotazione`, `Tariffa` con schema completo allineato al contratto DAI (22 tabelle)
 - Ricerca dei veicoli disponibili e creazione di prenotazioni con controllo delle sovrapposizioni
 - Ispezioni di ritiro/riconsegna, check-in/check-out, segnalazioni, manutenzioni e trasferimenti
 - Dashboard operativa React con conteggi, flotta e filtri per sede
@@ -559,17 +564,17 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - Cifratura di nome ed email, con impronta HMAC per login e duplicati, e rotazione delle chiavi
 - Diritti GDPR di accesso, portabilità, rettifica e cancellazione, e registrazione dell'accettazione dell'informativa
 - Dati demo e sedi allineate a quelle del team DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato)
-- Import dei CSV del team DAI (150 veicoli, 38 tariffe, 11.306 prenotazioni: `python -m app.import_dai /dai`); l'importatore arricchisce i veicoli con i metadati (`codice_veicolo`, `marca`, `modello`, `tipologia`, `alimentazione`, `posti`, `anno_immatricolazione`, `km_iniziali`) e associa le tariffe via `tariffa_id` da `dai/files/flotta_con_tariffe.csv`; le segnalazioni restano escluse finché la classificazione non compila `categoria`
-- Migrazioni database con Alembic (15 revisioni: baseline `0001`, `0002` rimuove Supabase, `0003` analytics, `0004` KPI DAI, `0005` foto+audit, `0006` tariffe/opzioni, schema DAI completo `ecfd7`/`e76d7`/`5b8f0`/`b7e09`/`4bec`/`93395`, `c3f8` full-text search segnalazioni e `d4e5` partizionamento `access_log` (solo PostgreSQL), applicate all'avvio da `docker compose up`)
+- Import completo dei CSV del team DAI (`python -m app.import_dai /dai --analytics` o `./carica_dati_dai.sh --analytics`): 150 veicoli (arricchiti con `flotta_con_tariffe.csv`), 38 tariffe, 11.306 prenotazioni, **1.864 manutenzioni** (storiche e `in_corso`), **3.439 segnalazioni classificate** (categoria, urgenza, sintesi depurata, targa estratta), **3.439 classificazioni ML**, 65 KPI mensili, 60 previsioni domanda (`ridge_v1`) e 60 previsioni prezzo (`ridge_pricing_v1`). Vedi [docs/CONTRATTO-DATI.md](./docs/CONTRATTO-DATI.md), [dai/DIZIONARIO_DATI.md](./dai/DIZIONARIO_DATI.md) e [dai/REPORT_RISULTATI.md](./dai/REPORT_RISULTATI.md)
+- Migrazioni database con Alembic (18 revisioni: `0001` → `d8e9f0a1b2c3`, incluse `c3f8` full-text search segnalazioni, `d4e5` partizionamento `access_log` solo PostgreSQL, `e5f6` foto-segnalazioni, `f6a7` verifica email, `c7d8` MFA TOTP e `d8e9` `ON DELETE SET NULL` per `DELETE /auth/me` GDPR, applicate all'avvio da `docker compose up`)
 - Architettura backend modulare: services/ + routers/ per separazione logica/HTTP
 - Endpoint admin per gestione utenti (crea, aggiorna, elimina operatori)
 - Rimozione completa Supabase Auth (solo JWT proprietario)
-- **Modulo Analytics**: KPI per sede/periodo, previsioni prezzo ML, classificazioni automatiche segnalazioni
-- Endpoint analytics: 11 route per KPI, previsioni, classificazioni con import DAI (`--analytics`)
-- **Frontend area Clienti**: 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con login/registrazione, ricerca per sede/date/categoria, prezzi da modelli predittivi, immagini veicolo a cascata (foto modello in `frontend/src/assets/foto-modelli/` → foto tipologia `/foto-tipologie/<slug>.webp` popolata di default in `import_csv.py` e `GET /veicoli/disponibili` → `placeholder.svg`), wizard segnalazioni con foto
+- **Modulo Analytics e inferenza live**: KPI per sede/periodo, previsioni prezzo ML, classificazioni automatiche segnalazioni sia in import batch (`import_dai.py`) sia **live** su ogni nuova segnalazione e danno da check-out (`services/classificatore.py` con artefatto portabile `dai/modelli/classificatore_v1.json.gz`, zero dipendenze ML nell'API, solo coda di validazione operatore)
+- Endpoint analytics: 16 route per KPI, KPI DAI, previsioni (domanda e prezzo) e classificazioni con import DAI (`--analytics`)
+- **Frontend area Clienti**: 5 rotte (`/clienti/login`, `/clienti/veicoli`, `/clienti/prenotazione`, `/clienti/prenotazioni`, `/clienti/segnalazioni`) con login/registrazione, ricerca per sede/date/categoria, prezzi dal listino DAI 2025–2027 (con override dinamico da `previsioni_prezzo.csv` sulla finestra previsiva ML), annullamento e **proroga noleggio**, immagini veicolo a cascata (foto modello in `frontend/src/assets/foto-modelli/` → foto tipologia `/foto-tipologie/<slug>.webp` popolata di default in `import_csv.py` e `GET /veicoli/disponibili` → `placeholder.svg`), wizard segnalazioni con foto
 - **Check-in/check-out operativo con ispezioni** (backlog §9.5): la dashboard per operatore/admin espone le prenotazioni della sede in attesa di ritiro o riconsegna; il modale raccoglie km, carburante/batteria, foto (upload `POST /foto`, persistita come `foto_id`), note e danni. Fix collegato: prima il contratto accettava `foto_url` ma il servizio la scartava, ora le ispezioni conservano `foto_id` con validazione di proprietà/sede
-- **Dashboard operatore/CEO con KPI DAI**: tabelle `kpi_sede_mese` e `previsioni_domanda` (migrazione 0004) popolate dagli export DAI (`--analytics`); grafico domanda prevista con serie per sede e sezione KPI economici (ricavi, utilizzo, giorni fermo, valutazione media)
-- **Upload foto sicuro** (migrazione 0005): `POST/GET/DELETE /foto` con validazione MIME e 5 MB, nome random, autorizzazione per sede/proprietà, download sempre via API autenticata. Backend di storage intercambiabile (`services/storage.py`): filesystem locale (default, anche nei test) oppure S3-compatible — MinIO self-hosted in demo (profile compose `s3`), Cloudflare R2 in produzione — con `GET /foto/{id}` che reindirizza a un URL firmato a scadenza dopo audit. Migrazione one-off `python -m app.migra_foto_s3`; la retention purga gli oggetti orfani del bucket
+- **Dashboard operatore/admin/CEO con KPI DAI**: tabelle `kpi_sede_mese` e `previsioni_domanda` (migrazione 0004) popolate dagli export DAI (`--analytics`); grafico domanda prevista con serie per sede e sezione KPI economici (ricavi, utilizzo, giorni fermo, valutazione media: propria sede per operatore via `GET /analytics/kpi-dai/sede/{id}`, tutte le sedi per admin e CEO)
+- **Upload foto sicuro** (migrazione 0005): `POST/GET/DELETE /foto` con validazione MIME e 5 MB, nome random, autorizzazione per sede/proprietà, download sempre via API autenticata. **Modalità confermata per la demo locale containerizzata: filesystem locale** (`UPLOAD_DIR=/code/uploads` montato su `./uploads` sia in `api` sia in `worker` per la retention GDPR, `S3_ENDPOINT=` vuoto). Il backend S3-compatible (`services/storage.py`) e la migrazione one-off `python -m app.migra_foto_s3` restano pronti per un'eventuale evoluzione futura verso Cloudflare R2 o S3 self-hosted
 - **Audit accessi ai dati personali** (`AccessLog`): traccia export/rettifica/cancellazione GDPR, lettura clienti, upload/lettura foto; consultabile con `GET /admin/audit`; mai dati personali nei log
 - **Retention GDPR** (limitazione conservazione): job giornaliero nel worker (email inviate 90gg, clienti inattivi 2 anni anonimizzati, foto orfane 3 anni, audit 5 anni); CLI `python -m app.retention`
 - **Pooling e replica di lettura** (Sprint 1 roadmap scalabilità): profile compose `scale` con PgBouncer (transaction pooling) e read replica PostgreSQL; dashboard e analytics leggono via `get_db_read` (`DATABASE_READ_URL`), scritture e `SELECT ... FOR UPDATE` restano sul primario; migrazioni via `DATABASE_URL_DIRECT`. Verificato su PG reale: streaming replication, insert via PgBouncer visibile sulla replica, `FOR UPDATE` attraverso il pool
@@ -582,19 +587,19 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - [x] Conservazione dei dati: periodi di retention e cancellazione automatica (job worker + CLI)
 - [x] Log degli accessi ai dati personali (AccessLog + GET /admin/audit)
 - [ ] Cifratura dei futuri campi personali (telefono, patente, testo delle segnalazioni)
-- [ ] Pseudonimizzazione dei dati consegnati al team DAI
-- [ ] Registro dei trattamenti, informativa e procedura per le violazioni (con il cliente)
+- [x] Pseudonimizzazione dei dati consegnati al team DAI (`python -m app.export_dai` + scrubber PII nel notebook `05`)
+- [ ] Registro dei trattamenti, informativa e procedura per le violazioni (con il cliente, organizzativo)
 - [x] Refresh token con rotazione e logout lato server (Redis)
-- [ ] Blocco dopo tentativi di login falliti, MFA
-- [ ] Verifica temporale di manutenzioni e trasferimenti nella disponibilità
-- [x] Upload e conservazione sicura delle foto (POST /foto, validazione MIME/5MB, path traversal protetto)
+- [x] Blocco dopo tentativi di login falliti (HTTP 423 via Redis), MFA TOTP + recovery code
+- [x] Verifica temporale di manutenzioni e trasferimenti nella disponibilità (`availability.ha_impegni_pianificati`)
+- [x] Upload e conservazione sicura delle foto (`POST /foto`, validazione MIME/5MB, path traversal protetto; confermato filesystem locale `./uploads:/code/uploads` per la demo)
 - [x] Gestione utenti da parte dell'admin (creare operatori, cambiare ruoli)
-- [x] Import dei dati del team DAI per veicoli e prenotazioni; le segnalazioni aspettano la classificazione
-- [x] Migrazioni con Alembic (baseline `0001`, `0002`, `0003`, applicate all'avvio da `docker compose up`)
-- [x] Test automatici: 85 test (auth, autorizzazioni, prenotazioni/sovrapposizioni, opzioni con tariffe, dashboard, check-in/check-out, privacy dei log, upload foto, audit, retention, migrazioni allineate, import DAI idempotente, storage S3, ricerca segnalazioni, job partizioni, ispezioni con foto)
-- [ ] Ampliare la copertura automatica, in particolare sulla disponibilità
-- [x] Area cliente nel frontend React (login, ricerca, prenotazione, storico, segnalazioni)
-- [ ] Completare area operatore con KPI analytics nel frontend React
+- [x] Import completo dei dati del team DAI (veicoli, tariffe, prenotazioni, manutenzioni, segnalazioni classificate, classificazioni ML, KPI e previsioni domanda/prezzo); contratto dati in [docs/CONTRATTO-DATI.md](./docs/CONTRATTO-DATI.md), dizionario dati in [dai/DIZIONARIO_DATI.md](./dai/DIZIONARIO_DATI.md) e report dei risultati in [dai/REPORT_RISULTATI.md](./dai/REPORT_RISULTATI.md)
+- [x] Migrazioni con Alembic (18 revisioni `0001` → `d8e9f0a1b2c3`, 22 tabelle, applicate all'avvio da `docker compose up`)
+- [x] Test automatici e verifiche live: 100 test API pytest + 28 test Vitest + stack containerizzato Podman live verificato con PostgreSQL 16 reale (`SELECT ... FOR UPDATE`, GIN FTS `?q=`, partizioni `access_log`, GDPR `DELETE /auth/me` con audit `utente_id=NULL`), foto locali condivise tra `api` e `worker`, `./carica_dati_dai.sh --analytics` (0 scarti) e consegna email reale `worker` → Mailpit
+- [ ] Prove Playwright `@demo`/`@stack`, rotazione credenziali in `.env` (rimozione `.env` dal tracking git) e futuro deploy cloud HTTPS + monitoraggio
+- [x] Area cliente nel frontend React (login, ricerca, prenotazione, proroga, annullamento, storico, segnalazioni)
+- [x] Area operatore/CEO nel frontend React (flotta, check-in/check-out, manutenzioni, trasferimenti, segnalazioni `?q=` + validazione ML, comunicazioni interne, KPI utilizzo/ricavi/fermi e previsioni domanda)
 
 ## 13. Piano di lavoro
 
@@ -602,7 +607,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 2. **Fino al 20 novembre**: backend base (auth, sedi, veicoli, prenotazioni), interfaccia cliente con dati mock, preparazione del SAL 1.
 3. **Dopo il SAL 1**: area operatore, check-in e check-out, manutenzioni, trasferimenti, dashboard.
 4. **Settimane finali**: import dei dati reali, integrazione di previsioni e classificazione, test, correzioni.
-5. **Entro il 18 dicembre**: documentazione, istruzioni di installazione, demo.
+5. **Entro il 22 gennaio 2027**: documentazione, prove pre-demo in locale containerizzato, slide e demo finale davanti all'azienda.
 
 ## 14. Consegne e valutazione
 
@@ -623,7 +628,7 @@ Per fermare i servizi: `docker compose down`. Per cancellare anche il database: 
 - **Dati personali di clienti ed email**: rispetto di GDPR, anonimizzazione e NDA, come richiesto dal cliente. Misure e checklist alla sezione 8.
 - **Perdita delle chiavi di cifratura**: i dati diventano illeggibili. Fare un backup delle chiavi separato da quello del database.
 - **Testo libero con dati personali** (segnalazioni, email): non va dato al team DAI senza averlo prima ripulito.
-- **Foto delle ispezioni**: deciso e implementato (Sprint 3 roadmap scalabilità, 2026-12-15): S3-compatible con client unico (MinIO demo, R2 produzione), limite 5 MB e MIME validati.
+- **Foto delle ispezioni e segnalazioni**: confermato **filesystem locale** (`./uploads:/code/uploads` condiviso tra `api` e `worker`, limite 5 MB, MIME validati, accesso solo via `GET /foto/{id}` autenticato) per la demo locale containerizzata; client S3-compatible (`services/storage.py`) pronto per eventuale passaggio futuro a Cloudflare R2.
 - **Segreti**: le credenziali e la `SECRET_KEY` stanno solo in `.env`, mai nel repository. Con la chiave di sviluppo i token sono falsificabili: in consegna usa sempre una chiave vera.
 - **Password di prova**: `admin12345` e `operatore12345` sono solo per lo sviluppo e vanno cambiate prima della demo.
 - **HTTPS**: i token viaggiano in chiaro su HTTP. Per un uso reale serve HTTPS (reverse proxy).

@@ -60,7 +60,10 @@ describe("Operatività sede: check-in/check-out operatore", () => {
     vi.spyOn(api, "getFermi").mockResolvedValue([]);
     vi.spyOn(api, "getDashboardManutenzioni").mockResolvedValue([]);
     vi.spyOn(api, "getDashboardTrasferimenti").mockResolvedValue([]);
+    vi.spyOn(api, "getDashboardSegnalazioni").mockResolvedValue([]);
+    vi.spyOn(api, "getDashboardComunicazioni").mockResolvedValue([]);
     vi.spyOn(api, "getKpiDaiRiepilogo").mockResolvedValue([]);
+    vi.spyOn(api, "getKpiDaiSede").mockResolvedValue([]);
     vi.spyOn(api, "getPrevisioniDomanda").mockResolvedValue([]);
     vi.spyOn(api, "getMe").mockResolvedValue({
       id: 2, email: "operatore@example.test", ruolo: "operatore",

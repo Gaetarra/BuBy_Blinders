@@ -17,6 +17,7 @@ from ..schemas import (
     OperatoreOut,
     PrenotazioneOut,
     SedeOut,
+    SegnalazioneDashboardOut,
     TrasferimentoOut,
 )
 from ..services import dashboard as dashboard_service
@@ -190,6 +191,34 @@ def dashboard_trasferimenti(
 ):
     try:
         return dashboard_service.dashboard_trasferimenti(db, utente, sede_id, stato, limit)
+    except ValueError as e:
+        msg = str(e)
+        raise HTTPException(
+            403 if "Permessi" in msg or "obbligatorio" in msg or "sede" in msg else 422,
+            msg,
+        )
+
+
+@router.get("/segnalazioni", response_model=list[SegnalazioneDashboardOut])
+def dashboard_segnalazioni(
+    sede_id: int | None = None,
+    q: str | None = None,
+    categoria: str | None = None,
+    solo_pending: bool = False,
+    limit: int = Query(50, ge=1, le=200),
+    db: Session = Depends(get_db_read),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+):
+    try:
+        return dashboard_service.dashboard_segnalazioni(
+            db,
+            utente,
+            sede_id=sede_id,
+            ricerca=q,
+            categoria=categoria,
+            solo_pending=solo_pending,
+            limit=limit,
+        )
     except ValueError as e:
         msg = str(e)
         raise HTTPException(

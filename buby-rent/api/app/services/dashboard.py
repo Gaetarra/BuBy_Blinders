@@ -10,6 +10,7 @@ from ..models import (
     STATI_PRENOTAZIONE,
     STATI_TRASFERIMENTO,
     STATI_VEICOLO,
+    ClassificazioneSegnalazione,
     Cliente,
     ComunicazioneInterna,
     Ispezione,
@@ -21,6 +22,7 @@ from ..models import (
     Utente,
     Veicolo,
 )
+from .segnalazioni import _filtro_ricerca
 
 
 def _adesso() -> datetime:
@@ -345,3 +347,63 @@ def dashboard_trasferimenti(
             query.order_by(Trasferimento.inizio.desc().nullslast(), Trasferimento.id.desc()).limit(limit)
         )
     )
+
+
+def dashboard_segnalazioni(
+    db: Session,
+    utente: Utente,
+    sede_id: int | None = None,
+    ricerca: str | None = None,
+    categoria: str | None = None,
+    solo_pending: bool = False,
+    limit: int = 50,
+) -> list[dict]:
+    """Elenco segnalazioni per sede con ricerca testuale (FTS su PG) e classificazione ML."""
+    sede_id = _risolvi_sede_dashboard(utente, sede_id)
+
+    query = (
+        db.query(Segnalazione, ClassificazioneSegnalazione)
+        .options(selectinload(Segnalazione.veicolo), selectinload(Segnalazione.foto))
+        .outerjoin(Veicolo, Veicolo.id == Segnalazione.veicolo_id)
+        .outerjoin(
+            ClassificazioneSegnalazione,
+            ClassificazioneSegnalazione.segnalazione_id == Segnalazione.id,
+        )
+    )
+    if sede_id is not None:
+        query = query.filter(Veicolo.sede_id == sede_id)
+    if categoria:
+        query = query.filter(Segnalazione.categoria == categoria.strip())
+    if ricerca and ricerca.strip():
+        query = _filtro_ricerca(db, query, ricerca.strip())
+    if solo_pending:
+        query = query.filter(
+            ClassificazioneSegnalazione.id.is_not(None),
+            ClassificazioneSegnalazione.validato_il.is_(None),
+        ).order_by(
+            ClassificazioneSegnalazione.confidence_score.asc(),
+            Segnalazione.id.desc(),
+        )
+    else:
+        query = query.order_by(
+            Segnalazione.creato_il.desc().nullslast(),
+            Segnalazione.id.desc(),
+        )
+
+    righe = query.limit(limit).all()
+    return [
+        {
+            "id": seg.id,
+            "veicolo_id": seg.veicolo_id,
+            "veicolo": seg.veicolo,
+            "cliente_id": seg.cliente_id,
+            "categoria": seg.categoria,
+            "oggetto": seg.oggetto,
+            "canale": seg.canale,
+            "testo": seg.testo,
+            "creato_il": seg.creato_il,
+            "foto_ids": seg.foto_ids,
+            "classificazione": classif,
+        }
+        for seg, classif in righe
+    ]

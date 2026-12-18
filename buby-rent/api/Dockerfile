@@ -25,7 +25,7 @@ COPY --from=builder /usr/local/bin /usr/local/bin
 COPY alembic.ini ./
 COPY alembic ./alembic
 COPY app ./app
-# Non-root user for security
-RUN adduser --disabled-password --gecos "" appuser && chown -R appuser:appuser /code
+# Non-root user for security (+ cartelle locali per foto e log)
+RUN mkdir -p /code/uploads /code/logs && adduser --disabled-password --gecos "" appuser && chown -R appuser:appuser /code
 USER appuser
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

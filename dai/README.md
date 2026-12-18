@@ -43,7 +43,7 @@ Report dei risultati: ognuno scrive la sezione della propria parte; il referente
 | 30/11–04/12 | Modello di previsione e classificatore definitivi, valutati; export di previsioni e classificazioni nel formato concordato (ultimo incontro in aula il 4/12) |
 | 07–11/12 | Integrazione nell'app con WSA e prova dell'import; bozza del report dei risultati |
 | 14–17/12 | Report finale, slide, prova della demo |
-| **Lun 11/01/2027** | **Presentazione finale** davanti al cliente |
+| **Ven 22/01/2027** | **Presentazione finale** davanti al cliente (proroga rispetto all'11/01/2027) |
 
 Ogni settimana il referente manda al cliente un breve stato scritto (richiesto dal documento del progetto).
 
@@ -69,11 +69,11 @@ jupyter nbconvert --to notebook --execute --inplace 01_data_noleggi.ipynb
 
 Volumi puliti: 11.402 noleggi, 1.865 interventi di manutenzione, 5.033 comunicazioni.
 
-Le comunicazioni pulite **non hanno ancora etichette**: la classificazione è la componente AI ancora da fare (sezione 5). Il collegamento tra messaggi e noleggi (`id_noleggio_corretto`) concorda al 90,05% con il ground truth: alcune richieste di informazioni vengono collegate a un noleggio vicino. Quando ci sarà il classificatore, il notebook 03 potrà escluderle di nuovo (con le categorie si arrivava al 95%).
+Le comunicazioni pulite sono classificate dal notebook `05_classificatore_comunicazioni.ipynb` (confronto offline tra Baseline TF-IDF + Logistic Regression e RAG k-NN `char_wb`, più cella Few-shot RAG + LLM pronta su `LLM_API_KEY`) e popolate in `export_app/segnalazioni.csv` e `export_app/classificazioni_segnalazioni.csv`. Il collegamento tra messaggi e noleggi (`id_noleggio_corretto`) concorda al 90,09% con il ground truth: alcune richieste di informazioni vengono collegate a un noleggio vicino (possibile raffinamento futuro escludendo le `richiesta_info`).
 
 ## 5. Analisi e AI
 
-**KPI** (proposta, da rifinire):
+**KPI** (calcolati in `07_kpi_flotta.ipynb`, esportati in `kpi/` e documentati in `REPORT_RISULTATI.md`):
 
 - tasso di utilizzo della flotta: giorni noleggiati su giorni disponibili, per sede, tipo di veicolo e mese;
 - giorni di fermo per manutenzioni e danni, per sede e tipo di intervento;
@@ -102,28 +102,34 @@ Le comunicazioni pulite **non hanno ancora etichette**: la classificazione è la
 
 ## 6. Contratto dati con WSA
 
-L'app importa CSV con `python -m app.import_csv` (`../buby-rent/api/app/import_csv.py`). Il notebook `04_export_app` produce in `export_app/` i tre file nel loro formato:
+La specifica completa e unificata del contratto dati (CSV bidirezionali, chiavi di idempotenza, endpoint REST ed esempi JSON verificati) è raccolta in [`../docs/CONTRATTO-DATI.md`](../docs/CONTRATTO-DATI.md); il dizionario completo di tutti i dataset è in [`DIZIONARIO_DATI.md`](./DIZIONARIO_DATI.md).
 
-| File | Colonne | Righe |
-| --- | --- | --- |
+I notebook `04_export_app`, `05_classificatore_comunicazioni` e `06_previsione_domanda` producono in `export_app/` i file importati da `python -m app.import_dai /dai --analytics`:
+
+| File | Colonne principali | Righe |
+| --- | --- | ---: |
+| `tariffe.csv` | listino 2025–2027 (30 colonne) | 38 |
 | `veicoli.csv` | `sede, citta, tipo, targa, stato, km` | 150 |
-| `prenotazioni.csv` | `email_cliente, nome_cliente, targa, inizio, fine, stato` | 11.306 |
-| `segnalazioni.csv` | `email_mittente, oggetto, testo, ricevuta_il, targa, categoria, urgenza, sintesi, targa_estratta` | 3.439 |
+| `prenotazioni.csv` | `codice_esterno, email_cliente, nome_cliente, targa, inizio, fine, stato` | 11.306 |
+| `manutenzioni.csv` | `codice_esterno, targa, codice_veicolo, codice_prenotazione_origine, tipo_intervento, officina, descrizione, stato, inizio, fine, km_veicolo, costo_eur, addebitato_cliente` | 1.864 |
+| `segnalazioni.csv` | `codice_esterno, codice_prenotazione, canale, email_mittente, oggetto, testo, ricevuta_il, targa, categoria, urgenza, sintesi, targa_estratta` | 3.439 |
+| `classificazioni_segnalazioni.csv` | `codice_esterno, categoria, categoria_dettagliata, urgenza, confidence, modello, sintesi, targa_estratta` | 3.439 |
+| `previsioni_prezzo.csv` | `sede, id_sede, veicolo_tipo, data_inizio, data_fine, prezzo_giornaliero, prezzo_settimanale, confidence, modello` (+ feature) | 60 |
 
-Verificati con l'importatore di WSA su un database di prova: tutte le righe importate, nessuna scartata.
+Più `kpi/kpi_sede_mese.csv` (65 righe) e `modelli/previsioni.csv` (60 righe), tutti verificati con `import_dai` con **0 scarti**.
 
 - **Valori**: `tipo` usa i valori dell'app (`auto`, `furgone`, `ebike`), e `stato` delle prenotazioni gli stati dell'app (`conclusa`, `annullata`, `in_corso`).
 - **No-show e targhe**: i no-show diventano `annullata`. Le e-bike usano il codice asset come targa.
 - **Righe non esportate**: 88 noleggi con email del cliente non recuperabile e 4 con veicolo sconosciuto.
-- **Segnalazioni**: `segnalazioni.csv` non va importato finché la classificazione non riempie `categoria`, altrimenti l'app assegna a tutte la categoria predefinita `guasto`.
+- **Segnalazioni**: `segnalazioni.csv` è compilato su tutte le 3.439 righe dal notebook `05` (`categoria`, `urgenza`, `sintesi` PII-free e `targa_estratta`) e importato automaticamente da `import_dai.py` insieme a `classificazioni_segnalazioni.csv`.
 
-**Domande aperte per il SAL 1**:
+**Decisioni consolidate dopo il SAL 1** (tutte formalizzate in `../docs/CONTRATTO-DATI.md`):
 
-1. Campi della segnalazione: `AGENTS.md` cita `categoria`, `urgenza`, `sintesi` e `targa_estratta`, ma il modello dell'app oggi salva solo `categoria`. Quali campi tenere, e con quali valori ammessi? L'app usa categorie generali (`danno`, `guasto`...), i nostri dati ne hanno 16: serve una tabella di corrispondenza.
-2. Quali messaggi diventano segnalazioni: solo danni e guasti, o tutti i messaggi dei clienti collegati a un veicolo? Le note di tecnici e operatori starebbero meglio nelle comunicazioni interne, che però non hanno un import.
-3. Sedi della demo: confermate le 5 sedi dei dati DAI (Torino Lingotto, Alba, Bardonecchia, Stresa, Casale Monferrato), allineando anche il seed, i test e il frontend dell'app.
-4. Formato di previsioni e KPI per gli endpoint previsti da WSA (`POST /import/previsioni`, `GET /previsioni/domanda`, `GET /kpi/utilizzo-flotta`): granularità, orizzonte e colonne.
-5. Dati personali: i file per l'app contengono nomi ed email (fittizi), che l'app cifra. Nei dati che l'app passa a noi servono `cliente_id` al posto di nome ed email, e testi senza dati personali (`../DOCUMENTAZIONE.md`, sezione 8.4).
+1. **Campi segnalazione e mappatura categorie:** `segnalazioni.csv` e `classificazioni_segnalazioni.csv` esportano `categoria` app (`danno`, `guasto`, `assistenza`), `categoria_dettagliata` (16 classi), `urgenza`, `confidence`, `sintesi` PII-free e `targa_estratta`; la tabella di corrispondenza 16 → 3 è documentata in `docs/CONTRATTO-DATI.md`.
+2. **Perimetro segnalazioni:** le 3.439 comunicazioni clienti sono importate in `segnalazioni` + `classificazioni_segnalazione` (visibili in `/dashboard` con ricerca `?q=` e validazione ML); le comunicazioni interne operative sono gestite separatamente in `comunicazioni_interne` (cifrate).
+3. **Sedi confermate:** le 5 sedi DAI (`TOR` Torino Lingotto, `ALB` Alba, `BAR` Bardonecchia, `STR` Stresa, `CAS` Casale Monferrato) sono allineate tra CSV, seed, test e frontend.
+4. **Endpoint KPI e previsioni:** implementati e documentati sotto `/analytics/kpi-dai/*`, `/analytics/previsioni-domanda`, `/analytics/previsioni/*` e `/analytics/classificazioni/*` (71 operazioni OpenAPI complessive).
+5. **Pseudonimizzazione inversa WSA → DAI:** implementata in `buby-rent/api/app/export_dai.py` (`cliente_id` al posto di nome/email) e scrubber PII a 0 residui nel notebook `05`.
 
 ## 7. Regole di lavoro
 
@@ -138,17 +144,17 @@ Verificati con l'importatore di WSA su un database di prova: tutte le righe impo
 
 **Fatto**
 
-- Dataset sintetico e pipeline di pulizia (notebook 01–03)
-- Valori allineati all'app: tipo `ebike` e stati della prenotazione, con colonna `no_show`
-- Export nei formati dell'importatore WSA (notebook 04), verificato con il loro importatore
+- Dataset sintetico e pipeline di pulizia (notebook `01`–`03`)
+- Export completo per l'app WSA (notebook `04`: veicoli, prenotazioni, manutenzioni, segnalazioni)
+- Classificatore comunicazioni (`05`): confronto offline Baseline TF-IDF+LogReg (99,4% acc. 16 cat., 0,9991 macro-F1 3 cat. app) vs RAG k-NN `char_wb` (Recall@5 99,5%, urgenza 87,0% / 91,6% clienti) + sintesi estrattiva PII-free su tutte le 3.439 segnalazioni (`segnalazioni.csv` + `classificazioni_segnalazioni.csv`) + artefatto portabile `modelli/classificatore_v1.json.gz` per inferenza live nell'app WSA; cella Few-shot RAG + LLM pronta su `LLM_API_KEY` (scelta di governance/costi, §5)
+- Previsione domanda (`06`: `ridge_v1`, WAPE sede 12,5%) + `previsioni_prezzo.csv` (`ridge_pricing_v1`)
+- KPI aziendali e analisi flotta (`07`: `kpi_sede_mese.csv`, `kpi_riepilogo_sedi.csv`, `kpi_manutenzioni_tipo.csv` + KPI #8 completo su 3.439 segnalazioni)
+- Dizionario dei dati (`DIZIONARIO_DATI.md`), contratto dati unificato (`../docs/CONTRATTO-DATI.md`) e **Report dei risultati** (`REPORT_RISULTATI.md`)
+- Campione stratificato cieco (`modelli/campione_verifica_umana.csv`, 50 casi, 16/16 categorie) pronto per la revisione di Felipe
+- Export pseudonimizzato inverso WSA → DAI (`buby-rent/api/app/export_dai.py`)
 
 **Da fare**
 
-- [ ] SAL 1: presentare formati e domande aperte, congelare il contratto
-- [ ] Dizionario dei dati
-- [ ] KPI
-- [ ] Previsione della domanda
-- [ ] Classificazione dei messaggi e valutazione
-- [ ] Filtro delle richieste di informazioni nel collegamento messaggi-noleggi (dopo la classificazione)
-- [ ] Pseudonimizzazione dei dati scambiati con l'app
-- [ ] Report dei risultati, slide e demo
+- [ ] Compilazione e firma della verifica umana a campione su `modelli/campione_verifica_umana.csv` (Felipe) e aggiornamento tabella finale in `REPORT_RISULTATI.md`
+- [ ] Eventuale run RAG + LLM su `05_classificatore_comunicazioni.ipynb` solo previa approvazione cliente / fornitura `LLM_API_KEY`
+- [ ] Slide finali e prova generale della demo (22/01/2027)

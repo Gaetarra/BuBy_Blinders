@@ -29,16 +29,24 @@ def normalizza_utc_senza_fuso(data: datetime) -> datetime:
     )
 
 
-def ha_sovrapposizioni(veicolo_id, inizio: datetime, fine: datetime):
+def ha_sovrapposizioni(
+    veicolo_id,
+    inizio: datetime,
+    fine: datetime,
+    escludi_prenotazione_id: int | None = None,
+):
     """Due periodi si sovrappongono se inizio_A < fine_B e fine_A > inizio_B."""
     inizio = normalizza_utc_senza_fuso(inizio)
     fine = normalizza_utc_senza_fuso(fine)
-    return exists().where(
+    criteri = [
         Prenotazione.veicolo_id == veicolo_id,
         Prenotazione.stato.in_(STATI_ATTIVI),
         Prenotazione.inizio < fine,
         Prenotazione.fine > inizio,
-    )
+    ]
+    if escludi_prenotazione_id is not None:
+        criteri.append(Prenotazione.id != escludi_prenotazione_id)
+    return exists().where(*criteri)
 
 
 def ha_impegni_pianificati(veicolo_id, inizio: datetime, fine: datetime):

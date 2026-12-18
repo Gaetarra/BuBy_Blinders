@@ -67,21 +67,42 @@ def invia_coda() -> None:
             db.commit()
 
 
+_ultima_giornata_retention = ""
+
+
 def esegui_retention_se_scaduta() -> None:
     """Esegue la retention una volta al giorno, nell'ora configurata."""
+    global _ultima_giornata_retention
+    adesso = _adesso()
+    oggi = adesso.strftime("%Y-%m-%d")
+    if adesso.hour != RETENTION_HOUR or oggi == _ultima_giornata_retention:
+        return
     with SessionLocal() as db:
         from .models import AccessLog
 
-        ultima = db.scalar(select(AccessLog.azione).where(AccessLog.azione == "job_retention").order_by(AccessLog.creato_il.desc()).limit(1))
-        adesso = _adesso()
-        eseguita_oggi = ultima is not None and adesso.strftime("%Y-%m-%d") in str(ultima)
-        if eseguita_oggi or adesso.hour != RETENTION_HOUR:
+        ultima = db.scalar(
+            select(AccessLog.creato_il)
+            .where(AccessLog.azione == "job_retention")
+            .order_by(AccessLog.creato_il.desc())
+            .limit(1)
+        )
+        if ultima is not None and ultima.date() == adesso.date():
+            _ultima_giornata_retention = oggi
             return
         try:
             report = esegui_retention(db)
             log.info("retention completata: %s", report)
-            db.add(AccessLog(ruolo="sistema", azione="job_retention", dettaglio=str(report)))
+            db.add(
+                AccessLog(
+                    utente_id=None,
+                    ruolo="sistema",
+                    azione="job_retention",
+                    dettaglio=str(report)[:255],
+                    creato_il=adesso,
+                )
+            )
             db.commit()
+            _ultima_giornata_retention = oggi
         except Exception as errore:  # noqa: BLE001
             db.rollback()
             log.warning("retention fallita: %s", type(errore).__name__)

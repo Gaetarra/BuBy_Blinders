@@ -7,7 +7,16 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base
 from app.import_dai import importa_cartella
-from app.models import Prenotazione, Segnalazione, Tariffa, Veicolo
+from app.models import (
+    ClassificazioneSegnalazione,
+    Manutenzione,
+    Prenotazione,
+    PrevisionePrezzo,
+    Segnalazione,
+    Tariffa,
+    Veicolo,
+)
+from app.schemas import ClassificazioneSegnalazioneOut, PrevisionePrezzoOut
 
 
 VEICOLI = """sede,citta,tipo,targa,stato,km
@@ -235,3 +244,118 @@ def test_importa_tariffe_assegna_foto_tipologia_default_e_rispetta_valore_esplic
     assert per_codice["UTI"] == "/foto-tipologie/utilitaria.webp"
     assert per_codice["BTR"] == "/foto-tipologie/e-bike-city-trekking.webp"
     assert per_codice["SUV"] == "/custom/suv.webp"
+
+
+def test_segnalazioni_classificate_si_importano_automaticamente_con_metadati(db, tmp_path):
+    (tmp_path / "veicoli.csv").write_text(VEICOLI, encoding="utf-8")
+    (tmp_path / "prenotazioni.csv").write_text(
+        "codice_esterno,email_cliente,nome_cliente,targa,inizio,fine,stato\n"
+        "NOL-TOR-00001,cliente@example.test,Cliente Uno,TEST001,2026-11-10 09:00,2026-11-12 09:00,conclusa\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "segnalazioni.csv").write_text(
+        "codice_esterno,codice_prenotazione,canale,email_mittente,oggetto,testo,ricevuta_il,targa,categoria,urgenza,sintesi,targa_estratta\n"
+        "COM-TOR-00001,NOL-TOR-00001,email,cliente@example.test,Graffio paraurti,Trovato graffio su TEST001,2026-11-11 10:00,TEST001,danno,alta,Graffio su paraurti anteriore.,TEST001\n",
+        encoding="utf-8",
+    )
+
+    esiti = importa_cartella(db, tmp_path)
+    esito_seg = next(e for e in esiti if e.tipo == "segnalazioni")
+    assert esito_seg.importate == 1
+    assert esito_seg.nota == ""
+
+    seg = db.scalars(select(Segnalazione)).one()
+    pren = db.scalars(select(Prenotazione)).one()
+    assert seg.codice_esterno == "COM-TOR-00001"
+    assert seg.canale == "email"
+    assert seg.oggetto == "Graffio paraurti"
+    assert seg.categoria == "danno"
+    assert seg.prenotazione_id == pren.id
+
+    # Idempotenza
+    esiti_2 = importa_cartella(db, tmp_path)
+    assert next(e for e in esiti_2 if e.tipo == "segnalazioni").importate == 0
+    assert len(db.scalars(select(Segnalazione)).all()) == 1
+
+
+def test_importa_manutenzioni_storiche_e_in_corso_idempotente(db, tmp_path):
+    (tmp_path / "veicoli.csv").write_text(VEICOLI, encoding="utf-8")
+    (tmp_path / "prenotazioni.csv").write_text(
+        "codice_esterno,email_cliente,nome_cliente,targa,inizio,fine,stato\n"
+        "NOL-TOR-00001,cliente@example.test,Cliente Uno,TEST001,2026-11-10 09:00,2026-11-12 09:00,conclusa\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "manutenzioni.csv").write_text(
+        "codice_esterno,targa,codice_veicolo,codice_prenotazione_origine,tipo_intervento,officina,descrizione,stato,inizio,fine,km_veicolo,costo_eur,addebitato_cliente\n"
+        "INT-TOR-0001,TEST001,TOR-01,NOL-TOR-00001,carrozzeria,Carrozzeria Alfa,Riparazione sportello,completata,2026-11-12,2026-11-15,1200,450.50,true\n"
+        "INT-ALB-0002,EB001,ALB-01,,bici,Cicli Alba,Sostituzione batteria,in_corso,2026-11-14,,15,120.00,false\n",
+        encoding="utf-8",
+    )
+
+    esiti = importa_cartella(db, tmp_path)
+    esito_man = next(e for e in esiti if e.tipo == "manutenzioni")
+    assert esito_man.importate == 2
+    assert esito_man.saltate == 0
+
+    manutenzioni = {m.codice_esterno: m for m in db.scalars(select(Manutenzione)).all()}
+    pren = db.scalars(select(Prenotazione)).one()
+    assert manutenzioni["INT-TOR-0001"].stato == "completata"
+    assert manutenzioni["INT-TOR-0001"].prenotazione_origine_id == pren.id
+    assert float(manutenzioni["INT-TOR-0001"].costo_eur) == 450.5
+    assert manutenzioni["INT-TOR-0001"].addebitato_cliente is True
+    assert manutenzioni["INT-ALB-0002"].stato == "in_corso"
+    assert manutenzioni["INT-ALB-0002"].fine is None
+
+    # Veicolo con manutenzione in corso passa a in_manutenzione; quello completato resta disponibile
+    assert db.scalar(select(Veicolo).where(Veicolo.targa == "TEST001")).stato == "disponibile"
+    assert db.scalar(select(Veicolo).where(Veicolo.targa == "EB001")).stato == "in_manutenzione"
+
+    # Idempotenza
+    esiti_2 = importa_cartella(db, tmp_path)
+    assert next(e for e in esiti_2 if e.tipo == "manutenzioni").importate == 0
+    assert len(db.scalars(select(Manutenzione)).all()) == 2
+
+
+def test_importa_analytics_classificazioni_e_previsioni_prezzo_idempotente(db, tmp_path):
+    (tmp_path / "veicoli.csv").write_text(VEICOLI, encoding="utf-8")
+    (tmp_path / "prenotazioni.csv").write_text(PRENOTAZIONI, encoding="utf-8")
+    (tmp_path / "segnalazioni.csv").write_text(
+        "codice_esterno,canale,email_mittente,oggetto,testo,ricevuta_il,targa,categoria,urgenza,sintesi,targa_estratta\n"
+        "COM-TOR-00001,email,cliente@example.test,Guasto,Motore rumoroso su TEST001,2026-11-11 10:00,TEST001,guasto,alta,Motore rumoroso.,TEST001\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "classificazioni_segnalazioni.csv").write_text(
+        "codice_esterno,categoria,categoria_dettagliata,urgenza,confidence,modello,sintesi,targa_estratta\n"
+        "COM-TOR-00001,guasto,guasto_meccanico,alta,0.9412,tfidf_logreg_v1,Motore rumoroso.,TEST001\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "previsioni_prezzo.csv").write_text(
+        "sede,id_sede,veicolo_tipo,data_inizio,data_fine,prezzo_giornaliero,prezzo_settimanale,confidence,modello,noleggi_previsti,fattore_domanda\n"
+        "Torino Lingotto,TOR,auto,2026-11-09T00:00:00,2026-11-15T23:59:59,49.50,295.00,0.88,ridge_pricing_v1,34.2,1.02\n",
+        encoding="utf-8",
+    )
+
+    esiti = importa_cartella(db, tmp_path, includi_analytics=True)
+    by_tipo = {e.tipo: e for e in esiti}
+    assert by_tipo["classificazioni_segnalazioni"].importate == 1
+    assert by_tipo["classificazioni_segnalazioni"].saltate == 0
+    assert by_tipo["previsioni_prezzo"].importate == 1
+    assert by_tipo["previsioni_prezzo"].saltate == 0
+
+    cl = db.scalars(select(ClassificazioneSegnalazione)).one()
+    cl_out = ClassificazioneSegnalazioneOut.model_validate(cl)
+    assert cl_out.categoria_prevista == "guasto"
+    assert cl_out.urgenza_prevista == "alta"
+    assert cl_out.modello_utilizzato == "tfidf_logreg_v1"
+    assert cl_out.features_estratte["categoria_dettagliata"] == "guasto_meccanico"
+
+    pp = db.scalars(select(PrevisionePrezzo)).one()
+    pp_out = PrevisionePrezzoOut.model_validate(pp)
+    assert pp_out.prezzo_giornaliero_previsto == 49.5
+    assert pp_out.modello_utilizzato == "ridge_pricing_v1"
+    assert pp_out.features_input["noleggi_previsti"] == "34.2"
+
+    # Rilancio idempotente (nessun duplicato)
+    importa_cartella(db, tmp_path, includi_analytics=True)
+    assert len(db.scalars(select(ClassificazioneSegnalazione)).all()) == 1
+    assert len(db.scalars(select(PrevisionePrezzo)).all()) == 1

@@ -1,8 +1,15 @@
+from datetime import datetime, timezone
+
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from ..models import Foto, Segnalazione, Utente, Veicolo
 from ..schemas import SegnalazioneIn
+from .classificatore import classifica_segnalazione_in_sessione
+
+
+def _adesso() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 def _filtro_ricerca(db: Session, query, ricerca: str):
@@ -57,14 +64,27 @@ def crea_segnalazione(
         if foto_obj not in foto:
             foto.append(foto_obj)
 
+    # Nel dataset DAI di addestramento `nota_operatore` copre solo notifiche ZTL/multe,
+    # mentre i report flotta/danni/guasti dello staff usano `tecnico`/`nota_tecnico`.
+    mittente_tipo = "cliente" if utente.ruolo == "cliente" else "tecnico"
+    canale = "modulo_web" if utente.ruolo == "cliente" else "nota_tecnico"
     segnalazione = Segnalazione(
         veicolo_id=veicolo_id,
         cliente_id=utente.cliente_id if utente.ruolo == "cliente" else None,
+        canale=canale,
         categoria=dati.categoria.strip(),
         testo=dati.testo.strip(),
+        creato_il=_adesso(),
         foto=foto,
     )
     db.add(segnalazione)
+    db.flush()
+    classifica_segnalazione_in_sessione(
+        db,
+        segnalazione,
+        mittente_tipo=mittente_tipo,
+        canale=canale,
+    )
     db.commit()
     db.refresh(segnalazione)
     return segnalazione

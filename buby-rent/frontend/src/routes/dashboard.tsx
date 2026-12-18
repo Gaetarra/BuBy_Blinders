@@ -2,10 +2,10 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { AlertTriangle, CalendarClock, Car, CheckCircle2, ClipboardCheck, Euro, LayoutDashboard, LogOut, Plus, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
-import { aggiornaStatoTrasferimento, aggiornaUtente, checkinPrenotazione, checkoutPrenotazione, createManutenzione, createTrasferimento, createUtente, eliminaUtente, getDashboardFlotta, getDashboardManutenzioni, getDashboardPrenotazioni, getDashboardTrasferimenti, getFermi, getMe, getSedi, getKpiDaiRiepilogo, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, rientroServizioVeicolo, setStatoVeicolo, uploadFoto, type DashboardFlotta, type FermoVeicolo, type IspezioneIn, type KpiRiepilogoSede, type Manutenzione, type MfaSetup, type PrenotazioneOut, type PrevisioneDomanda, type Sede, type Trasferimento, type UtenteAdminOut } from "@/lib/api";
+import { AlertCircle, AlertTriangle, CalendarClock, Car, CheckCircle2, ClipboardCheck, Euro, Gauge, LayoutDashboard, LogOut, MessageSquare, Plus, Search, ShieldCheck, Star, Trash2, Truck, UserPlus, Users, Wrench } from "lucide-react";
+import { aggiornaStatoTrasferimento, aggiornaUtente, assegnaComunicazioneInterna, checkinPrenotazione, checkoutPrenotazione, createComunicazioneInterna, createManutenzione, createTrasferimento, createUtente, eliminaUtente, getDashboardComunicazioni, getDashboardFlotta, getDashboardManutenzioni, getDashboardPrenotazioni, getDashboardSegnalazioni, getDashboardTrasferimenti, getFermi, getMe, getOperatori, getSedi, getKpiDaiRiepilogo, getKpiDaiSede, getPrevisioniDomanda, getUtenti, mfaDisable, mfaEnable, mfaSetup, rientroServizioVeicolo, setStatoVeicolo, uploadFoto, validaClassificazione, type ComunicazioneInterna, type DashboardFlotta, type FermoVeicolo, type IspezioneIn, type KpiRiepilogoSede, type Manutenzione, type MfaSetup, type Operatore, type PrenotazioneOut, type PrevisioneDomanda, type Sede, type SegnalazioneDashboard, type Trasferimento, type UtenteAdminOut } from "@/lib/api";
 import { clearSession, readSession, type Session } from "@/lib/session";
-import { demoDomanda, demoFermi, demoFlotta, demoKpiRiepilogo, demoManutenzioni, demoTrasferimenti, SEDI } from "@/lib/demo";
+import { demoComunicazioni, demoDomanda, demoFermi, demoFlotta, demoKpiRiepilogo, demoManutenzioni, demoSegnalazioni, demoTrasferimenti, SEDI } from "@/lib/demo";
 import { nomeVeicolo, RUOLO, SEDE_LABELS, specificheVeicolo, STATO_MANUTENZIONE, STATO_PREN, STATO_TRASFERIMENTO, STATO_VEICOLO, TIPO } from "@/lib/labels";
 import { Logo } from "./index";
 
@@ -38,6 +38,9 @@ function Dashboard() {
   const [filtroPren, setFiltroPren] = useState("");
   const [filtroStatoManut, setFiltroStatoManut] = useState<string>("");
   const [filtroStatoTrasf, setFiltroStatoTrasf] = useState<string>("");
+  const [ricercaSeg, setRicercaSeg] = useState<string>("");
+  const [filtroCatSeg, setFiltroCatSeg] = useState<string>("");
+  const [soloPendingSeg, setSoloPendingSeg] = useState<boolean>(false);
 
   useEffect(() => {
     const s = readSession();
@@ -127,14 +130,57 @@ function Dashboard() {
       return getDashboardTrasferimenti(session!.token, sedeEffettiva, filtroStatoTrasf || null);
     },
   });
-
-  // Analytics DAI: KPI mensili per sede + previsioni di domanda
-  const puoVedereKpiTutte = !!session && (session.user.ruolo === "admin" || session.user.ruolo === "ceo");
-  const kpiRiepilogo = useQuery<KpiRiepilogoSede[]>({
-    queryKey: ["kpi-dai-riepilogo", session?.token],
-    enabled: puoVedereKpiTutte,
+  const segnalazioni = useQuery<SegnalazioneDashboard[]>({
+    queryKey: ["segnalazioni-dashboard", session?.token, sedeEffettiva, ricercaSeg, filtroCatSeg, soloPendingSeg],
+    enabled: !!session && !adminAttendeSede,
+    queryFn: () => {
+      if (session!.demo) {
+        return Promise.resolve(
+          demoSegnalazioni.filter((s) => {
+            if (filtroCatSeg && s.categoria !== filtroCatSeg) return false;
+            if (soloPendingSeg && (!s.classificazione || s.classificazione.validato_il != null)) return false;
+            if (ricercaSeg.trim() && !`${s.oggetto ?? ""} ${s.testo}`.toLowerCase().includes(ricercaSeg.trim().toLowerCase())) return false;
+            return true;
+          }),
+        );
+      }
+      return getDashboardSegnalazioni(session!.token, sedeEffettiva, {
+        q: ricercaSeg,
+        categoria: filtroCatSeg || undefined,
+        soloPending: soloPendingSeg,
+        limit: 50,
+      });
+    },
+  });
+  const comunicazioni = useQuery<ComunicazioneInterna[]>({
+    queryKey: ["comunicazioni-dashboard", session?.token],
+    enabled: !!session,
     queryFn: () =>
-      session!.demo ? Promise.resolve(demoKpiRiepilogo) : getKpiDaiRiepilogo(session!.token),
+      session!.demo ? Promise.resolve([...demoComunicazioni]) : getDashboardComunicazioni(session!.token),
+  });
+  const operatori = useQuery<Operatore[]>({
+    queryKey: ["operatori-dashboard", session?.token],
+    enabled: !!session && !session.demo && (session.user.ruolo === "admin" || session.user.ruolo === "ceo"),
+    queryFn: () => getOperatori(session!.token),
+  });
+
+  // Analytics DAI: KPI mensili per sede (admin/CEO: tutte le sedi; operatore: propria sede) + previsioni di domanda
+  const puoVedereKpiTutte = !!session && (session.user.ruolo === "admin" || session.user.ruolo === "ceo");
+  const sedeOperatoreKpi = session?.user.ruolo === "operatore" ? session.user.sede_id : null;
+  const kpiRiepilogo = useQuery<KpiRiepilogoSede[]>({
+    queryKey: ["kpi-dai-riepilogo", session?.token, session?.user.ruolo, sedeOperatoreKpi],
+    enabled: puoVedereKpiTutte || sedeOperatoreKpi != null,
+    queryFn: async () => {
+      if (session!.demo) {
+        return sedeOperatoreKpi != null
+          ? demoKpiRiepilogo.filter((k) => k.sede_id === sedeOperatoreKpi)
+          : demoKpiRiepilogo;
+      }
+      if (sedeOperatoreKpi != null) {
+        return (await getKpiDaiSede(session!.token, sedeOperatoreKpi, 1)).slice(0, 1);
+      }
+      return getKpiDaiRiepilogo(session!.token);
+    },
   });
   const previsioni = useQuery<PrevisioneDomanda[]>({
     queryKey: ["previsioni-domanda", session?.token, sedeEffettiva],
@@ -386,9 +432,96 @@ function Dashboard() {
   useEffect(() => {
     setNuovaManut((prev) => ({ ...prev, veicolo_id: "" }));
     setNuovoTrasf((prev) => ({ ...prev, veicolo_id: "", sede_destinazione_id: "" }));
+    setNuovaCom((prev) => ({ ...prev, veicolo_id: "", assegnato_a_id: "" }));
     setErroreManut(null);
     setErroreTrasf(null);
+    setErroreCom(null);
   }, [sedeEffettiva]);
+
+  // --- Segnalazioni & validazione classificazioni ML ---
+  const [bozzeVal, setBozzeVal] = useState<Record<number, { categoria: string; urgenza: string }>>({});
+  const [erroreSeg, setErroreSeg] = useState<string | null>(null);
+  const validaClassifMut = useMutation({
+    mutationFn: ({ segId, categoria, urgenza }: { segId: number; categoria: string; urgenza: string }) => {
+      if (session!.demo) {
+        const s = demoSegnalazioni.find((x) => x.id === segId);
+        if (s && s.classificazione) {
+          s.categoria = categoria;
+          s.classificazione.categoria_reale = categoria;
+          s.classificazione.urgenza_prevista = urgenza;
+          s.classificazione.validato_da = session!.user.id;
+          s.classificazione.validato_il = new Date().toISOString();
+          return Promise.resolve(s.classificazione);
+        }
+        return Promise.reject(new Error("Classificazione non trovata"));
+      }
+      return validaClassificazione(session!.token, segId, {
+        categoria_reale: categoria,
+        urgenza_reale: urgenza,
+      });
+    },
+    onSuccess: () => {
+      setErroreSeg(null);
+      qc.invalidateQueries({ queryKey: ["segnalazioni-dashboard"] });
+    },
+    onError: (e: Error) => setErroreSeg(e.message),
+  });
+
+  // --- Comunicazioni interne ---
+  const [nuovaCom, setNuovaCom] = useState({ testo: "", veicolo_id: "", assegnato_a_id: "" });
+  const [erroreCom, setErroreCom] = useState<string | null>(null);
+  const creaComMut = useMutation({
+    mutationFn: () => {
+      const testo = nuovaCom.testo.trim();
+      if (!testo) throw new Error("Inserisci il testo della comunicazione");
+      const veicoloId = nuovaCom.veicolo_id ? Number(nuovaCom.veicolo_id) : null;
+      const assegnatoId = nuovaCom.assegnato_a_id ? Number(nuovaCom.assegnato_a_id) : null;
+      if (session!.demo) {
+        const c: ComunicazioneInterna = {
+          id: Date.now(),
+          sede_id: sedeEffettiva,
+          veicolo_id: veicoloId,
+          testo,
+          stato: assegnatoId ? "presa_in_carico" : "aperta",
+          creato_da_id: session!.user.id,
+          assegnato_a_id: assegnatoId,
+          creato_il: new Date().toISOString(),
+        };
+        demoComunicazioni.unshift(c);
+        return Promise.resolve(c);
+      }
+      return createComunicazioneInterna(session!.token, {
+        testo,
+        sede_id: session!.user.ruolo === "admin" ? sedeEffettiva : null,
+        veicolo_id: veicoloId,
+        assegnato_a_id: assegnatoId,
+      });
+    },
+    onSuccess: () => {
+      setNuovaCom({ testo: "", veicolo_id: "", assegnato_a_id: "" });
+      setErroreCom(null);
+      qc.invalidateQueries({ queryKey: ["comunicazioni-dashboard"] });
+    },
+    onError: (e: Error) => setErroreCom(e.message),
+  });
+  const assegnaComMut = useMutation({
+    mutationFn: ({ id, assegnatoAId }: { id: number; assegnatoAId: number | null }) => {
+      if (session!.demo) {
+        const c = demoComunicazioni.find((x) => x.id === id);
+        if (c) {
+          c.assegnato_a_id = assegnatoAId;
+          c.stato = assegnatoAId != null ? "presa_in_carico" : "aperta";
+        }
+        return Promise.resolve(c!);
+      }
+      return assegnaComunicazioneInterna(session!.token, id, assegnatoAId);
+    },
+    onSuccess: () => {
+      setErroreCom(null);
+      qc.invalidateQueries({ queryKey: ["comunicazioni-dashboard"] });
+    },
+    onError: (e: Error) => setErroreCom(e.message),
+  });
 
   // --- Gestione utenti (solo admin): elenco, creazione operatori, cambio ruolo ---
   const daAdmin = session?.user.ruolo === "admin";
@@ -480,6 +613,8 @@ function Dashboard() {
       { icon: CalendarClock, label: "Prenotazioni", href: "#prenotazioni", id: "prenotazioni" },
       { icon: Wrench, label: "Manutenzioni", href: "#manutenzioni", id: "manutenzioni" },
       { icon: Truck, label: "Trasferimenti", href: "#trasferimenti", id: "trasferimenti" },
+      { icon: AlertCircle, label: "Segnalazioni", href: "#segnalazioni", id: "segnalazioni" },
+      { icon: MessageSquare, label: "Comunicazioni", href: "#comunicazioni", id: "comunicazioni" },
       ...(session?.user.ruolo === "admin"
         ? [{ icon: Users, label: "Utenti", href: "#utenti", id: "utenti" }]
         : []),
@@ -676,12 +811,14 @@ function Dashboard() {
         {(kpiRiepilogo.data?.length ?? 0) > 0 && (
           <section className="mt-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-2xl font-semibold">KPI economici per sede</h2>
+              <h2 className="text-2xl font-semibold">
+                {sedeOperatoreKpi != null ? "KPI economici della sede" : "KPI economici per sede"}
+              </h2>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
                 Export team DAI · {kpiRiepilogo.data?.[0]?.mese ?? ""}
               </span>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <div className={sedeOperatoreKpi != null ? "grid gap-4 max-w-md" : "grid gap-4 sm:grid-cols-2 xl:grid-cols-5"}>
               {(kpiRiepilogo.data ?? []).map((k) => (
                 <div key={k.sede_id} className={`rounded-2xl border bg-card p-5 shadow-card ${k.sede_id === sedeEffettiva ? "ring-2 ring-primary/40" : ""}`}>
                   <div className="flex items-center justify-between">
@@ -692,6 +829,10 @@ function Dashboard() {
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-muted-foreground"><Euro className="h-3.5 w-3.5" /> Ricavi mese</span>
                       <span className="font-semibold">{k.ricavi_eur.toLocaleString("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 })}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="flex items-center gap-1.5 text-muted-foreground"><Gauge className="h-3.5 w-3.5" /> Utilizzo flotta</span>
+                      <span className="font-semibold">{(k.tasso_utilizzo <= 1 ? k.tasso_utilizzo * 100 : k.tasso_utilizzo).toFixed(1)}%</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1.5 text-muted-foreground"><Wrench className="h-3.5 w-3.5" /> Giorni fermo</span>
@@ -1269,6 +1410,328 @@ function Dashboard() {
               {trasferimenti.isLoading && <p className="py-6 text-center text-sm text-muted-foreground">Caricamento…</p>}
               {!trasferimenti.isLoading && (trasferimenti.data?.length ?? 0) === 0 && (
                 <p className="py-6 text-center text-sm text-muted-foreground">Nessun trasferimento trovato per questa sede.</p>
+              )}
+            </div>
+          </Card>
+        </section>
+
+        <section id="segnalazioni" className="mt-6 scroll-mt-6">
+          <Card
+            title="Segnalazioni e classificazioni ML"
+            subtitle="Ricerca testuale (full-text) e revisione delle classificazioni automatiche DAI"
+            icon={AlertCircle}
+            action={
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="flex h-9 items-center gap-2 rounded-lg border bg-background px-3 text-sm">
+                  <Search className="h-4 w-4 text-muted-foreground" />
+                  <input
+                    value={ricercaSeg}
+                    onChange={(e) => setRicercaSeg(e.target.value)}
+                    placeholder="Cerca nel testo (?q=)"
+                    aria-label="Cerca segnalazioni"
+                    className="w-44 bg-transparent outline-none"
+                  />
+                </label>
+                <select
+                  aria-label="Filtra categoria segnalazioni"
+                  value={filtroCatSeg}
+                  onChange={(e) => setFiltroCatSeg(e.target.value)}
+                  className="h-9 rounded-lg border bg-background px-3 text-sm font-medium"
+                >
+                  <option value="">Tutte le categorie</option>
+                  <option value="danno">Danno</option>
+                  <option value="guasto">Guasto</option>
+                  <option value="altro">Altro</option>
+                </select>
+                <label className="flex items-center gap-1.5 rounded-lg border bg-background px-3 py-1.5 text-xs font-medium">
+                  <input
+                    type="checkbox"
+                    checked={soloPendingSeg}
+                    onChange={(e) => setSoloPendingSeg(e.target.checked)}
+                    aria-label="Solo classificazioni ML da validare"
+                  />
+                  Solo da validare ML
+                </label>
+              </div>
+            }
+          >
+            {(erroreSeg || segnalazioni.isError) && (
+              <p role="alert" className="mb-4 rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">
+                {erroreSeg ?? (segnalazioni.error as Error).message}
+              </p>
+            )}
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr>
+                    <th className="pb-3">Veicolo</th>
+                    <th className="pb-3">Messaggio / Sintesi</th>
+                    <th className="pb-3">Categoria & ML</th>
+                    <th className="pb-3">Data</th>
+                    <th className="pb-3 text-right">Validazione ML</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(segnalazioni.data ?? []).map((s) => {
+                    const v = s.veicolo ?? (s.veicolo_id != null ? data?.veicoli.find((x) => x.id === s.veicolo_id) : undefined);
+                    const cls = s.classificazione;
+                    const sintesi = typeof cls?.features_estratte?.["sintesi"] === "string" ? String(cls.features_estratte["sintesi"]) : null;
+                    const catDet = typeof cls?.features_estratte?.["categoria_dettagliata"] === "string" ? String(cls.features_estratte["categoria_dettagliata"]) : null;
+                    const bozza = bozzeVal[s.id] ?? {
+                      categoria: cls?.categoria_prevista ?? s.categoria,
+                      urgenza: cls?.urgenza_prevista ?? "media",
+                    };
+                    return (
+                      <tr key={s.id} className="border-t align-top">
+                        <td className="py-3 pr-3">
+                          <div className="font-display font-semibold">{s.veicolo_id != null ? targa(s.veicolo_id, v) : "—"}</div>
+                          {nomeVeicolo(v) && <div className="text-xs text-muted-foreground">{nomeVeicolo(v)}</div>}
+                          {s.canale && <div className="text-xs text-muted-foreground">{s.canale}</div>}
+                        </td>
+                        <td className="py-3 pr-4 max-w-md">
+                          {s.oggetto && <div className="font-medium">{s.oggetto}</div>}
+                          {sintesi && <div className="text-xs font-medium text-primary">{sintesi}</div>}
+                          <p className="mt-0.5 text-xs text-muted-foreground line-clamp-2">{s.testo}</p>
+                        </td>
+                        <td className="py-3 pr-3">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
+                              {s.categoria}
+                            </span>
+                            {cls && (
+                              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
+                                cls.urgenza_prevista === "alta" || cls.urgenza_prevista === "critica"
+                                  ? "bg-destructive/12 text-destructive"
+                                  : cls.urgenza_prevista === "media"
+                                    ? "bg-warning/15 text-accent-foreground"
+                                    : "bg-muted text-muted-foreground"
+                              }`}>
+                                {cls.urgenza_prevista}
+                              </span>
+                            )}
+                          </div>
+                          {cls && (
+                            <div className="mt-1 text-xs text-muted-foreground">
+                              {catDet ? `${catDet} · ` : ""}{Math.round(cls.confidence_score * 100)}% conf.
+                            </div>
+                          )}
+                        </td>
+                        <td className="py-3 pr-3 text-xs text-muted-foreground whitespace-nowrap">{fmt(s.creato_il)}</td>
+                        <td className="py-3 text-right">
+                          {!cls ? (
+                            <span className="text-xs text-muted-foreground">—</span>
+                          ) : cls.validato_il != null ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-success/12 px-2.5 py-1 text-xs font-semibold text-success">
+                              <CheckCircle2 className="h-3.5 w-3.5" /> Validata ({cls.categoria_reale ?? s.categoria})
+                            </span>
+                          ) : puoOperativita ? (
+                            <div className="flex flex-wrap justify-end gap-1.5">
+                              <select
+                                aria-label={`Categoria reale segnalazione ${s.id}`}
+                                value={bozza.categoria}
+                                onChange={(e) => setBozzeVal((prev) => ({ ...prev, [s.id]: { ...bozza, categoria: e.target.value } }))}
+                                className="rounded-md border bg-background px-2 py-1 text-xs"
+                              >
+                                <option value="danno">danno</option>
+                                <option value="guasto">guasto</option>
+                                <option value="altro">altro</option>
+                              </select>
+                              <select
+                                aria-label={`Urgenza reale segnalazione ${s.id}`}
+                                value={bozza.urgenza}
+                                onChange={(e) => setBozzeVal((prev) => ({ ...prev, [s.id]: { ...bozza, urgenza: e.target.value } }))}
+                                className="rounded-md border bg-background px-2 py-1 text-xs"
+                              >
+                                <option value="bassa">bassa</option>
+                                <option value="media">media</option>
+                                <option value="alta">alta</option>
+                              </select>
+                              <button
+                                type="button"
+                                disabled={validaClassifMut.isPending}
+                                onClick={() => validaClassifMut.mutate({ segId: s.id, categoria: bozza.categoria, urgenza: bozza.urgenza })}
+                                className="rounded-md bg-gradient-brand px-2.5 py-1 text-xs font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-50"
+                              >
+                                Valida
+                              </button>
+                            </div>
+                          ) : (
+                            <span className="rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">In attesa</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {segnalazioni.isLoading && <p className="py-6 text-center text-sm text-muted-foreground">Caricamento…</p>}
+              {!segnalazioni.isLoading && (segnalazioni.data?.length ?? 0) === 0 && (
+                <p className="py-6 text-center text-sm text-muted-foreground">Nessuna segnalazione trovata per i filtri selezionati.</p>
+              )}
+            </div>
+          </Card>
+        </section>
+
+        <section id="comunicazioni" className="mt-6 scroll-mt-6">
+          <Card
+            title="Comunicazioni interne"
+            subtitle={puoOperativita ? "Note operative cifrate tra sedi e presa in carico" : "Note operative tra sedi (sola lettura)"}
+            icon={MessageSquare}
+          >
+            {puoOperativita && (
+              <form
+                className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-6"
+                onSubmit={(e) => { e.preventDefault(); creaComMut.mutate(); }}
+              >
+                <input
+                  type="text"
+                  required
+                  maxLength={2000}
+                  placeholder="Nuova nota operativa interna…"
+                  aria-label="Testo comunicazione interna"
+                  value={nuovaCom.testo}
+                  onChange={(e) => setNuovaCom((p) => ({ ...p, testo: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm xl:col-span-3"
+                />
+                <select
+                  aria-label="Veicolo comunicazione interna"
+                  value={nuovaCom.veicolo_id}
+                  onChange={(e) => setNuovaCom((p) => ({ ...p, veicolo_id: e.target.value }))}
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="">Veicolo (facoltativo)</option>
+                  {(data?.veicoli ?? []).map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.targa}{nomeVeicolo(v) ? ` · ${nomeVeicolo(v)}` : ""}
+                    </option>
+                  ))}
+                </select>
+                {session.user.ruolo === "admin" ? (
+                  <select
+                    aria-label="Assegna comunicazione a operatore"
+                    value={nuovaCom.assegnato_a_id}
+                    onChange={(e) => setNuovaCom((p) => ({ ...p, assegnato_a_id: e.target.value }))}
+                    className="rounded-lg border bg-background px-3 py-2 text-sm"
+                  >
+                    <option value="">Non assegnata</option>
+                    {(operatori.data ?? [])
+                      .filter((op) => sedeEffettiva == null || op.sede_id === sedeEffettiva)
+                      .map((op) => (
+                        <option key={op.id} value={op.id}>{op.email}</option>
+                      ))}
+                  </select>
+                ) : (
+                  <label className="flex items-center gap-2 rounded-lg border bg-background px-3 py-2 text-xs font-medium">
+                    <input
+                      type="checkbox"
+                      checked={nuovaCom.assegnato_a_id === String(session.user.id)}
+                      onChange={(e) => setNuovaCom((p) => ({ ...p, assegnato_a_id: e.target.checked ? String(session.user.id) : "" }))}
+                    />
+                    Assegna a me
+                  </label>
+                )}
+                <button
+                  type="submit"
+                  disabled={creaComMut.isPending}
+                  className="flex items-center justify-center gap-2 rounded-lg bg-gradient-brand px-3 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60"
+                >
+                  <Plus className="h-4 w-4" /> Invia nota
+                </button>
+              </form>
+            )}
+            {(erroreCom || comunicazioni.isError) && (
+              <p role="alert" className="mb-4 rounded-lg border border-destructive/30 bg-destructive/8 px-3 py-2 text-sm text-destructive">
+                {erroreCom ?? (comunicazioni.error as Error).message}
+              </p>
+            )}
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="text-left text-xs uppercase tracking-wide text-muted-foreground">
+                  <tr>
+                    <th className="pb-3">Nota</th>
+                    <th className="pb-3">Sede / Veicolo</th>
+                    <th className="pb-3">Stato</th>
+                    <th className="pb-3">Data</th>
+                    {puoOperativita && <th className="pb-3 text-right">Assegnazione</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {(comunicazioni.data ?? []).map((c) => {
+                    const operatoreAssegnato = operatori.data?.find((op) => op.id === c.assegnato_a_id);
+                    const operatoriCompatibili = (operatori.data ?? []).filter(
+                      (op) => c.sede_id == null || op.sede_id === c.sede_id,
+                    );
+                    return (
+                      <tr key={c.id} className="border-t">
+                        <td className="py-3 pr-4">{c.testo}</td>
+                        <td className="py-3 pr-3 text-xs text-muted-foreground">
+                          <div>{c.sede_id != null ? sede(c.sede_id) : "Non smistata"}</div>
+                          {c.veicolo_id != null && <div className="font-medium text-foreground">{targa(c.veicolo_id)}</div>}
+                        </td>
+                        <td className="py-3 pr-3">
+                          <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                            c.stato === "presa_in_carico" ? "bg-success/12 text-success" : "bg-info/12 text-info"
+                          }`}>
+                            {c.stato === "presa_in_carico" ? "Presa in carico" : "Aperta"}
+                          </span>
+                          {c.assegnato_a_id != null && (
+                            <div className="mt-1 text-xs text-muted-foreground">
+                              {c.assegnato_a_id === session.user.id
+                                ? "Assegnata a te"
+                                : operatoreAssegnato?.email ?? `Operatore #${c.assegnato_a_id}`}
+                            </div>
+                          )}
+                        </td>
+                        <td className="py-3 pr-3 text-xs text-muted-foreground whitespace-nowrap">{fmt(c.creato_il)}</td>
+                        {puoOperativita && (
+                          <td className="py-3 text-right">
+                            {session.user.ruolo === "admin" ? (
+                              <select
+                                aria-label={`Assegnatario comunicazione ${c.id}`}
+                                value={c.assegnato_a_id ?? ""}
+                                disabled={assegnaComMut.isPending}
+                                onChange={(e) =>
+                                  assegnaComMut.mutate({
+                                    id: c.id,
+                                    assegnatoAId: e.target.value ? Number(e.target.value) : null,
+                                  })
+                                }
+                                className="rounded-md border bg-background px-2 py-1 text-xs"
+                              >
+                                <option value="">Non assegnata</option>
+                                {operatoriCompatibili.map((op) => (
+                                  <option key={op.id} value={op.id}>{op.email}</option>
+                                ))}
+                              </select>
+                            ) : c.assegnato_a_id === session.user.id ? (
+                              <button
+                                type="button"
+                                disabled={assegnaComMut.isPending}
+                                onClick={() => assegnaComMut.mutate({ id: c.id, assegnatoAId: null })}
+                                className="rounded-md border px-2.5 py-1 text-xs font-semibold transition hover:bg-accent disabled:opacity-50"
+                              >
+                                Rilascia
+                              </button>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={assegnaComMut.isPending}
+                                onClick={() => assegnaComMut.mutate({ id: c.id, assegnatoAId: session.user.id })}
+                                className="rounded-md bg-gradient-brand px-2.5 py-1 text-xs font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-50"
+                              >
+                                Prendi in carico
+                              </button>
+                            )}
+                          </td>
+                        )}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              {comunicazioni.isLoading && <p className="py-6 text-center text-sm text-muted-foreground">Caricamento…</p>}
+              {!comunicazioni.isLoading && (comunicazioni.data?.length ?? 0) === 0 && (
+                <p className="py-6 text-center text-sm text-muted-foreground">Nessuna comunicazione interna presente.</p>
               )}
             </div>
           </Card>

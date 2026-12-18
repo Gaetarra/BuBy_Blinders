@@ -1,4 +1,4 @@
-import type { DashboardFlotta, FermoVeicolo, KpiRiepilogoSede, Manutenzione, Trasferimento, Utente, Veicolo } from "./api";
+import type { ComunicazioneInterna, DashboardFlotta, FermoVeicolo, KpiRiepilogoSede, Manutenzione, SegnalazioneDashboard, Trasferimento, Utente, Veicolo } from "./api";
 
 export const SEDI: Record<number, string> = {
   1: "Torino Lingotto",
@@ -59,13 +59,89 @@ export const demoTrasferimenti: Trasferimento[] = [
   { id: 1, veicolo_id: 9, veicolo: veicoli[8]!, sede_origine_id: 4, sede_destinazione_id: 1, inizio: "2026-11-19T10:00:00", fine: null, stato: "in_corso", note: "Ribilanciamento weekend" },
 ];
 
+export const demoSegnalazioni: SegnalazioneDashboard[] = [
+  {
+    id: 1,
+    veicolo_id: 2,
+    veicolo: veicoli[1]!,
+    cliente_id: 12,
+    categoria: "guasto",
+    oggetto: "Batteria e-bike",
+    canale: "whatsapp",
+    testo: "Il display è nero e la batteria non fornisce assistenza dopo 10 km.",
+    creato_il: "2026-11-18T11:20:00",
+    foto_ids: [],
+    classificazione: {
+      id: 1,
+      segnalazione_id: 1,
+      categoria_prevista: "guasto",
+      urgenza_prevista: "alta",
+      confidence_score: 0.42,
+      modello_utilizzato: "tfidf_logreg_v1",
+      features_estratte: { categoria_dettagliata: "guasto_elettrico_batteria", sintesi: "Display nero e batteria senza assistenza." },
+      creato_il: "2026-11-18T11:21:00",
+      validato_da: null,
+      validato_il: null,
+      categoria_reale: null,
+    },
+  },
+  {
+    id: 2,
+    veicolo_id: 1,
+    veicolo: veicoli[0]!,
+    cliente_id: 14,
+    categoria: "danno",
+    oggetto: "Graffio paraurti",
+    canale: "email",
+    testo: "Rilevato graffio sul paraurti anteriore durante il parcheggio.",
+    creato_il: "2026-11-17T16:40:00",
+    foto_ids: [],
+    classificazione: {
+      id: 2,
+      segnalazione_id: 2,
+      categoria_prevista: "danno",
+      urgenza_prevista: "media",
+      confidence_score: 0.94,
+      modello_utilizzato: "tfidf_logreg_v1",
+      features_estratte: { categoria_dettagliata: "danno_carrozzeria", sintesi: "Graffio sul paraurti anteriore." },
+      creato_il: "2026-11-17T16:41:00",
+      validato_da: 2,
+      validato_il: "2026-11-17T17:10:00",
+      categoria_reale: "danno",
+    },
+  },
+];
+
+export const demoComunicazioni: ComunicazioneInterna[] = [
+  {
+    id: 1,
+    sede_id: 1,
+    veicolo_id: 4,
+    testo: "Verificare consegna pastiglie freni con l'officina entro domani mattina.",
+    stato: "aperta",
+    creato_da_id: 2,
+    assegnato_a_id: null,
+    creato_il: "2026-11-19T08:45:00",
+  },
+  {
+    id: 2,
+    sede_id: null,
+    veicolo_id: null,
+    testo: "Ribilanciare almeno 2 utilitarie verso Torino Lingotto prima del weekend.",
+    stato: "presa_in_carico",
+    creato_da_id: 1,
+    assegnato_a_id: 2,
+    creato_il: "2026-11-18T15:10:00",
+  },
+];
+
 /** KPI mensili per sede (valori demo coerenti con demoFlotta/demoFermi). */
 export const demoKpiRiepilogo: KpiRiepilogoSede[] = [
-  { sede_id: 1, sede_nome: "Torino Lingotto", mese: "2026-11", n_veicoli: 24, noleggi_effettivi: 148, ricavi_eur: 41250, giorni_fermo: 22, tasso_utilizzo: 0.78, tasso_annullamento: 0.06, valutazione_media: 4.6 },
-  { sede_id: 2, sede_nome: "Alba", mese: "2026-11", n_veicoli: 16, noleggi_effettivi: 96, ricavi_eur: 26800, giorni_fermo: 11, tasso_utilizzo: 0.71, tasso_annullamento: 0.05, valutazione_media: 4.5 },
-  { sede_id: 3, sede_nome: "Bardonecchia", mese: "2026-11", n_veicoli: 12, noleggi_effettivi: 74, ricavi_eur: 21400, giorni_fermo: 9, tasso_utilizzo: 0.66, tasso_annullamento: 0.07, valutazione_media: 4.4 },
-  { sede_id: 4, sede_nome: "Stresa", mese: "2026-11", n_veicoli: 10, noleggi_effettivi: 63, ricavi_eur: 18900, giorni_fermo: 7, tasso_utilizzo: 0.62, tasso_annullamento: 0.04, valutazione_media: 4.7 },
-  { sede_id: 5, sede_nome: "Casale Monferrato", mese: "2026-11", n_veicoli: 8, noleggi_effettivi: 41, ricavi_eur: 11300, giorni_fermo: 5, tasso_utilizzo: 0.58, tasso_annullamento: 0.08, valutazione_media: 4.3 },
+  { sede_id: 1, sede_nome: "Torino Lingotto", mese: "2026-11", n_veicoli: 24, noleggi_effettivi: 148, ricavi_eur: 41250, giorni_fermo: 22, tasso_utilizzo: 78.0, tasso_annullamento: 6.0, valutazione_media: 4.6 },
+  { sede_id: 2, sede_nome: "Alba", mese: "2026-11", n_veicoli: 16, noleggi_effettivi: 96, ricavi_eur: 26800, giorni_fermo: 11, tasso_utilizzo: 71.0, tasso_annullamento: 5.0, valutazione_media: 4.5 },
+  { sede_id: 3, sede_nome: "Bardonecchia", mese: "2026-11", n_veicoli: 12, noleggi_effettivi: 74, ricavi_eur: 21400, giorni_fermo: 9, tasso_utilizzo: 66.0, tasso_annullamento: 7.0, valutazione_media: 4.4 },
+  { sede_id: 4, sede_nome: "Stresa", mese: "2026-11", n_veicoli: 10, noleggi_effettivi: 63, ricavi_eur: 18900, giorni_fermo: 7, tasso_utilizzo: 62.0, tasso_annullamento: 4.0, valutazione_media: 4.7 },
+  { sede_id: 5, sede_nome: "Casale Monferrato", mese: "2026-11", n_veicoli: 8, noleggi_effettivi: 41, ricavi_eur: 11300, giorni_fermo: 5, tasso_utilizzo: 58.0, tasso_annullamento: 8.0, valutazione_media: 4.3 },
 ];
 
 /** Weekly demand per site (demo forecast for the 5 DAI sites). */

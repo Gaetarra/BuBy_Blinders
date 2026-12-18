@@ -41,6 +41,7 @@ STATI_VEICOLO = (
 )
 STATI_PRENOTAZIONE = ("richiesta", "confermata", "in_corso", "conclusa", "annullata")
 STATI_PRENOTAZIONE_ANNULLABILI = ("richiesta", "confermata")
+STATI_PRENOTAZIONE_PROROGABILI = ("confermata", "in_corso")
 STATI_ATTIVI = ("richiesta", "confermata", "in_corso")
 STATI_NON_NOLEGGIABILI = ("in_manutenzione", "danneggiato", "in_trasferimento")
 STATI_MANUTENZIONE = ("programmata", "in_corso", "completata", "annullata")
@@ -385,7 +386,9 @@ class ComunicazioneInterna(Base):
     stato: Mapped[str] = mapped_column(String(20), default="aperta", index=True, nullable=False)
 
     creato_da_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), nullable=False)
-    assegnato_a_id: Mapped[Optional[int]] = mapped_column(ForeignKey("utenti.id"), nullable=True, index=True)
+    assegnato_a_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("utenti.id", ondelete="SET NULL"), nullable=True, index=True
+    )
 
     creato_il: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)  # NULL ammesso: storico senza data
 
@@ -581,7 +584,7 @@ class ClassificazioneSegnalazione(Base):
     features_estratte: Mapped[Optional[str]] = mapped_column(String(2000), nullable=True)  # JSON
 
     creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso)
-    validato_da: Mapped[Optional[int]] = mapped_column(ForeignKey("utenti.id"), nullable=True)
+    validato_da: Mapped[Optional[int]] = mapped_column(ForeignKey("utenti.id", ondelete="SET NULL"), nullable=True)
     validato_il: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     categoria_reale: Mapped[Optional[str]] = mapped_column(String(30), nullable=True)
 
@@ -649,7 +652,9 @@ class Foto(Base):
     nome_originale: Mapped[str] = mapped_column(String(255), nullable=False)  # solo nome, senza percorso
     mime_type: Mapped[str] = mapped_column(String(100), nullable=False)
     dimensione: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    caricata_da_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), index=True, nullable=False)
+    caricata_da_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("utenti.id", ondelete="SET NULL"), index=True, nullable=True
+    )
     sede_id: Mapped[Optional[int]] = mapped_column(ForeignKey("sedi.id"), nullable=True, index=True)
     creato_il: Mapped[datetime] = mapped_column(DateTime, default=_adesso_utc_senza_fuso, nullable=False)
 
@@ -665,7 +670,9 @@ class AccessLog(Base):
     __tablename__ = "access_log"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    utente_id: Mapped[int] = mapped_column(ForeignKey("utenti.id"), index=True, nullable=False)
+    utente_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("utenti.id", ondelete="SET NULL"), index=True, nullable=True
+    )
     ruolo: Mapped[str] = mapped_column(String(20), nullable=False)
     azione: Mapped[str] = mapped_column(String(50), index=True, nullable=False)  # lettura_clienti, export_gdpr, cancellazione_gdpr, lettura_dato_cifrato...
     oggetto: Mapped[Optional[str]] = mapped_column(String(120), nullable=True)  # es. "cliente:12", "prenotazione:34" (solo id, mai dati)

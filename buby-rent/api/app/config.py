@@ -76,5 +76,9 @@ class Settings:
     # URL pubblico dell'API: base dei link di verifica email nelle mail in uscita
     public_url: str = os.getenv("PUBLIC_URL") or "http://localhost:8000"
 
+    # Artefatto ML portabile per la classificazione live delle segnalazioni
+    # (vuoto = ricerca automatica in /dai/modelli/ e dai/modelli/; "disabled" = spento)
+    classificatore_model_path: str = os.getenv("CLASSIFICATORE_MODEL_PATH") or ""
+
 
 settings = Settings()

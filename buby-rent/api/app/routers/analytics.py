@@ -128,7 +128,7 @@ def get_analytics_overview(
     # Classificazioni pending validazione
     classificazioni_pending = db.scalar(
         select(func.count(ClassificazioneSegnalazione.id))
-        .where(ClassificazioneSegnalazione.validato_da.is_(None))
+        .where(ClassificazioneSegnalazione.validato_il.is_(None))
     ) or 0
 
     return AnalyticsOverviewOut(
@@ -265,6 +265,35 @@ def crea_classificazione(
         raise HTTPException(400, f"Errore creazione classificazione: {str(e)}")
 
 
+def _controlla_sede_segnalazione(db: Session, utente: Utente, segnalazione_id: int) -> None:
+    if utente.ruolo != "operatore":
+        return
+    from ..models import Segnalazione, Veicolo
+
+    seg = db.get(Segnalazione, segnalazione_id)
+    if seg is None:
+        raise HTTPException(404, "Classificazione non trovata")
+    veicolo = db.get(Veicolo, seg.veicolo_id) if seg.veicolo_id is not None else None
+    if veicolo is None or veicolo.sede_id != utente.sede_id:
+        raise HTTPException(403, "Puoi gestire solo le segnalazioni della tua sede")
+
+
+@router.get("/classificazioni/pending", response_model=list[ClassificazioneSegnalazioneOut])
+def get_classificazioni_pending(
+    limit: int = Query(default=50, le=200),
+    db: Session = Depends(get_db_read),
+    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
+):
+    """Elenco classificazioni in attesa di validazione operatore."""
+    sede_id = utente.sede_id if utente.ruolo == "operatore" else None
+    if utente.ruolo == "operatore" and sede_id is None:
+        raise HTTPException(403, "Operatore senza sede assegnata")
+    try:
+        return analytics_service.get_classificazioni_da_validare(db, limit, sede_id=sede_id)
+    except Exception as e:
+        raise HTTPException(500, f"Errore recupero classificazioni: {str(e)}")
+
+
 @router.get("/classificazioni/{segnalazione_id}", response_model=ClassificazioneSegnalazioneOut)
 def get_classificazione(
     segnalazione_id: int,
@@ -272,6 +301,7 @@ def get_classificazione(
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
 ):
     """Recupera classificazione per una segnalazione."""
+    _controlla_sede_segnalazione(db, utente, segnalazione_id)
     try:
         classif = analytics_service.get_classificazione(db, segnalazione_id)
         if not classif:
@@ -283,19 +313,6 @@ def get_classificazione(
         raise HTTPException(500, f"Errore recupero classificazione: {str(e)}")
 
 
-@router.get("/classificazioni/pending", response_model=list[ClassificazioneSegnalazioneOut])
-def get_classificazioni_pending(
-    limit: int = Query(default=50, le=200),
-    db: Session = Depends(get_db_read),
-    utente: Utente = Depends(richiedi_ruoli("operatore", "admin", "ceo")),
-):
-    """Elenco classificazioni in attesa di validazione operatore."""
-    try:
-        return analytics_service.get_classificazioni_da_validare(db, limit)
-    except Exception as e:
-        raise HTTPException(500, f"Errore recupero classificazioni: {str(e)}")
-
-
 @router.patch("/classificazioni/{segnalazione_id}/valida", response_model=ClassificazioneSegnalazioneOut)
 def valida_classificazione(
     segnalazione_id: int,
@@ -304,6 +321,7 @@ def valida_classificazione(
     utente: Utente = Depends(richiedi_ruoli("operatore", "admin")),
 ):
     """Operatore valida la classificazione automatica."""
+    _controlla_sede_segnalazione(db, utente, segnalazione_id)
     try:
         return analytics_service.valida_classificazione(
             db, segnalazione_id, utente.id, dati.categoria_reale, dati.urgenza_reale

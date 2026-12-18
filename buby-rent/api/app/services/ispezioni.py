@@ -13,6 +13,7 @@ from ..models import (
     STATI_ATTIVI,
 )
 from ..schemas import IspezioneIn
+from .classificatore import classifica_segnalazione_in_sessione
 
 
 def _risolvi_foto(
@@ -157,13 +158,21 @@ def checkout_prenotazione(
         )
     )
     if dati.danni_rilevati:
-        db.add(
-            Segnalazione(
-                veicolo_id=veicolo.id,
-                cliente_id=prenotazione.cliente_id,
-                categoria="danno",
-                testo=dati.note or "Danno rilevato al check-out",
-            )
+        segnalazione = Segnalazione(
+            veicolo_id=veicolo.id,
+            cliente_id=prenotazione.cliente_id,
+            canale="nota_tecnico",
+            categoria="danno",
+            testo=dati.note or "Danno rilevato al check-out",
+            creato_il=_adesso(),
+        )
+        db.add(segnalazione)
+        db.flush()
+        classifica_segnalazione_in_sessione(
+            db,
+            segnalazione,
+            mittente_tipo="tecnico",
+            canale="nota_tecnico",
         )
     db.commit()
     db.refresh(prenotazione)

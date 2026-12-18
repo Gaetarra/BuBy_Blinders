@@ -1,3 +1,4 @@
+import json
 from datetime import datetime, timezone
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -78,6 +79,15 @@ class PrenotazioneIn(BaseModel):
         self.inizio = inizio
         self.fine = fine
         return self
+
+
+class PrenotazioneProrogaIn(BaseModel):
+    nuova_fine: datetime
+
+    @field_validator("nuova_fine")
+    @classmethod
+    def normalizza_nuova_fine(cls, v: datetime) -> datetime:
+        return v.astimezone(timezone.utc).replace(tzinfo=None) if v.tzinfo is not None else v
 
 
 class PrenotazioneOut(BaseModel):
@@ -450,6 +460,16 @@ class PrevisionePrezzoOut(PrevisionePrezzoBase):
     creato_il: datetime
     aggiornato_il: datetime
 
+    @field_validator("features_input", mode="before")
+    @classmethod
+    def parse_features_input(cls, v):
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except ValueError:
+                return None
+        return v
+
 
 class PrevisionePrezzoQuery(BaseModel):
     sede_id: int | None = None
@@ -480,10 +500,27 @@ class ClassificazioneSegnalazioneOut(ClassificazioneSegnalazioneBase):
     validato_il: datetime | None
     categoria_reale: str | None
 
+    @field_validator("features_estratte", mode="before")
+    @classmethod
+    def parse_features_estratte(cls, v):
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except ValueError:
+                return None
+        return v
+
 
 class ClassificazioneValidazioneIn(BaseModel):
     categoria_reale: str = Field(min_length=1, max_length=30)
     urgenza_reale: str | None = Field(default=None, pattern="^(bassa|media|alta|critica)$")
+
+
+class SegnalazioneDashboardOut(SegnalazioneOut):
+    veicolo: VeicoloOut | None = None
+    oggetto: str | None = None
+    canale: str | None = None
+    classificazione: ClassificazioneSegnalazioneOut | None = None
 
 
 class AnalyticsOverviewOut(BaseModel):
@@ -556,7 +593,7 @@ class AccessLogOut(BaseModel):
     """Voce dell'audit log: nessun dato personale, solo chi/cosa/quando."""
     model_config = ConfigDict(from_attributes=True)
     id: int
-    utente_id: int
+    utente_id: int | None
     ruolo: str
     azione: str
     oggetto: str | None

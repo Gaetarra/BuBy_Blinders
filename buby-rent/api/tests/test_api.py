@@ -986,3 +986,325 @@ def test_dashboard_prenotazioni_manutenzioni_trasferimenti_permessi_e_filtri(
     assert len(client.get("/dashboard/manutenzioni", headers=operatore_headers).json()) == 1
     assert len(client.get("/dashboard/trasferimenti", headers=ceo_headers).json()) == 1
     assert any(p["id"] == pren_id for p in client.get("/dashboard/prenotazioni", headers=ceo_headers).json())
+
+
+def test_classificazioni_pending_lookup_e_validazione(client: TestClient):
+    admin_token = login(client, "admin@example.test", "admin-test-password")
+    operatore_token = login(client, "operatore@example.test", "operator-test-password")
+    admin_headers = {"Authorization": f"Bearer {admin_token}"}
+    operatore_headers = {"Authorization": f"Bearer {operatore_token}"}
+
+    seg = client.post(
+        "/veicoli/1/segnalazioni",
+        headers=operatore_headers,
+        json={"categoria": "danno", "testo": "Graffio paraurti anteriore"},
+    )
+    assert seg.status_code == 201
+    seg_id = seg.json()["id"]
+
+    created = client.post(
+        "/analytics/classificazioni",
+        headers=admin_headers,
+        json={
+            "segnalazione_id": seg_id,
+            "categoria_prevista": "danno",
+            "urgenza_prevista": "alta",
+            "confidence_score": 0.91,
+            "modello_utilizzato": "tfidf_logreg_v1",
+            "features_estratte": {"categoria_dettagliata": "danno_carrozzeria"},
+        },
+    )
+    assert created.status_code == 201
+    assert created.json()["features_estratte"] == {"categoria_dettagliata": "danno_carrozzeria"}
+
+    # /pending non viene intercettato da /{segnalazione_id}
+    pending = client.get("/analytics/classificazioni/pending", headers=operatore_headers)
+    assert pending.status_code == 200
+    assert [c["segnalazione_id"] for c in pending.json()] == [seg_id]
+
+    detail = client.get(f"/analytics/classificazioni/{seg_id}", headers=operatore_headers)
+    assert detail.status_code == 200
+    assert detail.json()["categoria_prevista"] == "danno"
+
+    validated = client.patch(
+        f"/analytics/classificazioni/{seg_id}/valida",
+        headers=operatore_headers,
+        json={"categoria_reale": "danno", "urgenza_reale": "media"},
+    )
+    assert validated.status_code == 200
+    assert validated.json()["categoria_reale"] == "danno"
+    assert validated.json()["urgenza_prevista"] == "media"
+    assert client.get("/analytics/classificazioni/pending", headers=operatore_headers).json() == []
+
+
+def test_proroga_prenotazione_cliente_conflitti_e_permessi(client: TestClient):
+    from app.database import get_db
+    from app.models import EmailDaInviare, Prenotazione, Tariffa
+
+    cliente_headers = {
+        "Authorization": f"Bearer {login(client, 'cliente@example.test', 'customer-test-password')}"
+    }
+    operatore_headers = {
+        "Authorization": f"Bearer {login(client, 'operatore@example.test', 'operator-test-password')}"
+    }
+    admin_headers = {
+        "Authorization": f"Bearer {login(client, 'admin@example.test', 'admin-test-password')}"
+    }
+    ceo_headers = {
+        "Authorization": f"Bearer {login(client, 'ceo@example.test', 'ceo-test-password')}"
+    }
+
+    # Registra un secondo cliente per verificare isolamento 404
+    reg = client.post(
+        "/auth/register",
+        json={
+            "nome": "Altro Cliente",
+            "email": "altro.proroga@example.test",
+            "password": "password1234",
+            "tipo": "privato",
+            "accetta_privacy": True,
+        },
+    )
+    assert reg.status_code == 201
+    altro_headers = {
+        "Authorization": f"Bearer {login(client, 'altro.proroga@example.test', 'password1234')}"
+    }
+
+    # Imposta supplemento km_illimitati per verificare il ricalcolo
+    db_gen = app.dependency_overrides[get_db]()
+    db = next(db_gen)
+    try:
+        t = db.query(Tariffa).filter(Tariffa.codice_tariffa == "UTI").first()
+        if t:
+            t.supplemento_km_illimitati_giorno_eur = 10
+            db.commit()
+    finally:
+        db_gen.close()
+
+    # Prenotazione confermata di 2 giorni su veicolo 1 (sede 1)
+    created = client.post(
+        "/prenotazioni",
+        headers=cliente_headers,
+        json={
+            "veicolo_id": 1,
+            "inizio": "2027-02-10T09:00:00",
+            "fine": "2027-02-12T09:00:00",
+            "km_illimitati": True,
+        },
+    )
+    assert created.status_code == 201
+    pren_id = created.json()["id"]
+
+    # Seconda prenotazione sullo stesso veicolo dal 15 al 17 febbraio
+    seconda = client.post(
+        "/prenotazioni",
+        headers=altro_headers,
+        json={
+            "veicolo_id": 1,
+            "inizio": "2027-02-15T09:00:00",
+            "fine": "2027-02-17T09:00:00",
+        },
+    )
+    assert seconda.status_code == 201
+
+    # Nuova fine non successiva -> 422
+    assert (
+        client.post(
+            f"/prenotazioni/{pren_id}/proroga",
+            headers=cliente_headers,
+            json={"nuova_fine": "2027-02-12T09:00:00"},
+        ).status_code
+        == 422
+    )
+    # Conflitto con la seconda prenotazione -> 409
+    assert (
+        client.post(
+            f"/prenotazioni/{pren_id}/proroga",
+            headers=cliente_headers,
+            json={"nuova_fine": "2027-02-16T09:00:00"},
+        ).status_code
+        == 409
+    )
+    # Altro cliente -> 404 (non rivela l'esistenza)
+    assert (
+        client.post(
+            f"/prenotazioni/{pren_id}/proroga",
+            headers=altro_headers,
+            json={"nuova_fine": "2027-02-14T09:00:00"},
+        ).status_code
+        == 404
+    )
+    # CEO -> 403 sola lettura
+    assert (
+        client.post(
+            f"/prenotazioni/{pren_id}/proroga",
+            headers=ceo_headers,
+            json={"nuova_fine": "2027-02-14T09:00:00"},
+        ).status_code
+        == 403
+    )
+
+    # Proroga valida fino al 14 febbraio (+2 giorni -> 4 giorni * 10€ = 40€) + email accodata
+    ok = client.post(
+        f"/prenotazioni/{pren_id}/proroga",
+        headers=cliente_headers,
+        json={"nuova_fine": "2027-02-14T09:00:00"},
+    )
+    assert ok.status_code == 200
+    assert ok.json()["fine"].startswith("2027-02-14T09:00:00")
+
+    db_gen = app.dependency_overrides[get_db]()
+    db = next(db_gen)
+    try:
+        pren = db.get(Prenotazione, pren_id)
+        assert float(pren.extra_servizi_eur) == 40.0
+        email = (
+            db.query(EmailDaInviare)
+            .order_by(EmailDaInviare.id.desc())
+            .first()
+        )
+        assert email is not None and "prorogata" in email.oggetto
+    finally:
+        db_gen.close()
+
+    # Check-in -> in_corso: proroga ancora ammessa se libera, bloccata se c'è manutenzione pianificata
+    assert (
+        client.post(
+            f"/prenotazioni/{pren_id}/checkin",
+            headers=operatore_headers,
+            json={"km": 120, "carburante": 90},
+        ).status_code
+        == 200
+    )
+    assert (
+        client.post(
+            "/veicoli/1/manutenzioni",
+            headers=admin_headers,
+            json={
+                "descrizione": "Tagliando programmato",
+                "stato": "programmata",
+                "inizio": "2027-02-14T12:00:00",
+                "fine": "2027-02-15T08:00:00",
+            },
+        ).status_code
+        == 201
+    )
+    assert (
+        client.post(
+            f"/prenotazioni/{pren_id}/proroga",
+            headers=cliente_headers,
+            json={"nuova_fine": "2027-02-14T18:00:00"},
+        ).status_code
+        == 409
+    )
+
+    # Prenotazione annullata -> non prorogabile (409)
+    terza = client.post(
+        "/prenotazioni",
+        headers=cliente_headers,
+        json={
+            "veicolo_id": 2,
+            "inizio": "2027-03-01T09:00:00",
+            "fine": "2027-03-02T09:00:00",
+        },
+    )
+    assert terza.status_code == 201
+    terza_id = terza.json()["id"]
+    assert client.post(f"/prenotazioni/{terza_id}/annulla", headers=cliente_headers).status_code == 200
+    assert (
+        client.post(
+            f"/prenotazioni/{terza_id}/proroga",
+            headers=cliente_headers,
+            json={"nuova_fine": "2027-03-04T09:00:00"},
+        ).status_code
+        == 409
+    )
+
+
+def test_dashboard_segnalazioni_ricerca_validazione_e_permessi(client: TestClient):
+    cliente_headers = {
+        "Authorization": f"Bearer {login(client, 'cliente@example.test', 'customer-test-password')}"
+    }
+    operatore_headers = {
+        "Authorization": f"Bearer {login(client, 'operatore@example.test', 'operator-test-password')}"
+    }
+    admin_headers = {
+        "Authorization": f"Bearer {login(client, 'admin@example.test', 'admin-test-password')}"
+    }
+    ceo_headers = {
+        "Authorization": f"Bearer {login(client, 'ceo@example.test', 'ceo-test-password')}"
+    }
+
+    # Permessi base
+    assert client.get("/dashboard/segnalazioni", headers=cliente_headers).status_code == 403
+    assert client.get("/dashboard/segnalazioni", headers=admin_headers).status_code == 403
+    assert client.get("/dashboard/segnalazioni?sede_id=2", headers=operatore_headers).status_code == 403
+
+    # Crea segnalazione su sede 1 (veicolo 1) e su sede 2 (veicolo 3)
+    s1 = client.post(
+        "/veicoli/1/segnalazioni",
+        headers=admin_headers,
+        json={"categoria": "guasto", "testo": "Batteria scarica durante il tragitto"},
+    )
+    s2 = client.post(
+        "/veicoli/3/segnalazioni",
+        headers=admin_headers,
+        json={"categoria": "danno", "testo": "Specchietto sinistro incrinato"},
+    )
+    assert s1.status_code == 201 and s2.status_code == 201
+    s1_id, s2_id = s1.json()["id"], s2.json()["id"]
+
+    # Aggiunge classificazioni ML per entrambe
+    for sid, cat, urg, conf in ((s1_id, "guasto", "alta", 0.42), (s2_id, "danno", "media", 0.93)):
+        r = client.post(
+            "/analytics/classificazioni",
+            headers=admin_headers,
+            json={
+                "segnalazione_id": sid,
+                "categoria_prevista": cat,
+                "urgenza_prevista": urg,
+                "confidence_score": conf,
+                "modello_utilizzato": "tfidf_logreg_v1",
+                "features_estratte": {"sintesi": f"Sintesi {sid}"},
+            },
+        )
+        assert r.status_code == 201
+
+    # Operatore sede 1 vede solo s1 (sia in /dashboard/segnalazioni sia in /analytics/classificazioni/pending)
+    op_list = client.get("/dashboard/segnalazioni", headers=operatore_headers)
+    assert op_list.status_code == 200
+    assert [r["id"] for r in op_list.json()] == [s1_id]
+    assert op_list.json()[0]["classificazione"]["confidence_score"] == 0.42
+    assert [c["segnalazione_id"] for c in client.get("/analytics/classificazioni/pending", headers=operatore_headers).json()] == [s1_id]
+
+    # Operatore sede 1 non può validare la segnalazione di sede 2 -> 403
+    assert (
+        client.patch(
+            f"/analytics/classificazioni/{s2_id}/valida",
+            headers=operatore_headers,
+            json={"categoria_reale": "danno"},
+        ).status_code
+        == 403
+    )
+
+    # Ricerca testuale ?q= e filtro solo_pending + vista globale CEO
+    ricerca = client.get("/dashboard/segnalazioni?q=Batteria", headers=ceo_headers)
+    assert ricerca.status_code == 200
+    assert [r["id"] for r in ricerca.json()] == [s1_id]
+
+    pending_ceo = client.get("/dashboard/segnalazioni?solo_pending=true", headers=ceo_headers)
+    assert pending_ceo.status_code == 200
+    assert [r["id"] for r in pending_ceo.json()] == [s1_id, s2_id]  # ordinate per confidence crescente
+
+    # Validazione aggiorna anche categoria sulla segnalazione e la toglie da solo_pending
+    val = client.patch(
+        f"/analytics/classificazioni/{s1_id}/valida",
+        headers=operatore_headers,
+        json={"categoria_reale": "danno", "urgenza_reale": "media"},
+    )
+    assert val.status_code == 200
+    assert client.get("/dashboard/segnalazioni?solo_pending=true", headers=operatore_headers).json() == []
+    aggiornata = client.get("/dashboard/segnalazioni?categoria=danno", headers=operatore_headers).json()
+    assert [r["id"] for r in aggiornata] == [s1_id]
+
+

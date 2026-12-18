@@ -66,6 +66,7 @@ describe("Dashboard admin: sidebar e sezioni operative", () => {
     });
     vi.spyOn(api, "getFermi").mockResolvedValue([]);
     vi.spyOn(api, "getKpiDaiRiepilogo").mockResolvedValue([]);
+    vi.spyOn(api, "getKpiDaiSede").mockResolvedValue([]);
     vi.spyOn(api, "getPrevisioniDomanda").mockResolvedValue([]);
     vi.spyOn(api, "getMe").mockResolvedValue({
       id: 1,
@@ -100,6 +101,48 @@ describe("Dashboard admin: sidebar e sezioni operative", () => {
         note: "Ribilanciamento",
       },
     ]);
+    vi.spyOn(api, "getDashboardSegnalazioni").mockResolvedValue([
+      {
+        id: 41,
+        veicolo_id: 1,
+        veicolo: { id: 1, sede_id: 1, tipo: "auto", targa: "TO001AA", stato: "disponibile", km: 12000 },
+        cliente_id: 3,
+        categoria: "guasto",
+        oggetto: "Batteria scarica",
+        canale: "whatsapp",
+        testo: "La batteria non si ricarica oltre il 10%.",
+        creato_il: "2027-01-09T11:00:00",
+        foto_ids: [],
+        classificazione: {
+          id: 501,
+          segnalazione_id: 41,
+          categoria_prevista: "guasto",
+          urgenza_prevista: "alta",
+          confidence_score: 0.44,
+          modello_utilizzato: "tfidf_logreg_v1",
+          features_estratte: { categoria_dettagliata: "guasto_elettrico_batteria", sintesi: "Batteria ferma al 10%." },
+          creato_il: "2027-01-09T11:01:00",
+          validato_da: null,
+          validato_il: null,
+          categoria_reale: null,
+        },
+      },
+    ]);
+    vi.spyOn(api, "getDashboardComunicazioni").mockResolvedValue([
+      {
+        id: 61,
+        sede_id: 1,
+        veicolo_id: 2,
+        testo: "Controllare pressione gomme prima della consegna",
+        stato: "aperta",
+        creato_da_id: 2,
+        assegnato_a_id: null,
+        creato_il: "2027-01-09T09:30:00",
+      },
+    ]);
+    vi.spyOn(api, "getOperatori").mockResolvedValue([
+      { id: 2, email: "operatore.lingotto@buby.it", sede_id: 1 },
+    ]);
   });
 
   afterEach(() => {
@@ -112,7 +155,7 @@ describe("Dashboard admin: sidebar e sezioni operative", () => {
 
     await waitFor(() => expect(screen.getByText("Gestione utenti")).toBeInTheDocument());
 
-    for (const href of ["#panoramica", "#flotta", "#prenotazioni", "#manutenzioni", "#trasferimenti", "#utenti"]) {
+    for (const href of ["#panoramica", "#flotta", "#prenotazioni", "#manutenzioni", "#trasferimenti", "#segnalazioni", "#comunicazioni", "#utenti"]) {
       const link = container.querySelector(`aside nav a[href="${href}"]`);
       expect(link).not.toBeNull();
       expect(container.querySelector(href)).not.toBeNull();
@@ -243,8 +286,155 @@ describe("Dashboard admin: sidebar e sezioni operative", () => {
 
     expect(screen.queryByLabelText("Descrizione manutenzione")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Sede destinazione trasferimento")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Testo comunicazione interna")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Rientro in servizio/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Completa" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Valida" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Prendi in carico/ })).not.toBeInTheDocument();
+  });
+
+  it("mostra tasso di utilizzo nei KPI, cerca e valida segnalazioni ML e gestisce comunicazioni interne", async () => {
+    vi.spyOn(api, "getKpiDaiRiepilogo").mockResolvedValue([
+      {
+        sede_id: 1,
+        sede_nome: "Torino Lingotto",
+        mese: "2026-10",
+        n_veicoli: 52,
+        noleggi_effettivi: 310,
+        ricavi_eur: 54000,
+        tasso_utilizzo: 50.6,
+        giorni_fermo: 210,
+        tasso_annullamento: 12.2,
+        valutazione_media: 4.1,
+      },
+    ]);
+    const validaSpy = vi.spyOn(api, "validaClassificazione").mockResolvedValue({
+      id: 501,
+      segnalazione_id: 41,
+      categoria_prevista: "guasto",
+      urgenza_prevista: "media",
+      confidence_score: 0.44,
+      modello_utilizzato: "tfidf_logreg_v1",
+      creato_il: "2027-01-09T11:01:00",
+      validato_da: 1,
+      validato_il: "2027-01-09T12:00:00",
+      categoria_reale: "danno",
+    });
+    const creaComSpy = vi.spyOn(api, "createComunicazioneInterna").mockResolvedValue({
+      id: 62,
+      sede_id: 1,
+      veicolo_id: null,
+      testo: "Spostare 2 auto da Alba",
+      stato: "aperta",
+      creato_da_id: 1,
+      assegnato_a_id: null,
+      creato_il: "2027-01-09T12:00:00",
+    });
+    const assegnaComSpy = vi.spyOn(api, "assegnaComunicazioneInterna").mockResolvedValue({
+      id: 61,
+      sede_id: 1,
+      veicolo_id: 2,
+      testo: "Controllare pressione gomme prima della consegna",
+      stato: "presa_in_carico",
+      creato_da_id: 2,
+      assegnato_a_id: 2,
+      creato_il: "2027-01-09T09:30:00",
+    });
+
+    renderDashboard();
+
+    // Tasso utilizzo visibile nelle KPI card
+    await waitFor(() => expect(screen.getByText("50.6%")).toBeInTheDocument());
+    expect(screen.getByText("Utilizzo flotta")).toBeInTheDocument();
+
+    // Segnalazioni: ricerca ?q= e validazione ML
+    const segSection = document.getElementById("segnalazioni")!;
+    await waitFor(() => expect(within(segSection).getByText("Batteria ferma al 10%.")).toBeInTheDocument());
+    await act(async () => {
+      fireEvent.change(within(segSection).getByLabelText("Cerca segnalazioni"), { target: { value: "batteria" } });
+    });
+    await waitFor(() =>
+      expect(api.getDashboardSegnalazioni).toHaveBeenCalledWith(
+        TEST_JWT,
+        1,
+        expect.objectContaining({ q: "batteria" }),
+      ),
+    );
+    await act(async () => {
+      fireEvent.change(within(segSection).getByLabelText("Categoria reale segnalazione 41"), { target: { value: "danno" } });
+      fireEvent.change(within(segSection).getByLabelText("Urgenza reale segnalazione 41"), { target: { value: "media" } });
+    });
+    await act(async () => {
+      fireEvent.click(within(segSection).getByRole("button", { name: "Valida" }));
+    });
+    await waitFor(() =>
+      expect(validaSpy).toHaveBeenCalledWith(TEST_JWT, 41, { categoria_reale: "danno", urgenza_reale: "media" }),
+    );
+
+    // Comunicazioni interne: invio nota e assegnazione
+    const comSection = document.getElementById("comunicazioni")!;
+    await waitFor(() => expect(within(comSection).getByText("Controllare pressione gomme prima della consegna")).toBeInTheDocument());
+    await act(async () => {
+      fireEvent.change(within(comSection).getByLabelText("Testo comunicazione interna"), {
+        target: { value: "Spostare 2 auto da Alba" },
+      });
+    });
+    await act(async () => {
+      fireEvent.click(within(comSection).getByRole("button", { name: /Invia nota/ }));
+    });
+    await waitFor(() =>
+      expect(creaComSpy).toHaveBeenCalledWith(
+        TEST_JWT,
+        expect.objectContaining({ testo: "Spostare 2 auto da Alba", sede_id: 1 }),
+      ),
+    );
+    await act(async () => {
+      fireEvent.change(within(comSection).getByLabelText("Assegnatario comunicazione 61"), { target: { value: "2" } });
+    });
+    await waitFor(() => expect(assegnaComSpy).toHaveBeenCalledWith(TEST_JWT, 61, 2));
+  });
+
+  it("mostra i KPI economici DAI della propria sede anche all'operatore", async () => {
+    clearSession();
+    saveSession({
+      token: TEST_JWT,
+      user: { id: 2, email: "operatore.lingotto@buby.it", ruolo: "operatore", cliente_id: null, sede_id: 1 },
+    });
+    const riepilogoSpy = vi.spyOn(api, "getKpiDaiRiepilogo").mockResolvedValue([]);
+    const kpiSedeSpy = vi.spyOn(api, "getKpiDaiSede").mockResolvedValue([
+      {
+        id: 65,
+        sede_id: 1,
+        sede_codice: "TOR",
+        sede_nome: "Torino Lingotto",
+        mese: "2026-11",
+        n_veicoli: 52,
+        noleggi_totali: 108,
+        noleggi_effettivi: 93,
+        ricavi_eur: 11167,
+        ricavo_medio_eur: 134.54,
+        giorni_noleggiati: 240,
+        giorni_flotta: 520,
+        giorni_fermo: 23,
+        tasso_utilizzo: 46.15,
+        tasso_utilizzo_netto: 48.29,
+        tasso_annullamento: 13.89,
+        tasso_no_show: 2.78,
+        interventi_manutenzione: 9,
+        costo_manutenzione_eur: 4208.68,
+        valutazione_media: 4.09,
+        importato_il: "2026-12-17T16:07:43",
+      },
+    ]);
+
+    renderDashboard();
+
+    await waitFor(() => expect(screen.getByText("KPI economici della sede")).toBeInTheDocument());
+    expect(kpiSedeSpy).toHaveBeenCalledWith(TEST_JWT, 1, 1);
+    expect(riepilogoSpy).not.toHaveBeenCalled();
+    expect(screen.getByText("46.1%")).toBeInTheDocument();
+    expect(screen.getByText("4.09")).toBeInTheDocument();
+    expect(screen.getByText("Export team DAI · 2026-11")).toBeInTheDocument();
   });
 
   it.each([
@@ -274,7 +464,7 @@ describe("Dashboard admin: sidebar e sezioni operative", () => {
         const { container } = renderDashboard();
         await waitFor(() => expect(container.querySelector(`aside nav a[href="#${targetDown}"]`)).not.toBeNull());
 
-        const sezioni = ["panoramica", "flotta", "prenotazioni", "manutenzioni", "trasferimenti", ...(ruolo === "admin" ? ["utenti"] : [])];
+        const sezioni = ["panoramica", "flotta", "prenotazioni", "manutenzioni", "trasferimenti", "segnalazioni", "comunicazioni", ...(ruolo === "admin" ? ["utenti"] : [])];
         const posizioni: Record<string, number> = {};
         sezioni.forEach((id, i) => {
           posizioni[id] = i * 500;

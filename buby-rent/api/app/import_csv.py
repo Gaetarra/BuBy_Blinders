@@ -14,10 +14,12 @@ from .crypto import blind_index
 from .database import SessionLocal
 from .models import (
     STATI_ATTIVI,
+    STATI_MANUTENZIONE,
     STATI_PRENOTAZIONE,
     STATI_VEICOLO,
     TIPI_VEICOLO,
     Cliente,
+    Manutenzione,
     Prenotazione,
     Sede,
     Segnalazione,
@@ -335,21 +337,27 @@ def importa_prenotazioni(db, righe) -> Report:
             )
             db.add(cliente)
             db.flush()
-        esistente = db.scalar(
-            select(Prenotazione.id).where(
-                Prenotazione.veicolo_id == veicolo.id,
-                Prenotazione.cliente_id == cliente.id,
-                Prenotazione.inizio == inizio,
-                Prenotazione.fine == fine,
-            )
+        codice_esterno = riga.get("codice_esterno") or riga.get("id_noleggio") or None
+        esistente = (
+            db.scalar(select(Prenotazione.id).where(Prenotazione.codice_esterno == codice_esterno))
+            if codice_esterno
+            else None
         )
+        if not esistente:
+            esistente = db.scalar(
+                select(Prenotazione.id).where(
+                    Prenotazione.veicolo_id == veicolo.id,
+                    Prenotazione.cliente_id == cliente.id,
+                    Prenotazione.inizio == inizio,
+                    Prenotazione.fine == fine,
+                )
+            )
         if esistente:
             return False
         if stato == "in_corso" and veicolo.stato == "disponibile":
             veicolo.stato = "noleggiato"
 
         # Campi opzionali da DAI CSV
-        codice_esterno = riga.get("codice_esterno") or None
         sede_ritiro_nome = riga.get("sede_ritiro") or veicolo.sede.nome
         sede_riconsegna_nome = riga.get("sede_riconsegna") or veicolo.sede.nome
         sede_ritiro = db.scalar(select(Sede).where(Sede.nome == sede_ritiro_nome))
@@ -424,6 +432,102 @@ def importa_prenotazioni(db, righe) -> Report:
     return _per_riga(db, righe, importa)
 
 
+STATI_MANUTENZIONE_DAI = {
+    "chiuso": "completata",
+    "chiusa": "completata",
+    "completata": "completata",
+    "in corso": "in_corso",
+    "in_corso": "in_corso",
+    "programmata": "programmata",
+    "annullata": "annullata",
+}
+
+
+def importa_manutenzioni(db, righe) -> Report:
+    def importa(riga):
+        codice_esterno = riga.get("codice_esterno") or riga.get("id_intervento") or None
+        targa = (riga.get("targa") or "").upper()
+        codice_veicolo = (riga.get("codice_veicolo") or riga.get("id_veicolo") or "").upper()
+        veicolo = None
+        if targa:
+            veicolo = db.scalar(select(Veicolo).where(Veicolo.targa == targa))
+        if veicolo is None and codice_veicolo:
+            veicolo = db.scalar(select(Veicolo).where(Veicolo.codice_veicolo == codice_veicolo))
+        if veicolo is None:
+            raise ValueError("veicolo non trovato")
+
+        stato_raw = (riga.get("stato") or riga.get("stato_intervento") or "completata").strip().lower()
+        stato = STATI_MANUTENZIONE_DAI.get(stato_raw)
+        if stato not in STATI_MANUTENZIONE:
+            raise ValueError("stato manutenzione non valido")
+
+        inizio_raw = riga.get("inizio") or riga.get("data_ingresso") or ""
+        fine_raw = riga.get("fine") or riga.get("data_uscita") or ""
+        inizio = _data(inizio_raw) if inizio_raw else None
+        fine = _data(fine_raw) if fine_raw else None
+        if inizio is not None and fine is not None and fine < inizio:
+            raise ValueError("fine manutenzione precedente a inizio")
+
+        tipo_intervento = (riga.get("tipo_intervento") or "").strip()[:50] or None
+        officina = (riga.get("officina") or "").strip()[:100] or None
+        descrizione = (
+            riga.get("descrizione")
+            or riga.get("descrizione_breve")
+            or (f"Intervento {tipo_intervento}" if tipo_intervento else "")
+        ).strip()[:500]
+        if not descrizione:
+            raise ValueError("campo obbligatorio mancante: descrizione")
+
+        if codice_esterno:
+            if db.scalar(select(Manutenzione.id).where(Manutenzione.codice_esterno == codice_esterno)):
+                return False
+        else:
+            if db.scalar(
+                select(Manutenzione.id).where(
+                    Manutenzione.veicolo_id == veicolo.id,
+                    Manutenzione.inizio == inizio,
+                    Manutenzione.descrizione == descrizione,
+                )
+            ):
+                return False
+
+        codice_pren = riga.get("codice_prenotazione_origine") or riga.get("id_noleggio_origine") or None
+        prenotazione_origine_id = (
+            db.scalar(select(Prenotazione.id).where(Prenotazione.codice_esterno == codice_pren))
+            if codice_pren
+            else None
+        )
+
+        km_raw = riga.get("km_veicolo") or ""
+        km_veicolo = int(float(km_raw)) if km_raw else None
+        costo_raw = riga.get("costo_eur") or ""
+        costo_eur = Decimal(costo_raw.replace(",", ".")) if costo_raw else None
+        addebitato = (riga.get("addebitato_cliente") or "").strip().lower() in {"true", "1", "si", "sì", "yes"}
+
+        if stato == "in_corso" and veicolo.stato == "disponibile":
+            veicolo.stato = "in_manutenzione"
+
+        db.add(
+            Manutenzione(
+                codice_esterno=codice_esterno,
+                veicolo_id=veicolo.id,
+                prenotazione_origine_id=prenotazione_origine_id,
+                tipo_intervento=tipo_intervento,
+                officina=officina,
+                descrizione=descrizione,
+                stato=stato,
+                inizio=inizio,
+                fine=fine,
+                km_veicolo=km_veicolo,
+                costo_eur=costo_eur,
+                addebitato_cliente=addebitato,
+            )
+        )
+        return True
+
+    return _per_riga(db, righe, importa)
+
+
 def importa_segnalazioni(db, righe) -> Report:
     def importa(riga):
         email = _obbligatorio(riga, "email_mittente").lower()
@@ -434,21 +538,36 @@ def importa_segnalazioni(db, righe) -> Report:
         if veicolo is None:
             raise ValueError("veicolo non trovato")
         cliente = db.scalar(select(Cliente).where(Cliente.email_idx == blind_index(email)))
-        duplicato = db.scalar(
-            select(Segnalazione.id).where(
-                Segnalazione.veicolo_id == veicolo.id,
-                Segnalazione.testo == testo,
-                Segnalazione.creato_il == ricevuta,
+        codice_esterno = riga.get("codice_esterno") or riga.get("id_comunicazione") or None
+        if codice_esterno:
+            if db.scalar(select(Segnalazione.id).where(Segnalazione.codice_esterno == codice_esterno)):
+                return False
+        else:
+            duplicato = db.scalar(
+                select(Segnalazione.id).where(
+                    Segnalazione.veicolo_id == veicolo.id,
+                    Segnalazione.testo == testo[:2000],
+                    Segnalazione.creato_il == ricevuta,
+                )
             )
+            if duplicato:
+                return False
+        codice_pren = riga.get("codice_prenotazione") or riga.get("id_noleggio") or None
+        prenotazione_id = (
+            db.scalar(select(Prenotazione.id).where(Prenotazione.codice_esterno == codice_pren))
+            if codice_pren
+            else None
         )
-        if duplicato:
-            return False
         db.add(
             Segnalazione(
+                codice_esterno=codice_esterno,
                 veicolo_id=veicolo.id,
                 cliente_id=cliente.id if cliente else None,
+                prenotazione_id=prenotazione_id,
+                canale=(riga.get("canale") or "").strip().lower()[:30] or None,
                 categoria=(riga.get("categoria") or "guasto")[:30],
-                testo=testo[:1000],
+                oggetto=(riga.get("oggetto") or "").strip()[:200] or None,
+                testo=testo[:2000],
                 creato_il=ricevuta,
             )
         )
@@ -460,6 +579,7 @@ def importa_segnalazioni(db, righe) -> Report:
 IMPORTATORI = {
     "veicoli": importa_veicoli,
     "prenotazioni": importa_prenotazioni,
+    "manutenzioni": importa_manutenzioni,
     "segnalazioni": importa_segnalazioni,
 }
 

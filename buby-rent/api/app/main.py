@@ -31,6 +31,7 @@ from .routers import (
 )
 from .seed import carica_dati_mock
 from .security import close_redis
+from .services.classificatore import carica_classificatore
 
 log = logging.getLogger("uvicorn.error")
 api_log = logging.getLogger("buby.api")
@@ -71,6 +72,7 @@ async def lifespan(app: FastAPI):
         log.warning("Chiavi di sviluppo in uso (%s): impostane di vere in .env", ", ".join(chiavi_dev))
     with SessionLocal() as db:
         carica_dati_mock(db)
+    carica_classificatore()
     yield
     await close_redis()
 

@@ -5,10 +5,11 @@ Uso:
     python -m app.import_dai /dai --segnalazioni
     python -m app.import_dai /dai --analytics
 
-I file vanno importati nell'ordine veicoli -> tariffe -> prenotazioni -> segnalazioni -> analytics.
-Le segnalazioni sono escluse per impostazione predefinita finché la
-classificazione non compila `categoria`: senza categorie l'app assegna a tutte
-il valore predefinito `guasto`.
+I file vanno importati nell'ordine:
+tariffe -> veicoli -> prenotazioni -> manutenzioni -> segnalazioni -> analytics.
+Le segnalazioni sono importate automaticamente se almeno una riga ha i campi di
+classificazione compilati (`categoria`, `urgenza`, `sintesi`, `targa_estratta`);
+altrimenti restano escluse salvo opzione esplicita `--segnalazioni`.
 """
 
 import argparse
@@ -118,13 +119,20 @@ def importa_cartella(
             # L'esito tariffe viene riportato subito dopo i veicoli
             esiti.append(esito_tariffe)
 
-    # 2. Segnalazioni (opzionale)
+    # 2b. Manutenzioni storiche e in corso (se presenti in export_app/)
+    file_manutenzioni = percorso / "manutenzioni.csv"
+    if file_manutenzioni.is_file():
+        report_m = IMPORTATORI["manutenzioni"](db, leggi_csv(str(file_manutenzioni)))
+        esiti.append(EsitoFile("manutenzioni", report_m.importate, len(report_m.saltate)))
+
+    # 3. Segnalazioni (automatiche se classificate, altrimenti opzionali con --segnalazioni)
     file_segnalazioni = percorso / "segnalazioni.csv"
     if not file_segnalazioni.is_file():
         esiti.append(EsitoFile("segnalazioni", nota="file assente, saltate"))
     else:
         righe = leggi_csv(str(file_segnalazioni))
-        if not includi_segnalazioni:
+        ha_classificazioni = classificate(righe)
+        if not includi_segnalazioni and not ha_classificazioni:
             esiti.append(
                 EsitoFile(
                     "segnalazioni",
@@ -133,10 +141,10 @@ def importa_cartella(
             )
         else:
             report = IMPORTATORI["segnalazioni"](db, righe)
-            nota = "" if classificate(righe) else "attenzione: nessuna categoria, importate come guasto"
+            nota = "" if ha_classificazioni else "attenzione: nessuna categoria, importate come guasto"
             esiti.append(EsitoFile("segnalazioni", report.importate, len(report.saltate), nota))
 
-    # 3. Analytics: previsioni e classificazioni (opzionale)
+    # 4. Analytics: previsioni prezzo, classificazioni, KPI e domanda (opzionale)
     if includi_analytics:
         # Previsioni prezzo
         file_previsioni = percorso / "previsioni_prezzo.csv"

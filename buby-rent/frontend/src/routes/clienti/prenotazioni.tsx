@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Calendar, CalendarClock, Car, ChevronLeft, Loader2, Truck, Bike, XCircle, CheckCircle, AlertCircle, Clock, MapPin, ArrowLeft, History, Plus, Search, type LucideIcon } from "lucide-react";
-import { annullaPrenotazione, getMyPrenotazioni, type PrenotazioneOut } from "@/lib/api";
+import { annullaPrenotazione, getMyPrenotazioni, prorogaPrenotazione, type PrenotazioneOut } from "@/lib/api";
 import { readSession, clearSession, type Session } from "@/lib/session";
 import { nomeVeicolo, specificheVeicolo, TIPO, STATO_PREN, SEDE_LABELS } from "@/lib/labels";
 import { Logo } from "../index";
@@ -54,6 +54,10 @@ function PrenotazioniPage() {
   const [error, setError] = useState<string | null>(null);
   const [dettaglioApertoId, setDettaglioApertoId] = useState<number | null>(null);
   const [annullamentoInCorsoId, setAnnullamentoInCorsoId] = useState<number | null>(null);
+  const [prorogaApertaId, setProrogaApertaId] = useState<number | null>(null);
+  const [nuovaFineInput, setNuovaFineInput] = useState<string>("");
+  const [prorogaInCorsoId, setProrogaInCorsoId] = useState<number | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   useEffect(() => {
     const s = readSession();
@@ -101,6 +105,46 @@ function PrenotazioniPage() {
       setError(err instanceof Error ? err.message : "Errore durante l'annullamento");
     } finally {
       setAnnullamentoInCorsoId(null);
+    }
+  }
+
+  function toDatetimeLocal(iso: string, extraHours = 0) {
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return "";
+    dt.setHours(dt.getHours() + extraHours);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+  }
+
+  function apriProroga(p: PrenotazioneOut) {
+    if (prorogaApertaId === p.id) {
+      setProrogaApertaId(null);
+      return;
+    }
+    setError(null);
+    setSuccessMsg(null);
+    setNuovaFineInput(toDatetimeLocal(p.fine, 24));
+    setProrogaApertaId(p.id);
+  }
+
+  async function handleProroga(prenotazioneId: number) {
+    if (!session || !nuovaFineInput) return;
+    setProrogaInCorsoId(prenotazioneId);
+    setError(null);
+    setSuccessMsg(null);
+    try {
+      const aggiornata = await prorogaPrenotazione(session.token, prenotazioneId, nuovaFineInput);
+      setPrenotazioni((correnti) =>
+        correnti.map((prenotazione) =>
+          prenotazione.id === prenotazioneId ? aggiornata : prenotazione,
+        ),
+      );
+      setProrogaApertaId(null);
+      setSuccessMsg(`Prenotazione BR-${String(prenotazioneId).padStart(6, "0")} prorogata al ${formatDate(aggiornata.fine)}.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Errore durante la proroga");
+    } finally {
+      setProrogaInCorsoId(null);
     }
   }
 
@@ -158,7 +202,10 @@ function PrenotazioniPage() {
         </header>
 
         {error && (
-          <div className="mb-6 rounded-xl border border-destructive/30 bg-destructive/8 p-4 text-sm text-destructive">{error}</div>
+          <div role="alert" className="mb-6 rounded-xl border border-destructive/30 bg-destructive/8 p-4 text-sm text-destructive">{error}</div>
+        )}
+        {successMsg && (
+          <div role="status" className="mb-6 rounded-xl border border-success/30 bg-success/10 p-4 text-sm text-success">{successMsg}</div>
         )}
 
         {/* Active Bookings */}
@@ -219,7 +266,7 @@ function PrenotazioniPage() {
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t flex gap-2">
+                    <div className="mt-4 pt-3 border-t flex flex-wrap gap-2">
                       <button
                         type="button"
                         aria-expanded={dettaglioApertoId === p.id}
@@ -228,6 +275,16 @@ function PrenotazioniPage() {
                       >
                         {dettaglioApertoId === p.id ? "Chiudi dettagli" : "Dettagli"}
                       </button>
+                      {p.stato === "confermata" || p.stato === "in_corso" ? (
+                        <button
+                          type="button"
+                          aria-expanded={prorogaApertaId === p.id}
+                          onClick={() => apriProroga(p)}
+                          className="flex-1 h-10 rounded-lg border border-primary/40 text-primary font-semibold text-sm transition hover:bg-primary/10"
+                        >
+                          Proroga
+                        </button>
+                      ) : null}
                       {p.stato === "confermata" || p.stato === "richiesta" ? (
                         <button
                           type="button"
@@ -239,6 +296,41 @@ function PrenotazioniPage() {
                         </button>
                       ) : null}
                     </div>
+                    {prorogaApertaId === p.id && (
+                      <form
+                        className="mt-3 space-y-2 rounded-xl border bg-muted/30 p-3"
+                        onSubmit={(e) => { e.preventDefault(); void handleProroga(p.id); }}
+                      >
+                        <label className="block text-xs font-medium text-muted-foreground">
+                          Nuova data e ora di riconsegna
+                          <input
+                            type="datetime-local"
+                            required
+                            min={toDatetimeLocal(p.fine)}
+                            aria-label={`Nuova riconsegna prenotazione ${p.id}`}
+                            value={nuovaFineInput}
+                            onChange={(e) => setNuovaFineInput(e.target.value)}
+                            className="mt-1 w-full rounded-lg border bg-background px-3 py-1.5 text-sm text-foreground"
+                          />
+                        </label>
+                        <div className="flex gap-2">
+                          <button
+                            type="submit"
+                            disabled={prorogaInCorsoId === p.id || !nuovaFineInput}
+                            className="flex-1 h-9 rounded-lg bg-gradient-brand text-xs font-semibold text-primary-foreground shadow-glow transition hover:brightness-110 disabled:opacity-60"
+                          >
+                            {prorogaInCorsoId === p.id ? "Proroga..." : "Conferma proroga"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setProrogaApertaId(null)}
+                            className="h-9 rounded-lg border px-3 text-xs font-semibold transition hover:bg-accent"
+                          >
+                            Chiudi
+                          </button>
+                        </div>
+                      </form>
+                    )}
                     {dettaglioApertoId === p.id && (
                       <dl className="mt-4 space-y-2 border-t pt-3 text-sm">
                         <div className="flex justify-between gap-4">

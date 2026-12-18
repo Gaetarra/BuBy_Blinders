@@ -96,7 +96,43 @@ export type FotoOut = {
   url: string;
 };
 export type SegnalazioneIn = { veicolo_id: number; categoria: string; testo: string; foto_ids?: number[] };
-export type SegnalazioneOut = { id: number; veicolo_id: number; cliente_id: number | null; categoria: string; testo: string; creato_il: string; foto_ids?: number[] };
+export type SegnalazioneOut = { id: number; veicolo_id: number | null; cliente_id: number | null; categoria: string; testo: string; creato_il: string | null; foto_ids?: number[] };
+export type ClassificazioneSegnalazione = {
+  id: number;
+  segnalazione_id: number;
+  categoria_prevista: string;
+  urgenza_prevista: string;
+  confidence_score: number;
+  modello_utilizzato: string;
+  features_estratte?: Record<string, unknown> | null;
+  creato_il: string;
+  validato_da: number | null;
+  validato_il: string | null;
+  categoria_reale: string | null;
+};
+export type SegnalazioneDashboard = SegnalazioneOut & {
+  veicolo?: Veicolo | null;
+  oggetto?: string | null;
+  canale?: string | null;
+  classificazione?: ClassificazioneSegnalazione | null;
+};
+export type ComunicazioneInterna = {
+  id: number;
+  sede_id: number | null;
+  veicolo_id: number | null;
+  testo: string;
+  stato: string;
+  creato_da_id: number;
+  assegnato_a_id: number | null;
+  creato_il: string | null;
+};
+export type ComunicazioneInternaIn = {
+  testo: string;
+  sede_id?: number | null;
+  veicolo_id?: number | null;
+  assegnato_a_id?: number | null;
+};
+export type Operatore = { id: number; email: string; sede_id: number | null };
 export type ClienteDati = { id: number; tipo: string; nome: string; email: string };
 export type EsportazioneDati = { utente: Utente; privacy_versione: string | null; privacy_accettata_il: string | null; cliente: ClienteDati | null; prenotazioni: PrenotazioneOut[] };
 export type PrevisionePrezzo = { id: number; sede_id: number; veicolo_tipo: string; data_inizio: string; data_fine: string; prezzo_giornaliero_previsto: number; prezzo_settimanale_previsto: number; confidence_score: number; modello_utilizzato: string; features_input: string | null; creato_il: string; aggiornato_il: string };
@@ -286,6 +322,59 @@ export const aggiornaStatoTrasferimento = (t: string, trasferimentoId: number, s
     method: "PATCH",
   });
 
+export async function getDashboardSegnalazioni(
+  t: string,
+  sedeIdParam?: number | null,
+  params?: {
+    q?: string | undefined;
+    categoria?: string | undefined;
+    soloPending?: boolean | undefined;
+    limit?: number | undefined;
+  },
+): Promise<SegnalazioneDashboard[]> {
+  const sedeId = sedeIdParam !== undefined ? (sedeIdParam ?? undefined) : await sedeDashboard(t);
+  const qs = new URLSearchParams({ limit: String(params?.limit ?? 50) });
+  if (sedeId !== undefined) qs.set("sede_id", String(sedeId));
+  if (params?.q?.trim()) qs.set("q", params.q.trim());
+  if (params?.categoria) qs.set("categoria", params.categoria);
+  if (params?.soloPending) qs.set("solo_pending", "true");
+  return request<SegnalazioneDashboard[]>(`/dashboard/segnalazioni?${qs.toString()}`, t);
+}
+
+export const validaClassificazione = (
+  t: string,
+  segnalazioneId: number,
+  dati: { categoria_reale: string; urgenza_reale?: string | null },
+) =>
+  request<ClassificazioneSegnalazione>(`/analytics/classificazioni/${segnalazioneId}/valida`, t, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+
+export const getOperatori = (t: string) => request<Operatore[]>("/dashboard/operatori", t);
+
+export const getDashboardComunicazioni = (t: string) =>
+  request<ComunicazioneInterna[]>("/dashboard/comunicazioni", t);
+
+export const createComunicazioneInterna = (t: string, dati: ComunicazioneInternaIn) =>
+  request<ComunicazioneInterna>("/dashboard/comunicazioni", t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dati),
+  });
+
+export const assegnaComunicazioneInterna = (
+  t: string,
+  comunicazioneId: number,
+  assegnatoAId: number | null,
+) => {
+  const qs = assegnatoAId != null ? `?assegnato_a_id=${assegnatoAId}` : "";
+  return request<ComunicazioneInterna>(`/dashboard/comunicazioni/${comunicazioneId}/assegnazione${qs}`, t, {
+    method: "PATCH",
+  });
+};
+
 // --- Client-facing API ---
 export const getVeicoliDisponibili = (
   t: string,
@@ -345,6 +434,13 @@ export const getIspezioni = (t: string, id: number) =>
 
 export const annullaPrenotazione = (t: string, id: number) =>
   request<PrenotazioneOut>(`/prenotazioni/${id}/annulla`, t, { method: "POST" });
+
+export const prorogaPrenotazione = (t: string, id: number, nuovaFine: string) =>
+  request<PrenotazioneOut>(`/prenotazioni/${id}/proroga`, t, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nuova_fine: nuovaFine }),
+  });
 
 export const createSegnalazione = (
   t: string,
