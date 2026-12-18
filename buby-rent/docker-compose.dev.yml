@@ -90,9 +90,17 @@ services:
         VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
     ports:
       - "3000:3000"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
+    # Configurazione frontend del 2026-12-18, dopo il debugging dello stack:
+    # - niente mount del sorgente su /app: il mount sovrascriveva l'immagine
+    #   con la working copy dell'host (un .output vecchio serviva codice
+    #   obsolete, senza le sezioni nuove della dashboard);
+    # - immagine con `--target production` (server node su .output): il target
+    #   `development` (vite dev) sotto podman rootless perde richieste
+    #   parallele dei moduli (port forwarding instabile) e la dashboard non
+    #   idratava;
+    # - per cambiare il frontend: modificare il sorgente, ricostruire
+    #   `podman build -f frontend/Dockerfile --target production -t
+    #   localhost/buby-rent_frontend:latest frontend/` e `up -d frontend`.
     environment:
       - CHOKIDAR_USEPOLLING=true
     depends_on:
